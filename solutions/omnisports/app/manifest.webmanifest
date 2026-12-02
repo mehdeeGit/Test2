@@ -1,0 +1,16 @@
+{
+  "name": "OmniSports",
+  "short_name": "OmniSports",
+  "description": "Every sport. One app. Matches, fair cost split, teams and stats for your sports group.",
+  "start_url": "index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#00A86B",
+  "background_color": "#04150E",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}

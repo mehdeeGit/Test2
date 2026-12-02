@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>OmniSports: every sport, one app</title>
+<meta name="description" content="Free app for sports groups: matches and events, waiting lists, fair cost split to the cent, Elo-balanced teams, Man of the Match, season tables and your yearly Wrapped.">
+<meta name="author" content="Auress Labs">
+<meta name="theme-color" content="#04150E">
+<link rel="icon" href="app/icons/icon.svg" type="image/svg+xml">
+<meta property="og:title" content="OmniSports: every sport, one app">
+<meta property="og:description" content="Play together · Split fair. Free for every sports group.">
+<meta property="og:image" content="app/icons/icon-512.png">
+<style>
+  :root { --bg: #04150E; --ink: #ECF5F0; --muted: #8FA59A; --pri: #2BE29A; --gold: #FFC83D; --card: rgba(255,255,255,.05); --line: rgba(255,255,255,.09); }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+  html { overflow-x: clip; }
+  a { color: inherit; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+  nav { display: flex; align-items: center; justify-content: space-between; padding: 18px 0; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 850; letter-spacing: -.02em; font-size: 1.15em; text-decoration: none; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; min-height: 50px; padding: 0 22px; border-radius: 16px; font-weight: 800; text-decoration: none; border: 1px solid var(--line); }
+  .btn.pri { background: linear-gradient(135deg, var(--pri), #00A86B); color: #00150D; border: 0; box-shadow: 0 14px 34px rgba(43,226,154,.25); }
+  .hero { position: relative; padding: 50px 0 70px; display: grid; grid-template-columns: 1.1fr .9fr; gap: 40px; align-items: center; }
+  .glow { position: absolute; top: 0; left: 0; right: 0; height: 900px; z-index: -1; pointer-events: none; background: radial-gradient(40% 40% at 75% 30%, rgba(255,200,61,.22), transparent 70%), radial-gradient(50% 50% at 20% 40%, rgba(43,226,154,.2), transparent 70%); }
+  h1 { font-size: clamp(42px, 7vw, 80px); line-height: .98; letter-spacing: -.045em; margin: 0 0 18px; font-weight: 900; }
+  h1 em { font-style: normal; background: linear-gradient(90deg, var(--pri), var(--gold)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .lead { font-size: 1.2em; color: var(--muted); max-width: 520px; }
+  .ctas { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 26px; }
+  .phone { justify-self: center; width: 300px; aspect-ratio: 9/19.5; border-radius: 44px; border: 10px solid #111; background: #000; overflow: hidden; box-shadow: 0 40px 100px rgba(0,0,0,.6), 0 0 0 1px rgba(255,255,255,.08); transform: rotate(-3deg); }
+  .phone iframe { width: 100%; height: 100%; border: 0; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .f { background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 22px; }
+  .f b { display: block; font-size: 1.1em; margin: 10px 0 4px; letter-spacing: -.01em; }
+  .f p { margin: 0; color: var(--muted); font-size: .95em; }
+  .f .e { font-size: 30px; }
+  h2 { font-size: clamp(30px, 4vw, 44px); letter-spacing: -.035em; margin: 80px 0 22px; }
+  .steps { counter-reset: s; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .steps div { background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 22px; }
+  .steps div::before { counter-increment: s; content: counter(s); display: grid; place-items: center; width: 36px; height: 36px; border-radius: 12px; background: var(--pri); color: #00150D; font-weight: 900; margin-bottom: 10px; }
+  footer { margin: 80px 0 30px; color: var(--muted); font-size: .9em; display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; border-top: 1px solid var(--line); padding-top: 22px; }
+  .ver { color: var(--muted); font-size: .9em; margin-top: 14px; }
+  @media (max-width: 820px) { .hero { grid-template-columns: 1fr; padding-top: 20px; } .grid, .steps { grid-template-columns: 1fr; } .phone { width: 260px; } }
+</style>
+</head>
+<body>
+<div class="glow" aria-hidden="true"></div>
+<div class="wrap">
+  <nav><a class="brand" href="./"><img src="app/icons/icon.svg" width="34" height="34" alt="">OmniSports</a><a class="btn" href="app/index.html">Open the web app</a></nav>
+  <section class="hero">
+    <div>
+      <h1>Every sport.<br><em>One app.</em></h1>
+      <p class="lead">Matches, rides, runs, padel nights and trips for your group. Waiting lists that fill themselves, costs split to the cent, Elo-balanced teams, Man of the Match and a season table everyone checks.</p>
+      <div class="ctas"><a class="btn pri" href="#android">⬇ Download for Android</a><a class="btn" href="app/index.html">Open the web app</a><a class="btn" href="#iphone">Install on iPhone</a></div>
+      <div class="ver" id="ver">Free · no ads · English, العربية, Français, Español</div>
+    </div>
+    <div class="phone"><iframe src="app/index.html?embed#/home" title="OmniSports live demo" loading="lazy"></iframe></div>
+  </section>
+
+  <div class="grid">
+    <div class="f"><span class="e">🙋</span><b>Tap “I’m in”</b><p>Team caps, substitutes and a waiting list that promotes the next player automatically when someone drops.</p></div>
+    <div class="f"><span class="e">💸</span><b>Fair split, to the cent</b><p>“I’ve paid” plus admin confirmation, a group wallet and the legendary Kouhh list. No receipts.</p></div>
+    <div class="f"><span class="e">⚖️</span><b>Balanced teams</b><p>Elo ratings per sport with live win probability. Share a TV-style line-up picture on WhatsApp.</p></div>
+    <div class="f"><span class="e">⭐</span><b>MOTM, cards & table</b><p>Man of the Match votes, fair-play cards, season champions, predictions and polls.</p></div>
+    <div class="f"><span class="e">🎁</span><b>OmniScore & Wrapped</b><p>Rings for attendance, reliability and fair play, plus a story-style year in review.</p></div>
+    <div class="f"><span class="e">🎨</span><b>Seven premium themes</b><p>Classic, Midnight Gold, Arena, Neon Pulse, Desert Sand, Ocean Breeze and Nordic Frost, in light or dark.</p></div>
+  </div>
+
+  <h2 id="android">Install on Android</h2>
+  <div class="steps"><div><b>Download</b><p class="lead" style="font-size:1em">Tap the button to get the latest OmniSports APK.</p><a class="btn pri" id="apk" href="assets/">⬇ OmniSports APK</a></div><div><b>Allow</b><p class="lead" style="font-size:1em">If asked, allow your browser to install unknown apps.</p></div><div><b>Play</b><p class="lead" style="font-size:1em">Open OmniSports and sign in with your number and a PIN. It updates itself.</p></div></div>
+
+  <h2 id="iphone">Install on iPhone</h2>
+  <div class="steps"><div><b>Open in Safari</b><p class="lead" style="font-size:1em">Go to the web app in Safari.</p></div><div><b>Share → Add to Home Screen</b><p class="lead" style="font-size:1em">Tap Share, then Add to Home Screen.</p></div><div><b>Done</b><p class="lead" style="font-size:1em">It opens full-screen, just like an app.</p></div></div>
+
+  <footer><span>OmniSports is a product of Auress Labs</span><span><a href="app/index.html#/about">Privacy & terms</a></span></footer>
+</div>
+<script>
+fetch('version.json', { cache: 'no-cache' }).then((r) => r.json()).then((v) => {
+  document.getElementById('ver').textContent = 'Version ' + v.versionName + ' · released ' + v.released + ' · free · no ads';
+  document.getElementById('apk').href = v.apk;
+}).catch(() => {});
+</script>
+</body>
+</html>

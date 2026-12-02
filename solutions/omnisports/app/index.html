@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-theme="classic" data-mode="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#06100C">
+<meta name="description" content="OmniSports: every sport, one app. Matches, waiting lists, fair cost split, teams, Elo, MOTM and stats for your sports group.">
+<meta name="author" content="Auress Labs">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>OmniSports</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;700;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div id="app" aria-live="polite"></div>
+<noscript>OmniSports needs JavaScript.</noscript>
+<script src="js/core.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/store.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/screens-home.js"></script>
+<script src="js/screens-match.js"></script>
+<script src="js/screens-social.js"></script>
+<script>
+(async function boot() {
+  try {
+    OS.setLang(OS.lang);
+    await OS.load();
+    OS.applyTheme();
+    if (OS.embed && !OS.api.me()) { OS.lsSet('omnisports.cc', 'QA'); await OS.api.login('97450001000', '1234'); OS.lsSet('omnisports.gid', 1); OS.applyTheme(); }
+    const me = OS.api.me();
+    if (me && me.prefs.lang && me.prefs.lang !== OS.lang) OS.setLang(me.prefs.lang);
+    OS.api.makeReminders();
+    let first = true; try { first = !sessionStorage.getItem('os.splashed'); sessionStorage.setItem('os.splashed', '1'); } catch (e) {}
+    if (first && !OS.embed && !/nosplash/.test(location.search)) OS.splash();
+    if (!location.hash) location.replace('#/home');
+    OS.render(true);
+    if (me && !OS.embed) setTimeout(OS.welcome, first ? 1900 : 300);
+    // reminders + recurring every minute while open (no cron, no paid push)
+    setInterval(() => { if (OS.api.me()) { OS.api.makeReminders(); } }, 60000);
+    window.addEventListener('online', () => OS.toast('Back online ✓'));
+    window.addEventListener('offline', () => OS.toast(OS.t('No internet connection.'), true));
+    if ('serviceWorker' in navigator && location.protocol === 'https:' && !/appassets/.test(location.host)) navigator.serviceWorker.register('sw.js').catch(() => {});
+  } catch (err) {
+    console.error(err);
+    document.getElementById('app').innerHTML = '<div class="empty" style="padding-top:80px"><div class="em">⚠️</div><h3>Something went wrong</h3><p class="small">' + String(err && err.message || err).replace(/</g, '&lt;') + '</p><a class="btn primary" href="mailto:hello@auresslabs.com?subject=OmniSports%20error&body=' + encodeURIComponent(String(err && err.stack || err)) + '">Send error to developer</a> <a class="btn ghost" href="#/home" onclick="location.reload()">Go to Home</a></div>';
+  }
+})();
+window.addEventListener('error', (e) => { if (window.OS && OS.toast) OS.toast('Error: ' + e.message, true); });
+</script>
+</body>
+</html>
