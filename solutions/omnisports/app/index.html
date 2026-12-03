@@ -14,18 +14,38 @@
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;700;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="app.css?v=110">
 </head>
 <body>
 <div id="app" aria-live="polite"></div>
 <noscript>OmniSports needs JavaScript.</noscript>
-<script src="js/core.js"></script>
+<script>
+// If the app has not drawn anything after 8 s (bad network or a half-updated cache), offer a clean reload.
+setTimeout(function () {
+  var app = document.getElementById('app');
+  if (app && !app.children.length) {
+    app.innerHTML = '<div style="font:16px system-ui;padding:80px 24px;text-align:center;color:#e8efe9"><p style="font-size:40px;margin:0">⚽</p><h3>OmniSports is taking too long to start</h3><p>Tap below to load the latest version.</p><button id="osFix" style="min-height:48px;padding:0 22px;border-radius:14px;border:0;background:#22c27a;color:#04130b;font-weight:700">Reload OmniSports</button></div>';
+    document.getElementById('osFix').onclick = window.osHardReload;
+  }
+}, 8000);
+// Clears this app's offline copy and loads the latest version from the server.
+window.osHardReload = function () {
+  var done = function () { location.reload(); };
+  try {
+    Promise.all([
+      navigator.serviceWorker ? navigator.serviceWorker.getRegistrations().then(function (rs) { return Promise.all(rs.map(function (r) { return r.unregister(); })); }) : 0,
+      window.caches ? caches.keys().then(function (ks) { return Promise.all(ks.map(function (k) { return caches.delete(k); })); }) : 0
+    ]).then(done, done);
+  } catch (e) { done(); }
+};
+</script>
+<script src="js/core.js?v=110"></script>
 <script src="js/i18n.js"></script>
-<script src="js/store.js"></script>
-<script src="js/ui.js"></script>
-<script src="js/screens-home.js"></script>
-<script src="js/screens-match.js"></script>
-<script src="js/screens-social.js"></script>
+<script src="js/store.js?v=110"></script>
+<script src="js/ui.js?v=110"></script>
+<script src="js/screens-home.js?v=110"></script>
+<script src="js/screens-match.js?v=110"></script>
+<script src="js/screens-social.js?v=110"></script>
 <script>
 (async function boot() {
   try {
@@ -49,7 +69,7 @@
     if ('serviceWorker' in navigator && location.protocol === 'https:' && !/appassets/.test(location.host)) navigator.serviceWorker.register('sw.js').catch(() => {});
   } catch (err) {
     console.error(err);
-    document.getElementById('app').innerHTML = '<div class="empty" style="padding-top:80px"><div class="em">⚠️</div><h3>Something went wrong</h3><p class="small">' + String(err && err.message || err).replace(/</g, '&lt;') + '</p><a class="btn primary" href="mailto:hello@auresslabs.com?subject=OmniSports%20error&body=' + encodeURIComponent(String(err && err.stack || err)) + '">Send error to developer</a> <a class="btn ghost" href="#/home" onclick="location.reload()">Go to Home</a></div>';
+    document.getElementById('app').innerHTML = '<div class="empty" style="padding-top:80px"><div class="em">⚠️</div><h3>Something went wrong</h3><p class="small">' + String(err && err.message || err).replace(/</g, '&lt;') + '</p><a class="btn primary" href="mailto:hello@auresslabs.com?subject=OmniSports%20error&body=' + encodeURIComponent(String(err && err.stack || err)) + '">Send error to developer</a> <button class="btn ghost" onclick="osHardReload()">Reload OmniSports</button></div>';
   }
 })();
 window.addEventListener('error', (e) => { if (window.OS && OS.toast) OS.toast('Error: ' + e.message, true); });
