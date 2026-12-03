@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Auress Over-by-Over</title>
+<meta name="description" content="Offline ball-by-ball cricket scorer: automatic scorecards, worm and Manhattan charts, and a league table with net run rate.">
+<meta name="theme-color" content="#0b0f14">
+<link rel="icon" href="icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="kit.css">
+<style>:root{--acc:#ffb020;--acc-ink:#1d1200}
+.pad{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.pad .btn{min-height:58px;font-size:20px;padding:0}
+.pad .w{background:var(--bad);border-color:var(--bad);color:#fff}.pad .x{font-size:15px}
+.score{display:flex;align-items:baseline;gap:10px}.ov{color:var(--mute)}
+.this{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.this span{min-width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--bg);border:1px solid var(--line);font-size:13px;font-weight:700}
+.this .b4{background:#2b6cff;color:#fff}.this .b6{background:#8a2be2;color:#fff}.this .bw{background:var(--bad);color:#fff}
+svg text{fill:var(--mute);font-size:10px}
+.field{color:#fff;border:0;background:radial-gradient(ellipse 70% 55% at 50% 60%,#2f9e57 0 60%,#26864a 60.5% 100%);position:relative;overflow:hidden}
+.field:before{content:"";position:absolute;left:50%;top:58%;width:16px;height:70px;background:#d9c08c;border-radius:3px;transform:translate(-50%,-50%);opacity:.55}
+.field>*{position:relative;z-index:1}.field .ov,.field .small{color:#ffffffcc!important}.field .big{font-size:56px;text-shadow:0 4px 18px #0007}
+.field .this span{background:#0b0f14aa;border-color:#ffffff33;color:#fff}.field .this .b4{background:#2b6cff}.field .this .b6{background:#8a2be2}.field .this .bw{background:#ff5a5f}
+.chase{display:inline-block;margin-top:6px;background:#0b0f14b3;padding:6px 12px;border-radius:12px;font-weight:700}
+</style>
+</head>
+<body>
+<header class="top"><div class="logo">🏏</div><h1>Over-by-Over</h1><span id="proChip"></span><span id="lang"></span></header>
+<main id="view"></main>
+<nav class="tabs" id="tabs"></nav>
+<script src="kit.js"></script>
+<script src="config.js"></script>
+<script>
+const {t, esc, $} = KIT;
+KIT.addWords(`
+Score|Marquer|Anotar|سجّل
+Matches|Matchs|Partidos|المباريات
+League|Ligue|Liga|الدوري
+Stats|Stats|Estadísticas|الإحصاءات
+New match|Nouveau match|Nuevo partido|مباراة جديدة
+Home team|Équipe à domicile|Equipo local|الفريق المضيف
+Away team|Équipe visiteuse|Equipo visitante|الفريق الضيف
+Overs|Overs|Overs|الأوفرات
+Players per side|Joueurs par équipe|Jugadores por equipo|اللاعبون لكل فريق
+Batting first|Bat en premier|Batea primero|يضرب أولاً
+Start match|Commencer le match|Empezar partido|ابدأ المباراة
+Striker|Batteur|Bateador|الضارب
+Non-striker|Non-batteur|No bateador|الضارب المقابل
+Bowler|Lanceur|Lanzador|الرامي
+New batter|Nouveau batteur|Nuevo bateador|ضارب جديد
+New bowler|Nouveau lanceur|Nuevo lanzador|رامٍ جديد
+OK|OK|OK|موافق
+Undo|Annuler|Deshacer|تراجع
+Wicket|Wicket|Wicket|ويكت
+Who is out?|Qui est éliminé ?|¿Quién queda fuera?|من خرج؟
+How?|Comment ?|¿Cómo?|كيف؟
+Bowled|Bowled|Bowled|بولد
+Caught|Attrapé|Cogido|كوت
+LBW|LBW|LBW|LBW
+Run out|Run out|Run out|ران أوت
+Stumped|Stumped|Stumped|ستمبد
+Runs off the bat|Points à la batte|Carreras del bate|ركضات المضرب
+Extra runs|Points en plus|Carreras extra|ركضات إضافية
+Target {0}|Objectif {0}|Objetivo {0}|الهدف {0}
+Need {0} from {1} balls|{0} à marquer en {1} balles|Faltan {0} en {1} bolas|يحتاج {0} من {1} كرة
+Innings break|Pause entre manches|Descanso|استراحة بين الأشواط
+Start 2nd innings|Commencer la 2e manche|Empezar 2ª entrada|ابدأ الشوط الثاني
+{0} won by {1} runs|{0} gagne de {1} points|{0} gana por {1} carreras|فاز {0} بفارق {1} ركضة
+{0} won by {1} wickets|{0} gagne de {1} wickets|{0} gana por {1} wickets|فاز {0} بـ{1} ويكت
+Match tied|Match nul|Empate|تعادل
+Scorecard|Feuille de match|Tarjeta|بطاقة النتائج
+Extras|Extras|Extras|الإضافات
+Total|Total|Total|المجموع
+Worm|Courbe|Gusano|منحنى التقدم
+Runs per over|Points par over|Carreras por over|ركضات كل أوفر
+Share scorecard|Partager la feuille|Compartir tarjeta|شارك البطاقة
+No matches yet.|Aucun match.|Aún no hay partidos.|لا مباريات بعد.
+Played|Joués|Jugados|لعب
+Won|Gagnés|Ganados|فاز
+Lost|Perdus|Perdidos|خسر
+Pts|Pts|Pts|نقاط
+NRR|NRR|NRR|صافي معدل الركض
+Runs|Points|Carreras|الركضات
+Balls|Balles|Bolas|الكرات
+Wkts|Wkts|Wkts|ويكت
+Econ|Écon|Econ|المعدل
+Best|Meilleur|Mejor|الأفضل
+The league table is part of League Pro.|Le classement fait partie de League Pro.|La tabla es parte de League Pro.|جدول الدوري جزء من League Pro.
+Career stats are part of League Pro.|Les stats de carrière font partie de League Pro.|Las estadísticas son parte de League Pro.|إحصاءات المسيرة جزء من League Pro.
+League table with net run rate|Classement avec net run rate|Tabla con net run rate|جدول الدوري مع صافي معدل الركض
+Career stats for every player|Stats de carrière pour chaque joueur|Estadísticas de cada jugador|إحصاءات المسيرة لكل لاعب
+Unlimited matches and scorecards stay free|Matchs et feuilles illimités, toujours gratuits|Partidos y tarjetas ilimitados y gratis|المباريات والبطاقات بلا حدود ومجانية
+per league, per season|par ligue, par saison|por liga y temporada|لكل دوري ولكل موسم
+Abandon match|Abandonner le match|Abandonar partido|إلغاء المباراة
+Every ball. Every stat.|Chaque balle. Chaque stat.|Cada bola. Cada dato.|كل كرة. كل إحصائية.
+Score ball by ball offline and get the scorecard, charts and league table for free.|Marquez balle par balle hors ligne : feuille de match, graphiques et classement offerts.|Anota bola a bola sin conexión y obtén tarjeta, gráficos y tabla gratis.|سجّل كرة بكرة دون اتصال واحصل على البطاقة والرسوم والجدول مجاناً.
+Load a demo match|Charger un match démo|Cargar un partido demo|حمّل مباراة تجريبية
+Scored offline. Nothing leaves this phone.|Marqué hors ligne. Rien ne quitte ce téléphone.|Anotado sin conexión. Nada sale del teléfono.|التسجيل دون اتصال. لا شيء يغادر هذا الهاتف.
+`);
+const S = KIT.get('obo.state', { matches: [], cur: null });
+const save = () => KIT.set('obo.state', S);
+let tab = 'score';
+const cur = () => S.matches.find(m => m.id === S.cur);
+const ov = b => Math.floor(b / 6) + '.' + (b % 6);
+
+// Rebuild the innings from its event log, so Undo is just "drop the last event".
+function derive(m, i) {
+  const inn = m.inns[i], st = { bat: {}, order: [], s: null, ns: null, bowl: {}, bowler: null, total: 0, w: 0, legal: 0, ext: 0, per: [], worm: [[0, 0]], fow: [], last: [], prevBowler: null };
+  inn.ev.forEach(e => {
+    if (e.t === 'bat') { st.bat[e.name] = st.bat[e.name] || { r: 0, b: 0, f: 0, x: 0, out: '' }; st.order.includes(e.name) || st.order.push(e.name); if (!st.s) st.s = e.name; else st.ns = e.name; return; }
+    if (e.t === 'bowl') { st.bowler = e.name; st.bowl[e.name] = st.bowl[e.name] || { b: 0, r: 0, w: 0 }; return; }
+    const o = Math.floor(st.legal / 6), B = st.bat[st.s], W = st.bowl[st.bowler]; let runs = 0, legal = true, mark = '';
+    if (e.k === 'wd') { runs = 1 + e.r; st.ext += runs; W.r += runs; legal = false; mark = 'wd'; }
+    else if (e.k === 'nb') { runs = 1 + e.r; st.ext += 1; B.r += e.r; B.b++; W.r += runs; legal = false; mark = 'nb'; if (e.r === 4) B.f++; if (e.r === 6) B.x++; }
+    else if (e.k === 'b' || e.k === 'lb') { runs = e.r; st.ext += runs; B.b++; mark = e.r + e.k; }
+    else { runs = e.r; B.r += e.r; B.b++; W.r += e.r; if (e.r === 4) B.f++; if (e.r === 6) B.x++; mark = String(e.r); }
+    st.total += runs; st.per[o] = (st.per[o] || 0) + runs;
+    if (legal) { st.legal++; W.b++; }
+    if (e.r % 2 === 1) [st.s, st.ns] = [st.ns, st.s];
+    if (e.out) { const who = e.out === 'ns' ? (e.r % 2 ? 's' : 'ns') : (e.r % 2 ? 'ns' : 's');
+      const name = st[who]; st.bat[name].out = e.how; st.w++; if (e.how !== 'Run out') W.w++; st.fow.push(st.total + '-' + st.w); st[who] = null; mark = 'W'; }
+    st.last.push(mark);
+    if (legal && st.legal % 6 === 0) { [st.s, st.ns] = [st.ns, st.s]; st.worm.push([st.legal / 6, st.total]); st.prevBowler = st.bowler; st.bowler = null; st.last = []; }
+  });
+  if (st.legal % 6) st.worm.push([st.legal / 6, st.total]);
+  st.target = i === 1 ? derive(m, 0).total + 1 : null;
+  st.over = st.legal >= m.overs * 6 || st.w >= m.xi - 1 || (st.target && st.total >= st.target);
+  return st;
+}
+function result(m) {
+  const a = derive(m, 0), b = derive(m, 1), A = m.inns[0].team, Bn = m.inns[1].team;
+  if (b.total > a.total) return t('{0} won by {1} wickets', Bn, m.xi - 1 - b.w);
+  if (b.total < a.total) return t('{0} won by {1} runs', A, a.total - b.total);
+  return t('Match tied');
+}
+
+function render() {
+  $('#lang').innerHTML = KIT.langSelect();
+  $('#proChip').innerHTML = KIT.isPro() ? `<span class="chip pro">★ ${t('Pro')}</span>` : '';
+  $('#tabs').innerHTML = [['score', '🏏', 'Score'], ['matches', '📋', 'Matches'], ['league', '🏆', 'League'], ['stats', '📊', 'Stats']]
+    .map(([id, ic, l]) => `<button class="${tab === id ? 'on' : ''}" onclick="go('${id}')"><b>${ic}</b>${t(l)}</button>`).join('');
+  const m = cur();
+  $('#view').innerHTML = tab === 'matches' ? matchesView() : tab === 'league' ? leagueView() : tab === 'stats' ? statsView() : m && !m.done ? scoreView(m) : setupView();
+}
+window.go = id => { tab = id; render(); scrollTo(0, 0); };
+KIT.onLang = render;
+
+function setupView() {
+  return `<section class="hero"><div class="art">🏏</div><h2>${t('Every ball. Every stat.')}</h2><p>${t('Score ball by ball offline and get the scorecard, charts and league table for free.')}</p>
+    <button class="btn" onclick="demoMatch()">▶ ${t('Load a demo match')}</button></section>
+  <section class="card"><h2>${t('New match')}</h2><form onsubmit="newMatch(event)">
+  <div class="grid2"><div><label for="ta">${t('Home team')}</label><input id="ta" required value="Doha Strikers"></div><div><label for="tb">${t('Away team')}</label><input id="tb" required value="Al Wakra XI"></div></div>
+  <div class="grid2"><div><label for="ovs">${t('Overs')}</label><select id="ovs">${[5, 6, 8, 10, 12, 15, 20, 40, 50].map(n => `<option ${n === 10 ? 'selected' : ''}>${n}</option>`).join('')}</select></div>
+  <div><label for="xi">${t('Players per side')}</label><select id="xi">${[6, 7, 8, 9, 10, 11].map(n => `<option ${n === 11 ? 'selected' : ''}>${n}</option>`).join('')}</select></div></div>
+  <label for="bf">${t('Batting first')}</label><select id="bf"><option value="0">${t('Home team')}</option><option value="1">${t('Away team')}</option></select>
+  <button class="btn p w" style="margin-top:12px">${t('Start match')}</button></form>
+  <p class="small mute">${t('Scored offline. Nothing leaves this phone.')}</p></section>`;
+}
+window.demoMatch = () => {
+  const m = { id: KIT.uid(), date: Date.now(), overs: 10, xi: 11, inns: [{ team: 'Doha Strikers', ev: [] }, { team: 'Al Wakra XI', ev: [] }], i: 0, done: false };
+  S.matches.unshift(m); S.cur = m.id;
+  const bats = [['Arjun', 'Rohit', 'Shan', 'Imad', 'Faisal', 'Nabil'], ['Kane', 'Joe', 'Pat', 'Rizwan', 'Dev', 'Omar']], bowls = [['Babar', 'Hasan', 'Tariq'], ['Shaheen', 'Wasim', 'Ravi']];
+  const plan = [[1,0,4,0,1,6],[0,2,'w',1,0,4],[1,1,0,4,'wd',0,2],[6,0,1,1,0,'w'],[4,1,0,0,2,1],[0,0,1,6,1,4],[1,'w',0,2,1,0],[4,4,1,0,'nb',1,2],[0,1,1,'w',6,1],[2,1,4,0,1,6]];
+  const play = (i, overs) => { const inn = m.inns[i], B = bats[i], W = bowls[1 - i]; let nb = 2; inn.ev.push({ t: 'bat', name: B[0] }, { t: 'bat', name: B[1] });
+    plan.slice(0, overs).forEach((ov, o) => { inn.ev.push({ t: 'bowl', name: W[o % 3] }); ov.forEach(x => {
+      if (x === 'w') { inn.ev.push({ t: 'ball', k: '', r: 0, out: 's', how: ['Bowled', 'Caught', 'LBW'][o % 3] }, { t: 'bat', name: B[nb++] }); }
+      else if (x === 'wd' || x === 'nb') inn.ev.push({ t: 'ball', k: x, r: 0 });
+      else inn.ev.push({ t: 'ball', k: '', r: x + (i && o % 2 ? 0 : 0) }); }); }); };
+  play(0, 10); m.i = 1; play(1, 6); m.inns[1].ev.push({ t: 'bowl', name: 'Shaheen' }); [1, 4, 0].forEach(r => m.inns[1].ev.push({ t: 'ball', k: '', r }));
+  save(); render(); scrollTo(0, 0);
+};
+window.newMatch = e => {
+  e.preventDefault(); const T = [$('#ta').value.trim(), $('#tb').value.trim()], bf = +$('#bf').value;
+  const m = { id: KIT.uid(), date: Date.now(), overs: +$('#ovs').value, xi: +$('#xi').value, inns: [{ team: T[bf], ev: [] }, { team: T[1 - bf], ev: [] }], i: 0, done: false };
+  S.matches.unshift(m); S.cur = m.id; save(); render();
+};
+function nameAsk(label, fn, exclude) {
+  return `<form class="card" onsubmit="event.preventDefault();${fn}(this.n.value.trim())"><label for="nn">${label}</label><input id="nn" name="n" required autocomplete="off" autofocus><div class="row" style="margin-top:10px"><button type="button" class="btn" onclick="undo()">↶ ${t('Undo')}</button><button class="btn p">${t('OK')}</button></div></form>`;
+}
+function scoreView(m) {
+  const st = derive(m, m.i), inn = m.inns[m.i];
+  let head = `<section class="card field"><div class="small mute">${esc(inn.team)} · ${m.overs} ${t('Overs')}</div>
+    <div class="score"><span class="big"><bdi>${st.total}/${st.w}</bdi></span><span class="ov" dir="ltr">(${ov(st.legal)})</span></div>
+    ${st.target ? `<div class="chase">${t('Target {0}', st.target)} · ${t('Need {0} from {1} balls', Math.max(0, st.target - st.total), m.overs * 6 - st.legal)}</div>` : ''}
+    <div class="this">${st.last.map(x => `<span class="${x === '4' ? 'b4' : x === '6' ? 'b6' : x === 'W' ? 'bw' : ''}">${x}</span>`).join('')}</div></section>`;
+  if (st.over) {
+    if (m.i === 0) return head + `<section class="card"><h2>${t('Innings break')}</h2><p>${esc(m.inns[1].team)}: ${t('Target {0}', st.total + 1)}</p><button class="btn p w" onclick="secondInns()">${t('Start 2nd innings')}</button></section>`;
+    m.done = true; m.result = result(m); save(); return head + `<section class="card"><h2>🏆 ${esc(m.result)}</h2><button class="btn w" onclick="shareM('${m.id}')">💬 ${t('Share scorecard')}</button></section>` + card(m) + `<button class="btn p w" onclick="S.cur=null;save();render()">${t('New match')}</button>`;
+  }
+  if (!st.s) return head + nameAsk(st.order.length ? t('New batter') : t('Striker'), 'addBat');
+  if (!st.ns) return head + nameAsk(t('Non-striker'), 'addBat');
+  if (!st.bowler) return head + nameAsk(t('New bowler') + (st.prevBowler ? ` (≠ ${esc(st.prevBowler)})` : ''), 'addBowl');
+  const B = n => st.bat[n], W = st.bowl[st.bowler];
+  return head + `<section class="card"><table><tbody>
+    <tr><td>🏏 <b><bdi>${esc(st.s)}</bdi></b>*</td><td class="n">${B(st.s).r} (${B(st.s).b})</td></tr>
+    <tr><td>&nbsp;&nbsp;&nbsp;<bdi>${esc(st.ns)}</bdi></td><td class="n">${B(st.ns).r} (${B(st.ns).b})</td></tr>
+    <tr><td>⚾ <bdi>${esc(st.bowler)}</bdi></td><td class="n" dir="ltr">${ov(W.b)}-${W.r}-${W.w}</td></tr></tbody></table></section>
+  <section class="pad">${[0, 1, 2, 3, 4, 6].map(r => `<button class="btn" onclick="ball('',${r})">${r}</button>`).join('')}
+    <button class="btn w" onclick="wkt()">W</button><button class="btn x" onclick="extra('wd')">Wd</button>
+    <button class="btn x" onclick="extra('nb')">Nb</button><button class="btn x" onclick="extra('b')">B</button><button class="btn x" onclick="extra('lb')">Lb</button>
+    <button class="btn x" onclick="undo()">↶ ${t('Undo')}</button></section>
+  ${m.i ? chart(m) : ''}
+  <p style="text-align:center"><button class="btn" onclick="if(confirm('${t('Abandon match')}?')){S.matches=S.matches.filter(x=>x.id!==S.cur);S.cur=null;save();render()}">${t('Abandon match')}</button></p>`;
+}
+const push = e => { cur().inns[cur().i].ev.push(e); save(); navigator.vibrate && navigator.vibrate(25); render(); };
+window.addBat = n => n && push({ t: 'bat', name: n });
+window.addBowl = n => n && push({ t: 'bowl', name: n });
+window.ball = (k, r, out, how) => { KIT.close(); push({ t: 'ball', k, r, out, how }); };
+window.undo = () => { const m = cur(), ev = m.inns[m.i].ev; if (ev.length) ev.pop(); else if (m.i) m.i = 0; save(); render(); };
+window.secondInns = () => { cur().i = 1; save(); render(); };
+window.extra = k => KIT.sheet(`<h3>${k === 'wd' ? 'Wide' : k === 'nb' ? 'No-ball' : k === 'b' ? 'Byes' : 'Leg byes'}</h3><p class="mute">${k === 'nb' ? t('Runs off the bat') : t('Extra runs')}</p>
+  <div class="pad">${(k === 'b' || k === 'lb' ? [1, 2, 3, 4] : [0, 1, 2, 3, 4, 6]).map(r => `<button class="btn" onclick="ball('${k}',${r})">${k === 'wd' || k === 'nb' ? '+' : ''}${r}</button>`).join('')}</div>`);
+window.wkt = () => KIT.sheet(`<h3>${t('Wicket')}</h3><label>${t('How?')}</label><div class="grid2">${['Bowled', 'Caught', 'LBW', 'Stumped'].map(h => `<button class="btn" onclick="ball('',0,'s','${h}')">${t(h)}</button>`).join('')}</div>
+  <label>${t('Run out')}: ${t('Runs')} + ${t('Who is out?')}</label><div class="grid2">${[0, 1, 2].map(r => `<button class="btn" onclick="ball('',${r},'s','Run out')">${r} · ${t('Striker')}</button><button class="btn" onclick="ball('',${r},'ns','Run out')">${r} · ${t('Non-striker')}</button>`).join('')}</div>`);
+
+function chart(m) {
+  const W = 320, H = 140, inns = m.inns.map((_, i) => derive(m, i)).filter(s => s.legal), max = Math.max(10, ...inns.flatMap(s => s.worm.map(w => w[1]))), cols = ['var(--acc)', '#4ea8ff'];
+  const x = o => 24 + o * (W - 30) / m.overs, y = r => H - 18 - r * (H - 30) / max;
+  const worm = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${t('Worm')}"><line x1="24" y1="${H - 18}" x2="${W}" y2="${H - 18}" stroke="var(--line)"/>
+    ${inns.map((s, i) => `<polyline fill="none" stroke="${cols[i]}" stroke-width="2.5" points="${s.worm.map(([o, r]) => x(o) + ',' + y(r)).join(' ')}"/>`).join('')}
+    <text x="2" y="${y(max) + 4}">${max}</text><text x="${W - 14}" y="${H - 4}">${m.overs}</text></svg>`;
+  const pmax = Math.max(6, ...inns.flatMap(s => s.per.map(v => v || 0))), bw = (W - 30) / m.overs / inns.length;
+  const man = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${t('Runs per over')}"><line x1="24" y1="${H - 18}" x2="${W}" y2="${H - 18}" stroke="var(--line)"/>
+    ${inns.map((s, i) => s.per.map((v, o) => `<rect x="${24 + o * (W - 30) / m.overs + i * bw}" y="${H - 18 - (v || 0) * (H - 30) / pmax}" width="${bw - 2}" height="${(v || 0) * (H - 30) / pmax}" rx="2" fill="${cols[i]}"/>`).join('')).join('')}
+    <text x="2" y="${H - 18 - (H - 30) + 4}">${pmax}</text></svg>`;
+  return `<section class="card"><h2>${t('Worm')}</h2>${worm}<p class="small">${m.inns.map((n, i) => `<span style="color:${cols[i]}">■</span> <bdi>${esc(n.team)}</bdi>`).join(' &nbsp; ')}</p><h2>${t('Runs per over')}</h2>${man}</section>`;
+}
+function card(m) {
+  return m.inns.map((inn, i) => { const st = derive(m, i); if (!inn.ev.length) return '';
+    return `<section class="card"><h2><bdi>${esc(inn.team)}</bdi> ${st.total}/${st.w} <span class="mute" dir="ltr">(${ov(st.legal)})</span></h2>
+    <table><thead><tr><th>${t('Scorecard')}</th><th></th><th class="n">R</th><th class="n">B</th><th class="n">4s</th><th class="n">6s</th></tr></thead><tbody>
+    ${st.order.map(n => { const b = st.bat[n]; return `<tr><td><bdi>${esc(n)}</bdi></td><td class="small mute">${b.out ? t(b.out) : 'not out'}</td><td class="n"><b>${b.r}</b></td><td class="n">${b.b}</td><td class="n">${b.f}</td><td class="n">${b.x}</td></tr>`; }).join('')}
+    <tr><td>${t('Extras')}</td><td></td><td class="n">${st.ext}</td><td colspan="3"></td></tr></tbody></table>
+    <table style="margin-top:10px"><thead><tr><th>${t('Bowler')}</th><th class="n">O</th><th class="n">R</th><th class="n">W</th><th class="n">${t('Econ')}</th></tr></thead><tbody>
+    ${Object.entries(st.bowl).map(([n, w]) => `<tr><td><bdi>${esc(n)}</bdi></td><td class="n" dir="ltr">${ov(w.b)}</td><td class="n">${w.r}</td><td class="n"><b>${w.w}</b></td><td class="n">${w.b ? (w.r / w.b * 6).toFixed(1) : '-'}</td></tr>`).join('')}</tbody></table>
+    ${st.fow.length ? `<p class="small mute">FoW: ${st.fow.join(', ')}</p>` : ''}</section>`; }).join('') + chart(m);
+}
+function shareText(m) {
+  const lines = m.inns.map((inn, i) => { const st = derive(m, i); const top = st.order.map(n => [n, st.bat[n].r, st.bat[n].b]).sort((a, b) => b[1] - a[1]).slice(0, 2);
+    const bw = Object.entries(st.bowl).sort((a, b) => b[1].w - a[1].w || a[1].r - b[1].r)[0];
+    return `🏏 ${inn.team} ${st.total}/${st.w} (${ov(st.legal)})\n   ${top.map(x => `${x[0]} ${x[1]}(${x[2]})`).join(', ')}${bw ? `\n   ${bw[0]} ${bw[1].w}/${bw[1].r}` : ''}`; });
+  return `${lines.join('\n')}\n${m.result ? '🏆 ' + m.result : ''}\n\nScored with Auress Over-by-Over`;
+}
+window.shareM = id => open(KIT.wa(shareText(S.matches.find(m => m.id === id))), '_blank', 'noopener');
+window.openM = id => { const m = S.matches.find(x => x.id === id); KIT.sheet(`<h3>${esc(m.result || '')}</h3>${card(m)}<button class="btn p w" onclick="shareM('${id}')">💬 ${t('Share scorecard')}</button>`); };
+function matchesView() {
+  const ms = S.matches.filter(m => m.done);
+  if (!ms.length) return `<div class="empty">${t('No matches yet.')}</div>`;
+  return ms.map(m => { const a = derive(m, 0), b = derive(m, 1); return `<section class="card" style="cursor:pointer" onclick="openM('${m.id}')"><div class="small mute">${new Date(m.date).toLocaleDateString(KIT.lang)} · ${m.overs} ${t('Overs')}</div>
+    <div><bdi>${esc(m.inns[0].team)}</bdi> <b>${a.total}/${a.w}</b> · <bdi>${esc(m.inns[1].team)}</bdi> <b>${b.total}/${b.w}</b></div><div class="chip" style="margin-top:6px">${esc(m.result)}</div></section>`; }).join('');
+}
+// NRR: an all-out side counts its full quota of overs.
+function table() {
+  const T = {}, row = n => T[n] = T[n] || { n, p: 0, w: 0, l: 0, pts: 0, rf: 0, bf: 0, ra: 0, bb: 0 };
+  S.matches.filter(m => m.done).forEach(m => { const s = [derive(m, 0), derive(m, 1)], n = m.inns.map(x => x.team);
+    [0, 1].forEach(i => { const r = row(n[i]), me = s[i], op = s[1 - i];
+      r.p++; r.rf += me.total; r.bf += me.w >= m.xi - 1 ? m.overs * 6 : me.legal; r.ra += op.total; r.bb += op.w >= m.xi - 1 ? m.overs * 6 : op.legal;
+      if (me.total > op.total) { r.w++; r.pts += 2; } else if (me.total < op.total) r.l++; else r.pts += 1; }); });
+  return Object.values(T).map(r => ({ ...r, nrr: (r.bf ? r.rf / (r.bf / 6) : 0) - (r.bb ? r.ra / (r.bb / 6) : 0) })).sort((a, b) => b.pts - a.pts || b.nrr - a.nrr);
+}
+function leagueView() {
+  if (!KIT.isPro()) return `<section class="card"><h2>🏆 ${t('League')} ★</h2><p class="mute">${t('The league table is part of League Pro.')}</p><button class="btn p w" onclick="KIT.needPro('',render)">★ ${t('Unlock Pro')}</button></section>`;
+  const rows = table(); if (!rows.length) return `<div class="empty">${t('No matches yet.')}</div>`;
+  return `<section class="card"><h2>🏆 ${t('League')}</h2><table><thead><tr><th>#</th><th></th><th class="n">${t('Played')}</th><th class="n">${t('Won')}</th><th class="n">${t('Lost')}</th><th class="n">${t('Pts')}</th><th class="n">${t('NRR')}</th></tr></thead><tbody>
+  ${rows.map((r, i) => `<tr><td>${i + 1}</td><td><bdi>${esc(r.n)}</bdi></td><td class="n">${r.p}</td><td class="n">${r.w}</td><td class="n">${r.l}</td><td class="n"><b>${r.pts}</b></td><td class="n" dir="ltr">${(r.nrr >= 0 ? '+' : '') + r.nrr.toFixed(3)}</td></tr>`).join('')}</tbody></table></section>`;
+}
+function statsView() {
+  if (!KIT.isPro()) return `<section class="card"><h2>📊 ${t('Stats')} ★</h2><p class="mute">${t('Career stats are part of League Pro.')}</p><button class="btn p w" onclick="KIT.needPro('',render)">★ ${t('Unlock Pro')}</button></section>`;
+  const bat = {}, bowl = {};
+  S.matches.filter(m => m.done).forEach(m => [0, 1].forEach(i => { const st = derive(m, i);
+    Object.entries(st.bat).forEach(([n, b]) => { const x = bat[n] = bat[n] || { r: 0, b: 0, hs: 0 }; x.r += b.r; x.b += b.b; x.hs = Math.max(x.hs, b.r); });
+    Object.entries(st.bowl).forEach(([n, b]) => { const x = bowl[n] = bowl[n] || { w: 0, r: 0, b: 0 }; x.w += b.w; x.r += b.r; x.b += b.b; }); }));
+  const br = Object.entries(bat).sort((a, b) => b[1].r - a[1].r), bo = Object.entries(bowl).sort((a, b) => b[1].w - a[1].w || a[1].r - b[1].r);
+  if (!br.length) return `<div class="empty">${t('No matches yet.')}</div>`;
+  return `<section class="card"><h2>${t('Runs')}</h2><table><thead><tr><th></th><th class="n">R</th><th class="n">B</th><th class="n">${t('Best')}</th><th class="n">SR</th></tr></thead><tbody>${br.map(([n, x]) => `<tr><td><bdi>${esc(n)}</bdi></td><td class="n"><b>${x.r}</b></td><td class="n">${x.b}</td><td class="n">${x.hs}</td><td class="n">${x.b ? (x.r / x.b * 100).toFixed(0) : '-'}</td></tr>`).join('')}</tbody></table></section>
+  <section class="card"><h2>${t('Wkts')}</h2><table><thead><tr><th></th><th class="n">O</th><th class="n">R</th><th class="n">W</th><th class="n">${t('Econ')}</th></tr></thead><tbody>${bo.map(([n, x]) => `<tr><td><bdi>${esc(n)}</bdi></td><td class="n" dir="ltr">${ov(x.b)}</td><td class="n">${x.r}</td><td class="n"><b>${x.w}</b></td><td class="n">${x.b ? (x.r / x.b * 6).toFixed(1) : '-'}</td></tr>`).join('')}</tbody></table></section>`;
+}
+render();
+</script>
+</body>
+</html>

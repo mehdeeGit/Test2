@@ -1,235 +1,40 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Auress CuatroPadel</title>
-<meta name="description" content="Run padel Americano and Mexicano nights from one phone: rounds, courtside scores, live leaderboard and player levels.">
-<meta name="theme-color" content="#0b0f14">
-<link rel="icon" href="icon.svg">
-<link rel="stylesheet" href="kit.css">
-<style>:root{--acc:#00c2ff;--acc-ink:#00131a}
-.court{border:1px solid var(--line);border-radius:14px;padding:12px;margin:0 0 10px}
-.court .vs{display:grid;grid-template-columns:1fr 84px;gap:8px;align-items:center;margin:6px 0}
-.court input{text-align:center;font-size:22px;font-weight:700;padding:4px}
-.lvl{font-variant-numeric:tabular-nums;font-weight:700;color:var(--acc)}
-.pick{display:flex;flex-wrap:wrap;gap:8px}.pick label{margin:0;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:999px;color:var(--ink);font-size:14px}
-.pick input{width:auto;min-height:0}
-</style>
-</head>
-<body>
-<header class="top"><div class="logo">🎾</div><h1>CuatroPadel</h1><span id="proChip"></span><span id="lang"></span></header>
-<main id="view"></main>
-<nav class="tabs" id="tabs"></nav>
-<script src="kit.js"></script>
-<script src="config.js"></script>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CuatroPadel — Padel Americano and Mexicano nights by Auress Labs</title><meta name="description" content="CuatroPadel runs padel Americano and Mexicano nights from one phone: fair rounds, courtside scores, a live leaderboard and player levels."><meta property="og:title" content="CuatroPadel — Padel Americano and Mexicano nights by Auress Labs"><meta property="og:description" content="CuatroPadel runs padel Americano and Mexicano nights from one phone: fair rounds, courtside scores, a live leaderboard and player levels.">
+<link rel="icon" href="/solutions/sports/cuatropadel/icon.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="/s.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Auress Labs","url":"https://auresslabs.com"}</script></head><body>
+<header><div class="w"><a class="logo" href="/"><img class="l" src="/auress-mark.png" alt="" width="46" height="24"><img class="d" src="/auress-mark-white.png" alt="" width="46" height="24">Auress Labs</a>
+<nav class="m" id="nav" aria-label="Main">
+<div class="dd"><button type="button" aria-expanded="false">Solutions</button><div class="mm">
+<div><h4>Sports</h4><a href="/solutions/sports/beenatna/"><b>Beenatna</b><small>Sports group organiser</small></a><a href="/solutions/sports/digisports/"><b>DigiSports</b><small>Scoreboard, timer and log</small></a><a href="/solutions/sports/omnisports/"><b>OmniSports</b><small>Every sport, one app</small></a><a href="/solutions/sports/cuatropadel/"><b>CuatroPadel</b><small>Padel Americano nights</small></a><a href="/solutions/sports/kickabout/"><b>Kickabout</b><small>5s and 7s football</small></a><a href="/solutions/sports/over-by-over/"><b>Over-by-Over</b><small>Cricket scoring and leagues</small></a><a href="/solutions/sports/clubs/"><b>Beenatna for Clubs</b><small>Clubs, academies, leagues</small></a><a href="/tools/"><b>Free tools</b><small>Team generator, Americano</small></a><a href="/solutions/sports/"><b>All sports solutions</b><small>For clubs and amateur groups</small></a></div>
+<div><h4>Communities</h4><a href="/solutions/#communities"><b>Group tools <span class="soon">Soon</span></b><small>Events and shared costs</small></a></div>
+<div><h4>Productivity</h4><a href="/solutions/#productivity"><b>Small team apps <span class="soon">Soon</span></b><small>Simple tools that do one job well</small></a></div>
+</div></div>
+<div class="dd"><button type="button" aria-expanded="false">How we build</button><div class="mm two">
+<div><h4>Principles</h4><a href="/company/#principles"><b>Privacy first</b><small>No ads, data never sold</small></a><a href="/company/#principles"><b>Free to start</b><small>Useful without a paywall</small></a></div>
+<div><h4>Technology</h4><a href="/company/#tech"><b>Mobile and web</b><small>Android, iPhone and browser</small></a><a href="/company/#tech"><b>Integrations</b><small>Health Connect, Strava</small></a></div>
+</div></div>
+<a href="/guides/">Guides</a><a href="/company/">Company</a><a href="/#faq">FAQ</a><a class="btn bp mt" href="/contact/">Talk to us</a></nav>
+<div class="hr"><a class="btn bp" href="/contact/">Talk to us</a><button class="burger" id="bg" type="button" aria-label="Open menu" aria-expanded="false">☰</button></div></div></header><main>
+<section class="hero"><div class="w"><div class="crumb"><a href="/">Home</a> / <a href="/solutions/">Solutions</a> / <a href="/solutions/sports/">Sports</a> / CuatroPadel</div>
+<div class="g2" style="align-items:center;gap:40px"><div><span class="k">Solutions · Sports · CuatroPadel</span><h1>Padel night, <em>sorted.</em></h1><p class="l1">Type the names, pick the courts and play. CuatroPadel draws fair rounds, takes the scores courtside and keeps a live leaderboard on the club TV.</p>
+<div class="cr"><a class="btn bp" href="/solutions/sports/cuatropadel/app/">Open CuatroPadel</a><a class="btn bg" href="#pricing">Pricing</a></div></div><div class="ph"><img src="/solutions/sports/cuatropadel/shot1.webp" alt="CuatroPadel courts with live scores" width="540" height="1074" loading="lazy"><img src="/solutions/sports/cuatropadel/shot2.webp" alt="CuatroPadel leaderboard with levels" width="540" height="1074" loading="lazy"></div></div></div></section>
+<section style="padding-top:20px"><div class="w"><div class="sh"><span class="k">Capabilities</span><h2>One phone runs <em>the whole night.</em></h2></div>
+<div class="g4"><div class="c"><div class="ic">🎾</div><h3>Americano</h3><p>Everyone partners everyone once, with the fewest repeat partners.</p></div><div class="c"><div class="ic">🔀</div><h3>Mexicano</h3><p>New pairs from the live standings every round. Pro.</p></div><div class="c"><div class="ic">🪑</div><h3>Fair sit-outs</h3><p>With odd numbers, sitting out rotates fairly.</p></div><div class="c"><div class="ic">✍️</div><h3>Courtside scores</h3><p>Type one score; the other fills itself to 16, 21, 24 or 32.</p></div><div class="c"><div class="ic">📊</div><h3>Live leaderboard</h3><p>Points, wins and ties broken the same way every time.</p></div><div class="c"><div class="ic">📺</div><h3>TV mode</h3><p>A big auto-refreshing leaderboard for the club screen. Pro.</p></div><div class="c"><div class="ic">📈</div><h3>Levels 0–7</h3><p>A doubles Elo that follows every game. Pro.</p></div><div class="c"><div class="ic">🏟️</div><h3>Up to 12 courts</h3><p>From a 4-player game to a 48-player social. Pro above 2 courts.</p></div><div class="c"><div class="ic">💬</div><h3>Need a 4th</h3><p>One tap posts the time, place and level to WhatsApp.</p></div><div class="c"><div class="ic">🏅</div><h3>Share results</h3><p>A medal-table summary for the group chat.</p></div><div class="c"><div class="ic">📴</div><h3>Works offline</h3><p>Everything stays on the phone. No sign-up.</p></div><div class="c"><div class="ic">🌍</div><h3>4 languages</h3><p>English, Arabic, French and Spanish.</p></div></div></div></section>
+<div id="pricing"></div><section style="padding-top:0"><div class="w"><div class="sh"><span class="k">Pricing</span><h2>Free to start. <em>Pro when you need it.</em></h2></div>
+<div class="g2"><div class="c"><h3>Starter</h3><p style="font-size:30px;font-weight:800;margin:6px 0">Free</p><ul style="padding-left:18px;line-height:1.8"><li>Americano on up to 2 courts</li><li>Fair rounds and sit-outs</li><li>Courtside scores and live leaderboard</li><li>WhatsApp results and Need a 4th</li></ul></div>
+<div class="c" style="border:2px solid var(--acc)"><h3>Pro</h3><p style="font-size:30px;font-weight:800;margin:6px 0">€4.99 <small style="font-size:14px;font-weight:600;opacity:.7">per month</small></p><ul style="padding-left:18px;line-height:1.8"><li>Mexicano</li><li>3 to 12 courts</li><li>TV leaderboard</li><li>Player levels 0–7</li></ul><p style="opacity:.7;font-size:14px">For the organiser. Players never pay. Secure payment by Stripe. No ads, and your data is never sold.</p></div></div></div></section>
+<section style="padding-top:0"><div class="w"><div class="feat"><div><span class="k">Availability</span><h2>In the browser, on any phone.</h2><p>Open it at the court, add it to the Home Screen, and it works without signal. No sign-up for players.</p><div class="cr"><a class="btn bp" href="/solutions/sports/cuatropadel/app/">Open CuatroPadel</a></div></div><div class="ph"><img src="/solutions/sports/cuatropadel/shot2.webp" alt="Courts" width="540" height="1074" loading="lazy"><img src="/solutions/sports/cuatropadel/shot1.webp" alt="Leaderboard" width="540" height="1074" loading="lazy"></div></div></div></section>
+<section><div class="w"><div class="cta"><div><h2>Have a community that needs a better tool?</h2><p>Tell us how your group works today. We'll tell you honestly if we can help.</p></div><a class="btn" href="/contact/">Talk to us</a></div></div></section></main><footer><div class="w"><div class="fg">
+<div><a class="logo" href="/"><img class="l" src="/auress-mark.png" alt="" width="46" height="24"><img class="d" src="/auress-mark-white.png" alt="" width="46" height="24">Auress Labs</a><p>An independent studio building simple, honest apps for real communities. Based in Doha, Qatar.</p></div>
+<div><h4>Solutions</h4><a href="/solutions/sports/">Sports</a><a href="/solutions/sports/beenatna/">Beenatna</a><a href="/solutions/sports/digisports/">DigiSports</a><a href="/tools/">Free tools</a><a href="/solutions/">All solutions</a></div>
+<div><h4>Company</h4><a href="/company/">About</a><a href="/guides/">Guides</a><a href="/roadmap/">Roadmap</a><a href="/company/#principles">Principles</a><a href="/contact/">Contact</a></div>
+<div><h4>CuatroPadel</h4><a href="/solutions/sports/cuatropadel/app/">Web app</a><a href="#pricing">Pricing</a></div>
+</div><div class="fb"><span>© 2026 Auress Labs. All rights reserved.</span><span>Made in Qatar</span></div></div></footer>
 <script>
-const {t, esc, $} = KIT;
-KIT.addWords(`
-Play|Jouer|Jugar|العب
-Players|Joueurs|Jugadores|اللاعبون
-History|Historique|Historial|السجل
-New session|Nouvelle session|Nueva sesión|جلسة جديدة
-Format|Format|Formato|النظام
-Courts|Terrains|Pistas|الملاعب
-Points per game|Points par match|Puntos por partido|نقاط كل مباراة
-Who's playing? One name per line|Qui joue ? Un nom par ligne|¿Quién juega? Un nombre por línea|من يلعب؟ اسم في كل سطر
-Or tap regulars|Ou touchez les habitués|O toca a los habituales|أو اختر من اللاعبين الدائمين
-Start|Commencer|Empezar|ابدأ
-Round {0}|Tour {0}|Ronda {0}|الجولة {0}
-Court {0}|Terrain {0}|Pista {0}|الملعب {0}
-Sitting out|Au repos|Descansan|يستريح
-Next round|Tour suivant|Siguiente ronda|الجولة التالية
-Leaderboard|Classement|Clasificación|الترتيب
-Pts|Pts|Pts|نقاط
-W|V|G|ف
-Level|Niveau|Nivel|المستوى
-End session|Terminer la session|Terminar sesión|إنهاء الجلسة
-TV leaderboard|Classement TV|Clasificación TV|ترتيب الشاشة
-Close|Fermer|Cerrar|إغلاق
-Need a 4th|Il manque un 4e|Falta un 4º|نحتاج رابعاً
-You need at least 4 players.|Il faut au moins 4 joueurs.|Necesitas al menos 4 jugadores.|تحتاج 4 لاعبين على الأقل.
-Enter every score first.|Saisissez d'abord tous les scores.|Introduce primero todos los resultados.|أدخل كل النتائج أولاً.
-Scores must add up to {0}.|Les scores doivent totaliser {0}.|Los resultados deben sumar {0}.|يجب أن يكون مجموع النتائج {0}.
-Session saved. Levels updated.|Session enregistrée. Niveaux mis à jour.|Sesión guardada. Niveles actualizados.|حُفظت الجلسة وتم تحديث المستويات.
-No sessions yet.|Aucune session pour l'instant.|Aún no hay sesiones.|لا توجد جلسات بعد.
-No players yet. They appear after your first session.|Aucun joueur. Ils apparaissent après la première session.|Aún no hay jugadores. Aparecen tras la primera sesión.|لا يوجد لاعبون بعد. سيظهرون بعد أول جلسة.
-Games|Matchs|Partidos|المباريات
-Share results|Partager les résultats|Compartir resultados|شارك النتائج
-More than 2 courts is a Pro feature.|Plus de 2 terrains, c'est Pro.|Más de 2 pistas es Pro.|أكثر من ملعبين ميزة برو.
-Mexicano pairs players by the live standings after every round.|Le Mexicano associe les joueurs selon le classement après chaque tour.|El Mexicano empareja según la clasificación tras cada ronda.|المكسيكانو يوزّع اللاعبين حسب الترتيب بعد كل جولة.
-The TV leaderboard is a Pro feature.|Le classement TV est une fonction Pro.|La clasificación TV es Pro.|ترتيب الشاشة ميزة برو.
-Mexicano: new pairs from the standings every round|Mexicano : nouvelles paires selon le classement à chaque tour|Mexicano: nuevas parejas según la clasificación cada ronda|المكسيكانو: أزواج جديدة حسب الترتيب كل جولة
-Up to 12 courts|Jusqu'à 12 terrains|Hasta 12 pistas|حتى 12 ملعباً
-TV leaderboard|Classement TV|Clasificación TV|ترتيب الشاشة
-Player levels 0–7 that follow every game|Niveaux 0–7 mis à jour à chaque match|Niveles 0–7 que siguen cada partido|مستويات 0–7 تتحدّث بعد كل مباراة
-per month|par mois|al mes|شهرياً
-When|Quand|Cuándo|متى
-Where|Où|Dónde|أين
-Level wanted|Niveau recherché|Nivel buscado|المستوى المطلوب
-Everyone partners everyone once, as far as courts allow.|Chacun joue avec chacun, autant que possible.|Todos juegan con todos, en lo posible.|يلعب كل لاعب مع الجميع قدر الإمكان.
-Rounds played|Tours joués|Rondas jugadas|الجولات الملعوبة
-`);
-const S = KIT.get('cp.state', { players: [], sessions: [], cur: null });
-const save = () => KIT.set('cp.state', S);
-let tab = 'play';
-const P = id => S.players.find(p => p.id === id) || { name: '?' };
-const level = elo => Math.max(0, Math.min(7, 3.5 + (elo - 1500) / 150));
-const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-const cur = () => S.sessions.find(s => s.id === S.cur && !s.done);
-
-// ---- scheduling ----
-function standings(s) {
-  const m = {}; s.players.forEach(id => m[id] = { id, pts: 0, w: 0, gp: 0, out: 0 });
-  s.rounds.forEach(r => { r.bye.forEach(id => m[id].out++); r.matches.forEach(x => { if (x.sa == null) return;
-    x.a.forEach(id => { m[id].pts += x.sa; m[id].gp++; if (x.sa > x.sb) m[id].w++; });
-    x.b.forEach(id => { m[id].pts += x.sb; m[id].gp++; if (x.sb > x.sa) m[id].w++; }); }); });
-  return Object.values(m).sort((a, b) => b.pts - a.pts || b.w - a.w || P(a.id).name.localeCompare(P(b.id).name));
-}
-function nextRound(s) {
-  const st = standings(s), n = Math.min(s.courts, Math.floor(s.players.length / 4)), playing = n * 4;
-  // who sits out: fewest byes so far, then random
-  const order = shuffle(s.players).sort((a, b) => st.find(x => x.id === a).out - st.find(x => x.id === b).out);
-  const bye = order.slice(playing), on = order.slice(0, playing);
-  let matches;
-  if (s.format === 'mexicano' && s.rounds.length) {
-    const rank = st.map(x => x.id).filter(id => on.includes(id));
-    matches = []; for (let c = 0; c < n; c++) { const g = rank.slice(c * 4, c * 4 + 4); matches.push({ court: c + 1, a: [g[0], g[3]], b: [g[1], g[2]], sa: null, sb: null }); }
-  } else {
-    // Americano: try many shuffles, keep the one with the fewest repeat partners and opponents
-    const partner = {}, opp = {}, k = (x, y) => x < y ? x + y : y + x;
-    s.rounds.forEach(r => r.matches.forEach(x => { [x.a, x.b].forEach(t => partner[k(t[0], t[1])] = (partner[k(t[0], t[1])] || 0) + 1);
-      x.a.forEach(i => x.b.forEach(j => opp[k(i, j)] = (opp[k(i, j)] || 0) + 1)); }));
-    let best = null, bestCost = 1e9;
-    for (let tries = 0; tries < 400; tries++) {
-      const sh = shuffle(on), ms = []; let cost = 0;
-      for (let c = 0; c < n; c++) { const g = sh.slice(c * 4, c * 4 + 4), a = [g[0], g[1]], b = [g[2], g[3]];
-        cost += 10 * ((partner[k(a[0], a[1])] || 0) + (partner[k(b[0], b[1])] || 0));
-        a.forEach(i => b.forEach(j => cost += opp[k(i, j)] || 0));
-        ms.push({ court: c + 1, a, b, sa: null, sb: null }); }
-      if (cost < bestCost) { best = ms; bestCost = cost; if (!cost) break; }
-    }
-    matches = best;
-  }
-  s.rounds.push({ matches, bye });
-}
-function applyElo(s) {
-  s.rounds.forEach(r => r.matches.forEach(x => { if (x.sa == null) return;
-    const ea = x.a.map(P), eb = x.b.map(P), ra = (ea[0].elo + ea[1].elo) / 2, rb = (eb[0].elo + eb[1].elo) / 2;
-    const exp = 1 / (1 + 10 ** ((rb - ra) / 400)), act = x.sa / (x.sa + x.sb || 1);
-    [...ea, ...eb].forEach(p => p.games = (p.games || 0) + 1);
-    ea.forEach(p => p.elo += (p.games <= 5 ? 48 : 24) * (act - exp));
-    eb.forEach(p => p.elo -= (p.games <= 5 ? 48 : 24) * (act - exp)); }));
-}
-
-// ---- views ----
-function render() {
-  $('#lang').innerHTML = KIT.langSelect();
-  $('#proChip').innerHTML = KIT.isPro() ? `<span class="chip pro">★ ${t('Pro')}</span>` : '';
-  $('#tabs').innerHTML = [['play', '🎾', 'Play'], ['players', '👥', 'Players'], ['history', '🗓', 'History']]
-    .map(([id, ic, l]) => `<button class="${tab === id ? 'on' : ''}" onclick="go('${id}')" aria-label="${t(l)}"><b>${ic}</b>${t(l)}</button>`).join('');
-  $('#view').innerHTML = tab === 'play' ? (cur() ? playView(cur()) : setupView()) : tab === 'players' ? playersView() : historyView();
-}
-window.go = id => { tab = id; render(); scrollTo(0, 0); };
-KIT.onLang = render;
-
-function setupView() {
-  const regs = S.players.slice().sort((a, b) => (b.games || 0) - (a.games || 0)).slice(0, 24);
-  return `<section class="card"><h2>${t('New session')}</h2>
-  <form id="setup" onsubmit="startSession(event)">
-    <div class="grid2">
-      <div><label for="fmt">${t('Format')}</label><select id="fmt"><option value="americano">Americano</option><option value="mexicano">Mexicano ★</option></select></div>
-      <div><label for="courts">${t('Courts')}</label><select id="courts">${[1,2,3,4,5,6,8,10,12].map(n => `<option ${n === 2 ? 'selected' : ''}>${n}${n > 2 ? ' ★' : ''}</option>`).join('')}</select></div>
-    </div>
-    <label for="ppg">${t('Points per game')}</label><select id="ppg">${[16, 21, 24, 32].map(n => `<option ${n === 24 ? 'selected' : ''}>${n}</option>`).join('')}</select>
-    ${regs.length ? `<label>${t('Or tap regulars')}</label><div class="pick">${regs.map(p => `<label><input type="checkbox" value="${esc(p.name)}" class="reg"> <bdi>${esc(p.name)}</bdi> <span class="lvl">${level(p.elo).toFixed(1)}</span></label>`).join('')}</div>` : ''}
-    <label for="names">${t("Who's playing? One name per line")}</label>
-    <textarea id="names" placeholder="Lucía&#10;Omar&#10;Léa&#10;Daniel"></textarea>
-    <p class="small mute">${t('Everyone partners everyone once, as far as courts allow.')}</p>
-    <button class="btn p w">${t('Start')}</button>
-  </form></section>
-  <section class="card"><h2>${t('Need a 4th')}</h2>
-    <div class="grid2"><div><label for="nw">${t('When')}</label><input id="nw" placeholder="Thu 20:00"></div><div><label for="nl">${t('Level wanted')}</label><input id="nl" inputmode="decimal" placeholder="3.5"></div></div>
-    <label for="nwh">${t('Where')}</label><input id="nwh" placeholder="Club, court 3">
-    <button type="button" class="btn w" style="margin-top:10px" onclick="needFourth()">💬 ${t('Share on WhatsApp')}</button>
-  </section><p class="small mute" style="text-align:center">${t('A product of Auress Labs')}</p>`;
-}
-window.needFourth = () => {
-  const txt = `🎾 Need a 4th for padel${$('#nw').value ? ' · ' + $('#nw').value : ''}${$('#nwh').value ? ' · ' + $('#nwh').value : ''}${$('#nl').value ? ' · level ~' + $('#nl').value : ''}. Who's in?`;
-  open(KIT.wa(txt), '_blank', 'noopener');
-};
-window.startSession = e => {
-  e.preventDefault();
-  const fmt = $('#fmt').value, courts = parseInt($('#courts').value, 10), ppg = parseInt($('#ppg').value, 10);
-  const names = [...new Set([...document.querySelectorAll('.reg:checked')].map(x => x.value)
-    .concat($('#names').value.split('\n').map(x => x.trim()).filter(Boolean)))];
-  if (names.length < 4) return KIT.toast(t('You need at least 4 players.'));
-  const go2 = () => {
-    const ids = names.map(n => { let p = S.players.find(x => x.name.toLowerCase() === n.toLowerCase());
-      if (!p) { p = { id: KIT.uid(), name: n, elo: 1500, games: 0 }; S.players.push(p); } return p.id; });
-    const s = { id: KIT.uid(), date: Date.now(), format: fmt, courts, ppg, players: ids, rounds: [], done: false };
-    nextRound(s); S.sessions.unshift(s); S.cur = s.id; save(); render();
-  };
-  if (fmt === 'mexicano') return KIT.needPro(t('Mexicano pairs players by the live standings after every round.'), go2);
-  if (courts > 2) return KIT.needPro(t('More than 2 courts is a Pro feature.'), go2);
-  go2();
-};
-function board(s, big) {
-  return `<table><thead><tr><th>#</th><th>${t('Players')}</th><th class="n">${t('W')}</th><th class="n">${t('Pts')}</th>${big ? '' : `<th class="n">${t('Level')}</th>`}</tr></thead><tbody>
-  ${standings(s).map((r, i) => `<tr><td>${i + 1}</td><td><bdi>${esc(P(r.id).name)}</bdi></td><td class="n">${r.w}</td><td class="n"><b>${r.pts}</b></td>${big ? '' : `<td class="n lvl">${level(P(r.id).elo).toFixed(1)}</td>`}</tr>`).join('')}</tbody></table>`;
-}
-function playView(s) {
-  const r = s.rounds[s.rounds.length - 1], ri = s.rounds.length - 1;
-  return `<section class="card"><div class="row"><h2 style="margin:0">${t('Round {0}', s.rounds.length)} · ${s.format === 'mexicano' ? 'Mexicano' : 'Americano'}</h2><span class="chip" style="flex:0">${s.ppg}</span></div>
-  ${r.matches.map((x, mi) => `<div class="court"><div class="mute small">${t('Court {0}', x.court)}</div>
-    <div class="vs"><div><bdi>${esc(P(x.a[0]).name)}</bdi> & <bdi>${esc(P(x.a[1]).name)}</bdi></div><input inputmode="numeric" aria-label="score" value="${x.sa ?? ''}" oninput="score(${ri},${mi},'a',this.value)" id="s${mi}a"></div>
-    <div class="vs"><div><bdi>${esc(P(x.b[0]).name)}</bdi> & <bdi>${esc(P(x.b[1]).name)}</bdi></div><input inputmode="numeric" aria-label="score" value="${x.sb ?? ''}" oninput="score(${ri},${mi},'b',this.value)" id="s${mi}b"></div></div>`).join('')}
-  ${r.bye.length ? `<p class="small mute">${t('Sitting out')}: ${r.bye.map(id => `<bdi>${esc(P(id).name)}</bdi>`).join(', ')}</p>` : ''}
-  <button class="btn p w" onclick="advance()">${t('Next round')} →</button></section>
-  <section class="card"><div class="row"><h2 style="margin:0">${t('Leaderboard')}</h2><button class="btn" style="flex:0" onclick="tv()">📺 ${t('TV leaderboard')}</button></div>${board(s)}</section>
-  <div class="row"><button class="btn" onclick="shareRes()">💬 ${t('Share results')}</button><button class="btn" onclick="endSession()">${t('End session')}</button></div>`;
-}
-window.score = (ri, mi, side, v) => {
-  const s = cur(), x = s.rounds[ri].matches[mi], n = parseInt(v, 10);
-  if (isNaN(n)) { x.sa = x.sb = null; save(); return; }
-  const other = Math.max(0, s.ppg - Math.min(n, s.ppg));
-  if (side === 'a') { x.sa = Math.min(n, s.ppg); x.sb = other; $('#s' + mi + 'b').value = other; }
-  else { x.sb = Math.min(n, s.ppg); x.sa = other; $('#s' + mi + 'a').value = other; }
-  save();
-};
-window.advance = () => {
-  const s = cur(), r = s.rounds[s.rounds.length - 1];
-  if (r.matches.some(x => x.sa == null)) return KIT.toast(t('Enter every score first.'));
-  if (r.matches.some(x => x.sa + x.sb !== s.ppg)) return KIT.toast(t('Scores must add up to {0}.', s.ppg));
-  nextRound(s); save(); render(); scrollTo(0, 0);
-};
-window.endSession = () => {
-  const s = cur(); s.rounds = s.rounds.filter(r => r.matches.every(x => x.sa != null));
-  applyElo(s); s.done = true; S.cur = null; save(); KIT.toast(t('Session saved. Levels updated.')); go('history');
-};
-window.shareRes = () => {
-  const s = cur() || S.sessions[0];
-  const lines = standings(s).slice(0, 8).map((r, i) => `${['🥇','🥈','🥉'][i] || (i + 1) + '.'} ${P(r.id).name}: ${r.pts}`);
-  open(KIT.wa(`🎾 Padel ${s.format} · ${s.rounds.length} rounds\n${lines.join('\n')}\n\nScored with Auress CuatroPadel`), '_blank', 'noopener');
-};
-window.tv = () => KIT.needPro(t('The TV leaderboard is a Pro feature.'), () => {
-  const d = document.createElement('div'); d.className = 'tv'; d.id = 'tv';
-  const paint = () => { const s = cur(); if (!s) return d.remove(); d.innerHTML = `<button class="btn" style="float:inline-end" onclick="document.getElementById('tv').remove()">${t('Close')}</button><h1>🎾 ${t('Leaderboard')} · ${t('Round {0}', s.rounds.length)}</h1>${board(s, true)}`; };
-  paint(); document.body.appendChild(d); const iv = setInterval(() => document.body.contains(d) ? paint() : clearInterval(iv), 3000);
-});
-function playersView() {
-  if (!S.players.length) return `<div class="empty">${t('No players yet. They appear after your first session.')}</div>`;
-  return `<section class="card"><h2>${t('Players')}</h2><table><thead><tr><th>${t('Players')}</th><th class="n">${t('Games')}</th><th class="n">${t('Level')}</th></tr></thead><tbody>
-  ${S.players.slice().sort((a, b) => b.elo - a.elo).map(p => `<tr><td><bdi>${esc(p.name)}</bdi></td><td class="n">${p.games || 0}</td><td class="n lvl">${KIT.isPro() ? level(p.elo).toFixed(1) : '★'}</td></tr>`).join('')}</tbody></table>
-  ${KIT.isPro() ? '' : `<button class="btn p w" style="margin-top:12px" onclick="KIT.needPro('', render)">★ ${t('Unlock Pro')}</button>`}</section>`;
-}
-function historyView() {
-  const done = S.sessions.filter(s => s.done);
-  if (!done.length) return `<div class="empty">${t('No sessions yet.')}</div>`;
-  return done.map(s => { const st = standings(s); return `<section class="card"><h2>${new Date(s.date).toLocaleDateString(KIT.lang, { weekday: 'short', day: 'numeric', month: 'short' })} · ${s.format === 'mexicano' ? 'Mexicano' : 'Americano'}</h2>
-    <p class="small mute">${t('Rounds played')}: ${s.rounds.length} · ${t('Players')}: ${s.players.length}</p>
-    <p>${st.slice(0, 3).map((r, i) => `${['🥇','🥈','🥉'][i]} <bdi>${esc(P(r.id).name)}</bdi> ${r.pts}`).join(' &nbsp; ')}</p></section>`; }).join('');
-}
-render();
-</script>
-</body>
-</html>
+document.querySelectorAll('.dd>button').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();const d=b.parentElement,o=!d.classList.contains('o');document.querySelectorAll('.dd').forEach(x=>{x.classList.remove('o');x.firstElementChild.setAttribute('aria-expanded','false')});if(o){d.classList.add('o');b.setAttribute('aria-expanded','true')}}));
+document.addEventListener('click',()=>document.querySelectorAll('.dd').forEach(x=>x.classList.remove('o')));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.dd').forEach(x=>x.classList.remove('o'))});
+const bg=document.getElementById('bg'),nv=document.getElementById('nav');const setM=o=>{nv.classList.toggle('o',o);bg.setAttribute('aria-expanded',o);bg.textContent=o?'✕':'☰';bg.setAttribute('aria-label',o?'Close menu':'Open menu');document.body.style.overflow=o?'hidden':''};bg.onclick=e=>{e.stopPropagation();setM(!nv.classList.contains('o'))};nv.addEventListener('click',e=>{e.stopPropagation();if(e.target.closest('a'))setM(false)});document.addEventListener('click',()=>setM(false));document.addEventListener('keydown',e=>{if(e.key==='Escape')setM(false)});
+const cf=document.getElementById('cf');if(cf)cf.addEventListener('submit',e=>{e.preventDefault();const to=['abboub.mehdi','gmail.com'].join('@');location.href='mailto:'+to+'?subject='+encodeURIComponent('[Auress Labs] '+cf.t.value+': '+cf.s.value)+'&body='+encodeURIComponent(cf.m.value)});
+</script></body></html>

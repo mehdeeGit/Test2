@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Auress CuatroPadel</title>
+<meta name="description" content="Run padel Americano and Mexicano nights from one phone: rounds, courtside scores, live leaderboard and player levels.">
+<meta name="theme-color" content="#0b0f14">
+<link rel="icon" href="icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="kit.css">
+<style>:root{--acc:#00c2ff;--acc-ink:#00131a}
+.court{position:relative;border-radius:18px;padding:10px 12px;margin:0 0 12px;color:#fff;background:linear-gradient(180deg,#1e6fd9,#1559b8);border:3px solid #cfe3ff55;box-shadow:inset 0 0 0 2px #ffffff30,0 14px 30px -18px #1559b8;overflow:hidden}
+.court:before{content:"";position:absolute;inset-inline:0;top:50%;height:3px;background:repeating-linear-gradient(90deg,#fff 0 6px,#ffffff70 6px 10px);transform:translateY(-1px)}
+.court:after{content:"";position:absolute;left:50%;top:12%;bottom:12%;width:2px;background:#ffffff40}
+.court .cn{position:relative;z-index:1;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;opacity:.8}
+.court .vs{position:relative;z-index:1;display:grid;grid-template-columns:1fr 78px;gap:8px;align-items:center;margin:10px 0;font-weight:700}
+.court input{text-align:center;font-size:24px;font-weight:800;padding:4px;background:#fff;color:#0b2a55;border:0;box-shadow:0 6px 14px -8px #000}
+.lvl{font-variant-numeric:tabular-nums;font-weight:700;color:var(--acc)}
+.pick{display:flex;flex-wrap:wrap;gap:8px}.pick label{margin:0;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:999px;color:var(--ink);font-size:14px}
+.pick input{width:auto;min-height:0}
+</style>
+</head>
+<body>
+<header class="top"><div class="logo">🎾</div><h1>CuatroPadel</h1><span id="proChip"></span><span id="lang"></span></header>
+<main id="view"></main>
+<nav class="tabs" id="tabs"></nav>
+<script src="kit.js"></script>
+<script src="config.js"></script>
+<script>
+const {t, esc, $} = KIT;
+KIT.addWords(`
+Play|Jouer|Jugar|العب
+Players|Joueurs|Jugadores|اللاعبون
+History|Historique|Historial|السجل
+New session|Nouvelle session|Nueva sesión|جلسة جديدة
+Format|Format|Formato|النظام
+Courts|Terrains|Pistas|الملاعب
+Points per game|Points par match|Puntos por partido|نقاط كل مباراة
+Who's playing? One name per line|Qui joue ? Un nom par ligne|¿Quién juega? Un nombre por línea|من يلعب؟ اسم في كل سطر
+Or tap regulars|Ou touchez les habitués|O toca a los habituales|أو اختر من اللاعبين الدائمين
+Start|Commencer|Empezar|ابدأ
+Round {0}|Tour {0}|Ronda {0}|الجولة {0}
+Court {0}|Terrain {0}|Pista {0}|الملعب {0}
+Sitting out|Au repos|Descansan|يستريح
+Next round|Tour suivant|Siguiente ronda|الجولة التالية
+Leaderboard|Classement|Clasificación|الترتيب
+Pts|Pts|Pts|نقاط
+W|V|G|ف
+Level|Niveau|Nivel|المستوى
+End session|Terminer la session|Terminar sesión|إنهاء الجلسة
+TV leaderboard|Classement TV|Clasificación TV|ترتيب الشاشة
+Close|Fermer|Cerrar|إغلاق
+Need a 4th|Il manque un 4e|Falta un 4º|نحتاج رابعاً
+You need at least 4 players.|Il faut au moins 4 joueurs.|Necesitas al menos 4 jugadores.|تحتاج 4 لاعبين على الأقل.
+Enter every score first.|Saisissez d'abord tous les scores.|Introduce primero todos los resultados.|أدخل كل النتائج أولاً.
+Scores must add up to {0}.|Les scores doivent totaliser {0}.|Los resultados deben sumar {0}.|يجب أن يكون مجموع النتائج {0}.
+Session saved. Levels updated.|Session enregistrée. Niveaux mis à jour.|Sesión guardada. Niveles actualizados.|حُفظت الجلسة وتم تحديث المستويات.
+No sessions yet.|Aucune session pour l'instant.|Aún no hay sesiones.|لا توجد جلسات بعد.
+No players yet. They appear after your first session.|Aucun joueur. Ils apparaissent après la première session.|Aún no hay jugadores. Aparecen tras la primera sesión.|لا يوجد لاعبون بعد. سيظهرون بعد أول جلسة.
+Games|Matchs|Partidos|المباريات
+Share results|Partager les résultats|Compartir resultados|شارك النتائج
+More than 2 courts is a Pro feature.|Plus de 2 terrains, c'est Pro.|Más de 2 pistas es Pro.|أكثر من ملعبين ميزة برو.
+Mexicano pairs players by the live standings after every round.|Le Mexicano associe les joueurs selon le classement après chaque tour.|El Mexicano empareja según la clasificación tras cada ronda.|المكسيكانو يوزّع اللاعبين حسب الترتيب بعد كل جولة.
+The TV leaderboard is a Pro feature.|Le classement TV est une fonction Pro.|La clasificación TV es Pro.|ترتيب الشاشة ميزة برو.
+Mexicano: new pairs from the standings every round|Mexicano : nouvelles paires selon le classement à chaque tour|Mexicano: nuevas parejas según la clasificación cada ronda|المكسيكانو: أزواج جديدة حسب الترتيب كل جولة
+Up to 12 courts|Jusqu'à 12 terrains|Hasta 12 pistas|حتى 12 ملعباً
+TV leaderboard|Classement TV|Clasificación TV|ترتيب الشاشة
+Player levels 0–7 that follow every game|Niveaux 0–7 mis à jour à chaque match|Niveles 0–7 que siguen cada partido|مستويات 0–7 تتحدّث بعد كل مباراة
+per month|par mois|al mes|شهرياً
+When|Quand|Cuándo|متى
+Where|Où|Dónde|أين
+Level wanted|Niveau recherché|Nivel buscado|المستوى المطلوب
+Everyone partners everyone once, as far as courts allow.|Chacun joue avec chacun, autant que possible.|Todos juegan con todos, en lo posible.|يلعب كل لاعب مع الجميع قدر الإمكان.
+Rounds played|Tours joués|Rondas jugadas|الجولات الملعوبة
+Padel night, sorted.|Soirée padel, réglée.|Noche de pádel, resuelta.|أمسية بادل منظّمة.
+Fair rounds, courtside scores and a live leaderboard from one phone.|Tours équitables, scores au bord du terrain et classement en direct depuis un seul téléphone.|Rondas justas, resultados a pie de pista y clasificación en vivo desde un móvil.|جولات عادلة ونتائج من جانب الملعب وترتيب مباشر من هاتف واحد.
+Try a demo night|Essayer une soirée démo|Probar una noche demo|جرّب أمسية تجريبية
+`);
+const S = KIT.get('cp.state', { players: [], sessions: [], cur: null });
+const save = () => KIT.set('cp.state', S);
+let tab = 'play';
+const P = id => S.players.find(p => p.id === id) || { name: '?' };
+const level = elo => Math.max(0, Math.min(7, 3.5 + (elo - 1500) / 150));
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const cur = () => S.sessions.find(s => s.id === S.cur && !s.done);
+
+// ---- scheduling ----
+function standings(s) {
+  const m = {}; s.players.forEach(id => m[id] = { id, pts: 0, w: 0, gp: 0, out: 0 });
+  s.rounds.forEach(r => { r.bye.forEach(id => m[id].out++); r.matches.forEach(x => { if (x.sa == null) return;
+    x.a.forEach(id => { m[id].pts += x.sa; m[id].gp++; if (x.sa > x.sb) m[id].w++; });
+    x.b.forEach(id => { m[id].pts += x.sb; m[id].gp++; if (x.sb > x.sa) m[id].w++; }); }); });
+  return Object.values(m).sort((a, b) => b.pts - a.pts || b.w - a.w || P(a.id).name.localeCompare(P(b.id).name));
+}
+function nextRound(s) {
+  const st = standings(s), n = Math.min(s.courts, Math.floor(s.players.length / 4)), playing = n * 4;
+  // who sits out: fewest byes so far, then random
+  const order = shuffle(s.players).sort((a, b) => st.find(x => x.id === a).out - st.find(x => x.id === b).out);
+  const bye = order.slice(playing), on = order.slice(0, playing);
+  let matches;
+  if (s.format === 'mexicano' && s.rounds.length) {
+    const rank = st.map(x => x.id).filter(id => on.includes(id));
+    matches = []; for (let c = 0; c < n; c++) { const g = rank.slice(c * 4, c * 4 + 4); matches.push({ court: c + 1, a: [g[0], g[3]], b: [g[1], g[2]], sa: null, sb: null }); }
+  } else {
+    // Americano: try many shuffles, keep the one with the fewest repeat partners and opponents
+    const partner = {}, opp = {}, k = (x, y) => x < y ? x + y : y + x;
+    s.rounds.forEach(r => r.matches.forEach(x => { [x.a, x.b].forEach(t => partner[k(t[0], t[1])] = (partner[k(t[0], t[1])] || 0) + 1);
+      x.a.forEach(i => x.b.forEach(j => opp[k(i, j)] = (opp[k(i, j)] || 0) + 1)); }));
+    let best = null, bestCost = 1e9;
+    for (let tries = 0; tries < 400; tries++) {
+      const sh = shuffle(on), ms = []; let cost = 0;
+      for (let c = 0; c < n; c++) { const g = sh.slice(c * 4, c * 4 + 4), a = [g[0], g[1]], b = [g[2], g[3]];
+        cost += 10 * ((partner[k(a[0], a[1])] || 0) + (partner[k(b[0], b[1])] || 0));
+        a.forEach(i => b.forEach(j => cost += opp[k(i, j)] || 0));
+        ms.push({ court: c + 1, a, b, sa: null, sb: null }); }
+      if (cost < bestCost) { best = ms; bestCost = cost; if (!cost) break; }
+    }
+    matches = best;
+  }
+  s.rounds.push({ matches, bye });
+}
+function applyElo(s) {
+  s.rounds.forEach(r => r.matches.forEach(x => { if (x.sa == null) return;
+    const ea = x.a.map(P), eb = x.b.map(P), ra = (ea[0].elo + ea[1].elo) / 2, rb = (eb[0].elo + eb[1].elo) / 2;
+    const exp = 1 / (1 + 10 ** ((rb - ra) / 400)), act = x.sa / (x.sa + x.sb || 1);
+    [...ea, ...eb].forEach(p => p.games = (p.games || 0) + 1);
+    ea.forEach(p => p.elo += (p.games <= 5 ? 48 : 24) * (act - exp));
+    eb.forEach(p => p.elo -= (p.games <= 5 ? 48 : 24) * (act - exp)); }));
+}
+
+// ---- views ----
+function render() {
+  $('#lang').innerHTML = KIT.langSelect();
+  $('#proChip').innerHTML = KIT.isPro() ? `<span class="chip pro">★ ${t('Pro')}</span>` : '';
+  $('#tabs').innerHTML = [['play', '🎾', 'Play'], ['players', '👥', 'Players'], ['history', '🗓', 'History']]
+    .map(([id, ic, l]) => `<button class="${tab === id ? 'on' : ''}" onclick="go('${id}')" aria-label="${t(l)}"><b>${ic}</b>${t(l)}</button>`).join('');
+  $('#view').innerHTML = tab === 'play' ? (cur() ? playView(cur()) : setupView()) : tab === 'players' ? playersView() : historyView();
+}
+window.go = id => { tab = id; render(); scrollTo(0, 0); };
+KIT.onLang = render;
+
+function setupView() {
+  const hero = `<section class="hero"><div class="art">🎾</div><h2>${t('Padel night, sorted.')}</h2><p>${t('Fair rounds, courtside scores and a live leaderboard from one phone.')}</p>
+    <div class="row"><button class="btn" onclick="demoNight()">▶ ${t('Try a demo night')}</button></div></section>`;
+  const regs = S.players.slice().sort((a, b) => (b.games || 0) - (a.games || 0)).slice(0, 24);
+  return hero + `<section class="card"><h2>${t('New session')}</h2>
+  <form id="setup" onsubmit="startSession(event)">
+    <div class="grid2">
+      <div><label for="fmt">${t('Format')}</label><select id="fmt"><option value="americano">Americano</option><option value="mexicano">Mexicano ★</option></select></div>
+      <div><label for="courts">${t('Courts')}</label><select id="courts">${[1,2,3,4,5,6,8,10,12].map(n => `<option ${n === 2 ? 'selected' : ''}>${n}${n > 2 ? ' ★' : ''}</option>`).join('')}</select></div>
+    </div>
+    <label for="ppg">${t('Points per game')}</label><select id="ppg">${[16, 21, 24, 32].map(n => `<option ${n === 24 ? 'selected' : ''}>${n}</option>`).join('')}</select>
+    ${regs.length ? `<label>${t('Or tap regulars')}</label><div class="pick">${regs.map(p => `<label><input type="checkbox" value="${esc(p.name)}" class="reg"> <bdi>${esc(p.name)}</bdi> <span class="lvl">${level(p.elo).toFixed(1)}</span></label>`).join('')}</div>` : ''}
+    <label for="names">${t("Who's playing? One name per line")}</label>
+    <textarea id="names" placeholder="Lucía&#10;Omar&#10;Léa&#10;Daniel"></textarea>
+    <p class="small mute">${t('Everyone partners everyone once, as far as courts allow.')}</p>
+    <button class="btn p w">${t('Start')}</button>
+  </form></section>
+  <section class="card"><h2>${t('Need a 4th')}</h2>
+    <div class="grid2"><div><label for="nw">${t('When')}</label><input id="nw" placeholder="Thu 20:00"></div><div><label for="nl">${t('Level wanted')}</label><input id="nl" inputmode="decimal" placeholder="3.5"></div></div>
+    <label for="nwh">${t('Where')}</label><input id="nwh" placeholder="Club, court 3">
+    <button type="button" class="btn w" style="margin-top:10px" onclick="needFourth()">💬 ${t('Share on WhatsApp')}</button>
+  </section><p class="small mute" style="text-align:center">${t('A product of Auress Labs')}</p>`;
+}
+window.demoNight = () => {
+  const names = ['Lucía', 'Omar', 'Léa', 'Daniel', 'Karim', 'Nadia', 'Rui', 'Sara'];
+  const ids = names.map((n, i) => { let p = S.players.find(x => x.name === n); if (!p) { p = { id: KIT.uid(), name: n, elo: 1500 + [120, 40, -30, 80, 0, 60, -60, 20][i], games: 6 }; S.players.push(p); } return p.id; });
+  const s = { id: KIT.uid(), date: Date.now(), format: 'americano', courts: 2, ppg: 24, players: ids, rounds: [], done: false };
+  for (let r = 0; r < 3; r++) { nextRound(s); if (r < 2) s.rounds[r].matches.forEach((x, i) => { x.sa = [15, 9, 13, 17][(r * 2 + i) % 4]; x.sb = 24 - x.sa; }); }
+  S.sessions.unshift(s); S.cur = s.id; save(); render(); scrollTo(0, 0);
+};
+window.needFourth = () => {
+  const txt = `🎾 Need a 4th for padel${$('#nw').value ? ' · ' + $('#nw').value : ''}${$('#nwh').value ? ' · ' + $('#nwh').value : ''}${$('#nl').value ? ' · level ~' + $('#nl').value : ''}. Who's in?`;
+  open(KIT.wa(txt), '_blank', 'noopener');
+};
+window.startSession = e => {
+  e.preventDefault();
+  const fmt = $('#fmt').value, courts = parseInt($('#courts').value, 10), ppg = parseInt($('#ppg').value, 10);
+  const names = [...new Set([...document.querySelectorAll('.reg:checked')].map(x => x.value)
+    .concat($('#names').value.split('\n').map(x => x.trim()).filter(Boolean)))];
+  if (names.length < 4) return KIT.toast(t('You need at least 4 players.'));
+  const go2 = () => {
+    const ids = names.map(n => { let p = S.players.find(x => x.name.toLowerCase() === n.toLowerCase());
+      if (!p) { p = { id: KIT.uid(), name: n, elo: 1500, games: 0 }; S.players.push(p); } return p.id; });
+    const s = { id: KIT.uid(), date: Date.now(), format: fmt, courts, ppg, players: ids, rounds: [], done: false };
+    nextRound(s); S.sessions.unshift(s); S.cur = s.id; save(); render();
+  };
+  if (fmt === 'mexicano') return KIT.needPro(t('Mexicano pairs players by the live standings after every round.'), go2);
+  if (courts > 2) return KIT.needPro(t('More than 2 courts is a Pro feature.'), go2);
+  go2();
+};
+function board(s, big) {
+  return `<table><thead><tr><th>#</th><th>${t('Players')}</th><th class="n">${t('W')}</th><th class="n">${t('Pts')}</th>${big ? '' : `<th class="n">${t('Level')}</th>`}</tr></thead><tbody>
+  ${standings(s).map((r, i) => `<tr><td>${i + 1}</td><td><bdi>${esc(P(r.id).name)}</bdi></td><td class="n">${r.w}</td><td class="n"><b>${r.pts}</b></td>${big ? '' : `<td class="n lvl">${level(P(r.id).elo).toFixed(1)}</td>`}</tr>`).join('')}</tbody></table>`;
+}
+function playView(s) {
+  const r = s.rounds[s.rounds.length - 1], ri = s.rounds.length - 1;
+  return `<section class="card"><div class="row"><h2 style="margin:0">${t('Round {0}', s.rounds.length)} · ${s.format === 'mexicano' ? 'Mexicano' : 'Americano'}</h2><span class="chip" style="flex:0">${s.ppg}</span></div>
+  ${r.matches.map((x, mi) => `<div class="court"><div class="cn">${t('Court {0}', x.court)}</div>
+    <div class="vs"><div><bdi>${esc(P(x.a[0]).name)}</bdi> & <bdi>${esc(P(x.a[1]).name)}</bdi></div><input inputmode="numeric" aria-label="score" value="${x.sa ?? ''}" oninput="score(${ri},${mi},'a',this.value)" id="s${mi}a"></div>
+    <div class="vs"><div><bdi>${esc(P(x.b[0]).name)}</bdi> & <bdi>${esc(P(x.b[1]).name)}</bdi></div><input inputmode="numeric" aria-label="score" value="${x.sb ?? ''}" oninput="score(${ri},${mi},'b',this.value)" id="s${mi}b"></div></div>`).join('')}
+  ${r.bye.length ? `<p class="small mute">${t('Sitting out')}: ${r.bye.map(id => `<bdi>${esc(P(id).name)}</bdi>`).join(', ')}</p>` : ''}
+  <button class="btn p w" onclick="advance()">${t('Next round')} →</button></section>
+  <section class="card"><div class="row"><h2 style="margin:0">${t('Leaderboard')}</h2><button class="btn" style="flex:0" onclick="tv()">📺 ${t('TV leaderboard')}</button></div>${board(s)}</section>
+  <div class="row"><button class="btn" onclick="shareRes()">💬 ${t('Share results')}</button><button class="btn" onclick="endSession()">${t('End session')}</button></div>`;
+}
+window.score = (ri, mi, side, v) => {
+  const s = cur(), x = s.rounds[ri].matches[mi], n = parseInt(v, 10);
+  if (isNaN(n)) { x.sa = x.sb = null; save(); return; }
+  const other = Math.max(0, s.ppg - Math.min(n, s.ppg));
+  if (side === 'a') { x.sa = Math.min(n, s.ppg); x.sb = other; $('#s' + mi + 'b').value = other; }
+  else { x.sb = Math.min(n, s.ppg); x.sa = other; $('#s' + mi + 'a').value = other; }
+  save();
+};
+window.advance = () => {
+  const s = cur(), r = s.rounds[s.rounds.length - 1];
+  if (r.matches.some(x => x.sa == null)) return KIT.toast(t('Enter every score first.'));
+  if (r.matches.some(x => x.sa + x.sb !== s.ppg)) return KIT.toast(t('Scores must add up to {0}.', s.ppg));
+  nextRound(s); save(); render(); scrollTo(0, 0);
+};
+window.endSession = () => {
+  const s = cur(); s.rounds = s.rounds.filter(r => r.matches.every(x => x.sa != null));
+  applyElo(s); s.done = true; S.cur = null; save(); KIT.toast(t('Session saved. Levels updated.')); go('history');
+};
+window.shareRes = () => {
+  const s = cur() || S.sessions[0];
+  const lines = standings(s).slice(0, 8).map((r, i) => `${['🥇','🥈','🥉'][i] || (i + 1) + '.'} ${P(r.id).name}: ${r.pts}`);
+  open(KIT.wa(`🎾 Padel ${s.format} · ${s.rounds.length} rounds\n${lines.join('\n')}\n\nScored with Auress CuatroPadel`), '_blank', 'noopener');
+};
+window.tv = () => KIT.needPro(t('The TV leaderboard is a Pro feature.'), () => {
+  const d = document.createElement('div'); d.className = 'tv'; d.id = 'tv';
+  const paint = () => { const s = cur(); if (!s) return d.remove(); d.innerHTML = `<button class="btn" style="float:inline-end" onclick="document.getElementById('tv').remove()">${t('Close')}</button><h1>🎾 ${t('Leaderboard')} · ${t('Round {0}', s.rounds.length)}</h1>${board(s, true)}`; };
+  paint(); document.body.appendChild(d); const iv = setInterval(() => document.body.contains(d) ? paint() : clearInterval(iv), 3000);
+});
+function playersView() {
+  if (!S.players.length) return `<div class="empty">${t('No players yet. They appear after your first session.')}</div>`;
+  return `<section class="card"><h2>${t('Players')}</h2><table><thead><tr><th>${t('Players')}</th><th class="n">${t('Games')}</th><th class="n">${t('Level')}</th></tr></thead><tbody>
+  ${S.players.slice().sort((a, b) => b.elo - a.elo).map(p => `<tr><td><bdi>${esc(p.name)}</bdi></td><td class="n">${p.games || 0}</td><td class="n lvl">${KIT.isPro() ? level(p.elo).toFixed(1) : '★'}</td></tr>`).join('')}</tbody></table>
+  ${KIT.isPro() ? '' : `<button class="btn p w" style="margin-top:12px" onclick="KIT.needPro('', render)">★ ${t('Unlock Pro')}</button>`}</section>`;
+}
+function historyView() {
+  const done = S.sessions.filter(s => s.done);
+  if (!done.length) return `<div class="empty">${t('No sessions yet.')}</div>`;
+  return done.map(s => { const st = standings(s); return `<section class="card"><h2>${new Date(s.date).toLocaleDateString(KIT.lang, { weekday: 'short', day: 'numeric', month: 'short' })} · ${s.format === 'mexicano' ? 'Mexicano' : 'Americano'}</h2>
+    <p class="small mute">${t('Rounds played')}: ${s.rounds.length} · ${t('Players')}: ${s.players.length}</p>
+    <p>${st.slice(0, 3).map((r, i) => `${['🥇','🥈','🥉'][i]} <bdi>${esc(P(r.id).name)}</bdi> ${r.pts}`).join(' &nbsp; ')}</p></section>`; }).join('');
+}
+render();
+</script>
+</body>
+</html>
