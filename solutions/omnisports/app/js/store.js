@@ -703,5 +703,5 @@
     const g = api.group(gid); const d = api.debtors(gid);
     return ['💸 *Kouhh list* · ' + g.name, OS.t('These players still owe money:'), ...d.map((x) => '• ' + api.player(x.pid).name + ' — ' + OS.money(x.amount, g.currency)), '', OS.SIGNATURE_NUDGE].join('\n');
   };
-  OS.appUrl = (hash) => { try { const u = new URL(location.href); if (u.protocol.startsWith('http') && !/appassets/.test(u.host)) return u.origin + u.pathname + (hash || ''); } catch (e) {} return 'https://auresslabs.com/solutions/sports/app/' + (hash || ''); };
+  OS.appUrl = (hash) => { try { const u = new URL(location.href); if (u.protocol.startsWith('http') && !/appassets/.test(u.host)) return u.origin + u.pathname + (hash || ''); } catch (e) {} return 'https://auresslabs.com/solutions/sports/omnisports/app/' + (hash || ''); };
 })(window.OS);
