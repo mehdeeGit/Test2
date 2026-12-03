@@ -1,0 +1,9 @@
+/assets/*.apk
+  Content-Type: application/vnd.android.package-archive
+  Content-Disposition: attachment
+  Cache-Control: public, max-age=300
+/version.json
+  Cache-Control: no-cache
+  Access-Control-Allow-Origin: *
+/app/sw.js
+  Cache-Control: no-cache

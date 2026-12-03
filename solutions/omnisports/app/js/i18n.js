@@ -186,6 +186,85 @@ Waiting for approval|بانتظار الموافقة|En attente d'approbation|Es
 No internet connection.|لا يوجد اتصال بالإنترنت.|Pas de connexion internet.|Sin conexión a internet.
 Saving…|جارٍ الحفظ…|Enregistrement…|Guardando…
 Updated|تم التحديث|Mis à jour|Actualizado
+players still owe|لاعبين لم يدفعوا بعد|joueurs doivent encore payer|jugadores aún deben
+Remind all|تذكير الجميع|Relancer tout le monde|Recordar a todos
+How to pay|طريقة الدفع|Comment payer|Cómo pagar
+Then tap “I’ve paid” here|ثم اضغط «دفعت» هنا|Puis appuie sur « J’ai payé » ici|Luego toca «He pagado» aquí
+Welcome to|مرحبًا بك في|Bienvenue dans|Bienvenido a
+Add 4 members|أضف 4 أعضاء|Ajoute 4 membres|Añade 4 miembros
+Create your weekly match|أنشئ مباراتك الأسبوعية|Crée ton match hebdo|Crea tu partido semanal
+Invite the group on WhatsApp|ادعُ المجموعة عبر واتساب|Invite le groupe sur WhatsApp|Invita al grupo por WhatsApp
+Get your group going|انطلق بمجموعتك|Lance ton groupe|Pon en marcha tu grupo
+Go|ابدأ|Go|Ir
+Confirm all|تأكيد الكل|Tout confirmer|Confirmar todo
+Fair play update|تحديث اللعب النظيف|Fair-play : du nouveau|Novedades de juego limpio
+Yellow card|بطاقة صفراء|Carton jaune|Tarjeta amarilla
+Red card|بطاقة حمراء|Carton rouge|Tarjeta roja
+Fair player award|جائزة اللاعب النظيف|Prix du fair-play|Premio al juego limpio
+OK|حسنًا|OK|OK
+days|يوم|jours|días
+hrs|ساعة|h|h
+min|دقيقة|min|min
+sec|ثانية|s|s
+in|مشارك|inscrits|apuntados
+Waiting for the admin to confirm|بانتظار تأكيد المسؤول|En attente de confirmation de l’admin|Esperando la confirmación del admin
+Legend behaviour. Respect.|تصرّف أسطوري. احترام.|Comportement de légende. Respect.|Comportamiento de leyenda. Respeto.
+You will still owe|سيبقى عليك|Tu devras quand même|Aún deberás
+It also counts against your reliability.|ويُحتسب أيضًا ضد موثوقيتك.|Cela compte aussi contre ta fiabilité.|También cuenta contra tu fiabilidad.
+It counts against your reliability.|يُحتسب ضد موثوقيتك.|Cela compte contre ta fiabilité.|Cuenta contra tu fiabilidad.
+Drop out after the deadline?|الانسحاب بعد الموعد النهائي؟|Te désister après la date limite ?|¿Retirarte después del plazo?
+Drop out|انسحاب|Me désister|Retirarme
+Pay the collector in cash or by transfer, then tap “I’ve paid”. The admin confirms.|ادفع للمحصّل نقدًا أو بتحويل، ثم اضغط «دفعت». يؤكد المسؤول.|Paie le trésorier en espèces ou par virement, puis appuie sur « J’ai payé ». L’admin confirme.|Paga al cobrador en efectivo o por transferencia y toca «He pagado». El admin confirma.
+Collector|المحصّل|Trésorier|Cobrador
+Hi|مرحبًا|Salut|Hola
+how should I pay you for|كيف أدفع لك مقابل|comment je te paie pour|cómo te pago por
+Confirm all reported payments?|تأكيد كل المدفوعات المُبلّغ عنها؟|Confirmer tous les paiements signalés ?|¿Confirmar todos los pagos avisados?
+payments confirmed|مدفوعات مؤكدة|paiements confirmés|pagos confirmados
+Copied|تم النسخ|Copié|Copiado
+Reliable|موثوق|Fiable|Fiable
+Provisional|مؤقت|Provisoire|Provisional
+How to pay me|طريقة الدفع لي|Comment me payer|Cómo pagarme
+Shown in the pay screen and in reminders.|يظهر في شاشة الدفع وفي التذكيرات.|Affiché dans l’écran de paiement et les relances.|Se muestra en la pantalla de pago y en los recordatorios.
+Round each share up to|تقريب كل حصة إلى|Arrondir chaque part à|Redondear cada parte a
+No rounding (exact split)|بدون تقريب (تقسيم دقيق)|Pas d’arrondi (partage exact)|Sin redondeo (reparto exacto)
+Easier with cash. The extra goes to the group kitty. Applies to new matches.|أسهل نقدًا. الفائض يذهب إلى صندوق المجموعة. يُطبَّق على المباريات الجديدة.|Plus simple en espèces. Le surplus va à la cagnotte du groupe. S’applique aux nouveaux matchs.|Más fácil en efectivo. Lo sobrante va al bote del grupo. Se aplica a partidos nuevos.
+Duration (minutes)|المدة (بالدقائق)|Durée (minutes)|Duración (minutos)
+Create|إنشاء|Créer|Crear
+Created!|تم الإنشاء!|Créé !|¡Creado!
+Now send it to the group on WhatsApp so everyone can answer.|أرسلها الآن إلى المجموعة عبر واتساب ليردّ الجميع.|Envoie-le maintenant au groupe sur WhatsApp pour que chacun réponde.|Ahora envíalo al grupo por WhatsApp para que todos respondan.
+Rounded up for cash|تقريب للدفع النقدي|Arrondi pour les espèces|Redondeado para efectivo
+to the group kitty|إلى صندوق المجموعة|pour la cagnotte|al bote del grupo
+Exact score 3 pts · right result 1 pt|النتيجة الدقيقة 3 نقاط · النتيجة الصحيحة نقطة|Score exact 3 pts · bon résultat 1 pt|Resultado exacto 3 pts · ganador correcto 1 pt
+predictions in. Revealed at kick-off.|توقعات مسجلة. تُكشف عند انطلاق المباراة.|pronostics reçus. Dévoilés au coup d’envoi.|pronósticos. Se revelan al empezar.
+on OmniSports|على OmniSports|sur OmniSports|en OmniSports
+Tap the link, sign in with your number and you are in the group|اضغط الرابط وسجّل الدخول برقمك وستنضم للمجموعة|Appuie sur le lien, connecte-toi avec ton numéro et tu es dans le groupe|Toca el enlace, entra con tu número y ya estás en el grupo
+Scan to join|امسح للانضمام إلى|Scanne pour rejoindre|Escanea para unirte a
+Position / role|المركز / الدور|Poste / rôle|Posición / rol
+Good morning|صباح الخير|Bonjour|Buenos días
+Good afternoon|مساء الخير|Bon après-midi|Buenas tardes
+Good evening|مساء الخير|Bonsoir|Buenas noches
+Gold|ذهبي|Or|Oro
+Silver|فضي|Argent|Plata
+Bronze|برونزي|Bronze|Bronce
+Rookie|مبتدئ|Débutant|Novato
+Any position|أي مركز|Tout poste|Cualquier posición
+Goalkeeper|حارس مرمى|Gardien|Portero
+Defender|مدافع|Défenseur|Defensa
+Midfielder|لاعب وسط|Milieu|Centrocampista
+Forward|مهاجم|Attaquant|Delantero
+Wicket-keeper|حارس الويكيت|Gardien de guichet|Guardameta (wicket)
+Batter|ضارب|Batteur|Bateador
+Bowler|رامٍ|Lanceur|Lanzador
+All-rounder|لاعب شامل|Polyvalent|Todoterreno
+Setter|مُعِد|Passeur|Colocador
+Guard|صانع ألعاب|Meneur|Base
+Forward / centre|جناح / ارتكاز|Ailier / pivot|Alero / pívot
+Join|انضم|Rejoindre|Unirse
+Wins|انتصارات|Victoires|Victorias
+Played|لعب|Joués|Jugados
+Seniority|الأقدمية|Ancienneté|Antigüedad
+Share card|مشاركة البطاقة|Partager la carte|Compartir tarjeta
+I'm in|سأشارك|Je viens|Me apunto
 `;
   const DICT = {};
   RAW.trim().split('\n').forEach((line) => { const [en, ar, fr, es] = line.split('|'); DICT[en] = { ar, fr, es }; });

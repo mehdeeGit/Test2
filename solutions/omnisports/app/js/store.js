@@ -42,7 +42,7 @@
     p.lastSeen = Date.now(); OS.save(); api.log('login');
     return p;
   };
-  api.logout = () => { OS.lsDel('omnisports.session'); };
+  api.logout = () => { OS.lsDel('omnisports.session'); OS.lsDel('omnisports.next'); OS._loggedOut = true; };
   api.pinHelp = (phone) => {
     const p = D().players.find((x) => x.phone === phone);
     const g = p && api.groupsOf(p.id)[0];
@@ -84,6 +84,16 @@
     }
     OS.save(); return g;
   };
+  // group invite links (#/join/<code>): anyone with the link joins as a member after signing in
+  api.groupCode = (gid) => { const g = api.group(gid); if (!g.inviteCode) { g.inviteCode = 'G' + Math.random().toString(36).slice(2, 8).toUpperCase(); OS.save(); } return g.inviteCode; };
+  api.joinByCode = (code) => {
+    const me = api.me(); const c = String(code || '').trim().toUpperCase();
+    const g = D().groups.find((x) => !x.deleted && x.inviteCode === c);
+    if (!g) fail('This invite link is no longer valid. Ask your admin for a new one.');
+    let m = D().members.find((x) => x.groupId === g.id && x.playerId === me.id);
+    if (!m) { m = { groupId: g.id, playerId: me.id, isAdmin: false, isGuest: false, active: true, yellow: 0, avail: 'available', addedAt: Date.now() }; D().members.push(m); api.log('join', g.id); }
+    m.active = true; OS.save(); return g;
+  };
   api.deleteGroup = (gid) => { needAdmin(gid); api.group(gid).deleted = true; OS.save(); };
   api.saveMember = (gid, o) => {
     needAdmin(gid);
@@ -94,7 +104,7 @@
     else if (!p.pinHash) { p.name = o.name.trim(); if (phone) p.phone = phone; }
     let m = D().members.find((x) => x.groupId === gid && x.playerId === p.id);
     if (!m) { m = { groupId: gid, playerId: p.id, isAdmin: false, isGuest: false, active: true, yellow: 0, avail: 'available', addedAt: Date.now() }; D().members.push(m); }
-    m.active = true; m.isGuest = !!o.guest; if (o.admin != null) m.isAdmin = !!o.admin;
+    m.active = true; m.isGuest = !!o.guest; if (o.admin != null) m.isAdmin = !!o.admin; if (o.role != null) m.role = o.role;
     OS.save(); return p;
   };
   api.removeMember = (gid, pid) => { needAdmin(gid); const m = api.member(gid, pid); if (m) m.active = false; OS.save(); };
@@ -105,8 +115,9 @@
   /* ================= matches ================= */
   api.match = (id) => D().matches.find((m) => m.id === +id);
   api.matches = (gid) => D().matches.filter((m) => m.groupId === gid && !m.deleted);
-  api.isPast = (m) => m.startsAt + 2 * OS.HOUR < Date.now() || m.scoreA != null;
-  api.isFinished = (m) => (OS.hasTeams(m.activity) ? m.scoreA != null : m.startsAt + 2 * OS.HOUR < Date.now());
+  api.dur = (m) => (m.durationMin || OS.defaultDuration(m.activity, m.details)) * 60000;
+  api.isPast = (m) => m.startsAt + api.dur(m) < Date.now() || m.scoreA != null;
+  api.isFinished = (m) => (OS.hasTeams(m.activity) ? m.scoreA != null : m.startsAt + api.dur(m) < Date.now());
   api.upcoming = (gid) => api.matches(gid).filter((m) => !api.isPast(m)).sort((a, b) => a.startsAt - b.startsAt);
   api.past = (gid) => api.matches(gid).filter((m) => api.isPast(m)).sort((a, b) => b.startsAt - a.startsAt);
   api.nextMatch = (gid) => api.upcoming(gid)[0] || null;
@@ -129,7 +140,7 @@
     let m = o.id && api.match(o.id); const isNew = !m;
     if (m) Object.assign(m, o);
     else {
-      m = Object.assign({ id: ++D().seq, groupId: gid, activity: g.activity, maxPlayers: g.maxPlayers, selfEnrol: true, closeH: 2, lateDropPays: true, repeatWeekly: false, teamA: [], teamB: [], teamsLocked: false, scoreA: null, scoreB: null, lineup: null, guestSplit: false, details: {}, live: null, banned: [], collectorId: api.me().id, costs: [], att: [], bring: [], carpool: [], createdAt: Date.now() }, o);
+      m = Object.assign({ id: ++D().seq, createdAt: Date.now(), groupId: gid, activity: g.activity, maxPlayers: g.maxPlayers, selfEnrol: true, closeH: 2, lateDropPays: true, repeatWeekly: false, teamA: [], teamB: [], teamsLocked: false, scoreA: null, scoreB: null, lineup: null, guestSplit: false, details: {}, live: null, banned: [], collectorId: api.me().id, costs: [], att: [], bring: [], carpool: [], createdAt: Date.now() }, o);
       if (!m.title) m.title = OS.defaultTitle(m.activity);
       m.banned = D().members.filter((x) => x.groupId === gid && x.banPending).map((x) => x.playerId);
       D().matches.push(m);
@@ -137,6 +148,7 @@
       api.members(gid).forEach((mem) => { if (mem.playerId !== api.me().id) api.notify(mem.playerId, gid, m.id, 'created', '📅 ' + m.title, OS.fmtWhen(m.startsAt) + (m.place ? ' · ' + m.place : '')); });
       api.sysPost(gid, null, '📅 New ' + OS.eventNoun(m.activity) + ': ' + m.title + ' · ' + OS.fmtWhen(m.startsAt));
     }
+    m.title = OS.fixWeekday(m.title, m.startsAt);
     delete m.players; OS.save(); return { m, isNew };
   };
   api.deleteMatch = (id) => { const m = api.match(id); needAdmin(m.groupId); m.deleted = true; OS.save(); };
@@ -231,13 +243,18 @@
       const s = ids.slice().sort(() => Math.random() - 0.5); A = s.filter((_, i) => i % 2 === 0); B = s.filter((_, i) => i % 2 === 1);
     } else {
       const rating = mode === 'kpi' ? (pid) => api.kpi(m.groupId, pid).score * 10 + 500 : (pid) => api.elo(m.groupId, m.activity).rating(pid);
-      const sorted = ids.slice().sort((a, b) => rating(b) - rating(a));
-      sorted.forEach((pid, i) => ((i % 4 === 0 || i % 4 === 3) ? A : B).push(pid)); // snake draft
-      // local search: swap pairs while it reduces the rating gap
-      const gap = () => Math.abs(OS.sum(A.map(rating)) - OS.sum(B.map(rating)));
+      // keepers (GK / wicket-keeper) are split first so both never land on one side, then a snake draft
+      const role = (pid) => (api.member(m.groupId, pid) || {}).role || '';
+      const keep = (pid) => OS.isKeeperRole(role(pid));
+      const K = ids.filter(keep).sort((a, b) => rating(b) - rating(a)); const O = ids.filter((p) => !keep(p)).sort((a, b) => rating(b) - rating(a));
+      K.forEach((pid, i) => (i % 2 === 0 ? A : B).push(pid));
+      O.forEach((pid, i) => { const t = (i % 4 === 0 || i % 4 === 3) ? (K.length % 2 ? B : A) : (K.length % 2 ? A : B); t.push(pid); }); // snake draft
+      // local search: swap like-for-like (keeper↔keeper, outfield↔outfield) while it reduces the rating gap
+      const gap = () => Math.abs(OS.sum(A.map(rating)) - OS.sum(B.map(rating))) + 400 * Math.abs(A.length - B.length);
       for (let it = 0, improved = true; improved && it < 60; it++) {
         improved = false;
         for (let i = 0; i < A.length && !improved; i++) for (let j = 0; j < B.length && !improved; j++) {
+          if (keep(A[i]) !== keep(B[j])) continue;
           const g0 = gap(); [A[i], B[j]] = [B[j], A[i]]; if (gap() < g0 - 0.01) improved = true; else [A[i], B[j]] = [B[j], A[i]];
         }
       }
@@ -282,6 +299,11 @@
   api.payerAtts = (m) => m.att.filter((a) => ((a.answer === 'in' && !a.dropped) || (a.lateDrop && m.lateDropPays)) && (!a.isGuest || m.guestSplit));
   api.shares = (m) => {
     const raw = OS.split(api.totalCost(m), api.payerAtts(m).map((a) => a.playerId));
+    // optional cash-friendly rounding (group setting, applies to matches created after it was switched on);
+    // the extra cents go to the group kitty. Integer cents throughout.
+    const g = api.group(m.groupId) || {}; const step = g.roundTo > 0 && (m.createdAt || m.startsAt) >= (g.roundSince || 0) ? g.roundTo : 0;
+    let kitty = 0;
+    if (step) Object.keys(raw).forEach((k) => { const up = Math.ceil(raw[k] / step) * step; kitty += up - raw[k]; raw[k] = up; });
     const charge = {}; const detail = {};
     Object.keys(raw).forEach((k) => {
       const pid = +k; const a = api.att(m, pid);
@@ -289,7 +311,7 @@
       charge[to] = (charge[to] || 0) + raw[k];
       (detail[to] = detail[to] || []).push({ pid, amount: raw[k], guest: a.isGuest });
     });
-    return { raw, charge, detail };
+    return { raw, charge, detail, kitty };
   };
   api.owed = (m, pid) => { const a = api.att(m, pid); const c = api.shares(m).charge[pid] || 0; if (!c) return 0; if (a && a.status === 'paid') return Math.max(0, c - (a.amountPaid || c)); return c; };
   api.payStatus = (m, pid) => { const a = api.att(m, pid); const c = api.shares(m).charge[pid] || 0; if (!c) return 'none'; return a ? a.status : 'pending'; };
@@ -315,6 +337,10 @@
     api.past(gid).forEach((m) => { Object.keys(api.shares(m).charge).forEach((k) => { const pid = +k; const o = api.owed(m, pid); if (o > 0 && api.payStatus(m, pid) !== 'reported') { out[pid] = out[pid] || { pid, amount: 0, matches: [] }; out[pid].amount += o; out[pid].matches.push(m); } }); });
     return Object.values(out).sort((a, b) => b.amount - a.amount);
   };
+  // payments the player reported ("I've paid") that the admin has not confirmed yet
+  api.awaiting = (gid, pid) => { let amount = 0; const matches = []; api.past(gid).forEach((m) => { if (api.payStatus(m, pid) === 'reported') { amount += api.shares(m).charge[pid] || 0; matches.push(m); } }); return { amount, matches }; };
+  api.reportedAll = (gid) => { const out = []; api.matches(gid).forEach((m) => m.att.forEach((a) => { if (a.status === 'reported') out.push({ m, pid: a.playerId, amount: api.shares(m).charge[a.playerId] || 0 }); })); return out; };
+  api.confirmAllReported = (gid) => { needAdmin(gid); const r = api.reportedAll(gid); r.forEach((x) => api.confirmPayment(x.m.id, x.pid, x.amount)); return r.length; };
   api.myDebt = (gid, pid) => { const d = api.debtors(gid).find((x) => x.pid === pid); return d ? d.amount : 0; };
 
   /* ---------- wallet (spec §12) ---------- */
@@ -354,7 +380,7 @@
     OS.save();
   };
   api.clearCards = (gid, pid) => { needAdmin(gid); const m = api.member(gid, pid); m.yellow = 0; m.banPending = false; api.upcoming(gid).forEach((x) => { x.banned = x.banned.filter((b) => b !== pid); }); OS.save(); };
-  api.motmWindow = (m) => { const open = Math.min(m.scoreAt || Infinity, m.startsAt + 2 * OS.HOUR); return { openAt: open, closesAt: open + 24 * OS.HOUR }; };
+  api.motmWindow = (m) => { const open = Math.min(m.scoreAt || Infinity, m.startsAt + api.dur(m)); return { openAt: open, closesAt: open + 24 * OS.HOUR }; };
   api.motm = (m) => {
     if (!OS.hasMotm(m.activity)) return null;
     const w = api.motmWindow(m); const votes = D().motm.filter((v) => v.matchId === m.id);
@@ -377,9 +403,10 @@
   /* ---------- predictions, polls, bring, carpool ---------- */
   api.predictions = (mid) => D().predictions.filter((p) => p.matchId === mid);
   api.predict = (mid, a, b) => { const m = api.match(mid); if (Date.now() >= m.startsAt) fail('Predictions close at kick-off.'); const me = api.me(); D().predictions = D().predictions.filter((p) => !(p.matchId === mid && p.playerId === me.id)); D().predictions.push({ matchId: mid, playerId: me.id, a: +a, b: +b, at: Date.now() }); OS.save(); };
+  OS.predPoints = (p, m) => (p.a === m.scoreA && p.b === m.scoreB ? 3 : Math.sign(p.a - p.b) === Math.sign(m.scoreA - m.scoreB) ? 1 : 0);
   api.predictionTable = (gid) => {
     const t = {};
-    api.matches(gid).filter((m) => m.scoreA != null).forEach((m) => api.predictions(m.id).forEach((p) => { t[p.playerId] = t[p.playerId] || { pid: p.playerId, pts: 0, n: 0 }; t[p.playerId].n++; if (p.a === m.scoreA && p.b === m.scoreB) t[p.playerId].pts++; }));
+    api.matches(gid).filter((m) => m.scoreA != null).forEach((m) => api.predictions(m.id).forEach((p) => { t[p.playerId] = t[p.playerId] || { pid: p.playerId, pts: 0, n: 0 }; t[p.playerId].n++; t[p.playerId].pts += OS.predPoints(p, m); }));
     return Object.values(t).sort((a, b) => b.pts - a.pts || a.n - b.n);
   };
   api.polls = (gid) => D().polls.filter((p) => p.groupId === gid && !p.deleted).sort((a, b) => b.at - a.at);
@@ -420,12 +447,24 @@
       const r = (p) => (R[p] == null ? OS.ELO_START : R[p]);
       const ea = OS.expected(OS.avg(A.map(r)), OS.avg(B.map(r)));
       const sa = m.scoreA > m.scoreB ? 1 : m.scoreA < m.scoreB ? 0 : 0.5;
-      A.forEach((p) => { R[p] = r(p) + OS.ELO_K * (sa - ea); (hist[p] = hist[p] || [OS.ELO_START]).push(R[p]); });
-      B.forEach((p) => { R[p] = r(p) + OS.ELO_K * ((1 - sa) - (1 - ea)); (hist[p] = hist[p] || [OS.ELO_START]).push(R[p]); });
+      const mg = OS.marginFactor(Math.abs(m.scoreA - m.scoreB));
+      const k = (p) => ((hist[p] || []).length <= OS.ELO_PROVISIONAL ? OS.ELO_K_NEW : OS.ELO_K) * mg;
+      const dA = {}, dB = {}; A.forEach((p) => { dA[p] = k(p) * (sa - ea); }); B.forEach((p) => { dB[p] = k(p) * ((1 - sa) - (1 - ea)); });
+      A.forEach((p) => { R[p] = r(p) + dA[p]; (hist[p] = hist[p] || [OS.ELO_START]).push(R[p]); });
+      B.forEach((p) => { R[p] = r(p) + dB[p]; (hist[p] = hist[p] || [OS.ELO_START]).push(R[p]); });
     });
-    return { rating: (p) => Math.round(R[p] == null ? OS.ELO_START : R[p]), hist: (p) => hist[p] || [OS.ELO_START] };
+    return { rating: (p) => Math.round(R[p] == null ? OS.ELO_START : R[p]), hist: (p) => hist[p] || [OS.ELO_START], games: (p) => Math.max(0, (hist[p] || [0]).length - 1), provisional: (p) => (hist[p] || [0]).length - 1 < OS.ELO_PROVISIONAL };
   });
 
+  api.skill = (gid, activity, pid) => {
+    const e = api.elo(gid, activity); const ids = api.members(gid).filter((x) => !x.isGuest).map((x) => x.playerId);
+    const rated = ids.filter((x) => e.games(x) > 0).map((x) => e.rating(x)).sort((a, b) => a - b);
+    const r = e.rating(pid); const below = rated.filter((v) => v < r).length; const same = rated.filter((v) => v === r).length;
+    const pct = rated.length > 1 ? (below + Math.max(0, same - 1) / 2) / (rated.length - 1) : 0.5;
+    const prov = e.provisional(pid);
+    const tier = prov ? { name: 'Rookie', icon: '🌱', k: 'rookie' } : pct >= 0.9 ? { name: 'Gold', icon: '🥇', k: 'legend' } : pct >= 0.6 ? { name: 'Silver', icon: '🥈', k: 'star' } : { name: 'Bronze', icon: '🥉', k: 'regular' };
+    return { ovr: Math.round(50 + 49 * pct), pct, tier, provisional: prov, elo: r, games: e.games(pid) };
+  };
   api.range = (period) => {
     const now = Date.now(); const q = OS.quarter(now);
     if (period === 'year') return [new Date(new Date().getFullYear(), 0, 1).getTime(), Infinity];
@@ -458,7 +497,7 @@
       });
     });
     api.cards(gid).filter((c) => c.at >= from && c.at < to).forEach((c) => { const row = rows[c.playerId]; if (!row) return; if (c.kind === 'yellow') row.y++; if (c.kind === 'red') row.r++; if (c.kind === 'fair') row.fair++; });
-    const out = Object.values(rows).map((r) => { r.pts = r.P * P.played + r.W * P.won + r.motm * P.motm + r.y * P.yellow + r.r * P.red + r.ns * P.noshow; r.winPct = r.W + r.D + r.L ? Math.round((r.W / (r.W + r.D + r.L)) * 100) : 0; r.form = r.form.slice(-5); r.seniority = OS.seniority(r.total); return r; });
+    const out = Object.values(rows).map((r) => { r.pts = r.P * P.played + r.W * P.won + r.D * (P.drawn || 0) + r.motm * P.motm + r.y * P.yellow + r.r * P.red + r.ns * P.noshow; r.winPct = r.W + r.D + r.L ? Math.round((r.W / (r.W + r.D + r.L)) * 100) : 0; r.form = r.form.slice(-5); r.seniority = OS.seniority(r.total); return r; });
     out.sort((a, b) => b.pts - a.pts || b.W - a.W || b.motm - a.motm || (a.y + 2 * a.r) - (b.y + 2 * b.r) || b.P - a.P);
     out.forEach((r, i) => { r.rank = i + 1; });
     return out;
@@ -654,6 +693,7 @@
       const g = api.group(m.groupId); if (!g) return;
       if (m.repeatWeekly && m.startsAt < now && !m.repeatNext) {
         const n = JSON.parse(JSON.stringify(m)); Object.assign(n, { id: ++D().seq, startsAt: m.startsAt + 7 * OS.DAY, att: [], scoreA: null, scoreB: null, scoreAt: null, teamA: [], teamB: [], teamsLocked: false, lineup: null, live: null, repeatNext: null, createdAt: now, bring: m.bring.map((b) => ({ id: OS.uid(), item: b.item, playerId: null })), carpool: [] });
+        n.title = OS.fixWeekday(n.title, n.startsAt);
         n.costs = m.costs.map((c) => Object.assign({}, c, { id: OS.uid() }));
         n.banned = D().members.filter((x) => x.groupId === m.groupId && x.banPending).map((x) => x.playerId);
         D().members.filter((x) => x.groupId === m.groupId && x.banPending).forEach((x) => { x.banPending = false; });
@@ -680,7 +720,8 @@
     if (!api.amAdmin(gid)) return [];
     const out = [];
     const reported = []; api.matches(gid).forEach((m) => m.att.forEach((a) => { if (a.status === 'reported') reported.push({ m, a }); }));
-    if (reported.length) out.push({ icon: '💳', text: reported.length + ' ' + OS.t('payments to confirm'), go: '#/match/' + reported[0].m.id + '/money' });
+    if (reported.length) out.push({ icon: '💳', text: reported.length + ' ' + OS.t('payments to confirm'), go: '#/match/' + reported[0].m.id + '/money', act: 'confirmAll' });
+    const debt = api.debtors(gid); if (debt.length) out.push({ icon: '📣', text: debt.length + ' ' + OS.t('players still owe'), act: 'shareKouhh', actLabel: OS.t('Remind all') });
     const tops = D().wallet.filter((t) => t.groupId === gid && t.status === 'pending');
     if (tops.length) out.push({ icon: '👛', text: tops.length + ' ' + OS.t('pending top-ups'), go: '#/wallet' });
     const noScore = api.past(gid).filter((m) => OS.hasTeams(m.activity) && m.scoreA == null && m.startsAt > Date.now() - 30 * OS.DAY);
@@ -701,7 +742,10 @@
   };
   api.kouhhText = (gid) => {
     const g = api.group(gid); const d = api.debtors(gid);
-    return ['💸 *Kouhh list* · ' + g.name, OS.t('These players still owe money:'), ...d.map((x) => '• ' + api.player(x.pid).name + ' — ' + OS.money(x.amount, g.currency)), '', OS.SIGNATURE_NUDGE].join('\n');
+    const lines = ['💸 *Kouhh list* · ' + g.name, OS.t('These players still owe money:'), ...d.map((x) => '• ' + api.player(x.pid).name + ' — ' + OS.money(x.amount, g.currency) + ' (' + x.matches.map((m) => OS.fmtDate(m.startsAt)).join(', ') + ')'), ''];
+    if (g.payInfo) lines.push('💳 ' + OS.t('How to pay') + ': ' + g.payInfo);
+    lines.push(OS.t('Then tap “I’ve paid” here') + ' 👉 ' + OS.appUrl('#/home'), '', OS.SIGNATURE_NUDGE);
+    return lines.join('\n');
   };
   OS.appUrl = (hash) => { try { const u = new URL(location.href); if (u.protocol.startsWith('http') && !/appassets/.test(u.host)) return u.origin + u.pathname + (hash || ''); } catch (e) {} return 'https://auresslabs.com/solutions/sports/omnisports/app/' + (hash || ''); };
 })(window.OS);

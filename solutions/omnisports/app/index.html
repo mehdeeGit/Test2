@@ -37,7 +37,8 @@
     if (me && me.prefs.lang && me.prefs.lang !== OS.lang) OS.setLang(me.prefs.lang);
     OS.api.makeReminders();
     let first = true; try { first = !sessionStorage.getItem('os.splashed'); sessionStorage.setItem('os.splashed', '1'); } catch (e) {}
-    if (first && !OS.embed && !/nosplash/.test(location.search)) OS.splash();
+    // the branded splash plays on first visit or when signed out; signed-in players go straight in
+    if (first && !OS.embed && !/nosplash/.test(location.search) && (!me || !OS.lsGet('omnisports.splashSeen', 0))) { OS.lsSet('omnisports.splashSeen', 1); OS.splash(); }
     if (!location.hash) location.replace('#/home');
     OS.render(true);
     if (me && !OS.embed) setTimeout(OS.welcome, first ? 1900 : 300);

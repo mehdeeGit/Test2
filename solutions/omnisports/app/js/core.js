@@ -47,6 +47,12 @@ window.OS = window.OS || {};
     const m = Math.floor(d / 60); const s = Math.floor(d - m * 60);
     return { days, h, m, s };
   };
+  const WD = [['Sunday', 'Dimanche', 'Domingo', 'الأحد'], ['Monday', 'Lundi', 'Lunes', 'الاثنين'], ['Tuesday', 'Mardi', 'Martes', 'الثلاثاء'], ['Wednesday', 'Mercredi', 'Miércoles', 'الأربعاء'], ['Thursday', 'Jeudi', 'Jueves', 'الخميس'], ['Friday', 'Vendredi', 'Viernes', 'الجمعة'], ['Saturday', 'Samedi', 'Sábado', 'السبت']];
+  OS.fixWeekday = (title, ms) => {
+    if (!title || !ms) return title; const day = new Date(ms).getDay();
+    for (const row of WD) for (let li = 0; li < row.length; li++) { const w = row[li]; const re = new RegExp('(^|[^\\p{L}])' + w + '(?=$|[^\\p{L}])', 'iu'); if (re.test(title)) { const rep = WD[day][li]; return title.replace(re, (all, pre) => pre + (w[0] === w[0].toUpperCase() ? rep : rep.toLowerCase())); } }
+    return title;
+  };
   OS.quarter = (ms) => { const d = new Date(ms); return { q: Math.floor(d.getMonth() / 3) + 1, y: d.getFullYear() }; };
   OS.quarterRange = (q, y) => [new Date(y, (q - 1) * 3, 1).getTime(), new Date(y, q * 3, 1).getTime()];
   OS.initials = (n) => String(n || '?').split(/\s+/).map((w) => w[0]).slice(0, 2).join('').toUpperCase();
@@ -68,7 +74,7 @@ window.OS = window.OS || {};
   const A = (name, emoji, family) => ({ name, emoji, family });
   OS.ACTIVITIES = [
     A('Volleyball', '🏐', 'team'), A('Beach volleyball', '🏐', 'team'), A('Football', '⚽', 'team'), A('Futsal', '⚽', 'team'),
-    A('Basketball', '🏀', 'team'), A('Handball', '🤾', 'team'),
+    A('Basketball', '🏀', 'team'), A('Handball', '🤾', 'team'), A('Cricket', '🏏', 'team'),
     A('Tennis', '🎾', 'racket'), A('Badminton', '🏸', 'racket'), A('Table tennis', '🏓', 'racket'), A('Squash', '🎾', 'racket'), A('Pickleball', '🏓', 'racket'),
     A('Padel', '🎾', 'padel'),
     A('Cycling', '🚴', 'endurance'), A('Running', '🏃', 'endurance'), A('Walking', '🚶', 'endurance'),
@@ -92,7 +98,15 @@ window.OS = window.OS || {};
   };
   OS.family = (activity) => OS.activity(activity).family;
   OS.hasTeams = (activity) => ['team', 'racket', 'padel', 'table'].includes(OS.family(activity));
-  OS.hasMotm = (activity) => /volleyball|football/i.test(activity || '') && !/american/i.test(activity || '');
+  // MOTM / Player of the Match for every team sport (football, cricket, basketball, volleyball, handball…)
+  OS.hasMotm = (activity) => OS.family(activity) === 'team' && !/^other$/i.test(activity || '') && !/american/i.test(activity || '');
+  // how long an event lasts, so a T20 isn't "finished" (and MOTM voting doesn't open) mid-innings
+  OS.CRICKET_FORMATS = { 'T10': 120, 'T20': 210, 'Tape-ball (8 overs)': 120, '40 overs': 330, '50 overs': 420 };
+  OS.defaultDuration = (activity, details) => {
+    if (/cricket/i.test(activity || '')) return OS.CRICKET_FORMATS[(details || {}).format] || 210;
+    const f = OS.family(activity);
+    return { endurance: 180, swim: 90, outdoor: 360, travel: 1440, table: 120, padel: 90, racket: 90 }[f] || 120;
+  };
   OS.eventNoun = (activity) => ({ team: 'match', racket: 'match', padel: 'match', table: 'game', endurance: /run/i.test(activity) ? 'run' : /walk/i.test(activity) ? 'walk' : 'ride', swim: 'swim', outdoor: /camp/i.test(activity) ? 'camp' : /exped/i.test(activity) ? 'expedition' : 'hike', travel: 'trip' }[OS.family(activity)] || 'match');
   OS.defaultTitle = (activity) => {
     const f = OS.family(activity);
@@ -113,12 +127,16 @@ window.OS = window.OS || {};
 
   /* ---------- Elo ---------- */
   OS.ELO_START = 1000;
-  OS.ELO_K = 32;
+  OS.ROLES = [['', 'Any position'], ['GK', 'Goalkeeper'], ['DEF', 'Defender'], ['MID', 'Midfielder'], ['FWD', 'Forward'], ['WK', 'Wicket-keeper'], ['BAT', 'Batter'], ['BOWL', 'Bowler'], ['AR', 'All-rounder'], ['SET', 'Setter'], ['GUARD', 'Guard'], ['BIG', 'Forward / centre']];
+  OS.isKeeperRole = (r) => r === 'GK' || r === 'WK';
+  OS.ELO_K = 32; OS.ELO_K_NEW = 48; OS.ELO_PROVISIONAL = 5;
+  // bigger wins move ratings more: 1 for a one-goal game, 1.5 for two, then (11+d)/8, capped at 2
+  OS.marginFactor = (d) => (d <= 1 ? 1 : d === 2 ? 1.5 : Math.min(2, (11 + d) / 8));
   OS.expected = (ra, rb) => 1 / (1 + Math.pow(10, (rb - ra) / 400));
   OS.avg = (arr) => (arr.length ? OS.sum(arr) / arr.length : 0);
 
   /* ---------- defaults (spec §11) ---------- */
-  OS.PDEF = { played: 1, won: 2, motm: 2, yellow: -1, red: -2, noshow: -1 };
+  OS.PDEF = { played: 0, won: 3, drawn: 1, motm: 1, yellow: -1, red: -2, noshow: -1 }; // the table rewards winning, not just turning up
   OS.KDEF = { attendance: 75, reliability: 95, motm: 1, yellow: 0, payments: 100 };
   OS.tier = (score) => (score >= 85 ? { name: 'Legend', icon: '🏆', k: 'legend' } : score >= 70 ? { name: 'Star', icon: '⭐', k: 'star' } : score >= 50 ? { name: 'Regular', icon: '💪', k: 'regular' } : { name: 'Rookie', icon: '🌱', k: 'rookie' });
   OS.seniority = (n) => (n >= 50 ? 'Legend' : n >= 25 ? 'Veteran' : n >= 8 ? 'Regular' : 'Rookie');
@@ -129,7 +147,10 @@ window.OS = window.OS || {};
     ['BH', 'Bahrain', '973', 8, '🇧🇭'], ['BE', 'Belgium', '32', 9, '🇧🇪'], ['CA', 'Canada', '1', 10, '🇨🇦'], ['DE', 'Germany', '49', 11, '🇩🇪'], ['EG', 'Egypt', '20', 10, '🇪🇬'], ['ES', 'Spain', '34', 9, '🇪🇸'],
     ['GB', 'United Kingdom', '44', 10, '🇬🇧'], ['IT', 'Italy', '39', 10, '🇮🇹'], ['JO', 'Jordan', '962', 9, '🇯🇴'], ['KW', 'Kuwait', '965', 8, '🇰🇼'], ['LB', 'Lebanon', '961', 8, '🇱🇧'],
     ['MA', 'Morocco', '212', 9, '🇲🇦'], ['OM', 'Oman', '968', 8, '🇴🇲'], ['TN', 'Tunisia', '216', 8, '🇹🇳'], ['TR', 'Türkiye', '90', 10, '🇹🇷'], ['US', 'United States', '1', 10, '🇺🇸'],
+    ['IN', 'India', '91', 10, '🇮🇳'], ['PK', 'Pakistan', '92', 10, '🇵🇰'], ['LK', 'Sri Lanka', '94', 9, '🇱🇰'], ['BD', 'Bangladesh', '880', 10, '🇧🇩'], ['NP', 'Nepal', '977', 10, '🇳🇵'], ['PH', 'Philippines', '63', 10, '🇵🇭'],
   ];
+  // keep the first five pinned, sort the rest by name
+  OS.COUNTRIES = OS.COUNTRIES.slice(0, 5).concat(OS.COUNTRIES.slice(5).sort((a, b) => a[1].localeCompare(b[1])));
   OS.countryOfPhone = (phone) => {
     const p = String(phone || '');
     const sorted = OS.COUNTRIES.slice().sort((a, b) => b[2].length - a[2].length);
@@ -182,7 +203,7 @@ window.OS = window.OS || {};
     [1, 3, 5, 7, 9, 11].forEach((p) => db.members.push({ groupId: 2, playerId: p, isAdmin: p === 1, isGuest: false, active: true, yellow: 0, avail: 'available', addedAt: now - 200 * OS.DAY }));
     [1, 2, 4, 6].forEach((p) => db.members.push({ groupId: 3, playerId: p, isAdmin: p === 2, isGuest: false, active: true, yellow: 0, avail: 'available', addedAt: now - 120 * OS.DAY }));
 
-    const mk = (o) => { const m = Object.assign({ id: ++db.seq, title: '', activity: 'Football', groupId: 1, startsAt: now, place: '', mapUrl: '', lat: null, lng: null, maxPlayers: 14, selfEnrol: true, closeH: 2, lateDropPays: true, repeatWeekly: false, teamA: [], teamB: [], teamsLocked: false, scoreA: null, scoreB: null, scoreAt: null, lineup: null, guestSplit: false, details: {}, live: null, banned: [], collectorId: 1, costs: [], att: [], bring: [], carpool: [], createdAt: now }, o); db.matches.push(m); return m; };
+    const mk = (o) => { const m = Object.assign({ id: ++db.seq, title: '', activity: 'Football', groupId: 1, startsAt: now, place: '', mapUrl: '', lat: null, lng: null, maxPlayers: 14, selfEnrol: true, closeH: 2, lateDropPays: true, repeatWeekly: false, teamA: [], teamB: [], teamsLocked: false, scoreA: null, scoreB: null, scoreAt: null, lineup: null, guestSplit: false, details: {}, live: null, banned: [], collectorId: 1, costs: [], att: [], bring: [], carpool: [], createdAt: now }, o); m.title = OS.fixWeekday(m.title, m.startsAt); db.matches.push(m); return m; };
     const attOf = (pid, extra) => Object.assign({ playerId: pid, answer: 'in', team: null, seq: 0, isGuest: false, isSub: false, dropped: false, status: 'pending', amountPaid: 0, noShow: false, sponsorId: null, result: null, warm: false, at: now }, extra || {});
 
     // ---- Omni FC: 10 finished weekly matches ----

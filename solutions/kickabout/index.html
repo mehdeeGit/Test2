@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Auress Kickabout</title>
+<meta name="description" content="Pitch-side app for 5-a-side and 7-a-side nights: fair teams, winner stays on, match timer, scorers and the Golden Boot.">
+<meta name="theme-color" content="#0b0f14">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="kit.css">
+<style>
+.teams{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.team{border:2px solid var(--c);border-radius:14px;padding:10px}.team h3{margin:0 0 6px;font-size:15px;color:var(--c)}
+.team ul{margin:0;padding:0;list-style:none}.team li{padding:4px 0;font-size:14px}
+.pitch{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;text-align:center;gap:8px}
+.pitch .nm{font-weight:800;font-size:18px}.clock{font-size:52px;font-weight:800;font-variant-numeric:tabular-nums;text-align:center;margin:8px 0}
+.gbtn{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:8px}.gbtn button{min-height:44px;font-size:13px;padding:0 10px}
+.queue{font-size:14px}.k{font-size:12px}
+</style>
+</head>
+<body>
+<header class="top"><div class="logo">⚽</div><h1>Kickabout</h1><span id="proChip"></span><span id="lang"></span></header>
+<main id="view"></main>
+<nav class="tabs" id="tabs"></nav>
+<script src="kit.js"></script>
+<script src="config.js"></script>
+<script>
+const {t, esc, $} = KIT;
+KIT.addWords(`
+Squad|Effectif|Plantilla|التشكيلة
+Tonight|Ce soir|Esta noche|الليلة
+Golden Boot|Soulier d'or|Bota de Oro|الحذاء الذهبي
+Add player|Ajouter un joueur|Añadir jugador|أضف لاعباً
+Name|Nom|Nombre|الاسم
+Rating 1–10|Note 1–10|Nivel 1–10|التقييم 1–10
+Keeper|Gardien|Portero|حارس
+Here tonight|Présent ce soir|Viene hoy|حاضر الليلة
+Teams|Équipes|Equipos|الفرق
+Minutes per game|Minutes par match|Minutos por partido|دقائق كل مباراة
+Make teams|Faire les équipes|Hacer equipos|كوّن الفرق
+Start the night|Lancer la soirée|Empezar la noche|ابدأ الأمسية
+Reshuffle|Mélanger|Rehacer|أعد الخلط
+Winner stays on|Le gagnant reste|El ganador se queda|الفائز يبقى
+Next up|Ensuite|Siguiente|التالي
+Goal|But|Gol|هدف
+Start|Démarrer|Empezar|ابدأ
+Pause|Pause|Pausa|إيقاف
+End game|Fin du match|Fin del partido|إنهاء المباراة
+Draw: who stays on?|Nul : qui reste ?|Empate: ¿quién se queda?|تعادل: من يبقى؟
+Played|Joués|Jugados|لعب
+Goals|Buts|Goles|أهداف
+Night results|Résultats de la soirée|Resultados de la noche|نتائج الأمسية
+Finish the night|Terminer la soirée|Terminar la noche|أنهِ الأمسية
+Pick at least 4 players.|Choisissez au moins 4 joueurs.|Elige al menos 4 jugadores.|اختر 4 لاعبين على الأقل.
+3 or 4 teams with winner stays on is a Pro feature.|3 ou 4 équipes avec le gagnant qui reste, c'est Pro.|3 o 4 equipos con el ganador se queda es Pro.|3 أو 4 فرق مع بقاء الفائز ميزة برو.
+The season Golden Boot is a Pro feature.|Le Soulier d'or de la saison est une fonction Pro.|La Bota de Oro de la temporada es Pro.|الحذاء الذهبي للموسم ميزة برو.
+3 or 4 teams with winner stays on|3 ou 4 équipes, le gagnant reste|3 o 4 equipos, el ganador se queda|3 أو 4 فرق والفائز يبقى
+Golden Boot and season stats|Soulier d'or et stats de saison|Bota de Oro y estadísticas|الحذاء الذهبي وإحصاءات الموسم
+Keeper-aware balanced teams|Équipes équilibrées avec gardiens|Equipos equilibrados con porteros|فرق متوازنة مع الحراس
+per month|par mois|al mes|شهرياً
+Time's up!|Temps écoulé !|¡Tiempo!|انتهى الوقت!
+Strength|Force|Fuerza|القوة
+Add your regulars once, then tick who is here.|Ajoutez vos habitués une fois, puis cochez les présents.|Añade a los habituales una vez y marca quién viene.|أضف اللاعبين مرة واحدة ثم حدّد الحاضرين.
+Pitch cost|Prix du terrain|Coste de la pista|سعر الملعب
+Each pays|Chacun paie|Cada uno paga|يدفع كل لاعب
+Bibs|Chasubles|Petos|الصدريات
+Takes the bibs home|Ramène les chasubles|Se lleva los petos|يأخذ الصدريات
+No games yet.|Aucun match.|Aún no hay partidos.|لا مباريات بعد.
+`);
+const COLORS = [['Green', '#2fd27a'], ['Orange', '#ff9f1c'], ['Blue', '#4ea8ff'], ['White', '#e6e6e6']];
+const S = KIT.get('ka.state', { squad: [], night: null, nights: [] });
+const save = () => KIT.set('ka.state', S);
+let tab = 'tonight', timer = null;
+const P = id => S.squad.find(p => p.id === id) || { name: '?', r: 5 };
+
+// keepers first (one per team), then snake draft by rating, then like-for-like swaps to close the gap
+function balance(ids, k) {
+  const ps = ids.map(P), keepers = ps.filter(p => p.gk).sort((a, b) => b.r - a.r), out = ps.filter(p => !p.gk).sort((a, b) => b.r - a.r);
+  const T = Array.from({ length: k }, () => []);
+  keepers.slice(0, k).forEach((p, i) => T[i].push(p)); out.unshift(...keepers.slice(k));
+  out.sort((a, b) => b.r - a.r).forEach((p, i) => { const round = Math.floor(i / k), pos = i % k; T[round % 2 ? k - 1 - pos : pos].push(p); });
+  const sum = t => t.reduce((s, p) => s + p.r, 0);
+  for (let it = 0; it < 60; it++) {
+    T.sort((a, b) => sum(b) - sum(a)); const hi = T[0], lo = T[k - 1], gap = sum(hi) - sum(lo); let best = null;
+    hi.forEach(a => lo.forEach(b => { if (a.gk !== b.gk) return; const d = a.r - b.r; if (d > 0 && Math.abs(gap - 2 * d) < gap && (!best || Math.abs(gap - 2 * d) < best.g)) best = { a, b, g: Math.abs(gap - 2 * d) }; }));
+    if (!best) break; hi.splice(hi.indexOf(best.a), 1, best.b); lo.splice(lo.indexOf(best.b), 1, best.a);
+  }
+  return T.map((t, i) => ({ name: COLORS[i][0], c: COLORS[i][1], ids: t.map(p => p.id) }));
+}
+
+function render() {
+  $('#lang').innerHTML = KIT.langSelect();
+  $('#proChip').innerHTML = KIT.isPro() ? `<span class="chip pro">★ ${t('Pro')}</span>` : '';
+  $('#tabs').innerHTML = [['tonight', '⚽', 'Tonight'], ['squad', '👥', 'Squad'], ['boot', '👟', 'Golden Boot']]
+    .map(([id, ic, l]) => `<button class="${tab === id ? 'on' : ''}" onclick="go('${id}')"><b>${ic}</b>${t(l)}</button>`).join('');
+  $('#view').innerHTML = tab === 'squad' ? squadView() : tab === 'boot' ? bootView() : S.night ? nightView() : prepView();
+}
+window.go = id => { tab = id; render(); scrollTo(0, 0); };
+KIT.onLang = render;
+
+function squadView() {
+  return `<section class="card"><h2>${t('Add player')}</h2><p class="small mute">${t('Add your regulars once, then tick who is here.')}</p>
+  <form onsubmit="addP(event)"><div class="grid2"><div><label for="pn">${t('Name')}</label><input id="pn" required></div>
+  <div><label for="pr">${t('Rating 1–10')}</label><input id="pr" type="number" min="1" max="10" value="6"></div></div>
+  <label style="display:flex;gap:8px;align-items:center;min-height:48px"><input type="checkbox" id="pk" style="width:auto;min-height:0"> 🧤 ${t('Keeper')}</label>
+  <button class="btn p w">${t('Add player')}</button></form></section>
+  <section class="card">${S.squad.map(p => `<div class="row" style="border-bottom:1px solid var(--line);padding:6px 0"><span><bdi>${esc(p.name)}</bdi> ${p.gk ? '🧤' : ''}</span>
+    <span class="mute" style="flex:0 0 40px">${p.r}</span><button class="btn" style="flex:0" aria-label="${t('Delete')}" onclick="delP('${p.id}')">✕</button></div>`).join('') || `<div class="empty">—</div>`}</section>`;
+}
+window.addP = e => { e.preventDefault(); S.squad.push({ id: KIT.uid(), name: $('#pn').value.trim(), r: Math.max(1, Math.min(10, +$('#pr').value || 5)), gk: $('#pk').checked, here: true }); save(); render(); $('#pn').focus(); };
+window.delP = id => { S.squad = S.squad.filter(p => p.id !== id); save(); render(); };
+
+function prepView() {
+  return `<section class="card"><h2>${t('Here tonight')}</h2><div class="pick" style="display:flex;flex-wrap:wrap;gap:8px">
+  ${S.squad.map(p => `<label style="margin:0;display:inline-flex;gap:6px;align-items:center;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:999px;color:var(--ink)"><input type="checkbox" style="width:auto;min-height:0" ${p.here ? 'checked' : ''} onchange="here('${p.id}',this.checked)"> <bdi>${esc(p.name)}</bdi>${p.gk ? ' 🧤' : ''}</label>`).join('') || `<span class="mute">${t('Add your regulars once, then tick who is here.')}</span>`}</div>
+  <div class="grid2"><div><label for="nt">${t('Teams')}</label><select id="nt"><option>2</option><option>3 ★</option><option>4 ★</option></select></div>
+  <div><label for="mins">${t('Minutes per game')}</label><select id="mins">${[5, 7, 8, 10, 12, 15].map(n => `<option ${n === 8 ? 'selected' : ''}>${n}</option>`).join('')}</select></div></div>
+  <div class="grid2"><div><label for="cost">${t('Pitch cost')}</label><input id="cost" inputmode="decimal" placeholder="60"></div><div><label for="cur">€ $ £</label><select id="cur"><option>EUR</option><option>USD</option><option>GBP</option><option>QAR</option><option>AED</option><option>SAR</option></select></div></div>
+  <button class="btn p w" style="margin-top:12px" onclick="makeTeams()">${t('Make teams')}</button></section>`;
+}
+window.here = (id, v) => { P(id).here = v; save(); };
+window.makeTeams = () => {
+  const ids = S.squad.filter(p => p.here).map(p => p.id), k = parseInt($('#nt').value, 10);
+  if (ids.length < 4) return KIT.toast(t('Pick at least 4 players.'));
+  const go2 = () => {
+    const cents = Math.round(parseFloat(($('#cost').value || '0').replace(',', '.')) * 100) || 0;
+    const teams = balance(ids, k);
+    const bibs = ids[Math.floor(Math.random() * ids.length)];
+    S.night = { date: Date.now(), teams, mins: +$('#mins').value, cost: cents, cur: $('#cur').value, games: [], on: [0, 1], queue: teams.map((_, i) => i).slice(2), live: null, bibs };
+    save(); render();
+  };
+  k > 2 ? KIT.needPro(t('3 or 4 teams with winner stays on is a Pro feature.'), go2) : go2();
+};
+const tsum = tm => tm.ids.reduce((s, id) => s + P(id).r, 0);
+function nightView() {
+  const n = S.night, [a, b] = n.on, A = n.teams[a], B = n.teams[b], g = n.live || { ga: 0, gb: 0, goals: [], left: n.mins * 60, run: false };
+  n.live = g;
+  const share = n.cost ? Math.ceil(n.cost / n.teams.reduce((s, x) => s + x.ids.length, 0)) : 0;
+  const mm = Math.floor(g.left / 60), ss = String(g.left % 60).padStart(2, '0');
+  return `<section class="card"><div class="pitch"><div class="nm" style="color:${A.c}">${t(A.name)}</div><div class="big">${g.ga} – ${g.gb}</div><div class="nm" style="color:${B.c}">${t(B.name)}</div></div>
+  <div class="clock" id="clock" dir="ltr">${mm}:${ss}</div>
+  <div class="row"><button class="btn p" onclick="tick()">${g.run ? '⏸ ' + t('Pause') : '▶ ' + t('Start')}</button><button class="btn" onclick="endGame()">${t('End game')}</button></div>
+  <div class="grid2" style="margin-top:10px">${[A, B].map((T, side) => `<div><div class="small" style="color:${T.c};text-align:center">${t('Goal')}</div><div class="gbtn">${T.ids.map(id => `<button class="btn" onclick="goal(${side},'${id}')"><bdi>${esc(P(id).name)}</bdi></button>`).join('')}</div></div>`).join('')}</div>
+  ${n.queue.length ? `<p class="queue mute">${t('Next up')}: ${n.queue.map(i => `<b style="color:${n.teams[i].c}">${t(n.teams[i].name)}</b>`).join(' → ')} · ${t('Winner stays on')}</p>` : ''}</section>
+  <section class="card"><h2>${t('Teams')}</h2><div class="teams">${n.teams.map(T => `<div class="team" style="--c:${T.c}"><h3>${t(T.name)} <span class="mute k">${t('Strength')} ${tsum(T)}</span></h3><ul>${T.ids.map(id => `<li><bdi>${esc(P(id).name)}</bdi>${P(id).gk ? ' 🧤' : ''}</li>`).join('')}</ul></div>`).join('')}</div>
+  ${n.games.length ? '' : `<button class="btn w" style="margin-top:10px" onclick="reshuffle()">🔀 ${t('Reshuffle')}</button>`}</section>
+  <section class="card"><h2>${t('Night results')}</h2>${n.games.length ? n.games.map(x => `<div>${t(n.teams[x.a].name)} ${x.ga} – ${x.gb} ${t(n.teams[x.b].name)}</div>`).join('') : `<p class="mute">${t('No games yet.')}</p>`}
+  ${share ? `<p>${t('Each pays')}: <b>${KIT.money(share, n.cur)}</b></p>` : ''}<p class="small">🎽 ${t('Bibs')}: ${t('Takes the bibs home')} → <bdi>${esc(P(n.bibs).name)}</bdi></p>
+  <div class="row"><button class="btn" onclick="shareNight()">💬 ${t('Share on WhatsApp')}</button><button class="btn" onclick="finish()">${t('Finish the night')}</button></div></section>`;
+}
+window.reshuffle = () => { const n = S.night, ids = n.teams.flatMap(x => x.ids); const sh = ids.sort(() => Math.random() - .5); n.teams = balance(sh, n.teams.length); save(); render(); };
+window.tick = () => {
+  const g = S.night.live; g.run = !g.run; clearInterval(timer);
+  if (g.run) timer = setInterval(() => { g.left = Math.max(0, g.left - 1); const c = $('#clock'); if (c) c.textContent = Math.floor(g.left / 60) + ':' + String(g.left % 60).padStart(2, '0');
+    if (!g.left) { clearInterval(timer); g.run = false; navigator.vibrate && navigator.vibrate([300, 100, 300]); KIT.toast(t("Time's up!")); render(); } save(); }, 1000);
+  render();
+};
+window.goal = (side, id) => { const g = S.night.live; side ? g.gb++ : g.ga++; g.goals.push(id); navigator.vibrate && navigator.vibrate(40); save(); render(); };
+window.endGame = () => {
+  const n = S.night, g = n.live, [a, b] = n.on;
+  const done = winner => {
+    n.games.push({ a, b, ga: g.ga, gb: g.gb, goals: g.goals });
+    const loser = winner === a ? b : a;
+    if (n.queue.length) { n.queue.push(loser); n.on = [winner, n.queue.shift()]; }
+    n.live = null; clearInterval(timer); KIT.close(); save(); render();
+  };
+  if (g.ga !== g.gb || !n.queue.length) return done(g.ga >= g.gb ? a : b);
+  KIT.sheet(`<h3>${t('Draw: who stays on?')}</h3><div class="grid2">${[a, b].map(i => `<button class="btn" style="border-color:${n.teams[i].c}" onclick="window._d(${i})">${t(n.teams[i].name)}</button>`).join('')}</div>`);
+  window._d = done;
+};
+function nightGoals(n) { const m = {}; n.games.forEach(x => x.goals.forEach(id => m[id] = (m[id] || 0) + 1)); return m; }
+window.shareNight = () => {
+  const n = S.night, gl = nightGoals(n), top = Object.entries(gl).sort((a, b) => b[1] - a[1]).slice(0, 3);
+  const txt = `⚽ Kickabout night\n${n.games.map(x => `${n.teams[x.a].name} ${x.ga}-${x.gb} ${n.teams[x.b].name}`).join('\n')}\n${top.length ? '\n👟 ' + top.map(([id, c]) => P(id).name + ' ' + c).join(', ') : ''}${n.cost ? '\n💸 ' + KIT.money(Math.ceil(n.cost / n.teams.reduce((s, x) => s + x.ids.length, 0)), n.cur) + ' each' : ''}\n🎽 Bibs: ${P(n.bibs).name}`;
+  open(KIT.wa(txt), '_blank', 'noopener');
+};
+window.finish = () => { if (S.night.live && S.night.live.goals.length) endGame(); S.nights.unshift(S.night); S.night = null; clearInterval(timer); save(); go('boot'); };
+function bootView() {
+  const all = S.nights.concat(S.night ? [S.night] : []), gl = {}, gp = {};
+  all.forEach(n => { n.games.forEach(x => { x.goals.forEach(id => gl[id] = (gl[id] || 0) + 1); [...n.teams[x.a].ids, ...n.teams[x.b].ids].forEach(id => gp[id] = (gp[id] || 0) + 1); }); });
+  const rows = Object.keys(gp).map(id => ({ id, g: gl[id] || 0, p: gp[id] })).sort((a, b) => b.g - a.g || a.p - b.p);
+  const last = S.nights[0] || S.night;
+  const lastRows = last ? Object.entries(nightGoals(last)).sort((a, b) => b[1] - a[1]) : [];
+  return `<section class="card"><h2>👟 ${t('Tonight')}</h2>${lastRows.length ? `<table><tbody>${lastRows.map(([id, c]) => `<tr><td><bdi>${esc(P(id).name)}</bdi></td><td class="n">${c}</td></tr>`).join('')}</tbody></table>` : `<p class="mute">${t('No games yet.')}</p>`}</section>
+  <section class="card"><h2>${t('Golden Boot')} ★</h2>${KIT.isPro() ? (rows.length ? `<table><thead><tr><th>#</th><th>${t('Name')}</th><th class="n">${t('Played')}</th><th class="n">${t('Goals')}</th></tr></thead><tbody>${rows.map((r, i) => `<tr><td>${i + 1}</td><td><bdi>${esc(P(r.id).name)}</bdi></td><td class="n">${r.p}</td><td class="n"><b>${r.g}</b></td></tr>`).join('')}</tbody></table>` : `<p class="mute">${t('No games yet.')}</p>`)
+    : `<p class="mute">${t('The season Golden Boot is a Pro feature.')}</p><button class="btn p w" onclick="KIT.needPro('', render)">★ ${t('Unlock Pro')}</button>`}</section>`;
+}
+if (!S.squad.length) { S.squad = ['Yassine:8:1', 'Omar:6', 'Léa:5', 'Daniel:7', 'Karim:7', 'Sami:6:1', 'Ilyes:9', 'Nadia:5', 'Tom:4', 'Rui:6', 'Ali:7', 'Ben:5'].map(s => { const [name, r, gk] = s.split(':'); return { id: KIT.uid(), name, r: +r, gk: !!gk, here: true }; }); save(); }
+render();
+</script>
+</body>
+</html>

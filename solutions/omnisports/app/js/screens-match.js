@@ -33,7 +33,7 @@
   OS.on('editMatch', (id) => OS.matchForm(api.match(id)));
   OS.matchForm = (m) => {
     const gr = g(); const last = api.matches(gr.id).filter((x) => !x.deleted).sort((a, b) => b.createdAt - a.createdAt)[0];
-    const src = m || last; const fam = OS.family(src ? src.activity : gr.activity);
+    const src = m || last; const act = src ? src.activity : gr.activity; const fam = OS.family(act);
     let when = m ? m.startsAt : last ? last.startsAt + 7 * OS.DAY : Date.now() + 2 * OS.DAY;
     while (!m && when < Date.now()) when += 7 * OS.DAY;
     const local = new Date(when - new Date(when).getTimezoneOffset() * 60000).toISOString().slice(0, 16);
@@ -48,7 +48,8 @@
       outdoor: [['distance', 'Target distance'], ['gain', 'Height gain'], ['duration', 'Duration'], ['meet', 'Meeting point'], ['transport', 'Transport'], ['gear', 'Gear list']],
       travel: [['itinerary', 'Itinerary by day'], ['docs', 'Documents'], ['rooms', 'Rooms'], ['flights', 'Flights/bus'], ['deposit', 'Deposit'], ['instal', 'Instalments']],
       table: [['format', 'Format'], ['toWin', 'Score to win']],
-    }[fam] || [];
+      cricket: [['format', 'Format', Object.keys(OS.CRICKET_FORMATS)], ['ball', 'Ball', ['Tape ball', 'Tennis ball', 'Leather']], ['overs', 'Overs per side'], ['ground', 'Ground booked', 'bool'], ['umpire', 'Umpire']],
+    }[/cricket/i.test(act) ? 'cricket' : fam] || [];
     const det = (m && m.details) || {};
     const famHtml = famFields.map(([k, l, opt]) => opt === 'bool' ? '<label class="switch"><span>' + l + '</span><input type="checkbox" name="d_' + k + '"' + (det[k] ? ' checked' : '') + '></label>' : Array.isArray(opt) ? '<div class="field"><label>' + l + '</label><select class="input" name="d_' + k + '">' + opt.map((o) => '<option' + (det[k] === o ? ' selected' : '') + '>' + o + '</option>').join('') + '</select></div>' : '<div class="field"><label>' + l + '</label><input class="input" name="d_' + k + '" value="' + esc(det[k] || '') + '"></div>').join('');
     OS.sheet('<h2>' + (m ? t('Edit') : '＋ ' + t('New ' + OS.eventNoun(gr.activity))) + '</h2>' + (!m && last ? '<p class="small muted" style="margin-top:-8px">Copied from your last ' + OS.eventNoun(gr.activity) + '. Change only what is different.</p>' : '') +
@@ -59,27 +60,28 @@
       '<div class="field"><label>Title</label><input class="input" name="title" value="' + esc(m ? m.title : src ? src.title : OS.defaultTitle(gr.activity)) + '"></div>' +
       '<div class="field"><label>Google Maps link</label><input class="input" name="mapUrl" value="' + esc(src ? src.mapUrl || '' : '') + '" placeholder="Paste a maps link: coordinates are read automatically"></div>' +
       (m ? '' : '<div class="grid2"><div class="field"><label>Court / field hire</label><input class="input" name="cost" inputmode="decimal" value="' + (src && src.costs[0] ? src.costs[0].amount / 100 : '') + '" placeholder="0"></div><div class="field"><label>Currency</label><input class="input" value="' + gr.currency + '" disabled></div></div>') +
+      '<div class="field"><label>' + t('Duration (minutes)') + '</label><input class="input" type="number" name="durationMin" min="15" max="10080" step="15" value="' + (src && src.durationMin ? src.durationMin : OS.defaultDuration(act, src && src.details)) + '"></div>' +
       '<div class="field"><label>' + t('Players per match') + ' (0 = no limit)</label><input class="input" type="number" name="maxPlayers" min="0" value="' + (src ? src.maxPlayers : gr.maxPlayers) + '"></div>' +
       famHtml +
       '<label class="switch"><span>' + t('Self-enrol') + '</span><input type="checkbox" name="selfEnrol"' + (!src || src.selfEnrol ? ' checked' : '') + '></label>' +
       '<div class="field"><label>' + t('Close enrolment hours before') + '</label><input class="input" type="number" name="closeH" min="0" max="168" value="' + (src ? src.closeH : 2) + '"></div>' +
       '<label class="switch"><span>' + t('Late drop-outs still pay') + '</span><input type="checkbox" name="lateDropPays"' + (!src || src.lateDropPays ? ' checked' : '') + '></label>' +
-      '<label class="switch"><span>' + t('Repeat weekly') + '</span><input type="checkbox" name="repeatWeekly"' + (src && src.repeatWeekly ? ' checked' : '') + '></label>' +
+      '<label class="switch"><span>' + t('Repeat weekly') + '</span><input type="checkbox" name="repeatWeekly"' + ((src && src.repeatWeekly) || (!m && last && last.startsAt > Date.now() - 8 * OS.DAY) ? ' checked' : '') + '></label>' +
       (m ? '' : '<div class="lbl" style="margin:12px 0 6px">' + t('Choose players') + ' <span class="muted">(beyond the max become SUB)</span></div><div class="list" style="max-height:260px;overflow:auto">' + mem.map((x) => '<label class="li switch" style="min-height:52px">' + OS.av(x.p, 'sm') + '<span class="grow ell">' + esc(x.p.name) + (x.isGuest ? ' ' + OS.chip('GUEST', 'info') : '') + '</span><input type="checkbox" name="players[]" value="' + x.playerId + '"' + (picked.includes(x.playerId) ? ' checked' : '') + '></label>').join('') + '</div>') +
-      '</details><button class="btn primary block" style="margin-top:14px">' + (m ? t('Save') : 'Create & notify') + '</button>' + (m ? '<button type="button" class="btn danger block" style="margin-top:8px" data-a="delMatch" data-v="' + m.id + '">' + t('Delete') + '</button>' : '') + '</form>');
+      '</details><button class="btn primary block" style="margin-top:14px">' + (m ? t('Save') : t('Create')) + '</button>' + (m ? '<button type="button" class="btn danger block" style="margin-top:8px" data-a="delMatch" data-v="' + m.id + '">' + t('Delete') + '</button>' : '') + '</form>');
   };
   OS.parseCoords = (url) => { const m = String(url || '').match(/(-?\d{1,2}\.\d{3,})[,\s]+(-?\d{1,3}\.\d{3,})/) || String(url || '').match(/@(-?\d+\.\d+),(-?\d+\.\d+)/); return m ? [+m[1], +m[2]] : null; };
   OS.on('saveMatch', (d) => {
     const gr = g(); const when = new Date(d.when).getTime();
     const details = {}; Object.keys(d).filter((k) => k.startsWith('d_')).forEach((k) => { details[k.slice(2)] = d[k]; });
     const co = OS.parseCoords(d.mapUrl);
-    const o = { id: d.id ? +d.id : null, groupId: gr.id, startsAt: when, place: d.place, title: d.title, mapUrl: d.mapUrl, lat: co ? co[0] : null, lng: co ? co[1] : null, maxPlayers: +d.maxPlayers || 0, selfEnrol: !!d.selfEnrol, closeH: +d.closeH || 0, lateDropPays: !!d.lateDropPays, repeatWeekly: !!d.repeatWeekly, details };
+    const o = { id: d.id ? +d.id : null, groupId: gr.id, startsAt: when, place: d.place, title: d.title, mapUrl: d.mapUrl, lat: co ? co[0] : null, lng: co ? co[1] : null, maxPlayers: +d.maxPlayers || 0, selfEnrol: !!d.selfEnrol, closeH: +d.closeH || 0, lateDropPays: !!d.lateDropPays, repeatWeekly: !!d.repeatWeekly, durationMin: +d.durationMin || null, details };
     if (!d.id) o.players = (d._multi['players[]'] || []).map(Number);
     if (!o.lat && d.id) { const old = api.match(d.id); o.lat = old.lat; o.lng = old.lng; }
     const { m, isNew } = api.saveMatch(o);
     if (isNew && OS.toCents(d.cost) > 0) api.addCost(m.id, 'Court / field hire', '', OS.toCents(d.cost));
     OS.closeSheet(); OS.go('#/match/' + m.id); OS.render(true);
-    if (isNew) OS.sheet('<div class="center"><div style="font-size:56px">🎉</div><h2>Created. Members are being notified.</h2><p class="muted small">Share it so nobody misses it.</p><button class="btn wa block" data-a="shareMatch" data-v="' + m.id + '">Announce on WhatsApp (with Join link)</button><button class="btn ghost block" style="margin-top:8px" data-a="close">Later</button></div>');
+    if (isNew) OS.sheet('<div class="center"><div style="font-size:56px">🎉</div><h2>' + t('Created!') + '</h2><p class="muted small">' + t('Now send it to the group on WhatsApp so everyone can answer.') + '</p><button class="btn wa block" data-a="shareMatch" data-v="' + m.id + '">Announce on WhatsApp (with Join link)</button><button class="btn ghost block" style="margin-top:8px" data-a="close">Later</button></div>');
   });
   OS.on('delMatch', async (id) => { if (await OS.confirm('Delete this ' + OS.eventNoun(api.match(id).activity) + '?', 'Players, costs and payments for it will be hidden.', t('Delete'), true)) { api.deleteMatch(+id); OS.go('#/matches'); } });
   OS.on('shareMatch', (id) => { OS.closeSheet(); OS.wa(api.matchShareText(api.match(id))); });
@@ -253,6 +255,7 @@
     if (total) {
       h += '<div class="row between" style="margin:12px 0 8px"><b>' + t('Total') + '</b><b class="tnum" style="font-size:1.2em" data-count="' + total + '" data-fmt="money" data-cur="' + gr.currency + '">' + OS.money(total, gr.currency) + '</b></div>';
       if (ids.length) {
+        if (sh.kitty) h += '<p class="small muted" style="margin:6px 0">🫙 ' + t('Rounded up for cash') + ': +' + OS.money(sh.kitty, gr.currency) + ' ' + t('to the group kitty') + '</p>';
         h += '<div class="splitbar" aria-label="Split between ' + ids.length + ' players">' + ids.map((pid, i) => '<i style="background:hsl(' + OS.hue(pid) + ' 60% 45%);animation-delay:' + i * 40 + 'ms" title="' + esc(api.player(+pid).name) + '">' + esc((api.player(+pid).emoji || '')) + '</i>').join('') + '</div>';
         h += '<div class="tiny muted" style="margin-top:6px">Split exactly between ' + ids.length + ' payers. Shares always add up to the cent: ' + OS.money(OS.sum(Object.values(sh.raw)), gr.currency) + '.</div>';
       }
@@ -297,8 +300,9 @@
   OS.predictSection = (m) => {
     const ps = api.predictions(m.id); const mine = ps.find((p) => p.playerId === me().id); const done = m.scoreA != null; const open = Date.now() < m.startsAt;
     let h = OS.sec('Predictions') + '<div class="card">';
-    if (open) h += '<form data-f="predict" class="row"><input type="hidden" name="mid" value="' + m.id + '"><span class="small muted grow">Exact score = 1 pt</span><input class="input tnum center" style="width:64px" name="a" type="number" min="0" value="' + (mine ? mine.a : '') + '" aria-label="Team A"><b>–</b><input class="input tnum center" style="width:64px" name="b" type="number" min="0" value="' + (mine ? mine.b : '') + '" aria-label="Team B"><button class="btn primary">🔮</button></form>';
-    h += ps.length ? '<div class="row wrap" style="gap:6px;margin-top:10px">' + ps.map((p) => '<span class="badge-pill">' + OS.av(api.player(p.playerId), 'xs') + esc(api.player(p.playerId).name.split(' ')[0]) + ' <b class="tnum">' + p.a + '–' + p.b + '</b>' + (done && p.a === m.scoreA && p.b === m.scoreB ? ' ✅' : '') + '</span>').join('') + '</div>' : '<p class="small muted" style="margin:8px 0 0">No predictions yet.</p>';
+    if (open) h += '<form data-f="predict" class="row"><input type="hidden" name="mid" value="' + m.id + '"><span class="small muted grow">' + t('Exact score 3 pts · right result 1 pt') + '</span><input class="input tnum center" style="width:64px" name="a" type="number" min="0" value="' + (mine ? mine.a : '') + '" aria-label="Team A"><b>–</b><input class="input tnum center" style="width:64px" name="b" type="number" min="0" value="' + (mine ? mine.b : '') + '" aria-label="Team B"><button class="btn primary">🔮</button></form>';
+    if (open && ps.length) h += '<p class="small muted" style="margin:8px 0 0">🔒 ' + ps.length + ' ' + t('predictions in. Revealed at kick-off.') + '</p>';
+    else h += ps.length ? '<div class="row wrap" style="gap:6px;margin-top:10px">' + ps.map((p) => '<span class="badge-pill">' + OS.av(api.player(p.playerId), 'xs') + esc(api.player(p.playerId).name.split(' ')[0]) + ' <b class="tnum">' + p.a + '–' + p.b + '</b>' + (done ? ' ' + ['', '👍', '', '🎯'][OS.predPoints(p, m)] : '') + '</span>').join('') + '</div>' : '<p class="small muted" style="margin:8px 0 0">No predictions yet.</p>';
     return h + '</div>';
   };
   OS.on('predict', (d) => { if (d.a === '' || d.b === '') throw new Error('Enter both scores.'); api.predict(+d.mid, d.a, d.b); OS.refresh(); OS.toast('Prediction locked in 🔮'); });
@@ -375,7 +379,7 @@
       '<div class="chips" style="margin-bottom:12px">' + [['season', api.seasonLabel('season')], ['year', t('Year')], ['all', t('All-time')], ['last', t('Last season')]].map(([k, l]) => '<button class="fchip' + (period === k ? ' on' : '') + '" data-a="period" data-v="' + k + '">' + esc(l) + '</button>').join('') + '</div>' +
       '<div class="tablewrap"><table class="pts"><thead><tr><th data-a="sortBy" data-v="rank">#</th><th class="name">Player</th>' + cols.map(([k, l]) => '<th data-a="sortBy" data-v="' + k + '">' + l + '</th>').join('') + (gr.targets.elo ? '<th>Elo</th>' : '') + '<th>Form</th><th data-a="sortBy" data-v="pts">Pts</th></tr></thead><tbody>' +
       rows.map((r) => '<tr class="' + (r.pid === me().id ? 'me' : '') + '" data-a="go" data-v="#/player/' + r.pid + '" style="cursor:pointer"><td>' + (r.rank <= 3 && r.P ? '<span class="medal g' + r.rank + '">' + r.rank + '</span>' : r.rank) + '</td><td class="name"><div class="row" style="gap:8px">' + OS.av(r.p, 'xs') + '<span class="ell" style="max-width:96px">' + esc(r.p.name) + '</span></div><div class="tiny muted">' + r.seniority + '</div></td>' + cols.map(([k]) => '<td>' + (k === 'winPct' ? r[k] + '%' : r[k]) + '</td>').join('') + (gr.targets.elo ? '<td>' + e.rating(r.pid) + '</td>' : '') + '<td><span class="form">' + r.form.map((f) => '<i class="' + f + '"></i>').join('') + '</span></td><td class="pts">' + r.pts + '</td></tr>').join('') + '</tbody></table></div>' +
-      '<p class="tiny muted" style="margin-top:10px">Played +' + gr.targets.pts.played + ' · Won +' + gr.targets.pts.won + ' · MOTM +' + gr.targets.pts.motm + ' · 🟨 ' + gr.targets.pts.yellow + ' · 🟥 ' + gr.targets.pts.red + ' · No-show ' + gr.targets.pts.noshow + '. Tiebreak: Pts → Wins → MOTM → fewer cards → played.</p>' +
+      '<p class="tiny muted" style="margin-top:10px">Played +' + gr.targets.pts.played + ' · Won +' + gr.targets.pts.won + ' · Draw +' + (gr.targets.pts.drawn || 0) + ' · MOTM +' + gr.targets.pts.motm + ' · 🟨 ' + gr.targets.pts.yellow + ' · 🟥 ' + gr.targets.pts.red + ' · No-show ' + gr.targets.pts.noshow + '. Tiebreak: Pts → Wins → MOTM → fewer cards → played.</p>' +
       OS.sec('Predictions') + OS.predTable(gr);
   });
   OS.predTable = (gr) => { const pt = api.predictionTable(gr.id); return pt.length ? '<div class="list">' + pt.map((r, i) => '<div class="li"><b style="width:22px">' + (i + 1) + '</b>' + OS.av(api.player(r.pid), 'sm') + '<span class="grow ttl">' + esc(api.player(r.pid).name) + '</span><span class="small muted">' + r.n + ' guesses</span><b>' + r.pts + ' pts</b></div>').join('') + '</div>' : '<p class="muted small">No predictions scored yet.</p>'; };

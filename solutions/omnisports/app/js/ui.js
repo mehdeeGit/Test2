@@ -193,11 +193,11 @@
   OS.back = () => { if (history.length > 1) history.back(); else OS.go('#/home'); };
   OS.on('go', (v) => OS.go(v));
   OS.on('back', () => OS.back());
-  window.addEventListener('hashchange', () => { OS.closeSheet(); OS.render(true); });
+  window.addEventListener('hashchange', () => { OS._loggedOut = false; OS.closeSheet(); OS.render(true); });
 
   OS.render = (fresh) => {
     const me = OS.api.me();
-    if (!me) { OS.renderAuth(); return; }
+    if (!me) { const h = location.hash; if (h && h !== '#/home' && h !== '#/' && !OS._loggedOut) OS.lsSet('omnisports.next', h); OS.renderAuth(); return; }
     const hash = location.hash || '#/home';
     const path = hash.slice(1);
     let html = null, after = null;
@@ -255,6 +255,8 @@
     }
     return '<svg viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + sky[0] + '"/><stop offset="1" stop-color="' + sky[1] + '"/></linearGradient><radialGradient id="gl" cx=".5" cy=".42" r=".5"><stop offset="0" stop-color="#fff" stop-opacity=".18"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><rect width="' + W + '" height="' + H + '" fill="url(#sk)"/>' + land + '<rect width="' + W + '" height="' + H + '" fill="url(#gl)"/></svg>';
   };
+  // keep numbers, scores and money left-to-right inside Arabic text
+  OS.ltr = (html) => '<bdi dir="ltr">' + html + '</bdi>';
   OS.splash = () => new Promise((res) => {
     const me = OS.api.me(); const cc = me ? OS.countryOfPhone(me.phone) : null;
     const d = document.createElement('div'); d.className = 'splash';

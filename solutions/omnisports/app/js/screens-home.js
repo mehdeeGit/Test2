@@ -24,14 +24,21 @@
   };
   const phoneOf = (d) => { const c = OS.COUNTRIES.find((x) => x[0] === d.cc) || OS.COUNTRIES[0]; OS.lsSet('omnisports.cc', c[0]); return api.normPhone(c[2], d.num); };
   OS.on('authMode', (v) => { authMode = v; OS.renderAuth(); });
-  OS.on('signin', async (d) => { await api.login(phoneOf(d), d.pin); OS.applyTheme(); OS.go('#/home'); OS.render(true); OS.welcome(); });
+  // after sign-in, return to the link the player opened (match, invite…) instead of Home, with no pop-ups
+  OS.afterSignIn = (fallback, onHome) => {
+    const next = OS.lsGet('omnisports.next', null); OS.lsDel('omnisports.next');
+    OS.applyTheme();
+    if (next) { if (location.hash === next) OS.render(true); else location.hash = next; return; }
+    OS.go(fallback || '#/home'); OS.render(true); if (onHome) onHome();
+  };
+  OS.on('signin', async (d) => { await api.login(phoneOf(d), d.pin); OS.afterSignIn('#/home', OS.welcome); });
   OS.on('register', async (d) => {
     const p = await api.register({ name: d.name, phone: phoneOf(d), pin: d.pin, pin2: d.pin2, email: d.email });
     if (!p.approved) { OS.sheet('<h2>⏳ ' + t('Waiting for approval') + '</h2><p class="muted">OmniSports is in limited release. Your request code is</p><h1 class="center" style="letter-spacing:.2em;margin:14px 0">' + p.requestCode + '</h1><button class="btn wa block" data-a="waOwner" data-v="' + p.requestCode + '">Send request on WhatsApp</button>'); return; }
-    OS.go('#/home'); OS.render(true); OS.tour();
+    OS.afterSignIn('#/home'); // no slide tour: Home shows a setup checklist instead (tour stays in More)
   });
   OS.on('waOwner', (code) => OS.wa('Salam! Please approve my OmniSports account. Request code: ' + code, OS.OWNER_PHONE));
-  OS.on('demo', async () => { OS.lsSet('omnisports.cc', 'QA'); await api.login('97450001000', '1234'); OS.lsSet('omnisports.gid', 1); OS.applyTheme(); OS.go('#/home'); OS.render(true); OS.welcome(); });
+  OS.on('demo', async () => { OS.lsSet('omnisports.cc', 'QA'); await api.login('97450001000', '1234'); OS.lsSet('omnisports.gid', 1); OS.lsDel('omnisports.next'); OS.applyTheme(); OS.go('#/home'); OS.render(true); OS.welcome(); });
   OS.on('pinHelp', () => {
     const num = OS.$('input[name=num]'); const ccSel = OS.$('select[name=cc]');
     const phone = phoneOf({ cc: ccSel.value, num: num.value });
@@ -41,15 +48,15 @@
   });
   OS.on('lang', (v) => { OS.setLang(v); if (api.me()) api.setPrefs({ lang: v }); OS.render(true); });
 
-  OS.welcome = () => {
-    const gr = g(); if (!gr) return;
-    // fair-play screen once if there are new cards; MOTM vote pops up if pending
-    const seen = (me().prefs.cardsSeen) || 0;
-    const newCards = api.cards(gr.id).filter((c) => c.playerId === me().id && c.at > seen);
-    if (newCards.length) { api.setPrefs({ cardsSeen: Date.now() }); OS.sheet('<h2>Fair play update</h2>' + newCards.map((c) => '<div class="li"><span class="ic">' + ({ yellow: '🟨', red: '🟥', fair: '🏅' }[c.kind]) + '</span><div class="grow"><div class="ttl">' + ({ yellow: 'Yellow card', red: 'Red card', fair: 'Fair player award' }[c.kind]) + '</div><div class="sub">' + esc(c.note) + '</div></div></div>').join('') + '<button class="btn primary block" data-a="welcomeNext" style="margin-top:12px">OK</button>'); return; }
-    OS.acts.welcomeNext();
-  };
-  OS.on('welcomeNext', () => { OS.closeSheet(); const gr = g(); const pm = gr && api.pendingMotm(gr.id); if (pm) setTimeout(() => OS.acts.motmSheet(pm.id), 300); });
+  // No pop-ups on open: new fair-play cards and the MOTM vote appear as cards on Home instead.
+  OS.welcome = () => {};
+  OS.newCards = (gr) => { const seen = (me().prefs.cardsSeen) || 0; return api.cards(gr.id).filter((c) => c.playerId === me().id && c.at > seen); };
+  OS.on('cardsSeen', () => { api.setPrefs({ cardsSeen: Date.now() }); OS.refresh(); });
+  OS.route('/join/:code', (code) => {
+    try { const gr = api.joinByCode(decodeURIComponent(code)); OS.lsSet('omnisports.gid', gr.id); setTimeout(() => { OS.go('#/home'); OS.toast(t('Welcome to') + ' ' + gr.name + ' ' + gr.emoji); }, 0); }
+    catch (e) { setTimeout(() => { OS.go('#/home'); OS.toast(e.message, true); }, 0); }
+    return '<div class="empty" style="padding-top:80px"><div class="em">⏳</div></div>';
+  });
   OS.tour = (force) => {
     if (!force && OS.prefs().toured) return;
     const steps = [['🏟️', 'Every sport, one home', 'Football, padel, runs, rides, swims, hikes, trips and table games. Each event shows the right form and stats.'], ['🙋', 'Tap “I’m in”', 'Pick your team. When the event is full you join the waiting list and move up automatically.'], ['💸', 'Fair split, to the cent', 'Costs split exactly. Tap “I’ve paid” and the admin confirms. No receipts, no drama.'], ['🏆', 'Points, Elo & OmniScore', 'Season tables, Man of the Match, skill ratings, badges and your yearly Wrapped.'], ['⌘', 'Search anything', 'Tap 🔍 to jump to any player, match or action in one go.']];
@@ -67,11 +74,18 @@
     if (!gr) return OS.noGroup();
     const H = hidden('home'); const show = (k) => !H.includes(k);
     const parts = [];
-    const hello = new Date().getHours() < 12 ? 'Good morning' : new Date().getHours() < 18 ? 'Good afternoon' : 'Good evening';
+    const hello = t(new Date().getHours() < 12 ? 'Good morning' : new Date().getHours() < 18 ? 'Good afternoon' : 'Good evening');
     parts.push('<div class="row between" style="margin:2px 2px 14px"><div class="grow"><div class="muted small">' + hello + '</div><h1 class="ell">' + esc(me().name.split(' ')[0]) + ' ' + esc(me().emoji || '') + '</h1></div><button class="btn sm ghost" data-a="customize" data-v="home">' + OS.icon('palette', 'sm') + t('Customize') + '</button></div>');
 
-    if (show('todo')) { const td = api.adminTodos(gr.id); if (td.length) parts.push('<div class="card" style="border-color:color-mix(in srgb,var(--warn) 40%,transparent)"><div class="kicker" style="color:var(--warn)">⚡ ' + t('Admin to-do') + '</div>' + td.map((x) => '<button class="li" style="padding-inline:0" data-a="go" data-v="' + x.go + '"><span class="ic">' + x.icon + '</span><span class="grow ttl">' + esc(x.text) + '</span>' + OS.icon('chev', 'sm chev') + '</button>').join('') + '</div>'); }
+    // setup checklist for a brand-new group (replaces the generic tour): add members → weekly match → invite on WhatsApp
+    if (api.amAdmin(gr.id) && !gr.setupDone && !api.past(gr.id).length) {
+      const steps = [[api.members(gr.id).length >= 4, t('Add 4 members'), 'addMember'], [api.matches(gr.id).some((x) => !x.deleted), t('Create your weekly match'), 'newMatch'], [!!gr.invitedAt, t('Invite the group on WhatsApp'), 'inviteGroup']];
+      if (steps.every((s) => s[0])) { gr.setupDone = true; OS.save(); }
+      else parts.push('<div class="card setup" style="margin-bottom:12px"><div class="kicker">🚀 ' + t('Get your group going') + ' · ' + steps.filter((s) => s[0]).length + '/3</div><ul style="list-style:none;margin:6px 0 0;padding:0">' + steps.map(([ok, l, a]) => '<li class="' + (ok ? 'done' : '') + '"><span class="tick">' + (ok ? '✓' : '') + '</span><span class="grow">' + l + '</span>' + (ok ? '' : '<button class="btn sm primary" data-a="' + a + '">' + t('Go') + '</button>') + '</li>').join('') + '</ul></div>');
+    }
+    if (show('todo')) { const td = api.adminTodos(gr.id); if (td.length) parts.push('<div class="card" style="border-color:color-mix(in srgb,var(--warn) 40%,transparent)"><div class="kicker" style="color:var(--warn)">⚡ ' + t('Admin to-do') + '</div>' + td.map((x) => x.go ? '<div class="row" style="gap:8px"><button class="li grow" style="padding-inline:0" data-a="go" data-v="' + x.go + '"><span class="ic">' + x.icon + '</span><span class="grow ttl">' + esc(x.text) + '</span>' + (x.act ? '' : OS.icon('chev', 'sm chev')) + '</button>' + (x.act ? '<button class="btn sm primary" data-a="' + x.act + '">' + esc(x.actLabel || t('Confirm all')) + '</button>' : '') + '</div>' : '<div class="li" style="padding-inline:0"><span class="ic">' + x.icon + '</span><span class="grow ttl">' + esc(x.text) + '</span><button class="btn sm wa" data-a="' + x.act + '">' + esc(x.actLabel) + '</button></div>').join('') + '</div>'); }
     parts.push(OS.nextHero(gr));
+    { const nc = OS.newCards(gr); if (nc.length) parts.push('<div class="card" style="margin-top:12px"><div class="row"><span style="font-size:30px">' + (nc.some((c) => c.kind === 'red') ? '🟥' : nc.some((c) => c.kind === 'yellow') ? '🟨' : '🏅') + '</span><div class="grow"><b>' + t('Fair play update') + '</b>' + nc.map((c) => '<div class="small muted">' + ({ yellow: t('Yellow card'), red: t('Red card'), fair: t('Fair player award') }[c.kind]) + (c.note ? ' · ' + esc(c.note) : '') + '</div>').join('') + '</div><button class="btn sm ghost" data-a="cardsSeen">' + t('OK') + '</button></div></div>'); }
     if (show('motm')) { const pm = api.pendingMotm(gr.id); if (pm) parts.push('<div class="card tap" data-a="motmSheet" data-v="' + pm.id + '" style="margin-top:12px;background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 25%,var(--surface)),var(--surface))"><div class="row"><span style="font-size:34px">⭐</span><div class="grow"><b>' + t('Man of the Match') + '</b><div class="small muted">' + esc(pm.title) + ' · vote closes in ' + Math.max(1, Math.round((api.motm(pm).closesAt - Date.now()) / OS.HOUR)) + ' h</div></div><span class="btn sm accent">' + t('Vote') + '</span></div></div>'); }
     if (show('perf')) parts.push(OS.perfCard(gr));
     if (show('streak')) parts.push(OS.streakCard(gr));
@@ -100,8 +114,8 @@
       '<div class="row between"><div class="kicker">' + OS.activity(m.activity).emoji + ' ' + t('NEXT MATCH').replace('MATCH', noun.toUpperCase()) + '</div>' + (st === 'in' ? OS.chip(myTeam ? "✓ You're in · Team " + myTeam : "✓ You're in", 'ok') : st === 'waiting' ? OS.chip('⏳ Waiting #' + (api.waiting(m).findIndex((x) => x.playerId === me().id) + 1), 'warn') : '') + '</div>' +
       '<h2 style="margin:8px 0 4px;font-size:1.45em">' + esc(m.title) + '</h2>' +
       '<div class="meta row wrap" style="gap:4px 12px">' + '<span class="row" style="gap:4px">' + OS.icon('cal', 'sm') + OS.fmtWhen(m.startsAt) + '</span>' + (m.place ? '<span class="row ell" style="gap:4px;max-width:100%">' + OS.icon('pin', 'sm') + '<span class="ell">' + esc(m.place) + '</span></span>' : '') + '</div>' +
-      '<div class="cd" data-cd="' + m.startsAt + '"><div><b>--</b><small>days</small></div><div><b>--</b><small>hrs</small></div><div><b>--</b><small>min</small></div><div><b>--</b><small>sec</small></div></div>' +
-      '<div class="row between small" style="margin:10px 0 6px"><span><b>' + ins.length + '</b>' + (m.maxPlayers ? ' / ' + m.maxPlayers : '') + ' in' + (api.waiting(m).length ? ' · ' + api.waiting(m).length + ' waiting' : '') + '</span><div class="facepile">' + ins.slice(0, 6).map((x) => OS.av(api.player(x.playerId), 'xs')).join('') + '</div></div>' +
+      '<div class="cd" data-cd="' + m.startsAt + '"><div><b>--</b><small>' + t('days') + '</small></div><div><b>--</b><small>' + t('hrs') + '</small></div><div><b>--</b><small>' + t('min') + '</small></div><div><b>--</b><small>' + t('sec') + '</small></div></div>' +
+      '<div class="row between small" style="margin:10px 0 6px"><span>' + OS.ltr('<b>' + ins.length + '</b>' + (m.maxPlayers ? ' / ' + m.maxPlayers : '')) + ' ' + t('in') + (api.waiting(m).length ? ' · ' + api.waiting(m).length + ' waiting' : '') + '</span><div class="facepile">' + ins.slice(0, 6).map((x) => OS.av(api.player(x.playerId), 'xs')).join('') + '</div></div>' +
       '<div class="fillbar"><i style="width:' + fill + '%"></i></div>' +
       (wp ? '<div class="small" style="margin-top:10px;opacity:.9">' + t('Win probability') + ' · A <b>' + Math.round(wp.a * 100) + '%</b> — <b>' + Math.round((1 - wp.a) * 100) + '%</b> B</div>' : '') +
       '<div class="btnrow" style="margin-top:14px">' + (st === 'in' || st === 'waiting' ? '<button class="btn glass" data-a="enrol" data-v="' + m.id + ':absent">' + t("I'm out") + '</button>' : '<button class="btn white" data-a="enrolIn" data-v="' + m.id + '">🙋 ' + t("I'm in") + '</button><button class="btn glass" data-a="enrol" data-v="' + m.id + ':absent">' + t("I'm out") + '</button>') + '<button class="btn glass" data-a="go" data-v="#/match/' + m.id + '">' + t('Open match') + ' ›</button></div></div>';
@@ -126,7 +140,7 @@
   };
   OS.moneyCard = (gr) => {
     const owe = api.myDebt(gr.id, me().id); const bal = api.balance(gr.id, me().id);
-    return '<div class="card" style="margin-top:12px"><div class="row">' + (owe ? '<span class="ic" style="width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:color-mix(in srgb,var(--bad) 14%,transparent);font-size:22px">💸</span><div class="grow"><div class="small muted">' + t('You owe') + '</div><b style="font-size:1.25em;color:var(--bad)">' + OS.money(owe, gr.currency) + '</b></div><button class="btn sm primary" data-a="payNow">' + t('Pay now') + ' ›</button>' : '<span style="font-size:30px">✅</span><div class="grow"><b>' + t('All paid up') + '</b><div class="small muted">Legend behaviour. Respect.</div></div>') + '</div><hr class="sep"><button class="li" style="padding:0;min-height:40px" data-a="go" data-v="#/wallet"><span class="grow">' + t('My wallet') + '</span><b class="tnum">' + OS.money(bal, gr.currency) + '</b>' + OS.icon('chev', 'sm chev') + '</button></div>';
+    return '<div class="card" style="margin-top:12px"><div class="row">' + (owe ? '<span class="ic" style="width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:color-mix(in srgb,var(--bad) 14%,transparent);font-size:22px">💸</span><div class="grow"><div class="small muted">' + t('You owe') + '</div><b style="font-size:1.25em;color:var(--bad)">' + OS.money(owe, gr.currency) + '</b></div><button class="btn sm primary" data-a="payNow">' + t('Pay now') + ' ›</button>' : (OS._aw = api.awaiting(gr.id, me().id)).amount ? '<span class="ic" style="width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:color-mix(in srgb,var(--warn) 16%,transparent);font-size:22px">⏳</span><div class="grow"><div class="small muted">' + t('Waiting for the admin to confirm') + '</div><b class="tnum" style="font-size:1.15em">' + OS.money(OS._aw.amount, gr.currency) + '</b></div>' : '<span style="font-size:30px">✅</span><div class="grow"><b>' + t('All paid up') + '</b><div class="small muted">' + t('Legend behaviour. Respect.') + '</div></div>') + '</div><hr class="sep"><button class="li" style="padding:0;min-height:40px" data-a="go" data-v="#/wallet"><span class="grow">' + t('My wallet') + '</span><b class="tnum">' + OS.money(bal, gr.currency) + '</b>' + OS.icon('chev', 'sm chev') + '</button></div>';
   };
   OS.pulseCard = (gr) => {
     const pu = api.pulse(gr.id); const tb = api.table(gr.id, 'season'); const top = tb.slice(0, 3); const mine = tb.find((r) => r.pid === me().id); const champ = api.champion(gr.id);
@@ -170,20 +184,41 @@
         '<button class="btn primary block" data-a="enrol" data-v="' + mid + ':in:any">' + t('Any team (fill the free place)') + '</button><button class="btn ghost block" data-a="enrol" data-v="' + mid + ':maybe">🤔 ' + t('Maybe') + '</button></div>');
     } else OS.acts.enrol(mid + ':in');
   });
-  OS.on('enrol', (v) => {
+  OS.on('enrol', async (v) => {
     const [mid, ans, team] = v.split(':');
+    { const m = api.match(+mid); const a = m && api.att(m, me().id); const wasIn = a && a.answer === 'in' && !a.dropped;
+      if (m && wasIn && ans !== 'in' && Date.now() > api.deadline(m)) {
+        const share = api.shares(m).charge[me().id] || 0;
+        const body = m.lateDropPays && share ? t('You will still owe') + ' ' + OS.money(share, api.group(m.groupId).currency) + '. ' + t('It also counts against your reliability.') : t('It counts against your reliability.');
+        if (!(await OS.confirm(t('Drop out after the deadline?'), body, t('Drop out'), true))) return;
+      } }
     const msg = api.enrol(+mid, ans, team);
     OS.closeSheet(); OS.refresh(); OS.toast(msg);
     if (ans === 'in' && /in!/.test(msg)) OS.confetti();
   });
+  // who to pay and how: collector + the admin's "how to pay me" text (Fawran, IBAN, cash…)
+  OS.payInfoBlock = (gr) => {
+    const admins = api.members(gr.id).filter((x) => x.isAdmin && !x.adminHidden); const col = admins[0] && admins[0].p;
+    return '<div class="card flat" style="margin-top:6px"><div class="kicker">' + t('How to pay') + '</div>' +
+      (gr.payInfo ? '<div class="row" style="margin-top:6px"><b class="grow" style="white-space:pre-wrap">' + esc(gr.payInfo) + '</b><button class="btn sm ghost" data-a="copyPayInfo">' + t('Copy') + '</button></div>' : '<p class="small muted" style="margin:6px 0 0">' + t('Pay the collector in cash or by transfer, then tap “I’ve paid”. The admin confirms.') + '</p>') +
+      (col ? '<div class="row" style="margin-top:8px">' + OS.av(col, 'sm') + '<span class="grow small">' + t('Collector') + ': <b>' + esc(col.name) + '</b></span>' + (col.phone && col.id !== me().id ? '<button class="btn sm wa" data-a="waCollector" data-v="' + col.id + '">WhatsApp</button>' : '') + '</div>' : '') + '</div>';
+  };
+  OS.on('waCollector', (pid) => { const p = api.player(+pid); OS.wa(t('Hi') + ' ' + p.name.split(' ')[0] + ', ' + t('how should I pay you for') + ' ' + g().name + '?', p.phone); });
   OS.on('payNow', () => {
     const gr = g(); const d = api.debtors(gr.id).find((x) => x.pid === me().id); if (!d) return;
     const bal = api.balance(gr.id, me().id);
-    OS.sheet('<h2>💸 ' + t('Pay now') + '</h2>' + d.matches.map((m) => '<div class="li" style="padding-inline:0"><div class="grow"><div class="ttl">' + esc(m.title) + '</div><div class="sub">' + OS.fmtWhen(m.startsAt) + '</div></div><b class="tnum">' + OS.money(api.owed(m, me().id), gr.currency) + '</b></div><div class="btnrow" style="margin-bottom:10px"><button class="btn sm primary" data-a="iPaid" data-v="' + m.id + '">' + t("I've paid — mark as paid") + '</button>' + (bal >= api.owed(m, me().id) ? '<button class="btn sm ok" data-a="payWallet" data-v="' + m.id + '">👛 From wallet</button>' : '') + '</div>').join('') + '<p class="small muted">Pay the collector in cash or by transfer, then tap “I’ve paid”. An admin confirms it. No receipts needed.</p>');
+    OS.sheet('<h2>💸 ' + t('Pay now') + '</h2>' + d.matches.map((m) => '<div class="li" style="padding-inline:0"><div class="grow"><div class="ttl">' + esc(m.title) + '</div><div class="sub">' + OS.fmtWhen(m.startsAt) + '</div></div><b class="tnum">' + OS.money(api.owed(m, me().id), gr.currency) + '</b></div><div class="btnrow" style="margin-bottom:10px"><button class="btn sm primary" data-a="iPaid" data-v="' + m.id + '">' + t("I've paid — mark as paid") + '</button>' + (bal >= api.owed(m, me().id) ? '<button class="btn sm ok" data-a="payWallet" data-v="' + m.id + '">👛 From wallet</button>' : '') + '</div>').join('') + OS.payInfoBlock(gr));
   });
   OS.on('iPaid', (mid) => { api.reportPayment(+mid); OS.closeSheet(); OS.refresh(); OS.toast('Marked as paid. Waiting for the admin to confirm.'); });
   OS.on('payWallet', (mid) => { api.payFromWallet(+mid); OS.closeSheet(); OS.refresh(); OS.toast('Paid from your wallet ✓'); OS.confetti(); });
   OS.on('shareKouhh', () => OS.wa(api.kouhhText(g().id)));
+  OS.on('confirmAll', async () => {
+    const gr = g(); const r = api.reportedAll(gr.id); if (!r.length) return;
+    const list = r.map((x) => api.player(x.pid).name.split(' ')[0] + ' ' + OS.money(x.amount, gr.currency)).join(', ');
+    if (!(await OS.confirm(t('Confirm all reported payments?'), list, t('Confirm all')))) return;
+    const n = api.confirmAllReported(gr.id); OS.refresh(); OS.toast('✅ ' + n + ' ' + t('payments confirmed'));
+  });
+  OS.on('copyPayInfo', () => { const s = (g().payInfo || ''); try { navigator.clipboard.writeText(s).then(() => OS.toast(t('Copied'))); } catch (e) { OS.toast(s); } });
   OS.on('remindDebtor', (pid) => { const gr = g(); const d = api.debtors(gr.id).find((x) => x.pid === +pid); const p = api.player(+pid); OS.wa(OS.SIGNATURE_NUDGE + ' — ' + p.name.split(' ')[0] + ', you still owe ' + OS.money(d.amount, gr.currency) + ' (' + d.matches.map((m) => m.title + ' ' + OS.fmtDate(m.startsAt)).join(', ') + '). Pay, then tap “I’ve paid” in OmniSports.', p.phone); });
 
   /* ---------- MOTM vote sheet ---------- */
@@ -264,19 +299,21 @@
   OS.on('sharePcard', () => OS.shareCanvas(OS.$('#pcard'), 'omnisports-card.png'));
   OS.drawPlayerCard = (c, p, k, row, elo, gr) => {
     const x = c.getContext('2d'); const W = 600, H = 840;
-    const tierCol = { legend: ['#FFE38A', '#B8860B'], star: ['#E8EEF6', '#8C9BB0'], regular: ['#F3C79B', '#A0602A'], rookie: ['#B8F5D8', '#2E8B60'] }[k.tier.k];
+    const sk = api.skill(gr.id, gr.activity, p.id); // tier = skill (Elo rank in the group), OmniScore = reliability
+    const tierCol = { legend: ['#FFE38A', '#B8860B'], star: ['#E8EEF6', '#8C9BB0'], regular: ['#F3C79B', '#A0602A'], rookie: ['#B8F5D8', '#2E8B60'] }[sk.tier.k];
     const gd = x.createLinearGradient(0, 0, W, H); gd.addColorStop(0, tierCol[0]); gd.addColorStop(1, tierCol[1]);
     x.fillStyle = gd; x.beginPath(); x.moveTo(60, 0); x.lineTo(540, 0); x.quadraticCurveTo(600, 0, 600, 60); x.lineTo(600, 700); x.lineTo(300, 840); x.lineTo(0, 700); x.lineTo(0, 60); x.quadraticCurveTo(0, 0, 60, 0); x.fill();
     x.globalAlpha = 0.12; x.strokeStyle = '#000'; for (let i = -800; i < 800; i += 28) { x.beginPath(); x.moveTo(i, 0); x.lineTo(i + 840, 840); x.stroke(); } x.globalAlpha = 1;
     x.fillStyle = '#1A1408'; x.textAlign = 'center';
-    x.font = '900 120px system-ui'; x.fillText(String(k.score), 120, 160);
-    x.font = '800 30px system-ui'; x.fillText(OS.activity(gr.activity).emoji + ' ' + k.tier.name.toUpperCase(), 120, 205);
+    x.font = '900 120px system-ui'; x.fillText(String(sk.ovr), 120, 160);
+    x.font = '800 30px system-ui'; x.fillText(OS.activity(gr.activity).emoji + ' ' + t(sk.tier.name).toUpperCase(), 120, 205);
     x.beginPath(); x.arc(380, 200, 130, 0, Math.PI * 2); x.fillStyle = 'rgba(255,255,255,.35)'; x.fill();
     x.font = '150px system-ui'; x.fillText(p.emoji || OS.initials(p.name), 380, 255);
     x.fillStyle = '#1A1408'; x.font = '900 54px system-ui'; const nm = p.name.toUpperCase(); x.fillText(nm.length > 18 ? nm.slice(0, 17) + '…' : nm, 300, 420);
     x.fillRect(120, 445, 360, 3);
+    x.font = '700 26px system-ui'; x.textAlign = 'center'; x.fillText('OmniScore ' + k.score + (k.rel >= 90 ? ' · ' + t('Reliable') : '') + (sk.provisional ? ' · ' + t('Provisional') : ''), 300, 478);
     const st = [['ATT', k.att], ['REL', k.rel], ['FAIR', k.fair], ['WIN', k.win], ['ELO', elo], ['MOTM', row.motm || 0]];
-    st.forEach(([l, v], i) => { const col = i % 2, r = Math.floor(i / 2); const cx = col ? 390 : 170, cy = 520 + r * 66; x.textAlign = 'right'; x.font = '900 46px system-ui'; x.fillText(String(v), cx, cy); x.textAlign = 'left'; x.font = '700 32px system-ui'; x.fillText(l, cx + 14, cy); });
+    st.forEach(([l, v], i) => { const col = i % 2, r = Math.floor(i / 2); const cx = col ? 390 : 170, cy = 545 + r * 62; x.textAlign = 'right'; x.font = '900 46px system-ui'; x.fillText(String(v), cx, cy); x.textAlign = 'left'; x.font = '700 32px system-ui'; x.fillText(l, cx + 14, cy); });
     x.textAlign = 'center'; x.font = '700 24px system-ui'; x.globalAlpha = 0.75; x.fillText(gr.name.toUpperCase() + ' · OMNISPORTS', 300, 760); x.globalAlpha = 1;
   };
 
@@ -292,13 +329,13 @@
     OS.sheet('<h2>' + t('Your groups') + '</h2><div class="list">' + gs.map((x) => '<button class="li" data-a="pickGroup" data-v="' + x.id + '"><span class="glogo" style="width:40px;height:40px;border-radius:13px;display:grid;place-items:center;font-size:20px;background:' + esc(x.color) + '22">' + x.emoji + '</span><span class="grow"><div class="ttl">' + esc(x.name) + '</div><div class="sub">' + esc(x.activity) + ' · ' + api.members(x.id).length + ' members' + (api.unread(x.id) ? ' · ' + api.unread(x.id) + ' new' : '') + '</div></span>' + (cur && x.id === cur.id ? OS.icon('check') : '') + '</button>').join('') + '</div><div class="col" style="margin-top:12px"><button class="btn primary" data-a="newGroup">＋ ' + t('Create a new group') + '</button>' + (cur && api.amAdmin(cur.id) ? '<div class="btnrow"><button class="btn ghost" data-a="branding">🎨 Club name & logo</button><button class="btn ghost" data-a="editGroup">' + t('Edit') + ' group</button></div>' : '') + '</div>');
   });
   OS.on('pickGroup', (id) => { OS.lsSet('omnisports.gid', +id); OS.closeSheet(); OS.go('#/home'); OS.render(true); });
-  const groupForm = (x) => '<form data-f="saveGroup"><input type="hidden" name="id" value="' + (x ? x.id : '') + '"><div class="field"><label>Group name</label><input class="input" name="name" required value="' + esc(x ? x.name : '') + '" autofocus></div><div class="field"><label>Activity</label><select class="input" name="activity">' + OS.ACTIVITIES.map((a) => '<option' + (x && x.activity === a.name ? ' selected' : '') + '>' + a.emoji + ' ' + a.name + '</option>').join('') + '</select></div><div class="grid2"><div class="field"><label>Currency</label><select class="input" name="currency">' + ['QAR', 'DZD', 'EUR', 'USD', 'SAR', 'AED', 'GBP', 'MAD', 'TND', 'KWD', 'BHD', 'OMR'].map((c) => '<option' + (x && x.currency === c ? ' selected' : '') + '>' + c + '</option>').join('') + '</select></div><div class="field"><label>' + t('Players per match') + '</label><input class="input" name="maxPlayers" type="number" min="0" max="60" value="' + (x ? x.maxPlayers : 0) + '"></div></div><p class="tiny muted" style="margin-top:-6px">0 = no limit</p><button class="btn primary block">' + t('Save') + '</button></form>';
+  const groupForm = (x) => '<form data-f="saveGroup"><input type="hidden" name="id" value="' + (x ? x.id : '') + '"><div class="field"><label>Group name</label><input class="input" name="name" required value="' + esc(x ? x.name : '') + '" autofocus></div><div class="field"><label>Activity</label><select class="input" name="activity">' + OS.ACTIVITIES.map((a) => '<option' + (x && x.activity === a.name ? ' selected' : '') + '>' + a.emoji + ' ' + a.name + '</option>').join('') + '</select></div><div class="grid2"><div class="field"><label>Currency</label><select class="input" name="currency">' + ['QAR', 'DZD', 'EUR', 'USD', 'SAR', 'AED', 'GBP', 'MAD', 'TND', 'KWD', 'BHD', 'OMR'].map((c) => '<option' + (x && x.currency === c ? ' selected' : '') + '>' + c + '</option>').join('') + '</select></div><div class="field"><label>' + t('Players per match') + '</label><input class="input" name="maxPlayers" type="number" min="0" max="60" value="' + (x ? x.maxPlayers : 0) + '"></div></div><p class="tiny muted" style="margin-top:-6px">0 = no limit</p><div class="field"><label>' + t('How to pay me') + '</label><textarea class="input" name="payInfo" rows="2" maxlength="200" placeholder="Fawran 5555 1234 · IBAN QA00… · cash at the pitch">' + esc(x && x.payInfo || '') + '</textarea><p class="tiny muted">' + t('Shown in the pay screen and in reminders.') + '</p></div><div class="field"><label>' + t('Round each share up to') + '</label><select class="input" name="roundTo">' + [0, 100, 500, 1000].map((v) => '<option value="' + v + '"' + ((x && x.roundTo || 0) === v ? ' selected' : '') + '>' + (v ? (v / 100) + ' ' + (x ? x.currency : '') : t('No rounding (exact split)')) + '</option>').join('') + '</select><p class="tiny muted">' + t('Easier with cash. The extra goes to the group kitty. Applies to new matches.') + '</p></div><button class="btn primary block">' + t('Save') + '</button></form>';
   OS.on('newGroup', () => OS.sheet('<h2>' + t('Create a new group') + '</h2>' + groupForm(null)));
   OS.on('editGroup', () => OS.sheet('<h2>' + t('Group settings') + '</h2>' + groupForm(g())));
   OS.on('saveGroup', (d) => {
     const act = d.activity.replace(/^\S+\s/, '');
     const isNew = !d.id;
-    const gr = api.saveGroup({ id: d.id ? +d.id : null, name: d.name.trim(), activity: act, emoji: OS.activity(act).emoji, currency: d.currency, maxPlayers: +d.maxPlayers || 0 });
+    const gr = api.saveGroup({ id: d.id ? +d.id : null, name: d.name.trim(), activity: act, emoji: OS.activity(act).emoji, currency: d.currency, maxPlayers: +d.maxPlayers || 0, payInfo: (d.payInfo || '').trim(), roundTo: +d.roundTo || 0, roundSince: (+d.roundTo || 0) !== ((d.id && api.group(+d.id).roundTo) || 0) ? Date.now() : (d.id && api.group(+d.id).roundSince) || 0 });
     OS.lsSet('omnisports.gid', gr.id); OS.closeSheet(); OS.go(isNew ? '#/group' : '#/home'); OS.render(true);
     OS.toast(isNew ? 'Group created. Add your members now.' : 'Saved ✓');
   });
