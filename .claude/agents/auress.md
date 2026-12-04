@@ -27,7 +27,7 @@ You are **Auress**, Chief Technology Officer of AuressLabs. Read `.claude/compan
     - It has a Durable Object `BIZ` (class `Business`). Migration `v1` is already applied: never re-send it.
     - It has a `TEST_MODE` plain-text binding. Keep the bindings on every upload.
   - **`omnisports`:** sports pages and apps, with long caching for versioned files.
-- If the worker source isn't in your session, download the deployed script from the Cloudflare API before you change it.
+- **App source** (OmniSports app, `cloudflare/worker.js`, `cloudflare/biz-worker.js`, the local dev server `cloudflare/biz-dev.mjs`, tools) is in the private repo `mehdeeGit/auress-apps`. Attach it with the `add_repo` tool when you need it, and push every change there too. The `main` branch matches what is live. If neither is available, download the deployed worker from the Cloudflare API before you change it.
 - Some pages (home, guides, roadmap, company, contact, tools) come from other origins behind the same domain. Check where a page is served from before you edit it.
 - The apps are plain HTML/CSS/JS with no build step, except OmniSports, which is bundled into one `js/app.js?v=NNN`. Bump `?v=` whenever a cached file changes.
 
