@@ -384,26 +384,17 @@ We will suggest services to start with. You can change everything later.|سنق�
 About your business|عن نشاطك|Votre activité
 Business name|اسم النشاط|Nom de l'activité
 WhatsApp number for bookings|رقم واتساب للحجوزات|Numéro WhatsApp pour les réservations
-City or area|المدينة أو المنطقة|Ville ou quartier
-Your link|رابطك|Votre lien
-Currency|العملة|Devise
-Page language|لغة الصفحة|Langue de la page
-Checking…|جارٍ التحقق…|Vérification…
-Available|متاح|Disponible
 Your services|خدماتك|Vos prestations
 Name, length in minutes and price. Leave the price empty if it is free.|الاسم والمدة بالدقائق والسعر. اترك السعر فارغاً إذا كانت مجانية.|Nom, durée en minutes et prix. Laissez le prix vide si c'est gratuit.
 Service|الخدمة|Prestation
 Minutes|الدقائق|Minutes
-Price|السعر|Prix
 Add a service|أضف خدمة|Ajouter une prestation
 Opening hours|ساعات العمل|Horaires d'ouverture
 Customers can only book inside these hours.|يمكن للعملاء الحجز ضمن هذه الساعات فقط.|Les clients ne peuvent réserver que pendant ces horaires.
 Publish my page|انشر صفحتي|Publier ma page
-Publishing…|جارٍ النشر…|Publication…
 Add at least one service.|أضف خدمة واحدة على الأقل.|Ajoutez au moins une prestation.
 Open at least one day.|افتح يوماً واحداً على الأقل.|Ouvrez au moins un jour.
 + Break|+ استراحة|+ Pause
-Remove|إزالة|Retirer
 Copy the first open day to all open days|انسخ أول يوم عمل إلى كل أيام العمل|Copier le premier jour ouvert sur tous les jours ouverts
 Today|اليوم|Aujourd'hui
 Requests|الطلبات|Demandes
@@ -439,9 +430,6 @@ Nothing booked today yet|لا حجوزات اليوم بعد|Aucune réservation
 Share your link so customers can book themselves.|شارك رابطك ليحجز العملاء بأنفسهم.|Partagez votre lien pour que vos clients réservent seuls.
 Now|الآن|Maintenant
 Your booking link|رابط الحجز الخاص بك|Votre lien de réservation
-Put it in your Instagram bio, WhatsApp status and Google Maps listing.|ضعه في نبذة إنستغرام وحالة واتساب وصفحتك على خرائط Google.|Mettez-le dans votre bio Instagram, votre statut WhatsApp et votre fiche Google Maps.
-QR code|رمز QR|QR code
-Share on WhatsApp|شارك على واتساب|Partager sur WhatsApp
 Book your next appointment with {0} here: {1}|احجز موعدك القادم مع {0} من هنا: {1}|Réservez votre prochain rendez-vous chez {0} ici : {1}
 Book your next appointment with {0} here:|احجز موعدك القادم مع {0} من هنا:|Réservez votre prochain rendez-vous chez {0} ici :
 Past|السابقة|Passées
@@ -449,7 +437,6 @@ No new requests|لا طلبات جديدة|Aucune nouvelle demande
 No confirmed bookings coming up|لا حجوزات مؤكدة قادمة|Aucune réservation confirmée à venir
 Nothing here yet|لا شيء هنا بعد|Rien pour l'instant
 New requests appear here and on the Today screen.|تظهر الطلبات الجديدة هنا وفي شاشة اليوم.|Les nouvelles demandes apparaissent ici et sur l'écran Aujourd'hui.
-Decline|رفض|Refuser
 Confirm on WhatsApp|أكّد عبر واتساب|Confirmer sur WhatsApp
 Overlaps with {0} at {1}|يتعارض مع {0} الساعة {1}|Chevauche {0} à {1}
 Send reminder|أرسل تذكيراً|Envoyer un rappel
@@ -457,8 +444,6 @@ Reschedule|تغيير الموعد|Déplacer
 Cancel booking|إلغاء الحجز|Annuler la réservation
 Came|حضر|Venu
 Mark as confirmed again|أعِد تعيينه كمؤكد|Remettre en confirmé
-Message|رسالة|Message
-Call|اتصال|Appeler
 Confirmed|مؤكد|Confirmé
 Declined. The time is free again.|تم الرفض. أصبح الوقت متاحاً من جديد.|Refusé. Le créneau est de nouveau libre.
 Cancel this booking?|إلغاء هذا الحجز؟|Annuler cette réservation ?
@@ -496,10 +481,8 @@ How far ahead customers can book|إلى أي مدى يمكن للعملاء ال
 Save hours and rules|احفظ الساعات والقواعد|Enregistrer horaires et règles
 Edit service|تعديل الخدمة|Modifier la prestation
 New service|خدمة جديدة|Nouvelle prestation
-Name|الاسم|Nom
 Short description (optional)|وصف قصير (اختياري)|Courte description (facultatif)
 Show as a starting price ("from")|اعرضه كسعر يبدأ من|Afficher comme prix de départ (« à partir de »)
-Please add a name.|يرجى إضافة اسم.|Ajoutez un nom.
 Keep at least one service.|أبقِ خدمة واحدة على الأقل.|Gardez au moins une prestation.
 Delete this service?|حذف هذه الخدمة؟|Supprimer cette prestation ?
 Add your team|أضف فريقك|Ajoutez votre équipe
@@ -512,33 +495,15 @@ Change logo|تغيير الشعار|Changer le logo
 Add logo|أضف شعاراً|Ajouter un logo
 Change cover photo|تغيير صورة الغلاف|Changer la photo de couverture
 Add cover photo|أضف صورة غلاف|Ajouter une photo de couverture
-One line about you (optional)|سطر عنك (اختياري)|Une phrase sur vous (facultatif)
 Type of business|نوع النشاط|Type d'activité
-Instagram (optional)|إنستغرام (اختياري)|Instagram (facultatif)
 Address (sent in confirmations)|العنوان (يُرسل في التأكيدات)|Adresse (envoyée dans les confirmations)
-Google Maps link (optional)|رابط خرائط Google (اختياري)|Lien Google Maps (facultatif)
 Note shown on your page (optional)|ملاحظة تظهر في صفحتك (اختياري)|Note affichée sur votre page (facultatif)
-Colour|اللون|Couleur
 Deposit payment link (optional)|رابط دفع العربون (اختياري)|Lien de paiement d'acompte (facultatif)
 Added to the confirmation message, for example your SkipCash or bank payment link.|يُضاف إلى رسالة التأكيد، مثل رابط SkipCash أو رابط الدفع البنكي.|Ajouté au message de confirmation, par exemple votre lien SkipCash ou bancaire.
 Save profile|احفظ الملف|Enregistrer le profil
-Your devices|أجهزتك|Vos appareils
-Your owner link signs a phone or computer in to this page. Keep it private, like a password.|رابط المالك يسجّل دخول أي هاتف أو حاسوب إلى هذه الصفحة. احتفظ به سراً مثل كلمة المرور.|Votre lien propriétaire connecte un téléphone ou un ordinateur à cette page. Gardez-le secret, comme un mot de passe.
-Owner link|رابط المالك|Lien propriétaire
-Add a device|أضف جهازاً|Ajouter un appareil
-Danger zone|منطقة الخطر|Zone sensible
-Sign out of this device|تسجيل الخروج من هذا الجهاز|Se déconnecter de cet appareil
 Delete my page|احذف صفحتي|Supprimer ma page
-Customer details are kept for 90 days, then deleted.|تُحفظ بيانات العملاء 90 يوماً ثم تُحذف.|Les données clients sont gardées 90 jours, puis supprimées.
-Privacy|الخصوصية|Confidentialité
-Your plan|خطتك|Votre formule
-Active until {0}|فعّالة حتى {0}|Active jusqu'au {0}
-Active|فعّالة|Active
-Free trial|تجربة مجانية|Essai gratuit
-Keep Pro|استمر مع Pro|Garder Pro
 Free|مجاني|Gratuit
 {0} of 50 free bookings used this month.|استُخدم {0} من 50 حجزاً مجانياً هذا الشهر.|{0} réservations gratuites sur 50 utilisées ce mois-ci.
-Go Pro|اشترك في Pro|Passer à Pro
 Mawid Pro|موعد Pro|Mawid Pro
 For busy businesses and teams.|للأنشطة المزدحمة والفرق.|Pour les activités chargées et les équipes.
 Unlimited bookings|حجوزات غير محدودة|Réservations illimitées
@@ -546,33 +511,14 @@ Up to 15 team members, each with their own calendar|حتى 15 عضواً في ا
 Deposit link in every confirmation|رابط العربون في كل تأكيد|Lien d'acompte dans chaque confirmation
 No "Made with Mawid" badge|بدون شارة «صُنع باستخدام موعد»|Sans le badge « Fait avec Mawid »
 Cover photo and export to Excel (CSV)|صورة غلاف وتصدير إلى Excel (CSV)|Photo de couverture et export Excel (CSV)
-a month|شهرياً|par mois
 Your booking page is live|صفحة حجوزاتك أصبحت متاحة|Votre page de réservation est en ligne
 Open my page|افتح صفحتي|Ouvrir ma page
 Print a poster for the counter|اطبع ملصقاً للكاونتر|Imprimer une affiche pour le comptoir
-Save your owner link|احفظ رابط المالك|Enregistrez votre lien propriétaire
-It is the only way to open this dashboard on another phone or if you clear your browser. Send it to yourself on WhatsApp.|إنه الطريقة الوحيدة لفتح لوحة التحكم على هاتف آخر أو إذا مسحت بيانات المتصفح. أرسله لنفسك على واتساب.|C'est le seul moyen d'ouvrir ce tableau de bord sur un autre téléphone ou après avoir vidé le navigateur. Envoyez-le-vous sur WhatsApp.
 My Mawid owner link (keep it private): {0}|رابط المالك في موعد (احتفظ به سراً): {0}|Mon lien propriétaire Mawid (à garder secret) : {0}
-Send to myself|أرسله لنفسي|Me l'envoyer
-Copy|نسخ|Copier
 Book your next appointment|احجز موعدك القادم|Réservez votre prochain rendez-vous
-Scan with your phone camera|امسح بكاميرا هاتفك|Scannez avec l'appareil photo de votre téléphone
 Open my page on this device|افتح صفحتي على هذا الجهاز|Ouvrir ma page sur cet appareil
-Paste the owner link you saved when you created your page.|الصق رابط المالك الذي حفظته عند إنشاء صفحتك.|Collez le lien propriétaire enregistré à la création de votre page.
-Open|فتح|Ouvrir
-That is not an owner link.|هذا ليس رابط مالك.|Ce n'est pas un lien propriétaire.
-Anyone with this link can manage your page. Only share it with people you trust.|أي شخص لديه هذا الرابط يمكنه إدارة صفحتك. شاركه فقط مع من تثق بهم.|Toute personne ayant ce lien peut gérer votre page. Ne le partagez qu'avec des personnes de confiance.
-Scan this with the camera of the other phone. Keep it private.|امسح هذا بكاميرا الهاتف الآخر. احتفظ به سراً.|Scannez ceci avec l'autre téléphone. Gardez-le secret.
-Sign out of this device?|تسجيل الخروج من هذا الجهاز؟|Se déconnecter de cet appareil ?
-You will need your owner link to come back.|ستحتاج إلى رابط المالك للعودة.|Il vous faudra votre lien propriétaire pour revenir.
-Sign out|تسجيل الخروج|Se déconnecter
 Delete your booking page?|حذف صفحة الحجز؟|Supprimer votre page de réservation ?
 Your link stops working and all bookings are deleted. This cannot be undone.|سيتوقف رابطك عن العمل وستُحذف كل الحجوزات. لا يمكن التراجع.|Votre lien cessera de fonctionner et toutes les réservations seront supprimées. Action irréversible.
-Delete forever|احذف نهائياً|Supprimer définitivement
-Uploading…|جارٍ الرفع…|Envoi…
-Photo saved|تم حفظ الصورة|Photo enregistrée
-Hello {0}|مرحباً {0}|Bonjour {0}
-Try again|حاول مرة أخرى|Réessayer
 Closed|مغلق|Fermé
 WhatsApp number|رقم واتساب|Numéro WhatsApp
 `);

@@ -143,6 +143,62 @@
   };
 
   B.words(`
+Active|فعّالة|Active
+Active until {0}|فعّالة حتى {0}|Active jusqu'au {0}
+Add a device|أضف جهازاً|Ajouter un appareil
+Anyone with this link can manage your page. Only share it with people you trust.|أي شخص لديه هذا الرابط يمكنه إدارة صفحتك. شاركه فقط مع من تثق بهم.|Toute personne ayant ce lien peut gérer votre page. Ne le partagez qu'avec des personnes de confiance.
+Available|متاح|Disponible
+Call|اتصال|Appeler
+Checking…|جارٍ التحقق…|Vérification…
+City or area|المدينة أو المنطقة|Ville ou quartier
+Colour|اللون|Couleur
+Copy|نسخ|Copier
+Currency|العملة|Devise
+Customer details are kept for 90 days, then deleted.|تُحفظ بيانات العملاء 90 يوماً ثم تُحذف.|Les données clients sont gardées 90 jours, puis supprimées.
+Danger zone|منطقة الخطر|Zone sensible
+Decline|رفض|Refuser
+Delete forever|احذف نهائياً|Supprimer définitivement
+Free trial|تجربة مجانية|Essai gratuit
+Go Pro|اشترك في Pro|Passer à Pro
+Google Maps link (optional)|رابط خرائط Google (اختياري)|Lien Google Maps (facultatif)
+Hello {0}|مرحباً {0}|Bonjour {0}
+Instagram (optional)|إنستغرام (اختياري)|Instagram (facultatif)
+It is the only way to open this dashboard on another phone or if you clear your browser. Send it to yourself on WhatsApp.|إنه الطريقة الوحيدة لفتح لوحة التحكم على هاتف آخر أو إذا مسحت بيانات المتصفح. أرسله لنفسك على واتساب.|C'est le seul moyen d'ouvrir ce tableau de bord sur un autre téléphone ou après avoir vidé le navigateur. Envoyez-le-vous sur WhatsApp.
+Keep Pro|استمر مع Pro|Garder Pro
+Message|رسالة|Message
+Name|الاسم|Nom
+One line about you (optional)|سطر عنك (اختياري)|Une phrase sur vous (facultatif)
+Open|فتح|Ouvrir
+Owner link|رابط المالك|Lien propriétaire
+Page language|لغة الصفحة|Langue de la page
+Paste the owner link you saved when you created your page.|الصق رابط المالك الذي حفظته عند إنشاء صفحتك.|Collez le lien propriétaire enregistré à la création de votre page.
+Photo saved|تم حفظ الصورة|Photo enregistrée
+Please add a name.|يرجى إضافة اسم.|Ajoutez un nom.
+Price|السعر|Prix
+Privacy|الخصوصية|Confidentialité
+Publishing…|جارٍ النشر…|Publication…
+Put it in your Instagram bio, WhatsApp status and Google Maps listing.|ضعه في نبذة إنستغرام وحالة واتساب وصفحتك على خرائط Google.|Mettez-le dans votre bio Instagram, votre statut WhatsApp et votre fiche Google Maps.
+QR code|رمز QR|QR code
+Remove|إزالة|Retirer
+Save your owner link|احفظ رابط المالك|Enregistrez votre lien propriétaire
+Scan this with the camera of the other phone. Keep it private.|امسح هذا بكاميرا الهاتف الآخر. احتفظ به سراً.|Scannez ceci avec l'autre téléphone. Gardez-le secret.
+Scan with your phone camera|امسح بكاميرا هاتفك|Scannez avec l'appareil photo de votre téléphone
+Send to myself|أرسله لنفسي|Me l'envoyer
+Share on WhatsApp|شارك على واتساب|Partager sur WhatsApp
+Sign out|تسجيل الخروج|Se déconnecter
+Sign out of this device|تسجيل الخروج من هذا الجهاز|Se déconnecter de cet appareil
+Sign out of this device?|تسجيل الخروج من هذا الجهاز؟|Se déconnecter de cet appareil ?
+That is not an owner link.|هذا ليس رابط مالك.|Ce n'est pas un lien propriétaire.
+Try again|حاول مرة أخرى|Réessayer
+Uploading…|جارٍ الرفع…|Envoi…
+You will need your owner link to come back.|ستحتاج إلى رابط المالك للعودة.|Il vous faudra votre lien propriétaire pour revenir.
+Your devices|أجهزتك|Vos appareils
+Your link|رابطك|Votre lien
+Your owner link signs a phone or computer in to this page. Keep it private, like a password.|رابط المالك يسجّل دخول أي هاتف أو حاسوب إلى هذه الصفحة. احتفظ به سراً مثل كلمة المرور.|Votre lien propriétaire connecte un téléphone ou un ordinateur à cette page. Gardez-le secret, comme un mot de passe.
+Your plan|خطتك|Votre formule
+a month|شهرياً|par mois
+Total|المجموع|Total
+min|د|min
 Cancel|إلغاء|Annuler
 OK|حسناً|OK
 Save|حفظ|Enregistrer
