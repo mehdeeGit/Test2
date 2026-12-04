@@ -15,7 +15,7 @@
   --bg:#0B0D10;--bg2:#12151A;--card:#161A20;--ink:#ECEEF1;--ink2:#C9CED5;--mute:#9AA2AC;--line:#262B33;--line2:#323843;
   --acc:#3DD68C;--on-acc:#04140D;--acc-soft:#0F2A1F;--acc-ink:#6BE6AB;
   --pink:#3B1825;--pink-ink:#FFB9CB;--good:#4ADE94;--bad:#FF8A80;--bad-soft:#3A1614;--warn:#F5B94A;--warn-soft:#33260B;
-  --wa:#1FA855;--focus:#7AA7FF;
+  --wa:#15803D;--focus:#7AA7FF;
   --st-new:#338ced;--st-messaged:#e76624;--st-replied:#00a888;--st-interested:#d28e05;--st-paid:#e24d8b;--st-won:#0aac23;--st-no:#6b7078;
   --s1:#338ced;--s2:#e76624;
   --q1:#1757ac;--q2:#1b64be;--q3:#2370cd;--q4:#257de0;--q5:#338ced;--q6:#6aabf1;
@@ -25,7 +25,7 @@
   --bg:#0B0D10;--bg2:#12151A;--card:#161A20;--ink:#ECEEF1;--ink2:#C9CED5;--mute:#9AA2AC;--line:#262B33;--line2:#323843;
   --acc:#3DD68C;--on-acc:#04140D;--acc-soft:#0F2A1F;--acc-ink:#6BE6AB;
   --pink:#3B1825;--pink-ink:#FFB9CB;--good:#4ADE94;--bad:#FF8A80;--bad-soft:#3A1614;--warn:#F5B94A;--warn-soft:#33260B;
-  --wa:#1FA855;--focus:#7AA7FF;
+  --wa:#15803D;--focus:#7AA7FF;
   --st-new:#338ced;--st-messaged:#e76624;--st-replied:#00a888;--st-interested:#d28e05;--st-paid:#e24d8b;--st-won:#0aac23;--st-no:#6b7078;
   --s1:#338ced;--s2:#e76624;
   --q1:#1757ac;--q2:#1b64be;--q3:#2370cd;--q4:#257de0;--q5:#338ced;--q6:#6aabf1;
@@ -329,3 +329,12 @@ dialog::backdrop{background:rgba(8,10,14,.55)}
 .nav a,.chip,.seg button,.top-acts .ib{flex:none}
 .tools .seg{justify-self:start}
 #view:focus{outline:none}
+/* QA fixes */
+.link{min-width:48px;justify-content:center}
+.skip{position:absolute;left:12px;top:-60px;z-index:100;background:var(--ink);color:var(--bg);padding:12px 16px;border-radius:12px;font-weight:700;text-decoration:none}
+.skip:focus{top:12px}
+.tw:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.alert{background:var(--warn-soft);color:var(--ink);border:1px solid color-mix(in srgb,var(--warn) 45%,transparent);border-radius:var(--r);padding:16px 18px;margin-bottom:16px}
+.alert h2{color:var(--warn);margin-bottom:6px}
+.alert ul{margin:0 0 8px;padding-inline-start:20px}
+.alert p{margin:0 0 12px}

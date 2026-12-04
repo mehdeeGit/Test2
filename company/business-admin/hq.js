@@ -71,7 +71,7 @@
   }
   async function enter() {
     try { D = await call('GET', 'data'); } catch (e) { if (e.status === 401) return signInView(); return authShell('<h1>Something went wrong</h1><p class="mute">Reload the page to try again.</p><button class="btn p block" data-act="reload">Reload</button>'); }
-    signedIn = true; shell(); route(); loadAudit();
+    signedIn = true; shell(); route();
     clearTimeout(expTimer); const left = D.me.exp - Date.now(); if (left > 0 && left < 2 ** 31) expTimer = setTimeout(() => signedOut('Your 12-hour session ended. Sign in again.'), left + 1000);
   }
   function signedOut(msg) { signedIn = false; D = null; AUD = null; clearTimeout(expTimer); signInView(msg); }
@@ -92,7 +92,7 @@
       </form>
       ${honest}
       <details class="forgot"><summary>Forgot your PIN?</summary>
-        ${ak ? '<p class="small mute">This device holds the admin key, so you can remove the old PIN here and choose a new one. Your records and the audit trail stay as they are; every device is signed out.</p><button class="btn danger block" data-act="reset" type="button">Reset the PIN on this device</button>'
+        ${ak ? '<p class="small mute">This device holds the admin key, so you can remove the old PIN here and choose a new one. Type the mobile number you registered. Your records and the audit trail stay as they are; every device is signed out.</p><label class="f" for="rph">Registered mobile number</label><input id="rph" type="tel" inputmode="tel" autocomplete="username" placeholder="+974 …"><button class="btn danger block sec" data-act="reset" type="button">Reset the PIN on this device</button>'
         : '<p class="small mute">Open this page on the phone you use for the Pro switch admin page. Only that device can reset the PIN.</p>'}
       </details>`);
   }
@@ -142,7 +142,7 @@
       const pr = pinProblem(p, p2); if (pr) { err.textContent = pr; return; }
       if (p === cur) { err.textContent = 'Choose a PIN that is different from the current one.'; return; }
       busy(true); err.textContent = '';
-      try { await call('POST', 'pin', { current: cur, pin: p }); f.reset(); closeDlg(); toast('PIN changed. Other devices were signed out.'); loadAudit(); }
+      try { await call('POST', 'pin', { current: cur, pin: p }); f.reset(); closeDlg(); toast('PIN changed. Other devices were signed out.'); auditChanged(); }
       catch (x) { busy(false); err.textContent = x.code === 'wrong' ? 'The current PIN is not right.' : x.code === 'locked' ? lockText(x.data.until) : x.code === 'weak_pin' ? 'That PIN is too easy to guess. Try another.' : errMsg(x); }
       return;
     }
@@ -163,7 +163,7 @@
   let view = 'overview';
   function shell() {
     app.removeAttribute('aria-busy');
-    app.innerHTML = `<div class="shell">
+    app.innerHTML = `<a class="skip" href="#view" data-act="skip">Skip to content</a><div class="shell">
       <header class="top"><a class="brand" href="#overview"><span class="mk" aria-hidden="true">A</span><span class="bt"><b>Business admin</b><span>AuressLabs</span></span></a>
         <div class="top-acts">
           <button class="ib" data-act="refresh" type="button" aria-label="Refresh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></svg></button>
@@ -180,6 +180,7 @@
     const cur = $('.nav a[aria-current]'); if (cur && cur.scrollIntoView && innerWidth < 1024) cur.scrollIntoView({ block: 'nearest', inline: 'center' });
     document.title = (VIEWS.find(([k]) => k === view) || [])[1] + ' · Business admin';
     render(true);
+    if (view === 'audit') loadAudit('full'); else if (view === 'overview') loadAudit(AUD && AUD.full ? 'since' : 'recent');
   }
   window.addEventListener('hashchange', () => { if (signedIn && D) { route(); const v = $('#view'); if (v) v.focus({ preventScroll: true }); scrollTo(0, 0); } });
   function render(animate) {
@@ -195,18 +196,32 @@
     $$('[data-color]', root).forEach((el) => { el.style.background = `var(--st-${el.dataset.color})`; });
   }
   async function refresh(quiet) {
-    try { const d = await call('GET', 'data'); D = d; if (!quiet || !busyEditing()) render(); if (!quiet) toast('Up to date'); loadAudit(); }
+    try { const d = await call('GET', 'data'); D = d; if (!quiet || !busyEditing()) render(); if (!quiet) toast('Up to date'); auditChanged(); }
     catch (e) { if (!quiet && e.status !== 401) toast(errMsg(e), true); }
   }
   const busyEditing = () => { const a = document.activeElement; return (a && /INPUT|TEXTAREA|SELECT/.test(a.tagName) && a.closest('#view')) || !!$('dialog[open]'); };
   setInterval(() => { if (signedIn && document.visibilityState === 'visible') refresh(true); }, 60000);
   document.addEventListener('visibilitychange', () => { if (signedIn && document.visibilityState === 'visible') refresh(true); });
-  async function loadAudit() { try { const a = await call('GET', 'audit?limit=5000'); AUD = a; if (view === 'audit' || view === 'overview') { if (!busyEditing()) render(); } } catch (e) { /* shown on the audit view */ } }
+  // Overview needs only the newest few events (plus the sign-in index); the Audit view loads up to 5000 once, then only newer ones
+  async function loadAudit(mode) {
+    if (mode === 'full' && AUD && AUD.full) mode = 'since';
+    if (mode === 'since' && !(AUD && AUD.full)) mode = 'full';
+    const q = mode === 'recent' ? 'audit?limit=8' : mode === 'since' ? 'audit?limit=5000&since=' + AUD.maxN : 'audit?limit=5000';
+    try {
+      const a = await call('GET', q); if (!D) return;
+      const keep = mode === 'since' ? AUD.items : [];
+      const map = new Map(keep.map((x) => [x.n, x])); for (const x of a.items.concat(a.key || [])) map.set(x.n, x);
+      const items = [...map.values()].sort((x, y) => y.n - x.n);
+      AUD = { items, total: a.total, maxN: items.length ? items[0].n : 0, full: mode !== 'recent' };
+      if ((view === 'audit' || view === 'overview') && !busyEditing()) render();
+    } catch (e) { /* the views show "Loading…" until it works */ }
+  }
+  function auditChanged() { if (view === 'audit' || (AUD && AUD.full)) loadAudit('since'); else if (view === 'overview') loadAudit('recent'); }
 
   /* ---------- analytics ---------- */
   const leads = () => D.leads; const L = (id) => D.leads.find((l) => l.id === id);
   const content = (id) => D.content.find((c) => c.id === id);
-  const statusAt = (l, t) => { if ((l.created || 0) > t) return null; let s = null; for (const h of l.hist || []) if (h.t <= t) s = h.s; return s || ((l.hist || []).length ? null : l.status); };
+  const statusAt = (l, t) => { const H = l.hist || []; if (!(H[0] && H[0].imp) && (l.created || 0) > t) return null; let s = null; H.forEach((h, i) => { if (h.t <= t || (i === 0 && h.imp)) s = h.s; }); return s || (H.length ? null : l.status); };
   const addMonths = (t, m) => { const d = new Date(t); d.setMonth(d.getMonth() + m); return d.getTime(); };
   const payT = (p) => Date.parse(p.date + 'T00:00:00');
   const mrrAt = (t) => D.ledger.filter((p) => p.app !== 'sale' && p.months > 0).reduce((a, p) => { const s = payT(p); return s <= t && t < addMonths(s, p.months) ? a + p.amount / p.months : a; }, 0);
@@ -296,8 +311,8 @@
   function showTip(el, x, y) { tip.textContent = el.dataset.tip; tip.hidden = false; const r = tip.getBoundingClientRect(); let L2 = x + 14, T = y + 14; if (L2 + r.width > innerWidth - 8) L2 = x - r.width - 14; if (T + r.height > innerHeight - 8) T = y - r.height - 14; tip.style.left = Math.max(8, L2) + 'px'; tip.style.top = Math.max(8, T) + 'px'; }
   document.addEventListener('pointermove', (e) => { const el = e.target.closest && e.target.closest('[data-tip]'); if (el) showTip(el, e.clientX, e.clientY); else tip.hidden = true; });
   document.addEventListener('scroll', () => { tip.hidden = true; }, true);
-  const table = (head, rows, cls = '') => `<div class="tw"><table class="${cls}"><thead><tr>${head.map((h) => `<th${h.r ? ' class="r"' : ''}>${esc(h.t || h)}</th>`).join('')}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c, i) => `<td data-l="${esc(head[i].t || head[i])}"${head[i].r ? ' class="r num"' : ''}>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
-  const tview = (head, rows) => `<details class="tbl"><summary>Show as a table</summary>${table(head, rows)}</details>`;
+  const table = (head, rows, cls = '', label = 'Table') => `<div class="tw" tabindex="0" role="region" aria-label="${esc(label)}"><table class="${cls}"><thead><tr>${head.map((h) => `<th${h.r ? ' class="r"' : ''}>${esc(h.t || h)}</th>`).join('')}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c, i) => `<td data-l="${esc(head[i].t || head[i])}"${head[i].r ? ' class="r num"' : ''}>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+  const tview = (head, rows, label) => `<details class="tbl"><summary>Show as a table</summary>${table(head, rows, '', label || 'Chart data')}</details>`;
 
   /* ---------- chart data ---------- */
   function revenueData() {
@@ -354,6 +369,14 @@
     return `<section class="sec"><h2>Products</h2><div class="prods">${APPS.filter(([k]) => k !== 'buyer').map(([k, lab], i) => { const ls2 = D.leads.filter((l) => l.app === k); const paying = ls2.filter((l) => l.status === 'won').length; const cash = D.ledger.filter((p) => p.app === k).reduce((s, p) => s + p.amount, 0);
       return `<a class="prod${i === 0 ? ' flag' : ''}" href="#pipeline" data-goapp="${k}">${i === 0 ? '<span class="flagtag">Flagship</span>' : ''}<b>${esc(lab)}</b><span class="small mute">${plural(ls2.length, 'lead')} · ${paying} paying</span><span class="small mute num">${esc(qar(cash))} in</span></a>`; }).join('')}</div></section>`;
   }
+  function alertCard() {
+    const al = (D.alerts || []).slice().sort((x, y) => x.t - y.t); if (!al.length) return '';
+    return `<section class="alert" role="alert"><h2>Check this: your sign-in was changed</h2><ul>${al.map((a) => `<li>${a.act === 'reset' ? 'The PIN was reset' : 'Sign-in was set up'} from the admin device on ${esc(tfull(a.t))}${a.ua ? ' · ' + esc(a.ua) : ''}${a.cc ? ' · ' + esc(a.cc) : ''}</li>`).join('')}</ul><p>This happened since your previous sign-in. If it was you, there is nothing to do. If not: on your admin phone, reset the PIN now and then sign out all devices.</p><a class="btn" href="#audit">Open the audit trail</a></section>`;
+  }
+  function securityCard() {
+    const keys = AUD ? AUD.items.filter((a) => ['signin_ok', 'setup', 'reset', 'pin_change', 'signout_all'].includes(a.act)).slice(0, 6) : null;
+    return `<section class="card"><div class="card-h"><div><h2>Sign-ins and security</h2><p>Kept separately, so a flood of failed tries can’t push these out.</p></div></div>${keys ? keys.length ? `<ul class="journal">${keys.map((a) => `<li><div><div class="d">${esc(tfull(a.t))}</div><div>${esc(actLabel(a))}${a.ua ? ' · ' + esc(a.ua) : ''}${a.cc ? ' · ' + esc(a.cc) : ''}</div></div></li>`).join('')}</ul>` : '<div class="empty">Nothing yet.</div>' : '<div class="empty">Loading…</div>'}</section>`;
+  }
   function recentCard() {
     const items = AUD ? AUD.items.slice(0, 7) : null;
     return `<section class="card"><div class="card-h"><div><h2>Recent activity</h2><p>From the audit trail.</p></div><a class="btn sm" href="#audit">Open audit</a></div>${items ? items.length ? `<ul class="journal">${items.map((a) => `<li><div><div class="d">${esc(ago(a.t))} · ${esc(a.by)}</div><div>${esc(actLabel(a))}${a.label ? ': <bdi dir="auto">' + esc(a.label) + '</bdi>' : ''}</div></div></li>`).join('')}</ul>` : '<div class="empty">Nothing yet.</div>' : '<div class="empty">Loading…</div>'}</section>`;
@@ -362,8 +385,8 @@
     const k = kpis(); const n = new Date();
     const contacted = D.leads.filter((l) => l.status !== 'new').length;
     return `<div class="ph"><div><h1>Overview</h1><p>${esc(n.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }))} · ${plural(D.leads.length, 'lead')}, ${contacted} contacted</p></div><div class="acts"><a class="btn p" href="#money" data-focus="pay">Record a payment</a></div></div>
-      ${kpiRow(k)}
-      <div class="grid g2">${revenueCard()}${funnelCard()}${byAppCard()}${movesCard()}${heatCard()}${renewCard()}${recentCard()}</div>
+      ${alertCard()}${kpiRow(k)}
+      <div class="grid g2">${revenueCard()}${funnelCard()}${byAppCard()}${movesCard()}${heatCard()}${renewCard()}${recentCard()}${securityCard()}</div>
       ${productsStrip()}`;
   }
 
@@ -409,7 +432,7 @@
   function playbookHTML() {
     const pr = content('prices'); const secs = D.content.filter((c) => !['templates', 'prices'].includes(c.id)).sort((a, b) => (a.order || 0) - (b.order || 0));
     return `<section class="sec"><h2>Playbook</h2>
-      ${pr ? `<section class="card"><div class="card-h"><div><h3>${esc(pr.title || 'Prices')}</h3><p>${esc(pr.body || '')}</p></div></div>${table(['App', 'Who pays', 'List price', 'Founding offer', 'Why this price'], (pr.rows || []).map((r) => [`<b>${esc(r.app)}</b>`, esc(r.who), `<span class="num">${esc(r.list)}</span>`, `<span class="num">${esc(r.offer)}</span>`, esc(r.why)]), 'stack')}</section>` : ''}
+      ${pr ? `<section class="card"><div class="card-h"><div><h3>${esc(pr.title || 'Prices')}</h3><p>${esc(pr.body || '')}</p></div></div>${table(['App', 'Who pays', 'List price', 'Founding offer', 'Why this price'], (pr.rows || []).map((r) => [`<b>${esc(r.app)}</b>`, esc(r.who), `<span class="num">${esc(r.list)}</span>`, `<span class="num">${esc(r.offer)}</span>`, esc(r.why)]), 'stack', 'Prices to offer')}</section>` : ''}
       <div class="playbook sec">${secs.map((c) => `<section class="card"><div class="card-h"><h3>${esc(c.title)}</h3><button class="link" type="button" data-edit="content:${esc(c.id)}">Edit</button></div><div class="prose">${prose(c.body)}</div></section>`).join('')}</div></section>`;
   }
 
@@ -438,16 +461,17 @@
         <div class="kpi"><span class="l">Renewals due in 30 days</span><span class="v">${due}</span><span class="d">${due ? 'See the list below' : 'Nothing due'}</span></div></div>
       <div class="grid g2">${revenueCard('Revenue over time')}${payForm()}${renewCard()}</div>
       <section class="sec card"><div class="card-h"><div><h2>Ledger</h2><p>${plural(rows.length, 'payment')} · ${esc(qar(total))}</p></div></div>
-        ${rows.length ? `<div class="tw"><table class="stack"><thead><tr><th>Date</th><th>Client</th><th>App</th><th class="r">Months</th><th class="r">Amount</th><th>Method</th><th>Note</th><th><span class="sr">Actions</span></th></tr></thead><tbody>${rows.map((p) => { const l = p.lead && L(p.lead);
+        ${rows.length ? `<div class="tw" tabindex="0" role="region" aria-label="Ledger: all payments"><table class="stack"><thead><tr><th>Date</th><th>Client</th><th>App</th><th class="r">Months</th><th class="r">Amount</th><th>Method</th><th>Note</th><th><span class="sr">Actions</span></th></tr></thead><tbody>${rows.map((p) => { const l = p.lead && L(p.lead);
           return `<tr><td data-l="Date" class="num">${esc(tdate(payT(p)))}</td><td data-l="Client" dir="auto"><bdi>${esc(l ? l.name : '—')}</bdi></td><td data-l="App">${esc(appName(p.app))}</td><td data-l="Months" class="r num">${p.months || '—'}</td><td data-l="Amount" class="r num"><b>${esc(qar(p.amount))}</b></td><td data-l="Method">${esc(ML[p.method] || p.method || '')}</td><td data-l="Note">${esc(p.note || '')}</td><td data-l=""><button class="link" type="button" data-del="ledger:${esc(p.id)}">Delete</button></td></tr>`; }).join('')}</tbody><tfoot><tr><td colspan="4">Total</td><td class="r num">${esc(qar(total))}</td><td colspan="3"></td></tr></tfoot></table></div>` : '<div class="empty">No payments yet. The first one goes here when a client pays.</div>'}</section>`;
   }
   async function submitPayment(f, err, busy) {
-    const E = f.elements; const amount = toCents(E.amount.value); if (!(amount > 0)) { err.textContent = 'Type the amount in QAR, for example 39 or 39.50.'; E.amount.focus(); return; }
+    const E = f.elements; const raw = String(E.amount.value || '').replace(/[, ]/g, ''); if (/^\d*\.\d{3,}$/.test(raw)) { err.textContent = 'Amounts are kept in whole dirhams and fils: use at most 2 decimals.'; E.amount.focus(); return; }
+    const amount = toCents(raw); if (!(amount > 0)) { err.textContent = 'Type the amount in QAR, for example 39 or 39.50.'; E.amount.focus(); return; }
     if (!E.date.value) { err.textContent = 'Pick the date.'; return; }
     busy(true); err.textContent = '';
     try { const r = await call('POST', 'payment', { date: E.date.value, lead: E.lead.value, app: E.app.value, months: +E.months.value || 0, amount, method: E.method.value, note: E.note.value });
-      merge(r.recs); const l = E.lead.value && L(E.lead.value); toast(`Saved: ${qar(amount)}${l ? ' from ' + l.name : ''}.`); render(); loadAudit(); }
-    catch (x) { busy(false); err.textContent = errMsg(x); }
+      merge(r.recs); const l = E.lead.value && L(E.lead.value); toast(`Saved: ${qar(amount)}${l ? ' from ' + l.name : ''}.`); render(); auditChanged(); }
+    catch (x) { busy(false); err.textContent = x.code === 'amount_cents' ? 'Amounts are kept in whole dirhams and fils: use at most 2 decimals.' : errMsg(x); }
   }
 
   /* ---------- Team & journal ---------- */
@@ -499,14 +523,14 @@
       <section class="card"><div class="card-h"><p>${rows.length === AUD.items.length ? plural(rows.length, 'event') : `${rows.length} of ${AUD.items.length} events`}${AUD.total > AUD.items.length ? ` (newest ${AUD.items.length} loaded)` : ''}</p></div>
         ${rows.length ? rows.slice(0, AF.n).map((a) => { const A = ACT[a.act] || [a.act, '']; const [coll] = String(a.ent || '').split('/');
           return `<div class="ev"><div class="t">${esc(tdate(a.t))}<br><span class="small mute">${esc(new Date(a.t).toLocaleTimeString('en-GB'))}</span></div>
-            <div class="what"><span class="badge ${A[1]}">${esc(A[0])}</span>${coll ? `<b>${esc(COLL[coll] || coll)}</b> ` : ''}${a.label ? `<bdi dir="auto">${esc(a.label)}</bdi>` : ''}${a.note ? `<div class="small mute">${esc(a.note)}</div>` : ''}
+            <div class="what"><span class="badge ${A[1]}">${esc(A[0])}</span>${coll ? `<b>${esc(COLL[coll] || coll)}</b> ` : ''}${a.label ? `<bdi dir="auto">${esc(a.label)}</bdi>` : ''}${a.note ? `<div class="small mute">${esc(a.note)}</div>` : ''}${a.rep > 1 ? `<div class="small mute">Repeated ${a.rep} times, last at ${esc(new Date(a.lastT).toLocaleTimeString('en-GB'))}</div>` : ''}
               ${a.ch && a.ch.length ? `<ul class="chg">${a.ch.slice(0, 14).map(([f, b, c]) => `<li><span class="fld">${esc(FIELD[f] || f)}</span>${a.act === 'update' ? `<del>${fmtV(f, b)}</del><span aria-hidden="true">→</span><span class="sr">changed to</span>` : ''}${a.act === 'delete' ? `<del>${fmtV(f, b)}</del>` : `<ins dir="auto">${fmtV(f, c)}</ins>`}</li>`).join('')}${a.ch.length > 14 ? `<li class="mute">+${a.ch.length - 14} more fields (in the CSV)</li>` : ''}</ul>` : ''}</div>
             <div class="where">${esc(a.by)}${a.sid ? ` · device ${esc(a.sid)}` : ''}<br>${esc(a.ua || '')}${a.cc ? ' · ' + esc(a.cc) : ''}<br><span class="tiny">#${a.n} · IP ${esc(a.ip || '—')}</span></div></div>`; }).join('') + (rows.length > AF.n ? '<button class="btn block sec" type="button" data-more="audit">Show 100 more</button>' : '') : '<div class="empty">No events match these filters.</div>'}</section>`;
   }
   function csv() {
     const rows = auditRows(); const cell = (v) => { let s = String(v == null ? '' : v); if (/^[=+\-@\t\r]/.test(s)) s = "'" + s; return '"' + s.replace(/"/g, '""') + '"'; };
-    const out = [['event', 'time_utc', 'action', 'who', 'device', 'record', 'label', 'field', 'before', 'after', 'country', 'browser', 'ip_hash', 'note', 'group'].join(',')];
-    for (const a of rows) { const base = [a.n, new Date(a.t).toISOString(), actLabel(a), a.by, a.sid, a.ent, a.label]; const tail = [a.cc, a.ua, a.ip, a.note, a.grp];
+    const out = [['event', 'time_utc', 'action', 'who', 'device', 'record', 'label', 'field', 'before', 'after', 'country', 'browser', 'ip_hash', 'note', 'group', 'repeats'].join(',')];
+    for (const a of rows) { const base = [a.n, new Date(a.t).toISOString(), actLabel(a), a.by, a.sid, a.ent, a.label]; const tail = [a.cc, a.ua, a.ip, a.note, a.grp, a.rep || 1];
       if (a.ch && a.ch.length) for (const [f, b, c] of a.ch) out.push(base.concat([f, b, c], tail).map(cell).join(',')); else out.push(base.concat(['', '', ''], tail).map(cell).join(',')); }
     const blob = new Blob(['﻿' + out.join('\r\n')], { type: 'text/csv;charset=utf-8' }); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `auresslabs-audit-${today()}.csv`; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
     toast(`Exported ${plural(rows.length, 'event')}.`);
@@ -516,7 +540,7 @@
   function merge(recs) { for (const r of [].concat(recs || [])) { const c = r._c; if (!D[c]) continue; const i = D[c].findIndex((x) => x.id === r.id); if (i >= 0) D[c][i] = r; else D[c].push(r); } }
   async function patch(coll, id, data, silent) {
     const cur = D[coll].find((x) => x.id === id); if (!cur) return;
-    try { const r = await call('PATCH', `rec/${coll}/${encodeURIComponent(id)}`, { data, v: cur.v }); merge(r.rec); if (!silent) toast('Saved'); loadAudit(); return r.rec; }
+    try { const r = await call('PATCH', `rec/${coll}/${encodeURIComponent(id)}`, { data, v: cur.v }); merge(r.rec); if (!silent) toast('Saved'); auditChanged(); return r.rec; }
     catch (e) { if (e.code === 'changed' && e.data.rec) merge(e.data.rec); toast(errMsg(e), true); render(); }
   }
   const FORMS = {
@@ -546,14 +570,14 @@
     if (coll === 'log' && !id) data.date = new Date().toISOString();
     busy(true);
     try { if (id) { const cur = D[coll].find((x) => x.id === id); const r = await call('PATCH', `rec/${coll}/${encodeURIComponent(id)}`, { data, v: cur.v }); merge(r.rec); } else { const r = await call('POST', `rec/${coll}`, { data }); merge(r.rec); }
-      closeDlg(); toast('Saved'); render(); loadAudit(); }
+      closeDlg(); toast('Saved'); render(); auditChanged(); }
     catch (x) { busy(false); if (x.code === 'changed' && x.data.rec) { merge(x.data.rec); } err.textContent = errMsg(x); }
   }
   async function delRec(coll, id) {
     const r = D[coll].find((x) => x.id === id); if (!r) return;
     const what = coll === 'ledger' ? `the payment of ${qar(r.amount)} on ${tdate(payT(r))}` : `“${r.name || r.title || r.what}”`;
     if (!confirm(`Delete ${what}? The audit trail keeps a record of it.`)) return;
-    try { await call('DELETE', `rec/${coll}/${encodeURIComponent(id)}`); D[coll] = D[coll].filter((x) => x.id !== id); closeDlg(); toast('Deleted'); render(); loadAudit(); } catch (e) { toast(errMsg(e), true); }
+    try { await call('DELETE', `rec/${coll}/${encodeURIComponent(id)}`); D[coll] = D[coll].filter((x) => x.id !== id); closeDlg(); toast('Deleted'); render(); auditChanged(); } catch (e) { toast(errMsg(e), true); }
   }
 
   /* ---------- account ---------- */
@@ -586,8 +610,9 @@
     if (ds.del) { const [c, id] = ds.del.split(':'); return delRec(c, id); }
     if (ds.more === 'audit') { AF.n += 100; return render(); }
     if (ds.more === 'journal') { JF.n += 30; return render(); }
-    if (ds.look) { ls.set('hq.theme', ds.look); applyTheme(ds.look); $('button[data-look]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.look === ds.look)); if (D) render(); return; }
+    if (ds.look) { ls.set('hq.theme', ds.look); applyTheme(ds.look); $$('button[data-look]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.look === ds.look)); if (D) render(); return; }
     switch (ds.act) {
+      case 'skip': { e.preventDefault(); const v = $('#view'); if (v) { v.focus(); v.scrollIntoView(); } return; }
       case 'reload': return location.reload();
       case 'close': return closeDlg();
       case 'refresh': return refresh(false);
@@ -598,8 +623,9 @@
       case 'logout': try { await call('POST', 'logout'); } catch (x) { /* already gone */ } closeDlg(); return signedOut('Signed out.');
       case 'logout-all': if (!confirm('Sign out every device, including this one?')) return; try { await call('POST', 'logout-all'); } catch (x) { /* already gone */ } closeDlg(); return signedOut('All devices are signed out.');
       case 'reset': {
+        const rph = ($('#rph') || {}).value || ''; if (rph.replace(/\D/g, '').length < 8) { toast('Type the mobile number you registered first.', true); const i = $('#rph'); if (i) i.focus(); return; }
         if (!confirm('Remove the current PIN and choose a new one on this device? Every device will be signed out. Your records stay.')) return;
-        try { await call('POST', 'reset', null, { 'x-admin-key': adminKey() }); toast('PIN removed. Choose a new one.'); return setupView(); } catch (x) { toast(x.code === 'admin_only' ? 'This device’s admin key was not accepted.' : errMsg(x), true); }
+        try { await call('POST', 'reset', { phone: rph }, { 'x-admin-key': adminKey() }); toast('PIN removed. Choose a new one.'); return setupView(); } catch (x) { toast(x.code === 'admin_only' ? 'Not accepted. Use your admin phone and the number you registered.' : errMsg(x), true); }
       }
     }
   });
