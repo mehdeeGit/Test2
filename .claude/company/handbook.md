@@ -42,6 +42,8 @@ The Founder's private **Client Pipeline** artifact is the company database: http
 | `log` | The company journal: one document per meaningful piece of work or decision: date, employee, what, why, result, next | Everyone |
 | `ideas` | New product and feature ideas with evidence and a score | AuressNext |
 
+**Where documents go:** every document or file you make for the company (decks, reports, invoices, contracts, exports) is saved in the Founder's documents folder. Its path is in the company database: collection `settings`, document `files`. A cloud session can reach that folder only when the Founder shares it from the Claude desktop app (Remote Control). Use `list_computer_folders` and `request_computer_folder`; if it isn't available, send the file to the Founder and say it belongs there. Never write that path into this repo.
+
 **This repo is public.** Never write client names, phone numbers, revenue, asking prices for selling the company, or anything private into it. Those belong in the pipeline database.
 
 ## How we work
