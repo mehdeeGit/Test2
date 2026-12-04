@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#6D28D9">
+<title>Book an appointment · Mawid</title>
+<meta name="description" content="Book an appointment online. Pick a service and a time, and confirm on WhatsApp.">
+<link rel="icon" href="/solutions/business/mawid/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/solutions/business/shared/biz.css?v=1">
+<style>
+:root{--acc:#6D28D9}
+body{background:var(--bg)}
+.pg{max-width:720px;margin:0 auto;padding:0 16px 120px}
+.cover{height:150px;margin:0 -16px;background:radial-gradient(120% 160% at 100% 0,color-mix(in srgb,var(--acc) 50%,#fff),var(--acc) 50%,color-mix(in srgb,var(--acc) 55%,#000));position:relative;overflow:hidden}
+.cover img{width:100%;height:100%;object-fit:cover;opacity:.95}
+.cover .lg{position:absolute;top:calc(12px + env(safe-area-inset-top));inset-inline-end:12px}
+.head{display:flex;gap:14px;align-items:flex-end;margin-top:-44px;position:relative}
+.logo{width:88px;height:88px;border-radius:24px;border:4px solid var(--bg);background:var(--card);display:grid;place-items:center;font-size:40px;overflow:hidden;flex:none;box-shadow:var(--sh)}
+.logo img{width:100%;height:100%;object-fit:cover}
+.svc{display:flex;gap:12px;align-items:center;width:100%;text-align:start;padding:15px 16px;border-radius:16px;border:1.5px solid var(--line);background:var(--card);color:inherit;font:inherit;cursor:pointer;margin-top:10px;transition:border-color .15s,box-shadow .15s}
+.svc:hover{border-color:color-mix(in srgb,var(--acc) 50%,var(--line))}
+.svc.on{border-color:var(--acc);box-shadow:0 0 0 4px color-mix(in srgb,var(--acc) 14%,transparent)}
+.svc .r{margin-inline-start:auto;text-align:end;flex:none}
+.days{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px;scrollbar-width:none;scroll-snap-type:x mandatory}.days::-webkit-scrollbar{display:none}
+.day{flex:none;width:64px;min-height:76px;border-radius:16px;border:1.5px solid var(--line);background:var(--card);color:inherit;font:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;scroll-snap-align:start}
+.day b{font-size:21px;line-height:1}.day small{font-size:12px;color:var(--mute)}
+.day.on{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}.day.on small{color:inherit;opacity:.85}
+.day:disabled{opacity:.38;cursor:not-allowed}
+.times{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}
+.tm{min-height:48px;border-radius:13px;border:1.5px solid var(--line);background:var(--card);color:inherit;font:700 15px inherit;font-family:inherit;cursor:pointer;font-variant-numeric:tabular-nums}
+.tm.on{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
+.stepT{display:flex;align-items:center;gap:10px;margin:28px 0 4px}.stepT i{width:28px;height:28px;border-radius:50%;background:var(--acc);color:var(--acc-ink);display:grid;place-items:center;font-style:normal;font-weight:800;font-size:14px;flex:none}
+.bar{position:fixed;bottom:0;inset-inline:0;z-index:30;background:color-mix(in srgb,var(--card) 94%,transparent);backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
+.bar>div{max-width:720px;margin:0 auto;display:flex;gap:12px;align-items:center}
+.done{text-align:center;padding:40px 10px}.done .big{width:84px;height:84px;border-radius:50%;background:color-mix(in srgb,var(--ok) 15%,transparent);color:var(--ok);display:grid;place-items:center;margin:0 auto 14px;font-size:42px}
+</style>
+</head>
+<body>
+<div class="pg" id="pg"><div class="cover"></div><div style="margin-top:20px"><div class="sk" style="height:28px;width:60%"></div><div class="sk" style="height:16px;width:40%;margin-top:10px"></div><div class="sk" style="height:76px;margin-top:26px"></div><div class="sk" style="height:76px;margin-top:10px"></div><div class="sk" style="height:76px;margin-top:10px"></div></div></div>
+<script src="/solutions/business/shared/biz.js?v=1"></script>
+<script src="/solutions/business/mawid/core.js?v=1"></script>
+<script src="/solutions/business/mawid/b/book.js?v=1"></script>
+</body>
+</html>
