@@ -1,6 +1,6 @@
 # AuressLabs
 
-This repo is the website of **AuressLabs**, a virtual company: one human Founder plus AI employees. Read `.claude/company/handbook.md` for the mission, the team, where private company memory lives, and the approval gates.
+This repo is the website of **AuressLabs**, a virtual company: one human Founder plus AI employees. Its flagship product is **Beenatna**, the free sports group super app. Read `.claude/company/handbook.md` for the mission, the team, where private company memory lives, and the approval gates.
 
 ## Routing: who does the work
 When the Founder's message mentions an employee, hand the whole task to that subagent and pass on its report. Match the **longest** name first: `@auressam` goes to AuressAM, not Auress.

@@ -20,17 +20,32 @@ A virtual company: one human owner (the **Founder**), plus AI employees who each
 | **AuressNext** | R&D and Innovation: finds the next product, proves demand before anything is built | `@auressnext` |
 
 ## Our products
-Live on auresslabs.com in English, Arabic and French:
+**Flagship: Beenatna** ("between us"), our first and best-known product: the sports group super app. It's free with no ads, in English, Arabic, French and Spanish, on Android, iPhone and the web (`auresslabs.com/solutions/sports/beenatna/`, app at `beenatna.pplx.app`). It turns "200 WhatsApp messages" into one tap:
+- line-ups and waiting lists;
+- fair cost split, so everyone knows who paid;
+- balanced teams;
+- group chat;
+- points and Man of the Match;
+- tournaments;
+- workouts from Health Connect and Strava;
+- training plans;
+- the Leader X-Sports ranking, where adapted sports earn points by the same rules;
+- a premium analytics dashboard (new in 5.21).
+
+**Beenatna for Clubs** is the edition for academies, amateur leagues and clubs. It adds tournaments and leagues with public links, live score and a TV overlay, club records, player stats, and website widgets. It is free to start; clubs book a demo and set-up. **Beenatna is how most people meet AuressLabs: protect its quality and its free, no-ads promise.**
+
+Other products, live on auresslabs.com in English, Arabic and French:
 - **Business:**
   - **Mawid** (booking page, `/b/<name>`)
   - **Souq Link** (WhatsApp shop, `/s/<name>`)
   - **Fatoora Lite** (quotes and invoices)
 - **Sports:**
+  - **DigiSports** (free scoreboard, interval timer and training log; no account, data stays on the device)
   - **OmniSports / Kickabout** (football groups and leagues)
   - **CuatroPadel** (padel social nights)
   - **Over-by-Over** (cricket scoring and tournaments)
 
-Prices are on the product pages and in the private pipeline. Players and end customers never pay. There is no commission on bookings or orders.
+Beenatna and DigiSports are free for players and groups. Paid offers for Beenatna for Clubs (set-up, support, club plans) have no price yet: AuressAM proposes, the Founder decides. Other prices are on the product pages and in the private pipeline. Players and end customers never pay. There is no commission on bookings or orders.
 
 ## Where company memory lives (private)
 The Founder's private **Client Pipeline** artifact is the company database: https://claude.ai/artifact/B6gUde3gtycKCviZvFEQVv. Read and write it with the `ArtifactData` tool.
