@@ -265,6 +265,106 @@ Played|لعب|Joués|Jugados
 Seniority|الأقدمية|Ancienneté|Antigüedad
 Share card|مشاركة البطاقة|Partager la carte|Compartir tarjeta
 I'm in|سأشارك|Je viens|Me apunto
+Round robin|دوري كامل|Championnat|Liguilla
+Groups + knockout|مجموعات + إقصاء|Poules + élimination|Grupos + eliminatoria
+Single elimination|إقصاء مباشر|Élimination directe|Eliminación directa
+Swiss|النظام السويسري|Système suisse|Sistema suizo
+Americano (padel)|أمريكانو (بادل)|Americano (padel)|Americano (pádel)
+Mexicano (padel)|مكسيكانو (بادل)|Mexicano (padel)|Mexicano (pádel)
+King of the Court|ملك الملعب|Roi du terrain|Rey de la pista
+Format|النظام|Format|Formato
+Teams (one per line)|الفرق (فريق في كل سطر)|Équipes (une par ligne)|Equipos (uno por línea)
+Players (one per line)|اللاعبون (لاعب في كل سطر)|Joueurs (un par ligne)|Jugadores (uno por línea)
+Rounds (optional)|الجولات (اختياري)|Tours (facultatif)|Rondas (opcional)
+Courts (optional)|الملاعب (اختياري)|Terrains (facultatif)|Pistas (opcional)
+New tournament|بطولة جديدة|Nouveau tournoi|Nuevo torneo
+Fixtures|المباريات|Matchs|Partidos
+Table|الترتيب|Classement|Clasificación
+Bracket|شجرة الإقصاء|Tableau|Cuadro
+Next round|الجولة التالية|Tour suivant|Siguiente ronda
+Public link|رابط عام|Lien public|Enlace público
+Copy link|نسخ الرابط|Copier le lien|Copiar enlace
+Open|فتح|Ouvrir|Abrir
+Champion|البطل|Champion|Campeón
+Leader|المتصدر|En tête|Líder
+Resting|في راحة|Au repos|Descansan
+Knockout|الأدوار الإقصائية|Phase finale|Eliminatoria
+Final|النهائي|Finale|Final
+Semi-finals|نصف النهائي|Demi-finales|Semifinales
+Quarter-finals|ربع النهائي|Quarts de finale|Cuartos de final
+LIVE|مباشر|EN DIRECT|EN VIVO
+FINISHED|انتهت|TERMINÉ|TERMINADO
+NOT STARTED|لم تبدأ|PAS COMMENCÉ|SIN EMPEZAR
+Player|اللاعب|Joueur|Jugador
+Team|الفريق|Équipe|Equipo
+For|له|Pour|A favor
+players|لاعبين|joueurs|jugadores
+teams|فرق|équipes|equipos
+What's new|ما الجديد|Nouveautés|Novedades
+Got it|فهمت|Compris|Entendido
+Display currency|عملة العرض|Devise d'affichage|Moneda de visualización
+Same as the group|نفس عملة المجموعة|Comme le groupe|Igual que el grupo
+Point|نقطة|Point|Punto
+Undo|تراجع|Annuler|Deshacer
+Sets|المجموعات|Sets|Sets
+Set|المجموعة|Set|Set
+Game|الشوط|Jeu|Juego
+Games|الأشواط|Jeux|Juegos
+Tie-break|كسر التعادل|Tie-break|Tie-break
+Golden point|النقطة الذهبية|Point en or|Punto de oro
+Deuce|تعادل|Égalité|Iguales
+Golden point at 40–40|نقطة ذهبية عند 40–40|Point en or à 40–40|Punto de oro en 40–40
+Share live|مشاركة مباشرة|Partager en direct|Compartir en vivo
+POINTS HISTORY|سجل النقاط|HISTORIQUE DES POINTS|HISTORIAL DE PUNTOS
+Points history|سجل النقاط|Historique des points|Historial de puntos
+No-show|غياب|Absence|No presentado
+Win|فوز|Victoire|Victoria
+Draw|تعادل|Nul|Empate
+Loss|خسارة|Défaite|Derrota
+No points yet this season|لا نقاط بعد هذا الموسم|Pas encore de points cette saison|Aún no hay puntos esta temporada
+AWARDS NIGHT|حفل الجوائز|SOIRÉE DES TROPHÉES|NOCHE DE PREMIOS
+Awards night|حفل الجوائز|Soirée des trophées|Noche de premios
+Awards|الجوائز|Trophées|Premios
+History|السجل|Historique|Historial
+This season|هذا الموسم|Cette saison|Esta temporada
+Star player|النجم|Joueur star|Jugador estrella
+Best win rate|أفضل نسبة فوز|Meilleur taux de victoire|Mejor porcentaje de victorias
+Iron player|اللاعب الحديدي|Joueur de fer|Jugador de hierro
+Highest rating|أعلى تقييم|Meilleure note|Mejor valoración
+Mr Reliable|الأكثر التزامًا|Toujours présent|Siempre presente
+Still sealed|لم تُكشف بعد|Encore sous scellé|Aún sellado
+Reveal next award|اكشف الجائزة التالية|Révéler le trophée suivant|Revelar el siguiente premio
+Reveal all|اكشف الكل|Tout révéler|Revelar todo
+Share the poster|شارك الملصق|Partager l'affiche|Compartir el póster
+Start again|ابدأ من جديد|Recommencer|Empezar de nuevo
+No awards yet|لا جوائز بعد|Pas encore de trophées|Aún no hay premios
+Pick the venue|اختر المكان|Choisir le lieu|Elegir el lugar
+Tap the map to drop the pin.|انقر على الخريطة لوضع الدبوس.|Touchez la carte pour placer l'épingle.|Toca el mapa para colocar el pin.
+My location|موقعي|Ma position|Mi ubicación
+Use this spot|استخدم هذا المكان|Utiliser ce lieu|Usar este lugar
+Loading map…|جارٍ تحميل الخريطة…|Chargement de la carte…|Cargando mapa…
+Pick on the map|اختر على الخريطة|Choisir sur la carte|Elegir en el mapa
+Venue pinned|تم تثبيت المكان|Lieu épinglé|Lugar fijado
+Games near you|مباريات قريبة منك|Matchs près de vous|Partidos cerca de ti
+Rate the court|قيّم الملعب|Notez le terrain|Valora la pista
+ratings|تقييمات|avis|valoraciones
+Thanks for rating|شكرًا على التقييم|Merci pour votre note|Gracias por valorar
+Recent places — tap to reuse|أماكن حديثة — انقر لإعادة الاستخدام|Lieux récents — touchez pour réutiliser|Lugares recientes — toca para reutilizar
+Load older messages|تحميل الرسائل الأقدم|Charger les messages plus anciens|Cargar mensajes anteriores
+Videos can be up to 60 seconds.|الفيديو حتى 60 ثانية.|Les vidéos durent 60 secondes maximum.|Los vídeos pueden durar hasta 60 segundos.
+Round {0}|الجولة {0}|Tour {0}|Ronda {0}
+Best of {0}|الأفضل من {0}|Au meilleur des {0}|Al mejor de {0}
+TEAM A|الفريق أ|ÉQUIPE A|EQUIPO A
+TEAM B|الفريق ب|ÉQUIPE B|EQUIPO B
+games|مباريات|matchs|partidos
+No cards|بدون بطاقات|Aucun carton|Sin tarjetas
+Never missed|لم يغب أبدًا|Jamais absent|Nunca faltó
+no-shows|غيابات|absences|ausencias
+Games to 6 (win by 2), tie-break at 6–6.|الأشواط حتى 6 (بفارق 2)، وكسر التعادل عند 6–6.|Jeux jusqu'à 6 (2 d'écart), tie-break à 6–6.|Juegos a 6 (diferencia de 2), tie-break en 6–6.
+The saved result is the number of sets won.|النتيجة المحفوظة هي عدد المجموعات الفائزة.|Le résultat enregistré est le nombre de sets gagnés.|El resultado guardado es el número de sets ganados.
+Sets to {0} (win by 2), deciding set to {1}.|المجموعة حتى {0} (بفارق 2)، والحاسمة حتى {1}.|Sets à {0} (2 d'écart), set décisif à {1}.|Sets a {0} (diferencia de 2), set decisivo a {1}.
+Bye · 3 pts|راحة · 3 نقاط|Exempt · 3 pts|Descansa · 3 pts
+pts|نقاط|pts|pts
 `;
   const DICT = {};
   RAW.trim().split('\n').forEach((line) => { const [en, ar, fr, es] = line.split('|'); DICT[en] = { ar, fr, es }; });

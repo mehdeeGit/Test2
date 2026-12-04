@@ -262,7 +262,9 @@
     const d = document.createElement('div'); d.className = 'splash';
     d.innerHTML = OS.splashArt(cc) + '<div class="brand">' + OS.logoSvg(96) + '<h1>OmniSports</h1><p>' + t('Every sport. One app.') + '</p></div>';
     document.body.appendChild(d);
-    setTimeout(() => { d.classList.add('out'); res(); setTimeout(() => d.remove(), 600); }, 1700);
+    // short on purpose (under a second) and a tap skips it
+    let gone = false; const end = () => { if (gone) return; gone = true; d.classList.add('out'); res(); setTimeout(() => d.remove(), 300); };
+    d.addEventListener('pointerdown', end); setTimeout(end, 650);
   });
 
   /* ---------- stories (Wrapped, match recap) ---------- */

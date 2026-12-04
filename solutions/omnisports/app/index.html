@@ -14,16 +14,16 @@
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;700;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="app.css?v=110">
+<link rel="stylesheet" href="app.css?v=111">
 </head>
 <body>
-<div id="app" aria-live="polite"></div>
+<div id="app" aria-live="polite"><div class="skel-wrap" aria-hidden="true"><div class="skel-top"><i class="sk" style="width:44px;height:44px;border-radius:14px"></i><span style="flex:1"><i class="sk" style="width:46%;height:14px"></i><i class="sk" style="width:30%;height:10px;margin-top:8px"></i></span></div><i class="sk" style="height:190px;border-radius:24px"></i><i class="sk" style="height:84px;border-radius:18px;margin-top:14px"></i><i class="sk" style="height:84px;border-radius:18px;margin-top:10px"></i><i class="sk" style="height:84px;border-radius:18px;margin-top:10px"></i></div></div>
 <noscript>OmniSports needs JavaScript.</noscript>
 <script>
 // If the app has not drawn anything after 8 s (bad network or a half-updated cache), offer a clean reload.
 setTimeout(function () {
   var app = document.getElementById('app');
-  if (app && !app.children.length) {
+  if (app && !window.osBooted) {
     app.innerHTML = '<div style="font:16px system-ui;padding:80px 24px;text-align:center;color:#e8efe9"><p style="font-size:40px;margin:0">⚽</p><h3>OmniSports is taking too long to start</h3><p>Tap below to load the latest version.</p><button id="osFix" style="min-height:48px;padding:0 22px;border-radius:14px;border:0;background:#22c27a;color:#04130b;font-weight:700">Reload OmniSports</button></div>';
     document.getElementById('osFix').onclick = window.osHardReload;
   }
@@ -39,13 +39,7 @@ window.osHardReload = function () {
   } catch (e) { done(); }
 };
 </script>
-<script src="js/core.js?v=110"></script>
-<script src="js/i18n.js"></script>
-<script src="js/store.js?v=110"></script>
-<script src="js/ui.js?v=110"></script>
-<script src="js/screens-home.js?v=110"></script>
-<script src="js/screens-match.js?v=110"></script>
-<script src="js/screens-social.js?v=110"></script>
+<script src="js/app.js?v=111"></script>
 <script>
 (async function boot() {
   try {
@@ -57,11 +51,11 @@ window.osHardReload = function () {
     if (me && me.prefs.lang && me.prefs.lang !== OS.lang) OS.setLang(me.prefs.lang);
     OS.api.makeReminders();
     let first = true; try { first = !sessionStorage.getItem('os.splashed'); sessionStorage.setItem('os.splashed', '1'); } catch (e) {}
-    // the branded splash plays on first visit or when signed out; signed-in players go straight in
-    if (first && !OS.embed && !/nosplash/.test(location.search) && (!me || !OS.lsGet('omnisports.splashSeen', 0))) { OS.lsSet('omnisports.splashSeen', 1); OS.splash(); }
+    // the branded splash plays once, on the very first visit; everyone else goes straight in
+    if (first && !me && !OS.embed && !/nosplash/.test(location.search) && !OS.lsGet('omnisports.splashSeen', 0)) { OS.lsSet('omnisports.splashSeen', 1); OS.splash(); }
     if (!location.hash) location.replace('#/home');
-    OS.render(true);
-    if (me && !OS.embed) setTimeout(OS.welcome, first ? 1900 : 300);
+    OS.render(true); window.osBooted = true;
+    if (me && !OS.embed) setTimeout(OS.welcome, first ? 900 : 300);
     // reminders + recurring every minute while open (no cron, no paid push)
     setInterval(() => { if (OS.api.me()) { OS.api.makeReminders(); } }, 60000);
     window.addEventListener('online', () => OS.toast('Back online ✓'));

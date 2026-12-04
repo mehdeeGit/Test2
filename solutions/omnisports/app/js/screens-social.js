@@ -11,7 +11,7 @@
   const chatView = (mid) => {
     const gr = g(); if (!gr) return OS.noGroup();
     const m = mid ? api.match(mid) : null;
-    const msgs = api.messages(gr.id, m ? m.id : null).slice(-150);
+    const msgs = api.messages(gr.id, m ? m.id : null).slice(-(OS.chatLimit || 150));
     api.setRead(gr.id, m ? m.id : null);
     let lastDay = ''; let html = '';
     const pinned = msgs.filter((x) => x.pinned && !x.deleted);
@@ -21,7 +21,7 @@
       if (x.kind === 'system') { html += '<div class="sysmsg">' + esc(x.body) + '</div>'; return; }
       const p = api.player(x.senderId); const mine = x.senderId === me().id;
       const rep = x.replyTo && OS.db.messages.find((y) => y.id === x.replyTo);
-      const body = x.deleted ? '<i class="muted">(deleted)</i>' : (rep ? '<div class="quote">' + esc(api.player(rep.senderId).name.split(' ')[0]) + ': ' + esc((rep.body || '📎').slice(0, 60)) + '</div>' : '') + (x.kind === 'image' ? '<img src="' + x.media + '" alt="Photo" data-a="viewImg" data-v="' + x.id + '">' : x.kind === 'voice' ? '<audio controls src="' + x.media + '"></audio>' : '') + (x.body ? '<div>' + OS.mentions(esc(x.body), gr.id) + '</div>' : '');
+      const body = x.deleted ? '<i class="muted">(deleted)</i>' : (rep ? '<div class="quote">' + esc(api.player(rep.senderId).name.split(' ')[0]) + ': ' + esc((rep.body || '📎').slice(0, 60)) + '</div>' : '') + (x.kind === 'image' ? '<img src="' + x.media + '" alt="Photo" data-a="viewImg" data-v="' + x.id + '">' : x.kind === 'voice' ? '<audio controls src="' + x.media + '"></audio>' : x.kind === 'video' ? '<video controls playsinline preload="metadata" data-media="' + esc(String(x.media || '').split(':')[1] || '') + '" style="max-width:240px;width:100%;border-radius:12px;background:#000;display:block"></video>' : '') + (x.body ? '<div>' + OS.mentions(esc(x.body), gr.id) + '</div>' : '');
       const reacts = Object.entries(x.reactions || {}).filter(([, a]) => a.length);
       html += '<div class="msg' + (mine ? ' me' : '') + '">' + (mine ? '' : OS.av(p, 'sm')) + '<div style="min-width:0"><div class="bubble" data-a="msgMenu" data-v="' + x.id + '">' + (mine ? '' : '<div class="who" style="color:hsl(' + OS.hue(p.id) + ' 65% 45%)">' + esc(p.name) + '</div>') + body + '<div class="tm">' + (x.pinned ? '📌 ' : '') + OS.fmtTime(x.at) + '</div></div>' + (reacts.length ? '<div class="reacts">' + reacts.map(([e, a]) => '<button class="' + (a.includes(me().id) ? 'mine' : '') + '" data-a="react" data-v="' + x.id + ':' + e + '">' + e + ' ' + a.length + '</button>').join('') + '</div>' : '') + '</div></div>';
     });
@@ -172,8 +172,8 @@
     const p = me(); const owner = api.isOwner(p);
     const li = (ic, label, act, v, extra) => '<button class="li" data-a="' + act + '"' + (v ? ' data-v="' + v + '"' : '') + (extra || '') + '><span class="ic">' + ic + '</span><span class="grow ttl">' + esc(t(label)) + '</span>' + OS.icon('chev', 'sm chev') + '</button>';
     return '<div class="card tap row" data-a="profile" style="gap:14px">' + OS.av(p, 'lg') + '<div class="grow"><h2 class="ell">' + esc(p.name) + '</h2><div class="small muted">+' + esc(p.phone) + (p.email ? ' · ' + esc(p.email) : '') + '</div></div>' + OS.icon('edit', 'sm') + '</div>' +
-      '<div class="list" style="margin-top:14px">' + li('🎨', 'Display', 'go', '#/display') + li('🌍', 'Language & country', 'langSheet') + li('👛', 'My wallet', 'go', '#/wallet') + li('🏟️', 'Tournaments', 'go', '#/tournaments') + li('💪', 'Workouts & stretching', 'go', '#/workouts') + li('📊', 'Polls', 'go', '#/polls') + li('🔮', 'Predictions', 'go', '#/predictions') + li('🧭', 'Discover', 'go', '#/discover') + '</div>' +
-      '<div class="list" style="margin-top:14px">' + li('🔔', 'Notifications', 'notifs') + li('🔗', 'Strava / Health Connect / Huawei Health', 'integrations') + li('🧭', 'Show the tour again', 'tourAgain') + li('📖', 'About & documentation', 'go', '#/about') + li('📱', 'Install on iPhone', 'iphone') + (owner ? li('🛡️', 'Admin', 'go', '#/admin') : '') + '</div>' +
+      '<div class="list" style="margin-top:14px">' + li('🎨', 'Display', 'go', '#/display') + li('🌍', 'Language & country', 'langSheet') + li('👛', 'My wallet', 'go', '#/wallet') + li('🏟️', 'Tournaments', 'go', '#/tournaments') + li('💪', 'Workouts & stretching', 'go', '#/workouts') + li('📊', 'Polls', 'go', '#/polls') + li('🔮', 'Predictions', 'go', '#/predictions') + li('🏅', 'Awards night', 'go', '#/awards') + li('📈', 'Points history', 'go', '#/points') + li('🧭', 'Discover', 'go', '#/discover') + '</div>' +
+      '<div class="list" style="margin-top:14px">' + li('🔔', 'Notifications', 'notifs') + li('🔗', 'Strava / Health Connect / Huawei Health', 'integrations') + li('✨', "What's new", 'whatsNew') + li('🧭', 'Show the tour again', 'tourAgain') + li('📖', 'About & documentation', 'go', '#/about') + li('📱', 'Install on iPhone', 'iphone') + (owner ? li('🛡️', 'Admin', 'go', '#/admin') : '') + '</div>' +
       '<div class="list" style="margin-top:14px">' + li('♻️', 'Reset demo data', 'resetDemo') + li('🗑️', 'Delete my account', 'deleteAccount') + li('🚪', 'Log out', 'logout') + '</div>' +
       '<p class="footer-note">OmniSports v' + OS.VERSION + ' · released ' + OS.RELEASED + '<br>© ' + new Date().getFullYear() + ' ' + OS.PUBLISHER + '</p>';
   });
@@ -279,7 +279,7 @@
   OS.on('pollAdmin', (v) => { const [id, a] = v.split(':'); api.pollAdmin(+id, a); OS.render(false); });
   OS.on('newPoll', () => OS.sheet('<h2>＋ Poll</h2><form data-f="savePoll"><div class="field"><label>Question</label><input class="input" name="q" required autofocus></div><div class="field"><label>Options (one per line)</label><textarea class="input" name="opts" rows="4"></textarea></div><label class="switch"><span>Multiple choice</span><input type="checkbox" name="multi"></label><div class="field"><label>Closes in (days, optional)</label><input class="input" type="number" name="days" min="0"></div><button class="btn primary block">Create</button></form>'));
   OS.on('savePoll', (d) => { api.pollCreate(g().id, d.q, d.opts.split('\n').map((s) => s.trim()), d.multi, d.days ? Date.now() + d.days * OS.DAY : null); OS.closeSheet(); OS.render(false); });
-  OS.route('/predictions', () => { const gr = g(); const up = api.upcoming(gr.id).filter((m) => OS.hasTeams(m.activity)); return '<button class="btn sm ghost" data-a="back">' + OS.icon('back', 'sm flip') + t('Back') + '</button><h1 style="margin:12px 0">🔮 ' + t('Predictions') + '</h1><p class="muted small">Guess the exact score before kick-off. Exact = 1 point. Everyone’s guesses are visible.</p>' + up.map((m) => '<div class="lbl" style="margin-top:12px">' + esc(m.title) + ' · ' + OS.fmtWhen(m.startsAt) + '</div>' + OS.predictSection(m).replace(/<div class="sec-title">.*?<\/div>/, '')).join('') + OS.sec('League') + OS.predTable(gr); });
+  OS.route('/predictions', () => { const gr = g(); const up = api.upcoming(gr.id).filter((m) => OS.hasTeams(m.activity)); return '<button class="btn sm ghost" data-a="back">' + OS.icon('back', 'sm flip') + t('Back') + '</button><h1 style="margin:12px 0">🔮 ' + t('Predictions') + '</h1><p class="muted small">Guess the exact score before kick-off. Exact score = 3 points, right result = 1. Everyone’s guesses are visible.</p>' + up.map((m) => '<div class="lbl" style="margin-top:12px">' + esc(m.title) + ' · ' + OS.fmtWhen(m.startsAt) + '</div>' + OS.predictSection(m).replace(/<div class="sec-title">.*?<\/div>/, '')).join('') + OS.sec('League') + OS.predTable(gr); });
 
   /* ======================= WORKOUTS ======================= */
   const FAM_PLAN = {
