@@ -1,3 +1,4 @@
+button,input,select,textarea{font-family:inherit}
 /* Auress Labs Business apps: shared look (Mawid, Souq Link, Fatoora Lite). Each app sets --acc. */
 :root{--acc:#6D28D9;--acc-ink:#fff;--bg:#F6F4EF;--bg2:#EFEBE2;--card:#fff;--ink:#16181D;--mute:#6B7079;--line:#E6E1D6;--ok:#0E9F6E;--warn:#D97706;--bad:#DC2626;--wa:#1FAF38;--r:18px;--sh:0 1px 2px rgba(20,20,30,.04),0 12px 32px -18px rgba(20,20,30,.22);color-scheme:light}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0E0F13;--bg2:#16181E;--card:#17191F;--ink:#F1F2F4;--mute:#9CA1AC;--line:#272A33;--sh:0 1px 0 rgba(255,255,255,.03),0 16px 40px -22px #000;color-scheme:dark}}
@@ -84,7 +85,7 @@ textarea.in{min-height:96px;resize:vertical}
 .li .ic img{width:100%;height:100%;object-fit:cover}
 .li .t{font-weight:700}.li .s{font-size:13px;color:var(--mute)}
 .stat{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;box-shadow:var(--sh)}
-.stat b{display:block;font-size:26px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}.stat span{font-size:13px;color:var(--mute)}
+.stat b{display:block;font-size:clamp(16px,4.7vw,26px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}.stat span{font-size:13px;color:var(--mute)}
 .hero{position:relative;overflow:hidden;border-radius:24px;padding:22px;color:#fff;background:radial-gradient(120% 140% at 100% 0,color-mix(in srgb,var(--acc) 55%,#fff) 0,var(--acc) 45%,color-mix(in srgb,var(--acc) 55%,#000) 100%);box-shadow:0 24px 50px -30px var(--acc)}
 .hero h1,.hero h2{color:#fff}.hero p{opacity:.92;margin:6px 0 0}
 .hero .btn{background:#fff;color:#111;border-color:#fff}.hero .btn.o{background:#ffffff1f;color:#fff;border-color:#ffffff55}

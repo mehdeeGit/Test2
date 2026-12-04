@@ -222,7 +222,10 @@
     main.innerHTML = '<div class="noprint"><div class="row between"><button class="btn ghost sm" data-act="back">' + B.icon('back', 'flip') + esc(t('Back')) + '</button>' + chip(d) + '</div><div class="row wrap" style="gap:8px;margin:14px 0 6px">' + a + '</div><div class="row wrap" style="gap:4px;margin-bottom:12px">' + more + '</div>' +
       ((d.payments || []).length ? '<div class="card" style="margin-bottom:14px"><b>' + esc(t('Payments')) + '</b>' + d.payments.map((p, i) => '<div class="row between small" style="margin-top:6px"><span>' + esc(fmtD(p.date)) + ' · ' + esc(t(p.how || 'Other')) + '</span><span class="row"><b class="num">' + esc(m(p.amt, d.currency)) + '</b><button class="ibtn" data-act="rmPay" data-id="' + d.id + '" data-i="' + i + '" aria-label="' + esc(t('Remove')) + '">' + B.icon('x') + '</button></span></div>').join('') + '</div>' : '') +
       '<p class="hint" style="margin:0 0 10px">💡 ' + esc(t('To attach the invoice in WhatsApp: tap Print or PDF, choose “Save as PDF”, then attach the file.')) + '</p></div><div class="paperwrap">' + paper(d) + '</div>';
+    fitPaper();
   }
+  function fitPaper() { const w = $('.paperwrap'); const p = $('#paper'); if (w && p) p.style.zoom = Math.min(1, w.clientWidth / 820); }
+  addEventListener('resize', fitPaper);
   const docText = (d) => { const c = calc(d); const cu = d.currency; const first = d.cust.name || '';
     const lines = d.lines.slice(0, 8).map((l) => '• ' + l.d + (l.qty !== 1 ? ' × ' + l.qty : '') + ' — ' + m(Math.round(l.qty * l.price), cu)).join('\n') + (d.lines.length > 8 ? '\n• …' : '');
     if (d.kind === 'quote') return t('Hello {0}, here is our quote {1}:', first, d.no) + '\n' + lines + '\n*' + t('Total: {0}', m(c.total, cu)) + '*' + (d.due ? '\n' + t('Valid until {0}.', fmtD(d.due)) : '') + '\n' + t('Reply here to accept. Thank you!') + '\n— ' + db.biz.name;

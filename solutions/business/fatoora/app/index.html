@@ -23,8 +23,8 @@
 .docs-filter{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .docs-filter .in{max-width:260px}
 /* the A4 paper (always light, printed as is) */
-.paperwrap{overflow-x:auto;margin:0 -16px;padding:4px 16px 20px}
-#paper{background:#fff;color:#111;width:100%;max-width:820px;min-width:600px;margin:0 auto;padding:40px 44px;border-radius:6px;box-shadow:0 2px 6px #0001,0 20px 50px -20px #0004;font:13px/1.45 "Plus Jakarta Sans","IBM Plex Sans Arabic",system-ui,sans-serif;color-scheme:light}
+.paperwrap{overflow:hidden;padding:4px 0 20px}
+#paper{background:#fff;color:#111;width:820px;max-width:none;margin:0 auto;padding:40px 44px;border-radius:6px;box-shadow:0 2px 6px #0001,0 20px 50px -20px #0004;font:13px/1.45 "Plus Jakarta Sans","IBM Plex Sans Arabic",system-ui,sans-serif;color-scheme:light}
 #paper .ar{font-family:"IBM Plex Sans Arabic",sans-serif;direction:rtl;unicode-bidi:isolate}
 #paper h1{font-size:24px;letter-spacing:.02em;margin:0;color:var(--pa,#2563EB)}
 #paper .muted{color:#666}
@@ -50,7 +50,7 @@
   .shell>*:not(.main),.noprint,.toast,#sheet{display:none!important}
   .main{padding:0!important;max-width:none!important}
   .paperwrap{margin:0;padding:0;overflow:visible}
-  #paper{box-shadow:none;border-radius:0;max-width:none;min-width:0;padding:0}
+  #paper{box-shadow:none;border-radius:0;width:auto;padding:0;zoom:1!important}
 }
 </style>
 </head>
