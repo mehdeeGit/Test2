@@ -5,6 +5,9 @@
   'use strict';
   var KEY = 'jadwali:v1';
   var P = window.JPICS;
+  // own(): only real entries, never inherited names such as "constructor" or "__proto__" (backup files are untrusted)
+  var own = function (o, k) { return typeof k === 'string' && Object.prototype.hasOwnProperty.call(o, k); };
+  var ID = /^[A-Za-z0-9_-]{1,40}$/;
   var root = document.documentElement;
 
   // ---------------- words ----------------
@@ -32,7 +35,7 @@
       cardLabel: 'Word under the picture', takePhoto: 'Take a photo', fromFile: 'Choose a photo', orPic: 'Use a pictogram', saveCard: 'Save card',
       noCards: 'No cards yet.', del: 'Delete', delCardQ: 'Delete the card “{x}”? It is also removed from schedules.', needLabel: 'Type a word for the card first.', needPic: 'Take a photo or choose a picture first.',
       saved: 'Saved', backup: 'Backup', backupHint: 'Everything is saved only on this device. Save a backup file to keep it safe, move to a new phone or share routines with a teacher.',
-      exportB: 'Save backup file', importB: 'Open backup file', importQ: 'Replace everything on this device with this backup?', importOk: 'Backup opened', importBad: 'This file is not a Jadwali backup.',
+      exportB: 'Save backup file', importB: 'Open backup file', importQ: 'Replace everything on this device with this backup?', importOk: 'Backup opened', importBad: 'This file is not a Jadwali backup.', importBig: 'This file is too big for a Jadwali backup, or this device is full.',
       twoLang: 'Print a second language under each word',
       privacy: 'Privacy', privacyText: 'Jadwali has no accounts, no ads and no tracking. Your schedules, photos and settings are stored only in this browser on this device. Nothing is sent to us or to anyone else. Clearing the browser data deletes them, so keep a backup file.',
       about: 'About Jadwali', notTherapy: 'Jadwali is an organising tool that supports routines at home and at school. It is not therapy, a treatment or a medical device, and it does not replace advice from your child’s therapist, doctor or teacher.',
@@ -65,7 +68,7 @@
       cardLabel: 'الكلمة تحت الصورة', takePhoto: 'التقاط صورة', fromFile: 'اختيار صورة', orPic: 'استخدام رمز', saveCard: 'حفظ البطاقة',
       noCards: 'لا توجد بطاقات بعد.', del: 'حذف', delCardQ: 'حذف البطاقة «{x}»؟ ستُحذف من الجداول أيضًا.', needLabel: 'اكتب كلمة للبطاقة أولًا.', needPic: 'التقط صورة أو اختر صورة أولًا.',
       saved: 'تم الحفظ', backup: 'نسخة احتياطية', backupHint: 'كل شيء محفوظ على هذا الجهاز فقط. احفظ ملف نسخة احتياطية لحمايته أو لنقله إلى هاتف جديد أو لمشاركة الروتين مع المعلمة.',
-      exportB: 'حفظ ملف النسخة', importB: 'فتح ملف نسخة', importQ: 'استبدال كل ما على هذا الجهاز بهذه النسخة؟', importOk: 'تم فتح النسخة', importBad: 'هذا الملف ليس نسخة من جدولي.',
+      exportB: 'حفظ ملف النسخة', importB: 'فتح ملف نسخة', importQ: 'استبدال كل ما على هذا الجهاز بهذه النسخة؟', importOk: 'تم فتح النسخة', importBad: 'هذا الملف ليس نسخة من جدولي.', importBig: 'هذا الملف أكبر من أن يكون نسخة من جدولي، أو أن ذاكرة الجهاز ممتلئة.',
       twoLang: 'طباعة لغة ثانية تحت كل كلمة',
       privacy: 'الخصوصية', privacyText: 'لا يحتاج جدولي إلى حساب، ولا يعرض إعلانات ولا يتتبّع أحدًا. تُحفظ الجداول والصور والإعدادات في هذا المتصفح على هذا الجهاز فقط، ولا يُرسل أي شيء إلينا أو إلى غيرنا. مسح بيانات المتصفح يحذفها، فاحتفظ بملف نسخة احتياطية.',
       about: 'عن جدولي', notTherapy: 'جدولي أداة تنظيم تدعم الروتين في البيت والمدرسة. وهو ليس علاجًا ولا جهازًا طبيًا، ولا يغني عن نصيحة المعالج أو الطبيب أو المعلم.',
@@ -98,7 +101,7 @@
       cardLabel: "Mot sous l'image", takePhoto: 'Prendre une photo', fromFile: 'Choisir une photo', orPic: 'Utiliser un pictogramme', saveCard: 'Enregistrer la carte',
       noCards: 'Pas encore de cartes.', del: 'Supprimer', delCardQ: 'Supprimer la carte « {x} » ? Elle sera retirée des plannings.', needLabel: "Écrivez d'abord un mot pour la carte.", needPic: "Prenez une photo ou choisissez une image d'abord.",
       saved: 'Enregistré', backup: 'Sauvegarde', backupHint: "Tout est enregistré uniquement sur cet appareil. Enregistrez un fichier de sauvegarde pour le garder, changer de téléphone ou partager une routine avec l'enseignant.",
-      exportB: 'Enregistrer la sauvegarde', importB: 'Ouvrir une sauvegarde', importQ: 'Remplacer tout le contenu de cet appareil par cette sauvegarde ?', importOk: 'Sauvegarde ouverte', importBad: "Ce fichier n'est pas une sauvegarde Jadwali.",
+      exportB: 'Enregistrer la sauvegarde', importB: 'Ouvrir une sauvegarde', importQ: 'Remplacer tout le contenu de cet appareil par cette sauvegarde ?', importOk: 'Sauvegarde ouverte', importBad: "Ce fichier n'est pas une sauvegarde Jadwali.", importBig: "Ce fichier est trop gros pour une sauvegarde Jadwali, ou cet appareil est plein.",
       twoLang: 'Imprimer une deuxième langue sous chaque mot',
       privacy: 'Confidentialité', privacyText: "Jadwali n'a ni compte, ni publicité, ni suivi. Vos plannings, photos et réglages sont enregistrés uniquement dans ce navigateur, sur cet appareil. Rien n'est envoyé, ni à nous ni à personne. Effacer les données du navigateur les supprime : gardez une sauvegarde.",
       about: 'À propos de Jadwali', notTherapy: "Jadwali est un outil d'organisation qui soutient les routines à la maison et à l'école. Ce n'est ni une thérapie, ni un traitement, ni un dispositif médical, et il ne remplace pas les conseils du thérapeute, du médecin ou de l'enseignant de votre enfant.",
@@ -114,9 +117,9 @@
   var uid = function () { return Math.random().toString(36).slice(2, 9) + Date.now().toString(36).slice(-3); };
   var today = function () { var d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); };
   function guessLang() {
-    try { var q = new URLSearchParams(location.search).get('lang'); if (q && T[q]) return q; } catch (e) {}
+    try { var q = new URLSearchParams(location.search).get('lang'); if (own(T, q)) return q; } catch (e) {}
     var n = (navigator.language || 'en').slice(0, 2).toLowerCase();
-    return T[n] ? n : 'ar';
+    return own(T, n) ? n : 'ar';
   }
   var mk = function (list) { return list.map(function (c) { return { id: uid(), c: c, d: false }; }); };
   function defaults() {
@@ -131,23 +134,31 @@
       cur: null, ft: { a: 'teeth', b: 'tablet', d: false }, timer: { secs: 300, then: 'play' }
     };
   }
+  // clean(): builds the state from known fields only, with checked types and sizes (used for localStorage and for backup files)
   function clean(o) {
-    var d = defaults(); if (!o || typeof o !== 'object') return d;
-    var s = Object.assign(d, o);
-    if (!T[s.lang]) s.lang = 'ar';
-    if (['auto', 'light', 'dark'].indexOf(s.theme) < 0) s.theme = 'auto';
-    s.g = s.g === 'f' ? 'f' : 'm';
-    s.cards = Array.isArray(s.cards) ? s.cards.filter(function (c) { return c && typeof c.id === 'string' && typeof c.label === 'string'; }).map(function (c) { return { id: c.id, label: c.label.slice(0, 60), pic: P[c.pic] ? c.pic : null, photo: typeof c.photo === 'string' ? c.photo : null }; }) : [];
-    s.scheds = Array.isArray(s.scheds) && s.scheds.length ? s.scheds.filter(function (x) { return x && Array.isArray(x.items); }).map(function (x) {
-      return { id: String(x.id || uid()), k: T.en[x.k] ? x.k : null, name: typeof x.name === 'string' ? x.name.slice(0, 60) : null, day: x.day || null,
-        items: x.items.filter(function (i) { return i && valid(i.c, s); }).map(function (i) { return { id: String(i.id || uid()), c: i.c, d: !!i.d }; }) };
-    }) : d.scheds;
-    if (!s.scheds.length) s.scheds = d.scheds;
-    s.ft = Object.assign({ a: 'teeth', b: 'tablet', d: false }, s.ft); s.timer = Object.assign({ secs: 300, then: 'play' }, s.timer);
-    s.timer.secs = Math.min(3600, Math.max(60, +s.timer.secs || 300));
+    var d = defaults(); if (!o || typeof o !== 'object' || Array.isArray(o)) return d;
+    var s = d, okId = function (v) { return typeof v === 'string' && ID.test(v) ? v : uid(); }, seen = {};
+    if (own(T, o.lang)) s.lang = o.lang;
+    if (['auto', 'light', 'dark'].indexOf(o.theme) >= 0) s.theme = o.theme;
+    ['big', 'still', 'speech', 'sound', 'two'].forEach(function (k) { if (typeof o[k] === 'boolean') s[k] = o[k]; });
+    s.g = o.g === 'f' ? 'f' : 'm';
+    s.cards = Array.isArray(o.cards) ? o.cards.filter(function (c) { if (!c || typeof c.id !== 'string' || !ID.test(c.id) || typeof c.label !== 'string' || seen[c.id]) return false; seen[c.id] = 1; return true; }).slice(0, 300).map(function (c) {
+      return { id: c.id, label: c.label.slice(0, 60), pic: own(P, c.pic) ? c.pic : null, photo: typeof c.photo === 'string' && ID.test(c.photo) ? c.photo : null };
+    }) : [];
+    if (Array.isArray(o.scheds)) {
+      var sc = o.scheds.filter(function (x) { return x && typeof x === 'object' && Array.isArray(x.items); }).slice(0, 50).map(function (x) {
+        return { id: okId(x.id), k: ['morning', 'afterschool', 'bedtime'].indexOf(x.k) >= 0 ? x.k : null, name: typeof x.name === 'string' ? x.name.slice(0, 60) : null, day: typeof x.day === 'string' ? x.day.slice(0, 10) : null,
+          items: x.items.filter(function (i) { return i && valid(i.c, s); }).slice(0, 100).map(function (i) { return { id: okId(i.id), c: i.c, d: i.d === true }; }) };
+      });
+      if (sc.length) s.scheds = sc;
+    }
+    s.cur = typeof o.cur === 'string' ? o.cur : null;
+    var ft = o.ft && typeof o.ft === 'object' ? o.ft : {}, tm = o.timer && typeof o.timer === 'object' ? o.timer : {};
+    s.ft = { a: valid(ft.a, s) ? ft.a : 'teeth', b: valid(ft.b, s) ? ft.b : 'tablet', d: ft.d === true };
+    s.timer = { secs: Math.min(3600, Math.max(60, Math.round(+tm.secs) || 300)), then: tm.then === null ? null : valid(tm.then, s) ? tm.then : 'play' };
     return s;
   }
-  function valid(ref, s) { if (typeof ref !== 'string') return false; if (ref.slice(0, 2) === 'u:') return (s || S).cards.some(function (c) { return c.id === ref.slice(2); }); return !!P[ref]; }
+  function valid(ref, s) { if (typeof ref !== 'string') return false; if (ref.slice(0, 2) === 'u:') return (s || S).cards.some(function (c) { return c.id === ref.slice(2); }); return own(P, ref); }
   var S;
   try { S = clean(JSON.parse(localStorage.getItem(KEY))); } catch (e) { S = defaults(); }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { toast('⚠'); } }
@@ -194,13 +205,13 @@
   function t(k, vars, lang) { var v = pickG((T[lang || S.lang] || T.en)[k]); if (v == null) v = pickG(T.en[k]); v = String(v); if (vars) Object.keys(vars).forEach(function (x) { v = v.split('{' + x + '}').join(vars[x]); }); return v; }
   function L(v, lang) { lang = lang || S.lang; return pickG(v[lang] != null ? v[lang] : v.en); }
   function card(ref, lang) {
-    if (ref && ref.slice(0, 2) === 'u:') {
+    if (typeof ref === 'string' && ref.slice(0, 2) === 'u:') {
       var c = S.cards.filter(function (x) { return x.id === ref.slice(2); })[0];
       if (!c) return { label: '?', say: '?', pic: '<span class="pic"></span>' };
       return { label: c.label, say: c.label, pic: '<span class="pic">' + (c.photo ? '<img alt="" data-ph="' + esc(c.photo) + '"' + (urls[c.photo] ? ' src="' + urls[c.photo] + '"' : '') + '>' : jpicSvg(c.pic || 'star')) + '</span>' };
     }
-    var p = P[ref] || P.star;
-    return { label: L(p.l, lang), say: p.say ? L(p.say, lang) : L(p.l, lang), pic: '<span class="pic">' + jpicSvg(P[ref] ? ref : 'star') + '</span>' };
+    var p = own(P, ref) ? P[ref] : P.star;
+    return { label: L(p.l, lang), say: p.say ? L(p.say, lang) : L(p.l, lang), pic: '<span class="pic">' + jpicSvg(own(P, ref) ? ref : 'star') + '</span>' };
   }
   var cur = function () { return S.scheds.filter(function (s) { return s.id === S.cur; })[0] || S.scheds[0]; };
   var sName = function (s) { return s.name || (s.k ? t(s.k) : t('mySched')); };
@@ -282,9 +293,9 @@
       h += it.length ? '<ol class="stack" style="list-style:none;margin:0;padding:0">' + it.map(function (x, i) {
         var c = card(x.c);
         return '<li class="edit-step">' + c.pic + '<span class="lbl">' + esc(c.label) + '</span>' +
-          '<button type="button" class="iconbtn" data-act="mv" data-d="-1" data-id="' + x.id + '" data-k="up-' + x.id + '" aria-label="' + esc(t('up') + ': ' + c.label) + '"' + (i ? '' : ' disabled') + '>' + I.up + '</button>' +
-          '<button type="button" class="iconbtn" data-act="mv" data-d="1" data-id="' + x.id + '" data-k="dn-' + x.id + '" aria-label="' + esc(t('down') + ': ' + c.label) + '"' + (i < n - 1 ? '' : ' disabled') + '>' + I.down + '</button>' +
-          '<button type="button" class="iconbtn" data-act="rm" data-id="' + x.id + '" data-k="rm-' + x.id + '" aria-label="' + esc(t('remove') + ': ' + c.label) + '">' + I.trash + '</button></li>';
+          '<button type="button" class="iconbtn" data-act="mv" data-d="-1" data-id="' + esc(x.id) + '" data-k="up-' + esc(x.id) + '" aria-label="' + esc(t('up') + ': ' + c.label) + '"' + (i ? '' : ' disabled') + '>' + I.up + '</button>' +
+          '<button type="button" class="iconbtn" data-act="mv" data-d="1" data-id="' + esc(x.id) + '" data-k="dn-' + esc(x.id) + '" aria-label="' + esc(t('down') + ': ' + c.label) + '"' + (i < n - 1 ? '' : ' disabled') + '>' + I.down + '</button>' +
+          '<button type="button" class="iconbtn" data-act="rm" data-id="' + esc(x.id) + '" data-k="rm-' + esc(x.id) + '" aria-label="' + esc(t('remove') + ': ' + c.label) + '">' + I.trash + '</button></li>';
       }).join('') + '</ol>' : '<p class="empty">' + esc(t('empty')) + '</p>';
       h += '<div class="row"><button type="button" class="btn pri" data-act="addStep" data-k="addStep">' + I.plus + esc(t('addStep')) + '</button>' +
         (S.scheds.length > 1 ? '<button type="button" class="btn danger" data-act="delSched" data-k="delSched">' + I.trash + esc(t('delSched')) + '</button>' : '') + '</div></div>';
@@ -296,7 +307,7 @@
       var c = card(x.c), cls = x.d ? ' done' : (i === nowI ? ' now' : '');
       var meta = '<span class="n">' + esc(t('step', { n: i + 1, t: n })) + (i === nowI ? ' · ' + esc(t('now')) : '') + '</span>';
       return '<li class="step' + cls + '"' + (i === nowI ? ' aria-current="step"' : '') + '>' + sayBtn(c, c.pic + '<span>' + meta + '<span class="lbl">' + esc(c.label) + '</span></span>') +
-        '<button type="button" class="tick" data-act="tick" data-id="' + x.id + '" data-k="t-' + x.id + '" aria-pressed="' + x.d + '" aria-label="' + esc(t('done') + ': ' + c.label) + '">' + I.check + '</button>' + I.star + '</li>';
+        '<button type="button" class="tick" data-act="tick" data-id="' + esc(x.id) + '" data-k="t-' + esc(x.id) + '" aria-pressed="' + x.d + '" aria-label="' + esc(t('done') + ': ' + c.label) + '">' + I.check + '</button>' + I.star + '</li>';
     }).join('') + '</ol>';
     var all = it.every(function (x) { return x.d; });
     if (all) h += '<div class="alldone" role="status"><span class="pic glow">' + jpicSvg('star') + '</span><div class="grow"><p class="lbl">' + esc(t('allDone')) + '</p><p>' + esc(t('wellDone')) + '</p></div></div>';
@@ -559,7 +570,7 @@
     erase: function () {
       if (!confirm(t('eraseQ'))) return;
       allPhotoIds().then(function (ids) { return Promise.all((ids || []).map(delPhoto)); }).catch(function () {}).then(function () {
-        var lang = S.lang; try { localStorage.removeItem(KEY); } catch (e) {} S = defaults(); S.lang = lang; save(); render(false); toast(t('erased')); document.getElementById('h').focus();
+        var lang = S.lang; try { localStorage.removeItem(KEY); } catch (e) {} if (draft.url) URL.revokeObjectURL(draft.url); draft = { label: '', photo: null, blob: null, pic: null, url: null }; A.tReset(); ui.feel = null; S = defaults(); S.lang = lang; save(); render(false); toast(t('erased')); document.getElementById('h').focus();
       });
     }
   };
@@ -607,17 +618,22 @@
     });
   }
   function doImport(file) {
+    if (file.size > 25e6) { toast(t('importBig')); return; }
     var r = new FileReader();
     r.onload = function () {
       var d; try { d = JSON.parse(r.result); } catch (e) { d = null; }
-      if (!d || d.app !== 'jadwali' || !d.state) { toast(t('importBad')); return; }
+      if (!d || typeof d !== 'object' || d.app !== 'jadwali' || !d.state || typeof d.state !== 'object') { toast(t('importBad')); return; }
       if (!confirm(t('importQ'))) return;
-      var ph = d.photos && typeof d.photos === 'object' ? d.photos : {};
+      var ns = clean(d.state), ph = d.photos && typeof d.photos === 'object' ? d.photos : {}, need = {};
+      ns.cards.forEach(function (c) { if (c.photo) need[c.photo] = 1; });
+      // the new state is written first: if this device has no room, nothing has been changed yet
+      try { localStorage.setItem(KEY, JSON.stringify(ns)); } catch (e) { toast(t('importBig')); return; }
+      S = ns;
       allPhotoIds().then(function (ids) { return Promise.all((ids || []).map(delPhoto)); }).catch(function () {}).then(function () {
-        return Promise.all(Object.keys(ph).filter(function (k) { return typeof ph[k] === 'string' && /^data:image\/(jpeg|png|webp|gif);base64,/.test(ph[k]); }).map(function (k) {
+        return Promise.all(Object.keys(need).filter(function (k) { return typeof ph[k] === 'string' && ph[k].length < 4e6 && /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/.test(ph[k]); }).map(function (k) {
           return fetch(ph[k]).then(function (x) { return x.blob(); }).then(function (b) { return putPhoto(k, b); }).catch(function () {});
         }));
-      }).then(function () { S = clean(d.state); save(); render(false); toast(t('importOk')); document.getElementById('h').focus(); });
+      }).then(function () { render(false); toast(t('importOk')); document.getElementById('h').focus(); });
     };
     r.readAsText(file);
   }

@@ -62,7 +62,7 @@
   };
   window.JPICS = P;
   window.jpicSvg = function (id, label) {
-    var p = P[id]; if (!p) return '';
+    var p = Object.prototype.hasOwnProperty.call(P, id) ? P[id] : null; if (!p) return '';
     return '<svg viewBox="0 0 64 64" width="100%" height="100%" fill="none" stroke="' + K + '" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' + p.s + '</svg>';
   };
 })();
