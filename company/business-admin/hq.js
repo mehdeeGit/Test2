@@ -616,7 +616,11 @@
   function axOpen(id, keepFocus) {
     const a = axApp(id); if (!a) return;
     let d = $('dialog[open].axdlg');
-    if (d && d.dataset.id === id) { $('.dlg', d).innerHTML = axDetailHTML(a); } else { d = dlg(axDetailHTML(a)); d.classList.add('axdlg', 'wide'); d.dataset.id = id; }
+    if (d && d.dataset.id === id) { $('.dlg', d).innerHTML = axDetailHTML(a); } else {
+      d = dlg(axDetailHTML(a)); d.classList.add('axdlg', 'wide'); d.dataset.id = id;
+      // a save re-renders the view, so the button that opened the dialog is gone: send focus back to this app's new card
+      d.addEventListener('close', () => setTimeout(() => { const ae = document.activeElement; if (!ae || ae === document.body) { const b = $(`#view [data-ax="open|${id}"]`); if (b) b.focus(); } }, 0));
+    }
     d.setAttribute('dir', AXL.lang === 'ar' ? 'rtl' : 'ltr'); d.setAttribute('lang', AXL.lang);
     const f = keepFocus && $(keepFocus, d); (f || $('[data-act=close]', d)).focus();
     axHistory(id);
