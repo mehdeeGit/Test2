@@ -25,10 +25,12 @@
     signin_ok: ['Signed in', 'ok', 'sec'], signin_fail: ['Wrong number or PIN', 'bad', 'sec'], signin_locked: ['Sign-in blocked while locked', 'bad', 'sec'],
     signout: ['Signed out', '', 'sec'], signout_all: ['Signed out all devices', 'warn', 'sec'], pin_change: ['PIN changed', 'warn', 'sec'], pin_change_fail: ['PIN change refused: wrong current PIN', 'bad', 'sec'],
     setup: ['Sign-in set up from the admin device', 'warn', 'sec'], setup_refused: ['Set-up refused: no admin key', 'bad', 'sec'], reset: ['PIN reset from the admin device', 'warn', 'sec'], reset_refused: ['Reset refused: no admin key', 'bad', 'sec'],
+    block_refused: ['Research refresh refused: no import key', 'bad', 'sec'],
     create: ['Created', 'ok', 'data'], update: ['Changed', '', 'data'], delete: ['Deleted', 'bad', 'data'], import: ['Imported', '', 'data'],
   };
-  const COLL = { leads: 'Lead', ledger: 'Payment', log: 'Journal entry', ideas: 'Idea', content: 'Playbook' };
-  const FIELD = { app: 'App', name: 'Name', area: 'Area', contact: 'Contact', wa: 'WhatsApp', link: 'Link', why: 'Why', also: 'Also', status: 'Stage', note: 'Note', order: 'Order', apps: 'Apps offered', date: 'Date', lead: 'Client', months: 'Months', amount: 'Amount', method: 'Method', by: 'By', employee: 'Employee', what: 'What', result: 'Result', next: 'Next', title: 'Title', problem: 'Problem', owner: 'Owner', score: 'Score', body: 'Text', rows: 'Rows', en: 'English templates', ar: 'Arabic templates' };
+  const COLL = { leads: 'Lead', ledger: 'Payment', log: 'Journal entry', ideas: 'Idea', content: 'Playbook', a11y: 'Accessibility app' };
+  const FIELD = { app: 'App', name: 'Name', area: 'Area', contact: 'Contact', wa: 'WhatsApp', link: 'Link', why: 'Why', also: 'Also', status: 'Stage', note: 'Note', order: 'Order', apps: 'Apps offered', date: 'Date', lead: 'Client', months: 'Months', amount: 'Amount', method: 'Method', by: 'By', employee: 'Employee', what: 'What', result: 'Result', next: 'Next', title: 'Title', problem: 'Problem', owner: 'Owner', score: 'Score', body: 'Text', rows: 'Rows', en: 'English templates', ar: 'Arabic templates',
+    category: 'Category', users: 'Who it is for', solution: 'Solution', gap: 'Gap', competitors: 'Competitors', pricing: 'Pricing', buyers: 'Buyers', effort: 'Effort', fit: 'Fit', risk: 'Risk', phase: 'Phase', extends: 'Builds on', milestones: 'Milestones', sources: 'Sources', stale: 'Not in latest research', src: 'Research by', market: 'Market figures', roadmap: 'Roadmap', funding: 'Funding', rdate: 'Research date' };
 
   /* ---------- formatting ---------- */
   const qar = (c) => { c = Math.round(c || 0); return 'QAR ' + (c / 100).toLocaleString('en', { minimumFractionDigits: c % 100 ? 2 : 0, maximumFractionDigits: 2 }); };
@@ -158,9 +160,10 @@
   const ICONS = {
     overview: '<path d="M4 13h6V4H4zm10 7h6V11h-6zM4 20h6v-4H4zm10-11h6V4h-6z"/>', pipeline: '<path d="M3 5h18l-7 8v6l-4 2v-8z"/>', money: '<rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/>',
     team: '<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16 11a3 3 0 1 0 0-6M21 20c0-2.6-1.6-4.8-4-5.6"/>', ideas: '<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>', audit: '<path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>',
+    access: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="7.2" r="1.3"/><path d="M7.5 9.8l4.5 1 4.5-1M12 10.8v3.4l-2.2 4M12 14.2l2.2 4"/>',
   };
   const ico = (k) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[k]}</svg>`;
-  const VIEWS = [['overview', 'Overview'], ['pipeline', 'Pipeline'], ['money', 'Money'], ['team', 'Team & journal'], ['ideas', 'Ideas'], ['audit', 'Audit']];
+  const VIEWS = [['overview', 'Overview'], ['pipeline', 'Pipeline'], ['money', 'Money'], ['team', 'Team & journal'], ['ideas', 'Ideas'], ['access', 'Accessibility apps'], ['audit', 'Audit']];
   let view = 'overview';
   function shell() {
     app.removeAttribute('aria-busy');
@@ -186,7 +189,8 @@
   window.addEventListener('hashchange', () => { if (signedIn && D) { route(); const v = $('#view'); if (v) v.focus({ preventScroll: true }); scrollTo(0, 0); } });
   function render(animate) {
     const v = $('#view'); if (!v || !D) return;
-    v.innerHTML = ({ overview: overviewHTML, pipeline: pipelineHTML, money: moneyHTML, team: teamHTML, ideas: ideasHTML, audit: auditHTML })[view]();
+    v.innerHTML = ({ overview: overviewHTML, pipeline: pipelineHTML, money: moneyHTML, team: teamHTML, ideas: ideasHTML, access: accessHTML, audit: auditHTML })[view]();
+    if (view === 'access') { v.setAttribute('dir', AXL.lang === 'ar' ? 'rtl' : 'ltr'); v.setAttribute('lang', AXL.lang); } else { v.removeAttribute('dir'); v.removeAttribute('lang'); }
     if (animate) { v.classList.remove('view-in'); void v.offsetWidth; v.classList.add('view-in'); }
     after(v);
   }
@@ -431,7 +435,7 @@
     close(); return out.join('');
   }
   function playbookHTML() {
-    const pr = content('prices'); const secs = D.content.filter((c) => !['templates', 'prices'].includes(c.id)).sort((a, b) => (a.order || 0) - (b.order || 0));
+    const pr = content('prices'); const secs = D.content.filter((c) => !['templates', 'prices', 'a11y'].includes(c.id)).sort((a, b) => (a.order || 0) - (b.order || 0));
     return `<section class="sec"><h2>Playbook</h2>
       ${pr ? `<section class="card"><div class="card-h"><div><h3>${esc(pr.title || 'Prices')}</h3><p>${esc(pr.body || '')}</p></div></div>${table(['App', 'Who pays', 'List price', 'Founding offer', 'Why this price'], (pr.rows || []).map((r) => [`<b>${esc(r.app)}</b>`, esc(r.who), `<span class="num">${esc(r.list)}</span>`, `<span class="num">${esc(r.offer)}</span>`, esc(r.why)]), 'stack', 'Prices to offer')}</section>` : ''}
       <div class="playbook sec">${secs.map((c) => `<section class="card"><div class="card-h"><h3>${esc(c.title)}</h3><button class="link" type="button" data-edit="content:${esc(c.id)}">Edit</button></div><div class="prose">${prose(c.body)}</div></section>`).join('')}</div></section>`;
@@ -498,6 +502,139 @@
         <label class="sr" for="it-${esc(i.id)}">Status</label><select id="it-${esc(i.id)}" data-istatus="${esc(i.id)}">${[...new Set(IST.concat(i.status ? [i.status] : []))].map((s) => `<option${s === i.status ? ' selected' : ''}>${esc(s)}</option>`).join('')}</select>
         <button class="link" type="button" data-edit="ideas:${esc(i.id)}">Edit</button></div></div></div>`).join('') : '<div class="empty">No ideas yet. Ask @auressnext what to build next.</div>'}</section>`;
   }
+
+  /* ---------- Accessibility apps (research by AuressAM, decisions by the Founder) ----------
+     Data: content record 'a11y' (summary, market, roadmap, funding, sources) + one 'a11y' record per app.
+     Research is refreshed only by deploy-business-admin.sh --content-only; the Founder changes status and note here.
+     Every change is in the audit trail. This view has its own language switch (EN, AR right to left, FR). */
+  const AX_ST = ['idea', 'approved', 'building', 'live', 'dropped'];
+  const AXT = {
+    en: { title: 'Accessibility apps', sub: '{n} app ideas for people with disabilities, researched worldwide', by: 'Research by {who}', dated: 'file dated {d}', loaded: 'loaded {t} by {who}', lang: 'Language', summary: 'Summary', market: 'Market', moreFig: 'Show all {n} figures', fewer: 'Show fewer', apps: 'Apps', all: 'All', phase: 'Phase', phAll: 'All phases', now: 'Now', next: 'Next', later: 'Later', sort: 'Sort', sFit: 'Best fit first', sRoad: 'Roadmap order', sEffort: 'Smallest build first', fit: 'Fit', fitOf: 'Fit {n} of 5', S: 'Small build', M: 'Medium build', L: 'Large build', idea: 'Idea', approved: 'Approved', building: 'Building', live: 'Live', dropped: 'Dropped', noMatch: 'No apps match. Choose All to see every app.', open: 'Details', ext: 'Builds on {x}', stale: 'Not in the latest research', added: 'Added {t} by {who}', changed: 'Changed {t} by {who}', roadmap: 'Roadmap', board: 'Now, next, later', timeline: 'By period', funding: 'Funding and grants', sources: 'Sources', allSrc: 'All {n} sources', empty: 'No research loaded yet. When AuressAM’s research is loaded it shows here, and every change goes into the audit trail.', decision: 'Your decision', statusL: 'Status', note: 'Your note', saveNote: 'Save note', notePh: 'Why, next step, who to call…', users: 'Who it is for', problem: 'Problem', solution: 'What we would build', gap: 'Gap in the market', competitors: 'Competitors', price: 'Price', unver: 'Unverified', pricing: 'How we would charge', buyers: 'Who pays', risk: 'Risks', milestones: 'Milestones', history: 'History of this app', histEmpty: 'No changes yet.', loading: 'Loading…', audit: 'Open in the audit trail', saved: 'Saved', statusSet: 'Status: {s}', srcNote: 'The research text is in English.', kApps: 'Apps researched', kNow: 'In “Now”', kGo: 'Approved or building', kLive: 'Live', allApps: 'All apps', fundL: 'Funding', close: 'Close', nothing: 'Nothing planned here yet.', source: 'Source', goal: 'Goal', hImp: 'Added from the research', hUpd: 'Changed' },
+    ar: { title: 'تطبيقات الإتاحة', sub: '{n} فكرة تطبيق لذوي الإعاقة، من بحث في الأسواق حول العالم', by: 'البحث من إعداد {who}', dated: 'تاريخ الملف {d}', loaded: 'حُمّل {t} بواسطة {who}', lang: 'اللغة', summary: 'الملخص', market: 'السوق', moreFig: 'عرض كل الأرقام ({n})', fewer: 'عرض أقل', apps: 'التطبيقات', all: 'الكل', phase: 'المرحلة', phAll: 'كل المراحل', now: 'الآن', next: 'التالي', later: 'لاحقًا', sort: 'الترتيب', sFit: 'الأنسب أولًا', sRoad: 'ترتيب خارطة الطريق', sEffort: 'الأسهل بناءً أولًا', fit: 'الملاءمة', fitOf: 'الملاءمة {n} من 5', S: 'بناء صغير', M: 'بناء متوسط', L: 'بناء كبير', idea: 'فكرة', approved: 'موافَق عليه', building: 'قيد البناء', live: 'منشور', dropped: 'متروك', noMatch: 'لا توجد تطبيقات مطابقة. اختر «الكل» لعرض كل التطبيقات.', open: 'التفاصيل', ext: 'يبني على {x}', stale: 'غير موجود في أحدث بحث', added: 'أُضيف {t} بواسطة {who}', changed: 'عُدّل {t} بواسطة {who}', roadmap: 'خارطة الطريق', board: 'الآن، التالي، لاحقًا', timeline: 'حسب الفترة', funding: 'التمويل والمنح', sources: 'المصادر', allSrc: 'كل المصادر ({n})', empty: 'لم يُحمَّل أي بحث بعد. عند تحميل بحث AuressAM يظهر هنا، ويُسجَّل كل تغيير في سجل التدقيق.', decision: 'قرارك', statusL: 'الحالة', note: 'ملاحظتك', saveNote: 'حفظ الملاحظة', notePh: 'السبب، الخطوة التالية، بمن نتصل…', users: 'لمن هو', problem: 'المشكلة', solution: 'ما سنبنيه', gap: 'الفجوة في السوق', competitors: 'المنافسون', price: 'السعر', unver: 'غير مؤكد', pricing: 'كيف نحصّل المال', buyers: 'من يدفع', risk: 'المخاطر', milestones: 'المحطات', history: 'سجل هذا التطبيق', histEmpty: 'لا تغييرات بعد.', loading: 'جارٍ التحميل…', audit: 'فتح في سجل التدقيق', saved: 'تم الحفظ', statusSet: 'الحالة: {s}', srcNote: 'نص البحث باللغة الإنجليزية.', kApps: 'تطبيقات مدروسة', kNow: 'في مرحلة «الآن»', kGo: 'موافَق عليها أو قيد البناء', kLive: 'منشورة', allApps: 'كل التطبيقات', fundL: 'التمويل', close: 'إغلاق', nothing: 'لا شيء مخطط هنا بعد.', source: 'المصدر', goal: 'الهدف', hImp: 'أُضيف من البحث', hUpd: 'عُدّل' },
+    fr: { title: 'Applications d’accessibilité', sub: '{n} idées d’applications pour les personnes handicapées, étudiées dans le monde entier', by: 'Recherche par {who}', dated: 'fichier du {d}', loaded: 'chargée le {t} par {who}', lang: 'Langue', summary: 'Résumé', market: 'Marché', moreFig: 'Voir les {n} chiffres', fewer: 'Voir moins', apps: 'Applications', all: 'Toutes', phase: 'Phase', phAll: 'Toutes les phases', now: 'Maintenant', next: 'Ensuite', later: 'Plus tard', sort: 'Tri', sFit: 'Meilleure adéquation', sRoad: 'Ordre de la feuille de route', sEffort: 'Plus simple à construire', fit: 'Adéquation', fitOf: 'Adéquation {n} sur 5', S: 'Petit chantier', M: 'Chantier moyen', L: 'Gros chantier', idea: 'Idée', approved: 'Approuvée', building: 'En construction', live: 'En ligne', dropped: 'Abandonnée', noMatch: 'Aucune application ne correspond. Choisissez « Toutes » pour tout voir.', open: 'Détails', ext: 'S’appuie sur {x}', stale: 'Absente de la dernière recherche', added: 'Ajoutée le {t} par {who}', changed: 'Modifiée le {t} par {who}', roadmap: 'Feuille de route', board: 'Maintenant, ensuite, plus tard', timeline: 'Par période', funding: 'Financements et subventions', sources: 'Sources', allSrc: 'Les {n} sources', empty: 'Aucune recherche chargée pour l’instant. Dès que la recherche d’AuressAM est chargée, elle s’affiche ici, et chaque changement va dans le journal d’audit.', decision: 'Votre décision', statusL: 'Statut', note: 'Votre note', saveNote: 'Enregistrer la note', notePh: 'Pourquoi, prochaine étape, qui appeler…', users: 'Pour qui', problem: 'Problème', solution: 'Ce que nous construirions', gap: 'Manque sur le marché', competitors: 'Concurrents', price: 'Prix', unver: 'Non vérifié', pricing: 'Comment nous facturerions', buyers: 'Qui paie', risk: 'Risques', milestones: 'Étapes', history: 'Historique de cette application', histEmpty: 'Aucun changement pour l’instant.', loading: 'Chargement…', audit: 'Ouvrir dans le journal d’audit', saved: 'Enregistré', statusSet: 'Statut : {s}', srcNote: 'Le texte de la recherche est en anglais.', kApps: 'Applications étudiées', kNow: 'En « Maintenant »', kGo: 'Approuvées ou en construction', kLive: 'En ligne', allApps: 'Toutes les applications', fundL: 'Financement', close: 'Fermer', nothing: 'Rien de prévu ici pour l’instant.', source: 'Source', goal: 'Objectif', hImp: 'Ajoutée depuis la recherche', hUpd: 'Modifiée' },
+  };
+  const AXCAT = {
+    speech: ['Speech and communication', 'النطق والتواصل', 'Parole et communication'], neuro: ['Neurodivergent', 'التنوع العصبي', 'Neurodiversité'], mobility: ['Mobility', 'الحركة', 'Mobilité'],
+    carers: ['Carers', 'مقدّمو الرعاية', 'Aidants'], hearing: ['Deaf and hard of hearing', 'الصم وضعاف السمع', 'Sourds et malentendants'], vision: ['Blind and low vision', 'المكفوفون وضعاف البصر', 'Aveugles et malvoyants'],
+    cognitive: ['Cognitive', 'الإدراك', 'Cognitif'], education: ['Education', 'التعليم', 'Éducation'], employment: ['Work and hiring', 'العمل والتوظيف', 'Emploi'], other: ['Other', 'أخرى', 'Autre'],
+  };
+  const AXI = { speech: '<path d="M4 5h16v10H9l-5 4z"/><path d="M8 9h8M8 12h5"/>', neuro: '<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><path d="M13 16.5h7M16.5 13v7"/>', mobility: '<circle cx="12" cy="4.5" r="1.8"/><path d="M12 7v6h5l2 5M12 10h4"/><path d="M9.5 11a5 5 0 1 0 6.2 6.6"/>', carers: '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>', hearing: '<path d="M7 9a5 5 0 0 1 10 0c0 3-3 4-3 7a3 3 0 0 1-5.5 1.6"/><path d="M10 9.5a2 2 0 0 1 4 0"/>', vision: '<path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="2.6"/>', cognitive: '<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>', education: '<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5"/>', employment: '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/>', other: '<circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/>' };
+  const AXL = { lang: ['en', 'ar', 'fr'].includes(ls.get('hq.axlang', 'en')) ? ls.get('hq.axlang', 'en') : 'en', cat: 'all', phase: 'all', sort: ls.get('hq.axsort', 'fit'), rm: ls.get('hq.axrm', 'board'), figs: false };
+  const axT = (k, v) => String((AXT[AXL.lang] || AXT.en)[k] ?? AXT.en[k] ?? k).replace(/\{(\w+)\}/g, (_, x) => (v && v[x] != null ? v[x] : ''));
+  const axLoc = () => ({ en: 'en-GB', ar: 'ar-QA-u-nu-latn', fr: 'fr-FR' })[AXL.lang];
+  const axDate = (t) => { const d = new Date(t); return isNaN(d) ? '' : d.toLocaleDateString(axLoc(), { day: 'numeric', month: 'short', year: 'numeric' }); };
+  const axWhen = (t) => axDate(t) + ', ' + new Date(t).toLocaleTimeString(axLoc(), { hour: '2-digit', minute: '2-digit' });
+  const axCat = (c) => { const r = AXCAT[c]; return r ? r[{ en: 0, ar: 1, fr: 2 }[AXL.lang]] : c ? c.charAt(0).toUpperCase() + c.slice(1) : axT('other'); };
+  const axIco = (c) => `<svg class="axi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${AXI[c] || AXI.other}</svg>`;
+  const axApps = () => (D.a11y || []);
+  const axBlock = () => (D.content || []).find((c) => c.id === 'a11y');
+  const axApp = (id) => axApps().find((a) => a.id === id);
+  const axHost = (u) => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch (e) { return ''; } };
+  const axLink = (u, label) => (/^https:\/\//.test(u || '') ? `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer" dir="auto">${esc(label || axHost(u))}<span class="sr"> (opens a new tab)</span><span aria-hidden="true"> ↗</span></a>` : esc(label || u || ''));
+  const AXEXT = { omnisports: 'OmniSports', football: 'OmniSports', mawid: 'Mawid', souq: 'Souq Link', fatoora: 'Fatoora Lite', padel: 'CuatroPadel', cricket: 'Over-by-Over', beenatna: 'Beenatna', digisports: 'DigiSports' };
+  const axExt = (x) => AXEXT[String(x || '').toLowerCase()] || appName(x);
+  const axUnver = (p) => /not checked|to verify|unverified|unknown|tbc/i.test(p || '');
+  const axShort = (n) => String(n || '').split(/\s+[-–—]\s+|\s+\(/)[0];
+  const axFit = (n) => `<span class="fitm" role="img" aria-label="${esc(axT('fitOf', { n: n || 0 }))}">${[1, 2, 3, 4, 5].map((i) => `<i class="${i <= (n || 0) ? 'on' : ''}"></i>`).join('')}</span>`;
+  const axStPill = (s) => `<span class="axst x-${esc(s || 'idea')}">${esc(axT(s || 'idea'))}</span>`;
+  const axPh = (p) => `<span class="axph ${esc(p || 'later')}">${esc(axT(p || 'later'))}</span>`;
+  const axWho = (w) => esc(String(w || '—').replace(/ \(research\)$/, AXL.lang === 'en' ? ' (research)' : ''));
+  const axTrace = (r) => `${esc(axT('added', { t: axDate(r.created), who: '' }))}<b>${axWho(r.cBy || 'Import')}</b>${r.updated && r.updated !== r.created && r.v > 1 ? ` · ${esc(axT('changed', { t: axWhen(r.updated), who: '' }))}<b>${axWho(r.upBy)}</b>` : ''}`;
+  function axSorted(list) {
+    const ef = { S: 1, M: 2, L: 3 };
+    return [...list].sort((a, b) => (AXL.sort === 'road' ? 0 : AXL.sort === 'effort' ? (ef[a.effort] || 4) - (ef[b.effort] || 4) || (b.fit || 0) - (a.fit || 0) : (b.fit || 0) - (a.fit || 0)) || (a.order || 0) - (b.order || 0));
+  }
+  function axCard(a) {
+    return `<article class="axc${a.status === 'dropped' ? ' is-dropped' : ''}${a.stale ? ' is-stale' : ''}">
+      <div class="axc-top"><span class="axcat">${axIco(a.category)}${esc(axCat(a.category))}</span>${axPh(a.phase)}</div>
+      <h3 dir="auto"><button type="button" class="axopen" data-ax="open|${esc(a.id)}"><bdi>${esc(a.name)}</bdi></button></h3>
+      <p class="axp" dir="auto">${esc(a.problem || a.solution || '')}</p>
+      <div class="axmeta">${axFit(a.fit)}${a.effort ? `<span class="pill">${esc(axT(a.effort))}</span>` : ''}${axStPill(a.status)}${a.extends ? `<span class="pill good">${esc(axT('ext', { x: axExt(a.extends) }))}</span>` : ''}${a.stale ? `<span class="pill warn">${esc(axT('stale'))}</span>` : ''}</div>
+      ${a.note ? `<p class="axnote" dir="auto">${esc(a.note)}</p>` : ''}
+      <div class="axfoot">${axTrace(a)}</div></article>`;
+  }
+  function axItem(text) {
+    const m = /^([a-z0-9][a-z0-9_.-]*):\s*(.*)$/i.exec(String(text || '')); const a = m && axApp(m[1]);
+    if (a) return `<li><button type="button" class="axchip" data-ax="open|${esc(a.id)}">${esc(axShort(a.name))}</button> <span dir="auto">${esc(m[2])}</span></li>`;
+    if (m && /^(all|funding)$/i.test(m[1])) return `<li><span class="axchip ${m[1].toLowerCase()}">${esc(m[1].toLowerCase() === 'all' ? axT('allApps') : axT('fundL'))}</span> <span dir="auto">${esc(m[2])}</span></li>`;
+    return `<li dir="auto">${esc(text)}</li>`;
+  }
+  function accessHTML() {
+    const b = axBlock(); const apps = axApps(); const head = `<div class="ph"><div><h1>${esc(axT('title'))}</h1><p>${b || apps.length ? esc(axT('sub', { n: apps.filter((a) => !a.stale).length })) : ''}</p></div>
+      <div class="acts"><div class="seg" role="group" aria-label="${esc(axT('lang'))}">${[['en', 'English'], ['ar', 'العربية'], ['fr', 'Français']].map(([k, l]) => `<button type="button" data-ax="lang|${k}" lang="${k}" aria-pressed="${AXL.lang === k}">${l}</button>`).join('')}</div></div></div>`;
+    if (!b && !apps.length) return head + `<div class="empty">${esc(axT('empty'))}</div>`;
+    const cats = [...new Set(apps.map((a) => a.category || 'other'))];
+    const list = axSorted(apps.filter((a) => (AXL.cat === 'all' || (a.category || 'other') === AXL.cat) && (AXL.phase === 'all' || a.phase === AXL.phase)));
+    const n = (f) => apps.filter(f).length; const mk = (b && b.market) || []; const figs = AXL.figs ? mk : mk.slice(0, 6);
+    const ph = ['now', 'next', 'later'];
+    return head + `
+      <section class="card axhero"><div class="axhero-t"><h2>${esc(axT('summary'))}</h2>
+        ${b ? `<p class="axby">${esc(axT('by', { who: '' }))}<b>${esc(b.src || 'AuressAM')}</b>${b.rdate ? ' · ' + esc(axT('dated', { d: b.rdate })) : ''} · ${esc(axT('loaded', { t: axWhen(b.updated && b.v > 1 ? b.updated : b.created), who: '' }))}<b>${axWho(b.v > 1 ? b.upBy : b.cBy)}</b></p>` : ''}</div>
+        ${b && b.body ? `<p class="axsum" dir="auto">${esc(b.body)}</p>` : ''}${AXL.lang !== 'en' ? `<p class="tiny mute">${esc(axT('srcNote'))}</p>` : ''}</section>
+      <div class="mini axk"><div class="kpi"><span class="l">${esc(axT('kApps'))}</span><span class="v">${n((a) => !a.stale)}</span></div><div class="kpi"><span class="l">${esc(axT('kNow'))}</span><span class="v">${n((a) => a.phase === 'now' && !a.stale)}</span></div>
+        <div class="kpi"><span class="l">${esc(axT('kGo'))}</span><span class="v">${n((a) => a.status === 'approved' || a.status === 'building')}</span></div><div class="kpi"><span class="l">${esc(axT('kLive'))}</span><span class="v">${n((a) => a.status === 'live')}</span></div></div>
+      ${mk.length ? `<section class="sec" aria-labelledby="ax-m"><h2 id="ax-m">${esc(axT('market'))}</h2><div class="axfigs">${figs.map((f) => `<div class="axfig"><span class="l" dir="auto">${esc(f.label)}</span><p dir="auto">${esc(f.value)}</p>${f.source ? `<span class="tiny mute">${esc(axT('source'))}: ${/^https:\/\//.test(f.source) ? axLink(f.source) : `<span dir="auto">${esc(f.source)}</span>`}</span>` : ''}</div>`).join('')}</div>
+        ${mk.length > 6 ? `<button type="button" class="btn sec-s" data-ax="figs" aria-expanded="${AXL.figs}">${esc(AXL.figs ? axT('fewer') : axT('moreFig', { n: mk.length }))}</button>` : ''}</section>` : ''}
+      <section class="sec" aria-labelledby="ax-a"><h2 id="ax-a">${esc(axT('apps'))}</h2>
+        <div class="filters"><div class="chips" role="group" aria-label="${esc(axT('apps'))}">${[['all', axT('all'), apps.length]].concat(cats.map((c) => [c, axCat(c), apps.filter((a) => (a.category || 'other') === c).length])).map(([k, l, c]) => `<button type="button" class="chip" data-ax="cat|${esc(k)}" aria-pressed="${AXL.cat === k}">${k !== 'all' ? axIco(k) : ''}${esc(l)} <span class="n">${c}</span></button>`).join('')}</div></div>
+        <div class="axtools"><div class="seg" role="group" aria-label="${esc(axT('phase'))}">${['all'].concat(ph).map((k) => `<button type="button" data-ax="phase|${k}" aria-pressed="${AXL.phase === k}">${esc(k === 'all' ? axT('phAll') : axT(k))}</button>`).join('')}</div>
+          <label class="axsort"><span>${esc(axT('sort'))}</span><select id="axsort">${[['fit', 'sFit'], ['road', 'sRoad'], ['effort', 'sEffort']].map(([k, l]) => `<option value="${k}"${AXL.sort === k ? ' selected' : ''}>${esc(axT(l))}</option>`).join('')}</select></label></div>
+        <div class="axgrid">${list.length ? list.map(axCard).join('') : `<div class="empty">${esc(axT('noMatch'))}</div>`}</div></section>
+      <section class="sec" aria-labelledby="ax-r"><div class="axrh"><h2 id="ax-r">${esc(axT('roadmap'))}</h2><div class="seg" role="group" aria-label="${esc(axT('roadmap'))}">${[['board', 'board'], ['timeline', 'timeline']].map(([k, l]) => `<button type="button" data-ax="rm|${k}" aria-pressed="${AXL.rm === k}">${esc(axT(l))}</button>`).join('')}</div></div>
+        ${AXL.rm === 'board' ? `<div class="axboard">${ph.map((p) => { const col = axSorted(apps.filter((a) => a.phase === p && !a.stale)); return `<div class="axcol ${p}"><h3>${esc(axT(p))} <span class="n">${col.length}</span></h3>${col.length ? `<ul>${col.map((a) => `<li><button type="button" data-ax="open|${esc(a.id)}"><b dir="auto"><bdi>${esc(axShort(a.name))}</bdi></b><span class="axrow">${axFit(a.fit)}${axStPill(a.status)}</span></button></li>`).join('')}</ul>` : `<p class="tiny mute">${esc(axT('nothing'))}</p>`}</div>`; }).join('')}</div>`
+        : `<ol class="axtl">${((b && b.roadmap) || []).map((r, i) => `<li${i === 0 ? ' class="first"' : ''}><span class="dot" aria-hidden="true"></span><span class="per" dir="auto">${esc(r.period)}</span>${r.goal ? `<p class="goal" dir="auto"><span class="sr">${esc(axT('goal'))}: </span>${esc(r.goal)}</p>` : ''}${(r.items || []).length ? `<ul>${r.items.map(axItem).join('')}</ul>` : ''}</li>`).join('') || `<li><p class="tiny mute">${esc(axT('nothing'))}</p></li>`}</ol>`}</section>
+      ${b && (b.funding || []).length ? `<section class="sec" aria-labelledby="ax-f" id="ax-funding"><h2 id="ax-f">${esc(axT('funding'))}</h2><div class="axfund">${b.funding.map((f) => `<div class="card"><h3 dir="auto">${f.url ? axLink(f.url, f.name) : esc(f.name)}</h3>${f.note ? `<p class="small mute" dir="auto">${esc(f.note)}</p>` : ''}</div>`).join('')}</div></section>` : ''}
+      ${b && (b.sources || []).length ? `<section class="sec"><details class="axsrc"><summary>${esc(axT('allSrc', { n: b.sources.length }))}</summary><ol>${b.sources.map((s) => `<li>${axLink(s.url, s.title || axHost(s.url))}${s.title && s.url ? ` <span class="tiny mute">${esc(axHost(s.url))}</span>` : ''}</li>`).join('')}</ol></details></section>` : ''}`;
+  }
+  function axDetailHTML(a) {
+    const sec = (k, v) => (v ? `<section class="axd-s"><h3>${esc(axT(k))}</h3><p dir="auto">${esc(v)}</p></section>` : '');
+    return `${dlgHead(a.name)}<div class="axd-top"><span class="axcat">${axIco(a.category)}${esc(axCat(a.category))}</span>${axPh(a.phase)}${axFit(a.fit)}${a.effort ? `<span class="pill">${esc(axT(a.effort))}</span>` : ''}${a.extends ? `<span class="pill good">${esc(axT('ext', { x: axExt(a.extends) }))}</span>` : ''}${a.stale ? `<span class="pill warn">${esc(axT('stale'))}</span>` : ''}</div>
+      <p class="tiny mute axd-tr">${axTrace(a)}</p>
+      <section class="axdec"><h3>${esc(axT('decision'))}</h3><div class="axsteps" role="group" aria-label="${esc(axT('statusL'))}">${AX_ST.map((s) => `<button type="button" class="x-${s}" data-ax="status|${esc(a.id)}|${s}" aria-pressed="${(a.status || 'idea') === s}">${esc(axT(s))}</button>`).join('')}</div>
+        <label class="f" for="axn">${esc(axT('note'))}</label><textarea id="axn" rows="3" dir="auto" maxlength="1000" placeholder="${esc(axT('notePh'))}">${esc(a.note || '')}</textarea>
+        <div class="acts"><button type="button" class="btn p" data-ax="note|${esc(a.id)}">${esc(axT('saveNote'))}</button></div></section>
+      ${AXL.lang !== 'en' ? `<p class="tiny mute">${esc(axT('srcNote'))}</p>` : ''}
+      <div class="axd-g">${sec('users', a.users)}${sec('problem', a.problem)}${sec('solution', a.solution)}${sec('gap', a.gap)}${sec('pricing', a.pricing)}${sec('buyers', a.buyers)}${sec('risk', a.risk)}</div>
+      ${(a.competitors || []).length ? `<section class="axd-s"><h3>${esc(axT('competitors'))}</h3><ul class="axcomp">${a.competitors.map((c) => `<li><b dir="auto">${c.url ? axLink(c.url, c.name) : esc(c.name)}</b><span dir="auto">${axUnver(c.price) ? `<span class="pill warn">${esc(axT('unver'))}</span> ` : ''}${esc(c.price || '')}</span></li>`).join('')}</ul></section>` : ''}
+      ${(a.milestones || []).length ? `<section class="axd-s"><h3>${esc(axT('milestones'))}</h3><ol class="axms">${a.milestones.map((m) => `<li><span class="when" dir="auto">${esc(m.when)}</span><span dir="auto">${esc(m.what)}</span></li>`).join('')}</ol></section>` : ''}
+      ${(a.sources || []).length ? `<section class="axd-s"><h3>${esc(axT('sources'))}</h3><ol class="axsl">${a.sources.map((s) => `<li>${axLink(s.url, s.title || axHost(s.url))}</li>`).join('')}</ol></section>` : ''}
+      <section class="axd-s"><h3>${esc(axT('history'))}</h3><div id="axh" class="small mute">${esc(axT('loading'))}</div><button type="button" class="link" data-ax="audit">${esc(axT('audit'))}</button></section>`;
+  }
+  const axFmt = (f, v) => {
+    if (v === '' || v == null || v === '[]') return '—'; if (f === 'status') return axT(v);
+    if (/^\[/.test(v)) { try { const arr = JSON.parse(v); v = arr.map((x) => (typeof x === 'string' ? x : x.name || x.what || x.title || x.label || x.period || x.url || '')).join(' · '); } catch (e) { /* cut at 400 chars by the server: show as is */ } }
+    return String(v).length > 160 ? String(v).slice(0, 160) + '…' : String(v);
+  };
+  const axFld = (f) => (f === 'status' ? axT('statusL') : f === 'note' ? axT('note') : FIELD[f] || f);
+  async function axHistory(id) {
+    try {
+      const ent = 'a11y/' + id; const r = await call('GET', 'audit?limit=5000&key=0&ent=' + encodeURIComponent(ent)); const el = $('#axh'); if (!el) return;
+      const items = (r.items || []).filter((a) => a.ent === ent);
+      el.innerHTML = items.length ? `<ul class="journal">${items.map((a) => `<li><div><div class="d">${esc(axWhen(a.t))} · <b>${axWho(a.by)}</b></div><div>${esc(a.act === 'import' || a.act === 'create' ? axT('hImp') : a.act === 'update' ? axT('hUpd') : actLabel(a))}</div>${a.act === 'import' ? '' : a.ch && a.ch.length ? `<ul class="chg">${a.ch.slice(0, 10).map(([f, b2, c]) => `<li><span class="fld">${esc(axFld(f))}</span>${a.act === 'update' ? `<del dir="auto">${esc(axFmt(f, b2))}</del><span aria-hidden="true">→</span><span class="sr">changed to</span>` : ''}<ins dir="auto">${esc(axFmt(f, c))}</ins></li>`).join('')}${a.ch.length > 10 ? `<li class="mute">+${a.ch.length - 10}</li>` : ''}</ul>` : ''}</div></li>`).join('')}</ul>` : esc(axT('histEmpty'));
+    } catch (e) { const el = $('#axh'); if (el) el.textContent = errMsg(e); }
+  }
+  function axOpen(id, keepFocus) {
+    const a = axApp(id); if (!a) return;
+    let d = $('dialog[open].axdlg');
+    if (d && d.dataset.id === id) { $('.dlg', d).innerHTML = axDetailHTML(a); } else { d = dlg(axDetailHTML(a)); d.classList.add('axdlg', 'wide'); d.dataset.id = id; }
+    d.setAttribute('dir', AXL.lang === 'ar' ? 'rtl' : 'ltr'); d.setAttribute('lang', AXL.lang);
+    const f = keepFocus && $(keepFocus, d); (f || $('[data-act=close]', d)).focus();
+    axHistory(id);
+  }
+  document.addEventListener('click', async (e) => {
+    const t = e.target.closest && e.target.closest('[data-ax]'); if (!t || !D) return;
+    const [k, a1, a2] = t.dataset.ax.split('|');
+    if (k === 'lang') { AXL.lang = a1; ls.set('hq.axlang', a1); render(); const b = $(`[data-ax="lang|${a1}"]`); if (b) b.focus(); return; }
+    if (k === 'cat') { AXL.cat = a1; return render(); }
+    if (k === 'phase') { AXL.phase = a1; return render(); }
+    if (k === 'rm') { AXL.rm = a1; ls.set('hq.axrm', a1); render(); const b = $(`[data-ax="rm|${a1}"]`); if (b) b.focus(); return; }
+    if (k === 'figs') { AXL.figs = !AXL.figs; render(); const b = $('[data-ax=figs]'); if (b) b.focus(); return; }
+    if (k === 'open') return axOpen(a1);
+    if (k === 'audit') { closeDlg(); AF.coll = 'a11y'; AF.q = ''; AF.n = 100; location.hash = '#audit'; return; }
+    if (k === 'status') { const cur = axApp(a1); if (!cur || cur.status === a2) return; t.disabled = true; const r = await patch('a11y', a1, { status: a2 }, true); if (r) { toast(axT('statusSet', { s: axT(a2) })); render(); } axOpen(a1, `[data-ax="status|${a1}|${a2}"]`); return; }
+    if (k === 'note') { const v = ($('#axn') || {}).value; if (v == null) return; t.disabled = true; const r = await patch('a11y', a1, { note: v.slice(0, 1000) }, true); if (r) { toast(axT('saved')); render(); } axOpen(a1, `[data-ax="note|${a1}"]`); }
+  });
+  document.addEventListener('change', (e) => { if (e.target.id === 'axsort') { AXL.sort = e.target.value; ls.set('hq.axsort', AXL.sort); render(); const s = $('#axsort'); if (s) s.focus(); } });
 
   /* ---------- Audit ---------- */
   const AF = { q: '', kind: '', coll: '', from: '', to: '', n: 100 };
