@@ -1,0 +1,2 @@
+/* Jadwali: applies the saved language, direction, theme and text size before the page paints (kept out of the HTML so the page can forbid inline scripts). */
+try{var s=JSON.parse(localStorage.getItem('jadwali:v1'));if(s){var r=document.documentElement;var l=['ar','en','fr'].indexOf(s.lang)>=0?s.lang:'ar';r.lang=l;r.dir=l==='ar'?'rtl':'ltr';if(s.theme&&s.theme!=='auto')r.setAttribute('data-theme',s.theme);if(s.big)r.classList.add('big');if(s.still)r.classList.add('still')}}catch(e){}
