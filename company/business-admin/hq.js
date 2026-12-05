@@ -48,6 +48,7 @@
   const adminKey = () => { try { const v = JSON.parse(localStorage.getItem('auress.admin') || 'null'); return typeof v === 'string' ? v : ''; } catch (e) { return ''; } };
 
   /* ---------- API ---------- */
+  let resetRid = ''; // links a reset to the set-up that follows on this device
   let D = null; let AUD = null; let signedIn = false; let expTimer = 0;
   async function call(method, path, body, headers) {
     const h = Object.assign({ accept: 'application/json' }, headers || {}); if (method !== 'GET') h['x-hq'] = '1'; if (body) h['content-type'] = 'application/json';
@@ -124,7 +125,7 @@
       if (!/^\d{4,12}$/.test(pin)) { err.textContent = 'Type your PIN (digits only).'; return; }
       busy(true); err.textContent = '';
       try { await call('POST', 'login', { phone, pin }); $('#pin', f).value = ''; await enter(); }
-      catch (x) { busy(false); $('#pin', f).value = ''; err.textContent = x.code === 'locked' ? lockText(x.data.until) : x.code === 'wrong' ? 'That mobile number and PIN don’t match.' + (x.data.left > 0 && x.data.left <= 2 ? ` ${plural(x.data.left, 'try')} left before a pause.`.replace('trys', 'tries') : '') : x.code === 'not_set' ? 'Sign-in is not set up yet.' : errMsg(x); }
+      catch (x) { busy(false); $('#pin', f).value = ''; err.textContent = x.code === 'locked' ? lockText(x.data.until) : x.code === 'wrong' && x.data.left === 0 ? lockText(Date.now() + 15 * 6e4) : x.code === 'wrong' ? 'That mobile number and PIN don’t match.' + (x.data.left > 0 && x.data.left <= 2 ? ` ${plural(x.data.left, 'try')} left before a pause.`.replace('trys', 'tries') : '') : x.code === 'not_set' ? 'Sign-in is not set up yet.' : errMsg(x); }
       return;
     }
     if (f.id === 'f-setup') {
@@ -132,7 +133,7 @@
       if (phone.replace(/\D/g, '').length < 8) { err.textContent = 'Type your full mobile number.'; return; }
       const pr = pinProblem(p, p2); if (pr) { err.textContent = pr; return; }
       busy(true); err.textContent = '';
-      try { await call('POST', 'setup', { phone, pin: p }, { 'x-admin-key': adminKey() }); f.reset(); toast('Sign-in is set up. Welcome.'); await enter(); }
+      try { await call('POST', 'setup', { phone, pin: p, rid: resetRid }, { 'x-admin-key': adminKey() }); resetRid = ''; f.reset(); toast('Sign-in is set up. Welcome.'); await enter(); }
       catch (x) { busy(false); err.textContent = x.code === 'admin_only' ? 'This device’s admin key was not accepted. Use the phone that claimed the admin page.' : x.code === 'already_set' ? 'Sign-in is already set up. Reload the page.' : x.code === 'weak_pin' ? 'That PIN is too easy to guess. Try another.' : x.code === 'phone' ? 'That mobile number doesn’t look right.' : errMsg(x); }
       return;
     }
@@ -374,7 +375,7 @@
     return `<section class="alert" role="alert"><h2>Check this: your sign-in was changed</h2><ul>${al.map((a) => `<li>${a.act === 'reset' ? 'The PIN was reset' : 'Sign-in was set up'} from the admin device on ${esc(tfull(a.t))}${a.ua ? ' · ' + esc(a.ua) : ''}${a.cc ? ' · ' + esc(a.cc) : ''}</li>`).join('')}</ul><p>This happened since your previous sign-in. If it was you, there is nothing to do. If not: on your admin phone, reset the PIN now and then sign out all devices.</p><a class="btn" href="#audit">Open the audit trail</a></section>`;
   }
   function securityCard() {
-    const keys = AUD ? AUD.items.filter((a) => ['signin_ok', 'setup', 'reset', 'pin_change', 'signout_all'].includes(a.act)).slice(0, 6) : null;
+    const keys = AUD ? AUD.items.filter((a) => ['signin_ok', 'setup', 'reset', 'reset_refused', 'pin_change', 'signout_all', 'import'].includes(a.act) && !(a.act === 'import' && !a.counts && !/^replace/.test(a.note || ''))).slice(0, 6) : null;
     return `<section class="card"><div class="card-h"><div><h2>Sign-ins and security</h2><p>Kept separately, so a flood of failed tries can’t push these out.</p></div></div>${keys ? keys.length ? `<ul class="journal">${keys.map((a) => `<li><div><div class="d">${esc(tfull(a.t))}</div><div>${esc(actLabel(a))}${a.ua ? ' · ' + esc(a.ua) : ''}${a.cc ? ' · ' + esc(a.cc) : ''}</div></div></li>`).join('')}</ul>` : '<div class="empty">Nothing yet.</div>' : '<div class="empty">Loading…</div>'}</section>`;
   }
   function recentCard() {
@@ -625,7 +626,7 @@
       case 'reset': {
         const rph = ($('#rph') || {}).value || ''; if (rph.replace(/\D/g, '').length < 8) { toast('Type the mobile number you registered first.', true); const i = $('#rph'); if (i) i.focus(); return; }
         if (!confirm('Remove the current PIN and choose a new one on this device? Every device will be signed out. Your records stay.')) return;
-        try { await call('POST', 'reset', { phone: rph }, { 'x-admin-key': adminKey() }); toast('PIN removed. Choose a new one.'); return setupView(); } catch (x) { toast(x.code === 'admin_only' ? 'Not accepted. Use your admin phone and the number you registered.' : errMsg(x), true); }
+        try { const r = await call('POST', 'reset', { phone: rph }, { 'x-admin-key': adminKey() }); resetRid = (r && r.rid) || ''; toast('PIN removed. Choose a new one.'); return setupView(); } catch (x) { toast(x.code === 'admin_only' ? 'Not accepted. Use your admin phone and the number you registered.' : x.code === 'paused' ? 'Too many wrong numbers. Resets are paused for an hour.' : errMsg(x), true); }
       }
     }
   });
