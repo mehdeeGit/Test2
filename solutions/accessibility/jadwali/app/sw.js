@@ -1,8 +1,8 @@
 /* Jadwali service worker: the whole app works offline after the first visit.
    Versioned files (?v=) and icons come from the phone's copy first; the page opens from the copy at once and
    refreshes in the background. Nothing about the child is ever sent anywhere: this only caches the app's own files. */
-const CACHE = 'jadwali-2';
-const SHELL = ['./', 'boot.js?v=1', 'app.css?v=2', 'pics.js?v=1', 'app.js?v=1', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', '../icon.svg'];
+const CACHE = 'jadwali-3';
+const SHELL = ['./', 'boot.js?v=1', 'app.css?v=3', 'pics.js?v=1', 'app.js?v=1', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', '../icon.svg'];
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k.startsWith('jadwali-') && k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim())); });
 async function keep(r) {

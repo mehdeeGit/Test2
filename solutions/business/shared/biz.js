@@ -20,7 +20,7 @@
   B.t = (s, ...a) => { const r = DICT[s]; let o = r ? r[LANGS.indexOf(B.lang)] || s : s; a.forEach((v, i) => { o = o.split('{' + i + '}').join(v); }); return o; };
   B.applyLang = () => { document.documentElement.lang = B.lang; document.documentElement.dir = B.lang === 'ar' ? 'rtl' : 'ltr'; };
   B.setLang = (l, keep) => { B.lang = l; if (!keep) B.set('auress.biz.lang', l); B.applyLang(); if (B.onLang) B.onLang(); };
-  B.langSelect = () => '<select class="lang" aria-label="Language" onchange="B.setLang(this.value)">' + [['en', 'English'], ['ar', 'العربية'], ['fr', 'Français']].map(([v, l]) => '<option value="' + v + '"' + (v === B.lang ? ' selected' : '') + '>' + l + '</option>').join('') + '</select>';
+  B.langSelect = () => '<select class="lang" aria-label="Language · اللغة · Langue" onchange="B.setLang(this.value)">' + [['en', 'English'], ['ar', 'العربية'], ['fr', 'Français']].map(([v, l]) => '<option value="' + v + '"' + (v === B.lang ? ' selected' : '') + '>' + l + '</option>').join('') + '</select>';
   const loc = () => ({ en: 'en-GB', ar: 'ar-QA-u-nu-latn', fr: 'fr-FR' }[B.lang]);
 
   /* ---------- money: integer cents only ---------- */
