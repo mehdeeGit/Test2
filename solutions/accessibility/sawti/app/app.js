@@ -47,6 +47,8 @@
       erase: 'Delete everything on this device', eraseQ: 'Delete all boards, photos and recorded voices on this device? This cannot be undone.', erased: 'Everything was deleted',
       offline: 'Works without internet on this device.', offlineNot: 'Open Sawti once with internet so it can work offline.', ok: 'OK',
       langName: { en: 'English', ar: 'Arabic', fr: 'French' }, camErr: 'That photo could not be opened. Try another one.', board: 'Board',
+      limBoards: 'Sawti can keep up to {n} boards and folders. Delete one to make room for another.', limItems: 'A board can hold up to {n} buttons. Put more in a new folder or a new board.', limBtns: 'Sawti can keep up to {n} buttons that you made. Remove some to make room.',
+      impLim: 'Nothing was added. {x}', impFail: 'The boards could not be saved, perhaps because this device is full. Nothing was changed.', impRepQ: 'Replace all your boards, photos and recorded voices with the ones in this file? Your boards on this device will be deleted. This cannot be undone.',
       bn: { core: 'Core words', food: 'Food and drink', feelings: 'Feelings', body: 'Body and pain', places: 'Places', people: 'People', school: 'School', routine: 'Prayer and routine', fruit: 'Fruit' },
       cat: { p: 'People', a: 'Actions', d: 'Describing', n: 'Things', s: 'Social', q: 'Questions', x: 'No and stop', l: 'Places' }
     },
@@ -80,6 +82,8 @@
       erase: 'حذف كل شيء من هذا الجهاز', eraseQ: 'حذف كل اللوحات والصور والأصوات المسجّلة من هذا الجهاز؟ لا يمكن التراجع.', erased: 'تم حذف كل شيء',
       offline: 'يعمل دون إنترنت على هذا الجهاز.', offlineNot: 'افتح صوتي مرة واحدة مع الإنترنت ليعمل دون اتصال.', ok: 'حسنًا',
       langName: { en: 'إنجليزي', ar: 'عربي', fr: 'فرنسي' }, camErr: 'تعذّر فتح هذه الصورة. جرّب صورة أخرى.', board: 'لوحة',
+      limBoards: 'يحتفظ صوتي بما يصل إلى {n} لوحة ومجلد. احذف واحدة لإفساح المجال لأخرى.', limItems: 'تتسع اللوحة لما يصل إلى {n} زر. ضع الباقي في مجلد جديد أو لوحة جديدة.', limBtns: 'يحتفظ صوتي بما يصل إلى {n} زر من صنعك. احذف بعضها لإفساح المجال.',
+      impLim: 'لم تُضف أي لوحة. {x}', impFail: 'تعذّر حفظ اللوحات، ربما لأن ذاكرة الجهاز ممتلئة. لم يتغيّر شيء.', impRepQ: 'استبدال كل لوحاتك وصورك والأصوات المسجّلة بما في هذا الملف؟ ستُحذف لوحاتك الموجودة على هذا الجهاز. لا يمكن التراجع.',
       bn: { core: 'الكلمات الأساسية', food: 'الأكل والشرب', feelings: 'المشاعر', body: 'الجسم والألم', places: 'الأماكن', people: 'الناس', school: 'المدرسة', routine: 'الصلاة والروتين', fruit: 'الفواكه' },
       cat: { p: 'الناس', a: 'الأفعال', d: 'الوصف', n: 'الأشياء', s: 'التحية والآداب', q: 'الأسئلة', x: 'لا وتوقّف', l: 'الأماكن' }
     },
@@ -113,6 +117,8 @@
       erase: 'Tout effacer sur cet appareil', eraseQ: 'Effacer tous les tableaux, photos et voix enregistrées de cet appareil ? Impossible à annuler.', erased: 'Tout a été effacé',
       offline: 'Fonctionne sans internet sur cet appareil.', offlineNot: 'Ouvrez Sawti une fois avec internet pour qu’il marche hors ligne.', ok: 'OK',
       langName: { en: 'anglaise', ar: 'arabe', fr: 'française' }, camErr: "Impossible d'ouvrir cette photo. Essayez-en une autre.", board: 'Tableau',
+      limBoards: 'Sawti peut garder jusqu’à {n} tableaux et dossiers. Supprimez-en un pour faire de la place.', limItems: 'Un tableau peut contenir jusqu’à {n} boutons. Mettez les autres dans un nouveau dossier ou un nouveau tableau.', limBtns: 'Sawti peut garder jusqu’à {n} boutons créés par vous. Retirez-en quelques-uns pour faire de la place.',
+      impLim: 'Rien n’a été ajouté. {x}', impFail: 'Les tableaux n’ont pas pu être enregistrés, peut-être parce que cet appareil est plein. Rien n’a changé.', impRepQ: 'Remplacer tous vos tableaux, photos et voix enregistrées par ceux de ce fichier ? Les tableaux de cet appareil seront supprimés. Impossible à annuler.',
       bn: { core: 'Mots de base', food: 'Manger et boire', feelings: 'Émotions', body: 'Corps et douleur', places: 'Lieux', people: 'Personnes', school: 'École', routine: 'Prière et routine', fruit: 'Fruits' },
       cat: { p: 'Personnes', a: 'Actions', d: 'Description', n: 'Objets', s: 'Politesse', q: 'Questions', x: 'Non et stop', l: 'Lieux' }
     }
@@ -138,20 +144,21 @@
     s.cur = s.boards[0].id;
     return s;
   }
-  var str = function (v, n) { return typeof v === 'string' ? v.replace(/[\u0000-\u001f\u007f]/g, ' ').trim().slice(0, n) : ''; };
+  var str = function (v, n) { return typeof v === 'string' ? v.replace(/[\u0000-\u001f\u007f]/g, ' ').replace(/[\u202a-\u202e\u2066-\u2069]/g, '').trim().slice(0, n) : ''; };
   var RECKEY = /^(gulf|msa|en|fr):([a-z]{1,20})$/;
   // cleanData(): rebuilds boards, buttons and recordings from known fields only, with checked types, ids and sizes.
-  // Used for this device's own saved state and, more importantly, for board files from other people.
+  // Used for this device's own saved state and for board files from other people. It never cuts lists short:
+  // the device's own boards are always kept whole. Size limits apply to new things only (see overLim and atLim).
   function cleanData(o) {
     var out = { boards: [], btns: [], rec: {} }; if (!o || typeof o !== 'object' || Array.isArray(o)) return out;
     var seenBtn = new Map(), boardIds = new Map();
-    (Array.isArray(o.btns) ? o.btns : []).slice(0, LIM.btns).forEach(function (b) {
+    (Array.isArray(o.btns) ? o.btns : []).forEach(function (b) {
       if (!b || typeof b !== 'object' || !okId(b.id) || seenBtn.has(b.id)) return;
       var l = str(b.l, LIM.label); if (!l) return;
       seenBtn.set(b.id, 1);
       out.btns.push({ id: b.id, l: l, p: own(P, b.p) ? b.p : null, ph: okId(b.ph) ? b.ph : null, vo: okId(b.vo) ? b.vo : null, c: CATS.indexOf(b.c) >= 0 ? b.c : 'n' });
     });
-    var raw = (Array.isArray(o.boards) ? o.boards : []).slice(0, LIM.boards).filter(function (b) { return b && typeof b === 'object' && okId(b.id); });
+    var raw = (Array.isArray(o.boards) ? o.boards : []).filter(function (b) { return b && typeof b === 'object' && okId(b.id); });
     raw.forEach(function (b) { boardIds.set(b.id, 1); });
     var seen = new Map();
     var refOk = function (r, self) {
@@ -162,13 +169,20 @@
     };
     raw.forEach(function (b) {
       if (seen.has(b.id)) return; seen.set(b.id, 1);
-      var items = (Array.isArray(b.items) ? b.items : []).slice(0, LIM.items).filter(function (i) { return i && typeof i === 'object' && refOk(i.r, b.id); }).map(function (i) { return { r: i.r, h: i.h === true }; });
+      var items = (Array.isArray(b.items) ? b.items : []).filter(function (i) { return i && typeof i === 'object' && refOk(i.r, b.id); }).map(function (i) { return { r: i.r, h: i.h === true }; });
       out.boards.push({ id: b.id, k: own(BK, b.k) ? b.k : null, n: str(b.n, LIM.name) || null, ic: own(P, b.ic) ? b.ic : 'folder', f: b.f === true, items: items });
     });
-    if (o.rec && typeof o.rec === 'object' && !Array.isArray(o.rec)) Object.keys(o.rec).slice(0, 2000).forEach(function (k) {
+    if (o.rec && typeof o.rec === 'object' && !Array.isArray(o.rec)) Object.keys(o.rec).forEach(function (k) {
       var m = RECKEY.exec(k); if (m && own(W, m[2]) && okId(o.rec[k])) out.rec[k] = o.rec[k];
     });
     return out;
+  }
+  // overLim(): which limit a state would break, as a message, or '' when it fits
+  function overLim(st) {
+    if (st.boards.length > LIM.boards) return t('limBoards', { n: LIM.boards });
+    if (st.boards.some(function (b) { return b.items.length > LIM.items; })) return t('limItems', { n: LIM.items });
+    if (st.btns.length > LIM.btns) return t('limBtns', { n: LIM.btns });
+    return '';
   }
   function clean(o) {
     var d = defaults(); if (!o || typeof o !== 'object' || Array.isArray(o)) return d;
@@ -189,7 +203,7 @@
   }
   var S;
   try { S = clean(JSON.parse(localStorage.getItem(KEY))); } catch (e) { S = defaults(); }
-  function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { toast(t('importBig')); } }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); return true; } catch (e) { toast(t('importBig')); return false; } }
   var ui = { view: null, edit: false, page: 0, trail: [], sent: [] };
 
   // ---------------- photos and voices (IndexedDB) ----------------
@@ -207,6 +221,18 @@
   var del = function (store, id) { if (urls[id]) { URL.revokeObjectURL(urls[id]); delete urls[id]; } return tx(store, 'readwrite', function (st) { return st.delete(id); }); };
   var keys = function (store) { return tx(store, 'readonly', function (st) { return st.getAllKeys(); }); };
   function wipeMedia() { return Promise.all(['photos', 'voices'].map(function (s) { return keys(s).then(function (ids) { return Promise.all((ids || []).map(function (id) { return del(s, id); })); }); })).catch(function () {}); }
+  // sweepMedia(): deletes stored photos and voices that nothing in S points at any more. Deleting only by
+  // "nobody uses it" means a photo shared by two buttons is never removed from under the other one.
+  var busy = new Set(); // ids being written right now, not yet in S
+  function mediaRefs(st) {
+    var r = new Set(); st.btns.forEach(function (u) { if (u.ph) r.add(u.ph); if (u.vo) r.add(u.vo); });
+    Object.keys(st.rec).forEach(function (k) { r.add(st.rec[k]); }); return r;
+  }
+  function sweepMedia() {
+    return Promise.all(['photos', 'voices'].map(function (s) {
+      return keys(s).then(function (ids) { var r = mediaRefs(S); return Promise.all((ids || []).filter(function (id) { return !r.has(id) && !busy.has(id); }).map(function (id) { return del(s, id); })); });
+    })).catch(function () {});
+  }
   function hydrate(scope) {
     (scope || document).querySelectorAll('img[data-ph]:not([src])').forEach(function (img) {
       var id = img.getAttribute('data-ph'); if (!okId(id)) return;
@@ -368,12 +394,14 @@
     if (ui.edit) {
       h += '<div class="editbar"><p class="hint">' + esc(t('editHint')) + '</p>';
       if (!b.k) h += '<div class="field inline"><label for="bn">' + esc(b.f ? t('folderName') : t('boardName')) + '</label><input type="text" id="bn" maxlength="40" autocomplete="off" value="' + esc(bname(b)) + '" data-chg="bname"></div>';
-      h += '<div class="row">' + (!b.f ? '<button type="button" class="btn sm" data-act="newBoard" data-k="newBoard">' + I.plus + esc(t('newBoard')) + '</button>' : '') +
+      var lims = [atLim('item'), atLim('board'), S.btns.length >= LIM.btns ? atLim('btn') : ''].filter(function (x, i, a) { return x && a.indexOf(x) === i; });
+      if (lims.length) h += '<p class="hint warn" id="limHint">' + lims.map(esc).join(' ') + '</p>';
+      h += '<div class="row">' + (!b.f ? '<button type="button" class="btn sm" data-act="newBoard" data-k="newBoard"' + (atLim('board') ? ' disabled aria-describedby="limHint"' : '') + '>' + I.plus + esc(t('newBoard')) + '</button>' : '') +
         (!b.f && S.boards.filter(function (x) { return !x.f; }).length > 1 ? '<button type="button" class="btn sm danger" data-act="delBoard" data-k="delBoard">' + I.trash + esc(t('delBoard')) + '</button>' : '') + '</div></div>';
     }
     h += '<div class="grid' + (ui.edit ? ' editing' : '') + '" id="grid">' + list.slice(ui.page * per, ui.page * per + per).map(function (it, j) {
       var idx = ui.page * per + j;
-      if (it.add) return '<button type="button" class="cell add" data-act="add" data-k="add"><span class="pic">' + I.plus + '</span><span class="w">' + esc(t('add')) + '</span></button>';
+      if (it.add) return '<button type="button" class="cell add" data-act="add" data-k="add"' + (atLim('item') ? ' disabled aria-describedby="limHint"' : '') + '><span class="pic">' + I.plus + '</span><span class="w">' + esc(t('add')) + '</span></button>';
       if (it.h && !ui.edit) return '<span class="cell gap" aria-hidden="true"></span>';
       var c = info(it.r); if (!c) return '<span class="cell gap" aria-hidden="true"></span>';
       return '<button type="button" class="cell c-' + c.c + (c.kind === 'b' ? ' folder' : '') + (it.h ? ' hid' : '') + '" data-act="cell" data-i="' + idx + '" data-k="c-' + idx + '">' +
@@ -568,14 +596,18 @@
     var e = ED, b = curBoard();
     if (e.kind !== 'w') { var el = document.getElementById('el'); e.label = str(el ? el.value : e.label, e.kind === 'b' ? LIM.name : LIM.label); if (!e.label) { toast(t('needLabel')); el && el.focus(); return; } }
     try { navigator.storage && navigator.storage.persist && navigator.storage.persist(); } catch (x) {}
-    var jobs = [], voiceId = e.vo;
+    if (e.idx == null && atLim(e.kind === 'b' ? 'folder' : 'btn')) { toast(atLim(e.kind === 'b' ? 'folder' : 'btn')); return; }
+    // new photos and voices are written first under new ids; the old ones are deleted by sweepMedia() only after the save
+    var jobs = [], voiceId = e.vo, fresh = [];
+    var write = function (store, blob) { var id = uid(); busy.add(id); fresh.push(id); jobs.push(put(store, id, blob)); return id; };
     if (e.kind !== 'b') {
-      if (e.voDel && e.vo) { jobs.push(del('voices', e.vo).catch(function () {})); voiceId = null; }
-      if (e.voBlob) { var nv = uid(); if (e.vo && !e.voDel) jobs.push(del('voices', e.vo).catch(function () {})); jobs.push(put('voices', nv, e.voBlob)); voiceId = nv; }
+      if (e.voDel && e.vo) voiceId = null;
+      if (e.voBlob) voiceId = write('voices', e.voBlob);
     }
     var photoId = e.ph;
-    if (e.blob) { var np = uid(); if (e.ph) jobs.push(del('photos', e.ph).catch(function () {})); jobs.push(put('photos', np, e.blob)); photoId = np; }
-    else if (e.p && e.ph && e.picChosen) { jobs.push(del('photos', e.ph).catch(function () {})); photoId = null; }
+    if (e.blob) photoId = write('photos', e.blob);
+    else if (e.p && e.ph && e.picChosen) photoId = null;
+    var unbusy = function () { fresh.forEach(function (id) { busy.delete(id); }); };
     Promise.all(jobs).then(function () {
       if (e.kind === 'w') { var rk = vk() + ':' + e.word; if (voiceId) S.rec[rk] = voiceId; else delete S.rec[rk]; }
       else if (e.kind === 'u') {
@@ -586,24 +618,33 @@
         if (e.board) { e.board.n = e.label; e.board.k = null; e.board.ic = e.p || 'folder'; }
         else { var nb = { id: uid(), k: null, n: e.label, ic: e.p || 'folder', f: true, items: [] }; S.boards.push(nb); b.items.push({ r: 'b:' + nb.id, h: false }); }
       }
-      var isNew = e.idx == null; save(); closeDlg(); toast(t('saved'));
+      var isNew = e.idx == null; unbusy(); if (save()) sweepMedia(); closeDlg(); toast(t('saved'));
       if (isNew) { ui.page = Math.floor((b.items.length - 1) / (S.cols * S.rows)); }
       render(false);
       var f = document.querySelector('[data-k="' + (isNew ? 'add' : 'c-' + e.idx) + '"]'); f && f.focus();
-    }).catch(function () { toast(t('importBig')); });
+    }).catch(function () { unbusy(); sweepMedia(); toast(t('importBig')); });
+  }
+  // atLim(): the reason a new folder, button or board cannot be added, or '' when there is room
+  function atLim(what) {
+    if ((what === 'folder' || what === 'board') && S.boards.length >= LIM.boards) return t('limBoards', { n: LIM.boards });
+    if ((what === 'folder' || what === 'btn' || what === 'item') && curBoard().items.length >= LIM.items) return t('limItems', { n: LIM.items });
+    if (what === 'btn' && S.btns.length >= LIM.btns) return t('limBtns', { n: LIM.btns });
+    return '';
   }
   // gc(): forget folders, buttons, photos and voices that no board uses any more
-  function gc() {
-    var changed = true;
+  // (their photos and voices are then removed by sweepMedia() once the new state is saved)
+  function gc(st) {
+    st = st || S; var changed = true;
     while (changed) {
-      changed = false; var used = {};
-      S.boards.forEach(function (b) { b.items.forEach(function (i) { if (i.r.slice(0, 2) === 'b:') used[i.r.slice(2)] = 1; }); });
-      var keep = S.boards.filter(function (b) { return !b.f || own(used, b.id); });
-      if (keep.length !== S.boards.length) { S.boards = keep; changed = true; }
-      S.boards.forEach(function (b) { var n = b.items.length; b.items = b.items.filter(function (i) { return i.r.slice(0, 2) !== 'b:' || boardById(i.r.slice(2)); }); if (b.items.length !== n) changed = true; });
+      changed = false; var used = new Set(), ids = new Set();
+      st.boards.forEach(function (b) { b.items.forEach(function (i) { if (i.r.slice(0, 2) === 'b:') used.add(i.r.slice(2)); }); });
+      var keep = st.boards.filter(function (b) { return !b.f || used.has(b.id); });
+      if (keep.length !== st.boards.length) { st.boards = keep; changed = true; }
+      st.boards.forEach(function (b) { ids.add(b.id); });
+      st.boards.forEach(function (b) { var n = b.items.length; b.items = b.items.filter(function (i) { return i.r.slice(0, 2) !== 'b:' || ids.has(i.r.slice(2)); }); if (b.items.length !== n) changed = true; });
     }
-    var usedB = {}; S.boards.forEach(function (b) { b.items.forEach(function (i) { if (i.r.slice(0, 2) === 'u:') usedB[i.r.slice(2)] = 1; }); });
-    S.btns = S.btns.filter(function (u) { if (own(usedB, u.id)) return true; if (u.ph) del('photos', u.ph).catch(function () {}); if (u.vo) del('voices', u.vo).catch(function () {}); return false; });
+    var usedB = new Set(); st.boards.forEach(function (b) { b.items.forEach(function (i) { if (i.r.slice(0, 2) === 'u:') usedB.add(i.r.slice(2)); }); });
+    st.btns = st.btns.filter(function (u) { return usedB.has(u.id); });
   }
 
   // ---------------- switch scanning ----------------
@@ -693,18 +734,20 @@
     editOn: function () { ui.edit = true; render(true); },
     editOff: function () { ui.edit = false; render(true); },
     add: function () {
-      openDlg(t('addWhat'), '<div class="stack"><button type="button" class="btn big" data-act="addNew" data-k="addNew">' + I.cam + esc(t('newBtn')) + '</button><button type="button" class="btn big" data-act="addWord" data-k="addWord">' + I.talk + esc(t('libWord')) + '</button><button type="button" class="btn big" data-act="addFolder" data-k="addFolder">' + I.plus + esc(t('newFolder')) + '</button></div>');
+      if (atLim('item')) { toast(atLim('item')); return; }
+      var lb = atLim('btn'), lf = atLim('folder'), why = [lb, lf].filter(function (x, i, a) { return x && a.indexOf(x) === i; });
+      openDlg(t('addWhat'), (why.length ? '<p class="hint warn" id="addLim">' + why.map(esc).join(' ') + '</p>' : '') + '<div class="stack"><button type="button" class="btn big" data-act="addNew" data-k="addNew"' + (lb ? ' disabled aria-describedby="addLim"' : '') + '>' + I.cam + esc(t('newBtn')) + '</button><button type="button" class="btn big" data-act="addWord" data-k="addWord">' + I.talk + esc(t('libWord')) + '</button><button type="button" class="btn big" data-act="addFolder" data-k="addFolder"' + (lf ? ' disabled aria-describedby="addLim"' : '') + '>' + I.plus + esc(t('newFolder')) + '</button></div>');
     },
     addNew: function () { openEditor(null, 'u'); },
     addFolder: function () { openEditor(null, 'b'); },
     addWord: function () {
-      picker(function (r) { if (!own(W, r)) return; var b = curBoard(); b.items.push({ r: r, h: false }); save(); closeDlg(); ui.page = Math.floor(b.items.length / (S.cols * S.rows)); render(false); var f = document.querySelector('[data-k="add"]'); f && f.focus(); live(t('added', { x: wordLabel(r) })); }, true);
+      picker(function (r) { if (!own(W, r)) return; if (atLim('item')) { toast(atLim('item')); return; } var b = curBoard(); b.items.push({ r: r, h: false }); save(); closeDlg(); ui.page = Math.floor(b.items.length / (S.cols * S.rows)); render(false); var f = document.querySelector('[data-k="add"]'); f && f.focus(); live(t('added', { x: wordLabel(r) })); }, true);
     },
-    newBoard: function () { var b = { id: uid(), k: null, n: t('newBoard'), ic: 'star', f: false, items: [] }; S.boards.push(b); S.cur = b.id; ui.trail = []; ui.page = 0; save(); render(false); var i = document.getElementById('bn'); i && (i.focus(), i.select()); },
+    newBoard: function () { if (atLim('board')) { toast(atLim('board')); return; } var b = { id: uid(), k: null, n: t('newBoard'), ic: 'star', f: false, items: [] }; S.boards.push(b); S.cur = b.id; ui.trail = []; ui.page = 0; save(); render(false); var i = document.getElementById('bn'); i && (i.focus(), i.select()); },
     delBoard: function () {
       var b = curBoard(); if (b.f || S.boards.filter(function (x) { return !x.f; }).length < 2 || !confirm(t('delBoardQ', { x: bname(b) }))) return;
       S.boards = S.boards.filter(function (x) { return x !== b; }); S.boards.forEach(function (x) { x.items = x.items.filter(function (i) { return i.r !== 'b:' + b.id; }); });
-      gc(); S.cur = S.boards.filter(function (x) { return !x.f; })[0].id; ui.trail = []; ui.page = 0; save(); render(false); document.getElementById('h').focus();
+      gc(); S.cur = S.boards.filter(function (x) { return !x.f; })[0].id; ui.trail = []; ui.page = 0; save() && sweepMedia(); render(false); document.getElementById('h').focus();
     },
     // editor
     edPic: function () {
@@ -728,7 +771,7 @@
     edOpen: function () { var id = ED.board.id; closeDlg(); openBoard(id, true); },
     edRemove: function () {
       var b = curBoard(), it = b.items[ED.idx], c = info(it.r); if (!confirm(t('removeQ', { x: c ? c.label : '?' }))) return;
-      b.items.splice(ED.idx, 1); gc(); save(); closeDlg(); render(false); var f = document.querySelector('[data-k="c-' + Math.min(ED ? ED.idx : 0, b.items.length - 1) + '"]') || document.querySelector('[data-k="add"]'); f && f.focus();
+      b.items.splice(ED.idx, 1); gc(); save() && sweepMedia(); closeDlg(); render(false); var f = document.querySelector('[data-k="c-' + Math.min(ED ? ED.idx : 0, b.items.length - 1) + '"]') || document.querySelector('[data-k="add"]'); f && f.focus();
     },
     edCancel: function () { closeDlg(); },
     edSave: function () { edSave(); },
@@ -823,12 +866,40 @@
     }
     return false;
   }
+  // imgDims(): width and height from the PNG, JPEG or WebP header, read without decoding the picture
+  function imgDims(type, u8) {
+    var be16 = function (o) { return (u8[o] << 8) | u8[o + 1]; }, le24 = function (o) { return u8[o] | (u8[o + 1] << 8) | (u8[o + 2] << 16); };
+    var tag = function (o) { return String.fromCharCode(u8[o], u8[o + 1], u8[o + 2], u8[o + 3]); };
+    if (type === 'image/png') return tag(12) === 'IHDR' ? { w: ((u8[16] << 24) | (u8[17] << 16) | be16(18)) >>> 0, h: ((u8[20] << 24) | (u8[21] << 16) | be16(22)) >>> 0 } : null;
+    if (type === 'image/webp') {
+      var c = tag(12);
+      if (c === 'VP8X') return { w: 1 + le24(24), h: 1 + le24(27) };
+      if (c === 'VP8 ' && u8[23] === 0x9D && u8[24] === 0x01 && u8[25] === 0x2A) return { w: (u8[26] | (u8[27] << 8)) & 0x3FFF, h: (u8[28] | (u8[29] << 8)) & 0x3FFF };
+      if (c === 'VP8L' && u8[20] === 0x2F) return { w: 1 + (((u8[22] & 0x3F) << 8) | u8[21]), h: 1 + (((u8[24] & 0xF) << 10) | (u8[23] << 2) | ((u8[22] & 0xC0) >> 6)) };
+      return null;
+    }
+    if (type === 'image/jpeg') {
+      var i = 2;
+      while (i + 9 < u8.length) {
+        if (u8[i] !== 0xFF) return null;
+        var mk = u8[i + 1];
+        if (mk === 0xFF) { i++; continue; }
+        if (mk === 0x01 || (mk >= 0xD0 && mk <= 0xD8)) { i += 2; continue; }
+        if (mk >= 0xC0 && mk <= 0xCF && mk !== 0xC4 && mk !== 0xC8 && mk !== 0xCC) return { h: be16(i + 5), w: be16(i + 7) };
+        if (mk === 0xD9 || mk === 0xDA) return null;
+        i += 2 + be16(i + 2);
+      }
+    }
+    return null;
+  }
+  var MAXPX = 4096;
   function decodeMedia(d, want) {
     if (typeof d !== 'string' || d.length > (want === 'image' ? LIM.img : LIM.snd) * 1.4) return Promise.resolve(null);
     var m = MEDIA.exec(d); if (!m || m[1].split('/')[0] !== want) return Promise.resolve(null);
     var bin; try { bin = atob(m[2]); } catch (e) { return Promise.resolve(null); }
     var u8 = new Uint8Array(bin.length); for (var i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
     if (u8.length < 12 || !magicOk(m[1], u8)) return Promise.resolve(null);
+    if (want === 'image') { var dm = imgDims(m[1], u8); if (!dm || !dm.w || !dm.h || dm.w > MAXPX || dm.h > MAXPX) return Promise.resolve(null); }
     var blob = new Blob([u8], { type: m[1] });
     return want === 'image' ? shrink(blob).catch(function () { return null; }) : Promise.resolve(blob);
   }
@@ -840,6 +911,8 @@
       var d; try { d = JSON.parse(r.result); } catch (e) { d = null; }
       if (!d || typeof d !== 'object' || Array.isArray(d) || d.app !== 'sawti' || d.kind !== 'boards' || d.v !== 1) { toast(t('importBad')); return; }
       var c = cleanData(d); if (!c.boards.length) { toast(t('importBad')); return; }
+      var probe = { boards: c.boards.slice(), btns: c.btns.slice(), rec: {} }; gc(probe);
+      var lim = overLim(probe); if (lim) { toast(t('impLim', { x: lim })); return; }
       IMP = { c: c, media: d.media && typeof d.media === 'object' && !Array.isArray(d.media) ? d.media : {} };
       var top = c.boards.filter(function (b) { return !b.f; }); if (!top.length) { c.boards[0].f = false; top = [c.boards[0]]; }
       var names = top.slice(0, 8).map(function (b) { return bname(b); }).join(', ') + (top.length > 8 ? '…' : '');
@@ -848,38 +921,57 @@
     r.readAsText(file);
   }
   function finishImport(mode) {
-    if (!IMP) return; var c = IMP.c, media = IMP.media; IMP = null; closeDlg();
+    if (!IMP) return;
+    if (mode === 'replace' && !confirm(t('impRepQ'))) return; // a second, plain question before anything is deleted
+    var c = IMP.c, media = IMP.media; IMP = null; closeDlg();
     // every id from the file gets a fresh id on this device, so a file can never point at, or overwrite, existing data
-    var bm = new Map(), um = new Map(), mm = new Map();
+    var bm = new Map(), um = new Map();
     c.boards.forEach(function (b) { bm.set(b.id, uid()); }); c.btns.forEach(function (u) { um.set(u.id, uid()); });
-    var mid = function (id) { if (!id || !own(media, id)) return null; if (!mm.has(id)) mm.set(id, uid()); return mm.get(id); };
+    var src = function (id) { return id && own(media, id) ? id : null; };
     var topKeys = {}; if (mode === 'add') S.boards.forEach(function (b) { if (b.k && !b.f) topKeys[b.k] = 1; });
     var boards = c.boards.map(function (b) {
       var k = b.k, n = b.n; if (mode === 'add' && k && !b.f && own(topKeys, k)) { n = bname(b) + ' (2)'; k = null; }
       return { id: bm.get(b.id), k: k, n: n, ic: b.ic, f: b.f, items: b.items.map(function (i) { var r = i.r; if (r.slice(0, 2) === 'b:') r = 'b:' + bm.get(r.slice(2)); else if (r.slice(0, 2) === 'u:') r = 'u:' + um.get(r.slice(2)); return { r: r, h: i.h }; }) };
     });
-    var jobs = [], btns = c.btns.map(function (u) { return { id: um.get(u.id), l: u.l, p: u.p, ph: mid(u.ph), vo: mid(u.vo), c: u.c, _ph: u.ph, _vo: u.vo }; });
-    var rec = {}; Object.keys(c.rec).forEach(function (k) { var n = mid(c.rec[k]); if (n && (mode === 'replace' || !own(S.rec, k))) rec[k] = { id: n, src: c.rec[k] }; });
-    var store = function (src, id, kind) { return decodeMedia(media[src], kind).then(function (b) { if (!b) return false; return put(kind === 'image' ? 'photos' : 'voices', id, b).then(function () { return true; }); }).catch(function () { return false; }); };
-    var pre = mode === 'replace' ? wipeMedia() : Promise.resolve();
-    pre.then(function () {
-      btns.forEach(function (u) {
-        if (u.ph) jobs.push(store(u._ph, u.ph, 'image').then(function (ok) { if (!ok) { u.ph = null; if (!u.p) u.p = 'star'; } }));
-        else if (!u.p) u.p = 'star';
-        if (u.vo) jobs.push(store(u._vo, u.vo, 'audio').then(function (ok) { if (!ok) u.vo = null; }));
+    var btns = c.btns.map(function (u) { return { id: um.get(u.id), l: u.l, p: u.p, ph: null, vo: null, c: u.c, _ph: src(u.ph), _vo: src(u.vo) }; });
+    // the new state is built on a copy; S stays as it is until the copy is safely saved
+    var ns = JSON.parse(JSON.stringify(S));
+    if (mode === 'replace') { ns.boards = boards; ns.btns = btns; ns.rec = {}; }
+    else { ns.boards = ns.boards.concat(boards); ns.btns = ns.btns.concat(btns); }
+    gc(ns); // drop folders and buttons that no imported board uses
+    var lim = overLim(ns); if (lim) { toast(t('impLim', { x: lim })); return; }
+    // one job per use: every button and recording gets its own copy of a picture or sound, so deleting one never
+    // removes another's. Each file item is decoded once, and the jobs run one after another to keep memory low.
+    var jobs = [];
+    ns.btns.forEach(function (u) {
+      if (!own(u, '_ph')) return;
+      if (u._ph) jobs.push({ src: u._ph, kind: 'image', done: function (id) { u.ph = id; } });
+      if (u._vo) jobs.push({ src: u._vo, kind: 'audio', done: function (id) { u.vo = id; } });
+      delete u._ph; delete u._vo;
+    });
+    Object.keys(c.rec).forEach(function (k) { var sid = src(c.rec[k]); if (sid && (mode === 'replace' || !own(ns.rec, k))) jobs.push({ src: sid, kind: 'audio', done: function (id) { ns.rec[k] = id; } }); });
+    var cache = new Map(), written = [];
+    var decode = function (j) { var key = j.kind + ':' + j.src; if (!cache.has(key)) cache.set(key, decodeMedia(media[j.src], j.kind).catch(function () { return null; })); return cache.get(key); };
+    var undo = function () { return Promise.all(written.map(function (w) { busy.delete(w[1]); return del(w[0], w[1]).catch(function () {}); })); };
+    jobs.reduce(function (chain, j) {
+      return chain.then(function () {
+        return decode(j).then(function (blob) {
+          if (!blob) return; // a picture or sound that is not allowed is left out; the button keeps a pictogram
+          var store = j.kind === 'image' ? 'photos' : 'voices', id = uid(); busy.add(id); written.push([store, id]);
+          return put(store, id, blob).then(function () { j.done(id); }); // a failed write fails the whole import
+        });
       });
-      Object.keys(rec).forEach(function (k) { jobs.push(store(rec[k].src, rec[k].id, 'audio').then(function (ok) { if (!ok) delete rec[k]; })); });
-      return Promise.all(jobs);
-    }).then(function () {
-      btns.forEach(function (u) { delete u._ph; delete u._vo; });
-      var recIds = {}; Object.keys(rec).forEach(function (k) { recIds[k] = rec[k].id; });
-      if (mode === 'replace') { S.boards = boards; S.btns = btns; S.rec = recIds; }
-      else { S.boards = S.boards.concat(boards); S.btns = S.btns.concat(btns); Object.keys(recIds).forEach(function (k) { S.rec[k] = recIds[k]; }); }
-      gc(); // drop folders and buttons that no imported board uses
-      var first = boards.filter(function (b) { return !b.f; })[0]; if (first) S.cur = first.id;
+    }, Promise.resolve()).then(function () {
+      ns.btns.forEach(function (u) { if (!u.ph && !u.p) u.p = 'star'; });
+      var first = boards.filter(function (b) { return !b.f && ns.boards.indexOf(b) >= 0; })[0]; if (first) ns.cur = first.id;
+      if (!ns.boards.some(function (b) { return b.id === ns.cur && !b.f; })) ns.cur = ns.boards.filter(function (b) { return !b.f; })[0].id;
+      localStorage.setItem(KEY, JSON.stringify(ns)); // throws when the device is full
+      S = ns; written.forEach(function (w) { busy.delete(w[1]); }); cache.clear();
       ui.trail = []; ui.page = 0; ui.sent = [];
-      try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { toast(t('importBig')); return; }
+      sweepMedia(); // only now are the old photos and voices (after Replace) or unused ones removed
       render(false); toast(t('importOk')); document.getElementById('h').focus();
+    }).catch(function () {
+      cache.clear(); undo().then(function () { toast(t('impFail')); });
     });
   }
 
