@@ -24,7 +24,7 @@ bdi{unicode-bidi:isolate}
 .main{flex:1;width:100%;max-width:1120px;margin:0 auto;padding:18px 16px 110px}
 .nav{position:fixed;bottom:0;inset-inline:0;z-index:20;display:flex;background:color-mix(in srgb,var(--card) 90%,transparent);backdrop-filter:blur(16px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
 .nav button{flex:1;min-height:62px;background:none;border:0;color:var(--mute);font:650 11.5px/1.2 inherit;font-family:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer;position:relative}
-.nav button svg{width:22px;height:22px}.nav button.on{color:color-mix(in srgb,var(--acc) 80%,#000)}
+.nav button svg{width:22px;height:22px}.nav button.on{color:var(--acc);color:color-mix(in srgb,var(--acc) 80%,#000)}
 /* the active tab label is small text: a darker accent in light mode and a lighter one in dark mode keep it at 4.5:1 or more on every app colour */
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .nav button.on{color:color-mix(in srgb,var(--acc) 45%,#fff)}}
 :root[data-theme=dark] .nav button.on{color:color-mix(in srgb,var(--acc) 45%,#fff)}
