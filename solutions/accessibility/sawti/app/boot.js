@@ -1,0 +1,2 @@
+/* Sawti: applies the saved language, direction, theme, contrast and text size before the page paints (kept out of the HTML so the page can forbid inline scripts). */
+try{var s=JSON.parse(localStorage.getItem('sawti:v1'));if(s){var r=document.documentElement;var l=['ar','en','fr'].indexOf(s.lang)>=0?s.lang:'ar';r.lang=l;r.dir=l==='ar'?'rtl':'ltr';if(s.theme==='light'||s.theme==='dark')r.setAttribute('data-theme',s.theme);if(s.big===true)r.classList.add('big');if(s.still===true)r.classList.add('still');if(s.hc===true)r.classList.add('hc')}}catch(e){}
