@@ -81,11 +81,11 @@
   async function lookup() {
     const f = $('#found'); const slug = slugOf($('#slug').value); if (slug.length < 3) { f.textContent = ''; return; }
     try { const r = await call('GET', 'business/' + encodeURIComponent(slug));
-      if (r.missing) { f.innerHTML = '<span style="color:var(--bad)">No business at that link.</span>'; return; }
+      if (r.missing) { f.innerHTML = '<span style="color:var(--bad-t)">No business at that link.</span>'; return; }
       const app = $('#app').value; const wrong = r.kind !== app;
       f.innerHTML = '<b>' + esc(r.name) + '</b> · ' + esc(APPN[r.kind] || r.kind) + ' · now on ' + (r.plan === 'pro' ? 'Pro' + (r.license && r.license.until ? ' until ' + esc(fmt(r.license.until)) : '') + (r.license && r.license.trial ? ' (free trial)' : '') : 'Free') +
-        (wrong ? '<div style="color:var(--bad)">This is a ' + esc(APPN[r.kind]) + ' link. Change the app above.</div>' : '');
-    } catch (e) { f.innerHTML = '<span style="color:var(--bad)">Use their link, like auresslabs.com/b/their-name.</span>'; }
+        (wrong ? '<div style="color:var(--bad-t)">This is a ' + esc(APPN[r.kind]) + ' link. Change the app above.</div>' : '');
+    } catch (e) { f.innerHTML = '<span style="color:var(--bad-t)">Use their link, like auresslabs.com/b/their-name.</span>'; }
   }
   async function grant(e) {
     e.preventDefault(); const d = B.formData(e.target); const body = { app: d.app, months: +d.months, note: d.note };
