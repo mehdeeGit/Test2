@@ -1,12 +1,14 @@
 button,input,select,textarea{font-family:inherit}
 /* Auress Labs Business apps: shared look (Mawid, Souq Link, Fatoora Lite). Each app sets --acc. */
-:root{--acc:#6D28D9;--acc-ink:#fff;--bg:#F6F4EF;--bg2:#EFEBE2;--card:#fff;--ink:#16181D;--mute:#5F646C;--line:#E6E1D6;--ok:#0E9F6E;--warn:#D97706;--bad:#DC2626;--wa:#1FAF38;--r:18px;--sh:0 1px 2px rgba(20,20,30,.04),0 12px 32px -18px rgba(20,20,30,.22);color-scheme:light}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0E0F13;--bg2:#16181E;--card:#17191F;--ink:#F1F2F4;--mute:#9CA1AC;--line:#272A33;--sh:0 1px 0 rgba(255,255,255,.03),0 16px 40px -22px #000;color-scheme:dark}}
-:root[data-theme=dark]{--bg:#0E0F13;--bg2:#16181E;--card:#17191F;--ink:#F1F2F4;--mute:#9CA1AC;--line:#272A33;--sh:0 1px 0 rgba(255,255,255,.03),0 16px 40px -22px #000;color-scheme:dark}
+:root{--acc:#6D28D9;--acc-ink:#fff;--bg:#F6F4EF;--bg2:#EFEBE2;--card:#fff;--ink:#16181D;--mute:#5F646C;--line:#E6E1D6;--ok:#0E9F6E;--warn:#D97706;--bad:#DC2626;--wa:#15803D;--ok-t:#036B4C;--bad-t:#B91C1C;--warn-t:#92400E;--acc-t:color-mix(in srgb,var(--acc) 80%,#000);--r:18px;--sh:0 1px 2px rgba(20,20,30,.04),0 12px 32px -18px rgba(20,20,30,.22);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0E0F13;--bg2:#16181E;--card:#17191F;--ink:#F1F2F4;--mute:#9CA1AC;--line:#272A33;--ok-t:#34D399;--bad-t:#F87171;--warn-t:#FBBF24;--acc-t:color-mix(in srgb,var(--acc) 45%,#fff);--sh:0 1px 0 rgba(255,255,255,.03),0 16px 40px -22px #000;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0E0F13;--bg2:#16181E;--card:#17191F;--ink:#F1F2F4;--mute:#9CA1AC;--line:#272A33;--ok-t:#34D399;--bad-t:#F87171;--warn-t:#FBBF24;--acc-t:color-mix(in srgb,var(--acc) 45%,#fff);--sh:0 1px 0 rgba(255,255,255,.03),0 16px 40px -22px #000;color-scheme:dark}
 *{box-sizing:border-box}html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:15.5px/1.5 "Plus Jakarta Sans","IBM Plex Sans Arabic",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent;-webkit-font-smoothing:antialiased}
 [dir=rtl] body{font-family:"IBM Plex Sans Arabic","Plus Jakarta Sans",system-ui,sans-serif}
-a{color:var(--acc)}img{max-width:100%}
+/* Text colours: --acc, --ok, --warn and --bad are fills; the -t versions are for text and icons. A darker accent in light mode and a lighter one in dark mode keep text at 4.5:1 or more on every app colour the owner can pick. */
+@supports not (color:color-mix(in srgb,red,blue)){:root,:root[data-theme]{--acc-t:var(--acc)}}
+a{color:var(--acc-t)}img{max-width:100%}
 h1,h2,h3{letter-spacing:-.015em;line-height:1.2;margin:0}
 h1{font-size:26px;font-weight:800}h2{font-size:19px;font-weight:800}h3{font-size:16px;font-weight:750}
 .mute{color:var(--mute)}.small{font-size:13px}.tiny{font-size:12px}.b{font-weight:750}.num{font-variant-numeric:tabular-nums}
@@ -24,10 +26,7 @@ bdi{unicode-bidi:isolate}
 .main{flex:1;width:100%;max-width:1120px;margin:0 auto;padding:18px 16px 110px}
 .nav{position:fixed;bottom:0;inset-inline:0;z-index:20;display:flex;background:color-mix(in srgb,var(--card) 90%,transparent);backdrop-filter:blur(16px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
 .nav button{flex:1;min-height:62px;background:none;border:0;color:var(--mute);font:650 11.5px/1.2 inherit;font-family:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer;position:relative}
-.nav button svg{width:22px;height:22px}.nav button.on{color:var(--acc);color:color-mix(in srgb,var(--acc) 80%,#000)}
-/* the active tab label is small text: a darker accent in light mode and a lighter one in dark mode keep it at 4.5:1 or more on every app colour */
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .nav button.on{color:color-mix(in srgb,var(--acc) 45%,#fff)}}
-:root[data-theme=dark] .nav button.on{color:color-mix(in srgb,var(--acc) 45%,#fff)}
+.nav button svg{width:22px;height:22px}.nav button.on{color:var(--acc-t)}
 .nav .dot{position:absolute;top:8px;inset-inline-start:calc(50% + 6px);min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--bad);color:#fff;font-size:11px;font-weight:800;display:grid;place-items:center}
 @media (min-width:900px){
   .shell{display:grid;grid-template-columns:250px 1fr;grid-template-rows:auto 1fr}
@@ -53,7 +52,7 @@ svg[aria-hidden]{width:20px;height:20px;flex:none}
 .btn:active{transform:scale(.97)}.btn:disabled{opacity:.45;cursor:not-allowed}
 .btn.p{background:var(--acc);border-color:var(--acc);color:var(--acc-ink);box-shadow:0 10px 24px -14px var(--acc)}
 .btn.wa{background:var(--wa);border-color:var(--wa);color:#fff}
-.btn.ghost{background:transparent}.btn.danger{color:var(--bad)}
+.btn.ghost{background:transparent}.btn.danger{color:var(--bad-t)}
 .btn.sm{min-height:40px;padding:0 13px;font-size:14px;border-radius:12px}
 .btn.block{width:100%}.btn svg{width:18px;height:18px;flex:none}
 svg.tiny{width:14px;height:14px;vertical-align:-2px;display:inline-block}[dir=rtl] svg.flip{transform:scaleX(-1)}
@@ -70,10 +69,10 @@ textarea.in{min-height:96px;resize:vertical}
 .sw input::after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0003;transition:inset-inline-start .2s}
 .sw input:checked{background:var(--acc)}.sw input:checked::after{inset-inline-start:21px}
 .chip{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:750;background:var(--bg2);color:var(--mute);white-space:nowrap}
-.chip.acc{background:color-mix(in srgb,var(--acc) 14%,transparent);color:var(--acc)}
-.chip.ok{background:color-mix(in srgb,var(--ok) 14%,transparent);color:var(--ok)}
-.chip.warn{background:color-mix(in srgb,var(--warn) 16%,transparent);color:var(--warn)}
-.chip.bad{background:color-mix(in srgb,var(--bad) 13%,transparent);color:var(--bad)}
+.chip.acc{background:color-mix(in srgb,var(--acc) 14%,transparent);color:var(--acc-t)}
+.chip.ok{background:color-mix(in srgb,var(--ok) 14%,transparent);color:var(--ok-t)}
+.chip.warn{background:color-mix(in srgb,var(--warn) 16%,transparent);color:var(--warn-t)}
+.chip.bad{background:color-mix(in srgb,var(--bad) 13%,transparent);color:var(--bad-t)}
 .chip.pro{background:linear-gradient(90deg,#FFD166,#FF9F1C);color:#3B2200}
 .seg{display:flex;padding:4px;gap:4px;background:var(--bg2);border-radius:14px;overflow-x:auto;scrollbar-width:none}
 .seg button{flex:1;min-height:40px;border:0;border-radius:10px;background:none;color:var(--mute);font:700 14px inherit;font-family:inherit;cursor:pointer;white-space:nowrap;padding:0 12px}

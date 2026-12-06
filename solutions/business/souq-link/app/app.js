@@ -57,7 +57,7 @@
     main.innerHTML = h;
     if (st === 1) {
       const f = $('#obf'); let typed = !!ob.slug; let ct = 0;
-      const check = () => { clearTimeout(ct); const s = f.slug.value = slugify(f.slug.value); const msg = $('#slugMsg'); msg.dataset.ok = ''; if (s.length < 3) { msg.textContent = t('Use 3–40 small letters, numbers or dashes.'); msg.style.color = ''; return; } msg.textContent = t('Checking…'); ct = setTimeout(async () => { try { const r = await B.api('GET', 'check/' + s); if (f.slug.value !== s) return; msg.textContent = r.ok ? '✓ ' + t('Available') : t('That link name is taken. Try another.'); msg.style.color = r.ok ? 'var(--ok)' : 'var(--bad)'; msg.dataset.ok = r.ok ? '1' : ''; } catch (e) { msg.textContent = ''; } }, 350); };
+      const check = () => { clearTimeout(ct); const s = f.slug.value = slugify(f.slug.value); const msg = $('#slugMsg'); msg.dataset.ok = ''; if (s.length < 3) { msg.textContent = t('Use 3–40 small letters, numbers or dashes.'); msg.style.color = ''; return; } msg.textContent = t('Checking…'); ct = setTimeout(async () => { try { const r = await B.api('GET', 'check/' + s); if (f.slug.value !== s) return; msg.textContent = r.ok ? '✓ ' + t('Available') : t('That link name is taken. Try another.'); msg.style.color = r.ok ? 'var(--ok-t)' : 'var(--bad-t)'; msg.dataset.ok = r.ok ? '1' : ''; } catch (e) { msg.textContent = ''; } }, 350); };
       f.name.oninput = () => { if (!typed) { f.slug.value = slugify(f.name.value); check(); } };
       f.slug.oninput = () => { typed = true; check(); };
       if (f.slug.value) check();
