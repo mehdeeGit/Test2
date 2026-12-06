@@ -105,29 +105,60 @@
   OS.synced = () => { const s = OS.$('#syncpill'); if (!s) return; s.textContent = '✓ ' + t('Updated'); s.classList.add('show'); setTimeout(() => s.classList.remove('show'), 900); };
 
   /* ---------- sheets ---------- */
+  // keyboard: focus moves into the sheet, Tab stays inside it, Escape closes it, and focus returns to the opener.
+  // A form someone has typed into is not thrown away by one stray Escape or tap outside: the first one warns,
+  // a second one within a few seconds discards.
+  const FOCUSABLE = 'a[href],button:not([disabled]),input:not([disabled]):not([type=hidden]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])';
+  let opener = null;
   OS.sheet = (html, opts) => {
-    OS.closeSheet();
+    const prev = document.activeElement; const keep = OS.$('#sheet') ? opener : prev;
+    OS.closeSheet(true); opener = keep && keep !== document.body ? keep : null;
     const scrim = document.createElement('div'); scrim.className = 'scrim'; scrim.id = 'scrim';
-    const sh = document.createElement('div'); sh.className = 'sheet'; sh.id = 'sheet'; sh.setAttribute('role', 'dialog'); sh.setAttribute('aria-modal', 'true');
+    const sh = document.createElement('div'); sh.className = 'sheet'; sh.id = 'sheet'; sh.setAttribute('role', 'dialog'); sh.setAttribute('aria-modal', 'true'); sh.tabIndex = -1;
     sh.innerHTML = '<div class="grab"></div>' + html;
-    scrim.onclick = OS.closeSheet;
+    const h = sh.querySelector('h1,h2'); if (h) { h.id = h.id || 'sheetTitle'; sh.setAttribute('aria-labelledby', h.id); }
+    let dirty = false, warned = 0;
+    sh.addEventListener('input', () => { dirty = true; }); sh.addEventListener('change', () => { dirty = true; });
+    sh._dismiss = (how) => {
+      if (dirty && Date.now() - warned > 4000) { warned = Date.now(); OS.toast(t(how === 'tap' ? 'You have unsaved changes. Tap outside again to discard them.' : 'You have unsaved changes. Press Escape again to discard them.')); return; }
+      OS.closeSheet();
+    };
+    scrim.onclick = () => sh._dismiss('tap');
     document.body.append(scrim, sh);
     OS.animate(sh);
-    const f = sh.querySelector('[autofocus]'); if (f) setTimeout(() => f.focus(), 350);
+    const f = sh.querySelector('[autofocus]');
+    if (f) setTimeout(() => { if (f.isConnected) f.focus(); }, 350); else sh.focus({ preventScroll: true });
     if (opts && opts.after) opts.after(sh);
     return sh;
   };
-  OS.closeSheet = () => { OS.$$('#sheet,#scrim').forEach((x) => x.remove()); };
+  OS.closeSheet = (silent) => {
+    const had = OS.$$('#sheet,#scrim'); had.forEach((x) => x.remove());
+    had.forEach((x) => { if (x._onClose) { const f = x._onClose; x._onClose = null; f(); } }); // a confirm closed with Escape answers "no"
+    if (silent !== true && had.length && opener) { const o = opener; opener = null; if (o.isConnected) o.focus({ preventScroll: true }); }
+  };
+  document.addEventListener('keydown', (e) => {
+    const sh = OS.$('#sheet'); if (!sh) return;
+    if (e.key === 'Escape') { e.preventDefault(); if (sh._dismiss) sh._dismiss('key'); else OS.closeSheet(); return; }
+    if (e.key !== 'Tab') return;
+    const items = OS.$$(FOCUSABLE, sh).filter((x) => x.offsetParent !== null);
+    if (!items.length) { e.preventDefault(); sh.focus(); return; }
+    const first = items[0], last = items[items.length - 1];
+    if (!sh.contains(document.activeElement)) { e.preventDefault(); first.focus(); }
+    else if (e.shiftKey && (document.activeElement === first || document.activeElement === sh)) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  });
   OS.on('close', () => OS.closeSheet());
   OS.confirm = (title, body, okLabel, danger) => new Promise((res) => {
-    OS.sheet('<h2>' + esc(title) + '</h2><p class="muted">' + esc(body || '') + '</p><div class="btnrow" style="margin-top:18px"><button class="btn ghost" id="cNo">' + t('Cancel') + '</button><button class="btn ' + (danger ? 'danger' : 'primary') + '" id="cYes">' + esc(okLabel || 'OK') + '</button></div>');
+    const sh = OS.sheet('<h2>' + esc(title) + '</h2><p class="muted">' + esc(body || '') + '</p><div class="btnrow" style="margin-top:18px"><button class="btn ghost" id="cNo">' + t('Cancel') + '</button><button class="btn ' + (danger ? 'danger' : 'primary') + '" id="cYes">' + esc(okLabel || 'OK') + '</button></div>');
+    sh._onClose = () => res(false); // Escape, a tap outside or another sheet replacing it all mean "no"
     OS.$('#cNo').onclick = () => { OS.closeSheet(); res(false); };
-    OS.$('#cYes').onclick = () => { OS.closeSheet(); res(true); };
+    OS.$('#cYes').onclick = () => { sh._onClose = null; OS.closeSheet(); res(true); };
   });
   OS.prompt = (title, label, value, type) => new Promise((res) => {
-    OS.sheet('<h2>' + esc(title) + '</h2><div class="field"><label>' + esc(label) + '</label><input class="input" id="pIn" type="' + (type || 'text') + '" inputmode="' + (type === 'number' ? 'decimal' : 'text') + '" value="' + esc(value || '') + '" autofocus></div><div class="btnrow"><button class="btn ghost" id="pNo">' + t('Cancel') + '</button><button class="btn primary" id="pYes">' + t('Save') + '</button></div>');
+    const sh = OS.sheet('<h2>' + esc(title) + '</h2><div class="field"><label>' + esc(label) + '</label><input class="input" id="pIn" type="' + (type || 'text') + '" inputmode="' + (type === 'number' ? 'decimal' : 'text') + '" value="' + esc(value || '') + '" autofocus></div><div class="btnrow"><button class="btn ghost" id="pNo">' + t('Cancel') + '</button><button class="btn primary" id="pYes">' + t('Save') + '</button></div>');
+    sh._onClose = () => res(null);
     OS.$('#pNo').onclick = () => { OS.closeSheet(); res(null); };
-    OS.$('#pYes').onclick = () => { const v = OS.$('#pIn').value; OS.closeSheet(); res(v); };
+    OS.$('#pYes').onclick = () => { const v = OS.$('#pIn').value; sh._onClose = null; OS.closeSheet(); res(v); };
   });
 
   /* ---------- animations after render ---------- */

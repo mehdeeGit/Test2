@@ -166,8 +166,12 @@
   };
 
   // spec §8.2 self-enrolment
-  api.enrol = (mid, answer, team) => {
-    const m = api.match(mid); const me = api.me(); const admin = api.amAdmin(m.groupId);
+  // forPid: a carer answering for the person they support (OmniSports Adaptive); everyone else answers for themselves
+  api.canActFor = () => false;
+  api.enrol = (mid, answer, team, forPid) => {
+    const m = api.match(mid); const self = api.me(); const admin = api.amAdmin(m.groupId);
+    if (forPid && forPid !== self.id && !api.canActFor(forPid, m.groupId)) fail('Only their carer can answer for this player.');
+    const me = forPid && forPid !== self.id ? api.player(forPid) : self;
     if (m.banned.includes(me.id)) fail('You are banned for this match (cards). You can join the next one.');
     if (!m.selfEnrol && !admin) fail('The admin picks the players for this match.');
     if (Date.now() > m.startsAt && !admin) fail('This ' + OS.eventNoun(m.activity) + ' has already started.');

@@ -378,6 +378,8 @@ pts|نقاط|pts|pts
     if (m && m[2] && DICT[m[2]] && DICT[m[2]][OS.lang]) return m[1] + DICT[m[2]][OS.lang] + m[3];
     return s;
   };
+  // later modules add their own lines in the same English|Arabic|French|Spanish format
+  OS.addDict = (raw) => raw.trim().split('\n').forEach((line) => { const [en, ar, fr, es] = line.split('|'); DICT[en] = { ar, fr, es }; });
   OS.setLang = (l) => { OS.lang = l; OS.lsSet('omnisports.lang', l); document.documentElement.lang = l; document.documentElement.dir = l === 'ar' ? 'rtl' : 'ltr'; };
   OS.dictSize = () => Object.keys(DICT).length;
 })(window.OS);

@@ -317,7 +317,7 @@
   /* ======================= DISCOVER ======================= */
   let discCountry = '';
   OS.route('/discover', () => {
-    const gs = OS.db.groups.filter((x) => x.publicOn && !x.deleted && (!discCountry || x.country === discCountry)); const gr = g(); const pins = gr ? OS.db.pins.filter((p) => p.groupId === gr.id) : [];
+    const gs = OS.db.groups.filter((x) => x.publicOn && !x.deleted && (!discCountry || x.country === discCountry) && (!OS.discKeep || OS.discKeep(x))); const gr = g(); const pins = gr ? OS.db.pins.filter((p) => p.groupId === gr.id) : [];
     return '<button class="btn sm ghost" data-a="back">' + OS.icon('back', 'sm flip') + t('Back') + '</button><h1 style="margin:12px 0">🧭 ' + t('Discover') + '</h1>' +
       '<form class="row" onsubmit="event.preventDefault();window.open(\'https://www.google.com/search?q=\'+encodeURIComponent(this.q.value),\'_blank\')"><input class="input" name="q" placeholder="Search courts, clubs, shops on Google"><button class="btn primary">' + OS.icon('search', 'sm') + '</button></form>' +
       '<div class="chips" style="margin:12px 0"><button class="fchip' + (!discCountry ? ' on' : '') + '" data-a="discC" data-v="">All countries</button>' + ['QA', 'DZ', 'FR', 'SA', 'AE'].map((c) => { const x = OS.COUNTRIES.find((y) => y[0] === c); return '<button class="fchip' + (discCountry === c ? ' on' : '') + '" data-a="discC" data-v="' + c + '">' + x[4] + ' ' + x[1] + '</button>'; }).join('') + '</div>' +

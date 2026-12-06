@@ -82,6 +82,10 @@ window.OS = window.OS || {};
     A('Hiking', '🥾', 'outdoor'), A('Camping', '⛺', 'outdoor'), A('Desert trip', '🏜️', 'outdoor'), A('Expedition', '🧭', 'outdoor'),
     A('Group travel', '✈️', 'travel'), A('Umrah / Hajj', '🕋', 'travel'),
     A('Pétanque', '🎯', 'table'), A('Babyfoot', '⚽', 'table'), A('Billiards', '🎱', 'table'), A('Dominoes', '🁫', 'table'), A('Chess', '♟️', 'table'), A('Cards', '🃏', 'table'),
+    // Adaptive / para sports (OmniSports Adaptive): ordinary activities with an "adaptive" tag for the filter
+    Object.assign(A('Wheelchair basketball', '🏀', 'team'), { adaptive: true }), Object.assign(A('Boccia', '🔴', 'table'), { adaptive: true }),
+    Object.assign(A('Goalball', '🔔', 'team'), { adaptive: true }), Object.assign(A('Walking football', '⚽', 'team'), { adaptive: true }),
+    Object.assign(A('Unified football', '🤝', 'team'), { adaptive: true }),
     A('Other', '🏅', 'team'),
   ];
   OS.activity = (name) => OS.ACTIVITIES.find((a) => a.name.toLowerCase() === String(name || '').toLowerCase()) || { name: name || 'Other', emoji: '🏅', family: OS.familyByKeyword(name) };
@@ -91,7 +95,7 @@ window.OS = window.OS || {};
     if (/swim/.test(n)) return 'swim';
     if (/hik|camp|trek|desert/.test(n)) return 'outdoor';
     if (/travel|trip|umrah|hajj/.test(n)) return 'travel';
-    if (/chess|billiard|domino|card|p[ée]tanque|babyfoot/.test(n)) return 'table';
+    if (/chess|billiard|domino|card|p[ée]tanque|babyfoot|boccia/.test(n)) return 'table';
     if (/padel/.test(n)) return 'padel';
     if (/tennis|badminton|squash/.test(n)) return 'racket';
     return 'team';
