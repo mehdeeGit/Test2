@@ -96,7 +96,7 @@
     const ty = p ? S.typeOf(p.type) : null;
     $('#mk').innerHTML = p && p.logo ? '<img src="' + B.imgUrl(acct.slug, p.logo) + '" alt="">' : ty ? ty[1] : '🛍️';
     $('#bname').textContent = p ? p.name : 'Souq Link'; $('#bsub').textContent = p ? t('Souq Link · shop') : t('Orders on WhatsApp');
-    $('#topR').innerHTML = (p ? '<a class="btn sm" href="/s/' + esc(acct.slug) + '" target="_blank" rel="noopener">' + B.icon('eye') + '<span class="hide-s">' + esc(t('View shop')) + '</span></a> ' : '') + B.langSelect();
+    $('#topR').innerHTML = (p ? '<a class="btn sm" href="/s/' + esc(acct.slug) + '" target="_blank" rel="noopener" aria-label="' + esc(t('View shop')) + '">' + B.icon('eye') + '<span class="hide-s">' + esc(t('View shop')) + '</span></a> ' : '') + B.langSelect();
     if (p) { document.documentElement.style.setProperty('--acc', p.color); $('meta[name=theme-color]').content = p.color; }
   }
   const orders = () => items.filter((r) => r.type === 'order');
@@ -181,7 +181,7 @@
   function vProducts() {
     const n = p.items.length; const lim = isPro() ? 400 : LIMIT;
     const cats = p.cats.slice(); const loose = p.items.filter((it) => !cats.includes(it.cat));
-    let h = '<div class="sec" style="margin-top:0"><h1>' + esc(t('Products')) + '</h1><div class="row"><button class="btn sm" data-act="cats">' + B.icon('list') + '<span class="hide-s">' + esc(t('Categories')) + '</span></button><button class="btn sm p" data-act="itemEdit" data-id="">' + B.icon('plus') + esc(t('Add')) + '</button></div></div>' +
+    let h = '<div class="sec" style="margin-top:0"><h1>' + esc(t('Products')) + '</h1><div class="row"><button class="btn sm" data-act="cats" aria-label="' + esc(t('Categories')) + '">' + B.icon('list') + '<span class="hide-s">' + esc(t('Categories')) + '</span></button><button class="btn sm p" data-act="itemEdit" data-id="">' + B.icon('plus') + esc(t('Add')) + '</button></div></div>' +
       '<p class="small mute" style="margin:-4px 0 12px">' + esc(t('{0} of {1} products', n, lim)) + (isPro() ? '' : ' · <a href="#" data-act="pro">' + esc(t('Need more? Go Pro')) + '</a>') + '</p>';
     const block = (title, xs) => (title ? '<h3 style="margin:18px 0 8px">' + esc(t(title)) + '</h3>' : '') + '<div class="card" style="padding:0;overflow:hidden">' + xs.map((it) => '<div class="li"><div class="ic">' + (it.img ? '<img src="' + B.imgUrl(acct.slug, it.img) + '" alt="">' : S.typeOf(p.type)[1]) + '</div><button class="grow" data-act="itemEdit" data-id="' + it.id + '" style="all:unset;cursor:pointer;min-width:0;flex:1"><div class="t ell">' + esc(t(it.name)) + (it.tag ? ' <span class="chip acc">' + esc(it.tag) + '</span>' : '') + '</div><div class="s">' + esc(m(it.price)) + (it.was > it.price ? ' · <s>' + esc(m(it.was)) + '</s>' : '') + ((it.opts || []).length ? ' · ' + esc(t('{0} options', it.opts.length)) : '') + '</div></button><label class="sw small" style="min-height:44px;gap:8px" title="' + esc(t('In stock')) + '"><span class="hide-s mute">' + esc(it.out ? t('Sold out') : t('In stock')) + '</span><input type="checkbox" data-act="stock" data-id="' + it.id + '"' + (it.out ? '' : ' checked') + '></label></div>').join('') + '</div>';
     if (!n) h += '<div class="card empty"><div class="e">📦</div><h3>' + esc(t('No products yet')) + '</h3><button class="btn p" data-act="itemEdit" data-id="">' + esc(t('Add your first product')) + '</button></div>';
@@ -310,7 +310,7 @@
     obNext, obBack: () => { readOb(); ob.step--; saveDraft(); onboarding(); }, obCancel: () => { ob = freshOb(); B.del('souq.draft'); welcome(); },
     obAdd: () => { readOb(); if (ob.items.length >= LIMIT) return B.toast(t('{0} of {1} products', LIMIT, LIMIT), true); ob.items.push({ id: B.uid(), name: '', price: 0, cat: ob.cats[0] || '', opts: [] }); onboarding(); $$('#prods [name=n]').pop().focus(); },
     obDel: (i) => { readOb(); ob.items.splice(+i, 1); onboarding(); },
-    tab: (id) => { tab = id; B.set('souq.tab', id); render(); scrollTo(0, 0); }, filter: (id) => { filter = id; render(); },
+    tab: (id) => { B.$$('.toast.bad').forEach((x) => x.remove()); tab = id; B.set('souq.tab', id); render(); scrollTo(0, 0); }, filter: (id) => { filter = id; render(); },
     sound: () => { sound = !sound; B.set('souq.sound', sound); if (sound) ding(); render(); },
     toggleOpen: (id, b) => saveProfile({ closed: !b.checked }, b.checked ? t('Taking orders') : t('Shop is closed')),
     accept: acceptSheet,
@@ -386,6 +386,9 @@ Sales today|مبيعات اليوم|Ventes du jour
 Open orders|طلبات مفتوحة|Commandes en cours
 Sound for new orders|صوت للطلبات الجديدة|Son pour les nouvelles commandes
 In progress|قيد التنفيذ|En cours
+New|جديد|Nouveau
+Past|السابقة|Passées
+Cancelled|ملغى|Annulée
 No new orders|لا طلبات جديدة|Aucune nouvelle commande
 Nothing in progress|لا شيء قيد التنفيذ|Rien en cours
 No past orders yet|لا طلبات سابقة بعد|Aucune commande passée
@@ -453,6 +456,10 @@ Number of tables|عدد الطاولات|Nombre de tables
 Print table codes|اطبع رموز الطاولات|Imprimer les codes de table
 Scan to order from your table|امسح للطلب من طاولتك|Scannez pour commander depuis votre table
 Shop profile|ملف المتجر|Profil de la boutique
+Change logo|تغيير الشعار|Changer le logo
+Add logo|أضف شعاراً|Ajouter un logo
+Change cover photo|تغيير صورة الغلاف|Changer la photo de couverture
+Add cover photo|أضف صورة غلاف|Ajouter une photo de couverture
 Type of shop|نوع المتجر|Type de boutique
 Layout|الشكل|Présentation
 Photo grid (shops)|شبكة صور (متاجر)|Grille de photos (boutiques)

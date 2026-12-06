@@ -88,11 +88,12 @@
   }
 
   /* ---------- hours editor (shared by onboarding and settings) ---------- */
+  const tl = (d, w) => ' aria-label="' + esc(t(w, B.dayName(+d))) + '"'; // each time box says which day and which end it is
   function hoursEditor(hours) {
     return '<div id="hours">' + DAYS_ORDER.map((d) => { const r = hours[d] || []; const on = r.length > 0; const a = r[0] || ['10:00', '22:00']; const b = r[1];
-      return '<div class="hrow" data-d="' + d + '"><label class="sw" style="min-height:44px"><input type="checkbox" name="on"' + (on ? ' checked' : '') + '><b>' + esc(B.dayName(d)) + '</b></label><div class="tt"' + (on ? '' : ' hidden') + '><input class="in" type="time" name="a1" value="' + a[0] + '"> – <input class="in" type="time" name="b1" value="' + a[1] + '">' +
-        (b ? '<span class="tiny mute">&amp;</span><input class="in" type="time" name="a2" value="' + b[0] + '"> – <input class="in" type="time" name="b2" value="' + b[1] + '"><button class="ibtn" data-act="hBreakDel" aria-label="' + esc(t('Remove')) + '">' + B.icon('x') + '</button>' : '<button class="btn ghost sm" data-act="hBreak">' + esc(t('+ Break')) + '</button>') + '</div><span class="mute small"' + (on ? ' hidden' : '') + '>' + esc(t('Closed')) + '</span></div>'; }).join('') +
-      '</div><button class="btn ghost sm" style="margin-top:8px" data-act="hCopy">' + esc(t('Copy the first open day to all open days')) + '</button>';
+      return '<div class="hrow" data-d="' + d + '"><label class="sw" style="min-height:44px"><input type="checkbox" name="on"' + (on ? ' checked' : '') + '><b>' + esc(B.dayName(d)) + '</b></label><div class="tt"' + (on ? '' : ' hidden') + '><input class="in" type="time" name="a1" value="' + a[0] + '"' + tl(d, '{0}: opens') + '> – <input class="in" type="time" name="b1" value="' + a[1] + '"' + tl(d, '{0}: closes') + '>' +
+        (b ? '<span class="tiny mute">&amp;</span><input class="in" type="time" name="a2" value="' + b[0] + '"' + tl(d, '{0}: opens again') + '> – <input class="in" type="time" name="b2" value="' + b[1] + '"' + tl(d, '{0}: closes') + '><button class="ibtn" data-act="hBreakDel" aria-label="' + esc(t('Remove')) + '">' + B.icon('x') + '</button>' : '<button class="btn ghost sm" data-act="hBreak">' + esc(t('+ Break')) + '</button>') + '</div><span class="mute small"' + (on ? ' hidden' : '') + '>' + esc(t('Closed')) + '</span></div>'; }).join('') +
+      '</div><button class="btn ghost sm" style="margin-top:8px;white-space:normal;line-height:1.3;padding-block:8px;text-align:center" data-act="hCopy">' + esc(t('Copy the first open day to all open days')) + '</button>';
   }
   function readHours() {
     const out = {}; $$('#hours .hrow').forEach((r) => { const d = +r.dataset.d; const q = (n) => (r.querySelector('[name=' + n + ']') || {}).value; out[d] = r.querySelector('[name=on]').checked ? [[q('a1'), q('b1')]].concat(q('a2') ? [[q('a2'), q('b2')]] : []).filter((x) => x[0] && x[1] && x[0] < x[1]) : []; });
@@ -339,10 +340,10 @@
     obNext, obBack: () => { readOb(); ob.step--; saveDraft(); onboarding(); }, obCancel: () => { ob = { step: 0, type: '', name: '', phone: '', city: '', slug: '', services: [], hours: M.DEFAULT_HOURS, lang: B.lang, currency: 'QAR', color: COLORS[0] }; B.del('mawid.draft'); welcome(); },
     obAdd: () => { readOb(); ob.services.push({ id: B.uid(), name: '', min: 30, price: 0 }); onboarding(); const ins = $$('#svcs [name=n]'); ins[ins.length - 1].focus(); },
     obDel: (i) => { readOb(); ob.services.splice(+i, 1); onboarding(); },
-    hBreak: (id, b) => { const r = b.closest('.hrow'); const tt = r.querySelector('.tt'); b.outerHTML = '<span class="tiny mute">&amp;</span><input class="in" type="time" name="a2" value="16:00"> – <input class="in" type="time" name="b2" value="22:00"><button class="ibtn" data-act="hBreakDel">' + B.icon('x') + '</button>'; const b1 = tt.querySelector('[name=b1]'); if (b1.value > '13:00') b1.value = '13:00'; },
+    hBreak: (id, b) => { const r = b.closest('.hrow'); const tt = r.querySelector('.tt'); b.outerHTML = '<span class="tiny mute">&amp;</span><input class="in" type="time" name="a2" value="16:00"' + tl(r.dataset.d, '{0}: opens again') + '> – <input class="in" type="time" name="b2" value="22:00"' + tl(r.dataset.d, '{0}: closes') + '><button class="ibtn" data-act="hBreakDel">' + B.icon('x') + '</button>'; const b1 = tt.querySelector('[name=b1]'); if (b1.value > '13:00') b1.value = '13:00'; },
     hBreakDel: (id, b) => { const tt = b.closest('.tt'); ['a2', 'b2'].forEach((n) => tt.querySelector('[name=' + n + ']').remove()); tt.querySelector('.tiny').remove(); b.outerHTML = '<button class="btn ghost sm" data-act="hBreak">' + esc(t('+ Break')) + '</button>'; },
     hCopy: () => { const h = readHours(); const first = DAYS_ORDER.find((d) => h[d].length); if (first == null) return; DAYS_ORDER.forEach((d) => { if (h[d].length) h[d] = h[first].map((x) => x.slice()); }); const tmp = document.createElement('div'); tmp.innerHTML = hoursEditor(h); $('#hours').replaceWith(tmp.firstElementChild); B.toast(t('Copied')); },
-    tab: (id) => { tab = id; B.set('mawid.tab', id); render(); scrollTo(0, 0); }, filter: (id) => { reqFilter = id; render(); }, calDay: (id) => { calDay = id; render(); },
+    tab: (id) => { B.$$('.toast.bad').forEach((x) => x.remove()); tab = id; B.set('mawid.tab', id); render(); scrollTo(0, 0); }, filter: (id) => { reqFilter = id; render(); }, calDay: (id) => { calDay = id; render(); },
     open: openReq, add: addBooking, move: (id) => moveSheet(id), csv: () => (isPro() ? csv() : proSheet()),
     confirm: (id) => { const r = items.find((x) => x.id === id); B.openWa(r.phone, M.msg.confirm(p, mine(r))); setSt(id, 'confirmed').then((ok) => ok && B.toast(t('Confirmed'))); },
     decline: async (id) => { const r = items.find((x) => x.id === id); B.openWa(r.phone, M.msg.decline(p, mine(r))); if (await setSt(id, 'declined')) B.toast(t('Declined. The time is free again.')); },
@@ -394,6 +395,9 @@ Customers can only book inside these hours.|يمكن للعملاء الحجز �
 Publish my page|انشر صفحتي|Publier ma page
 Add at least one service.|أضف خدمة واحدة على الأقل.|Ajoutez au moins une prestation.
 Open at least one day.|افتح يوماً واحداً على الأقل.|Ouvrez au moins un jour.
+{0}: opens|{0}: يفتح|{0} : ouverture
+{0}: opens again|{0}: يفتح مجدداً|{0} : réouverture
+{0}: closes|{0}: يغلق|{0} : fermeture
 + Break|+ استراحة|+ Pause
 Copy the first open day to all open days|انسخ أول يوم عمل إلى كل أيام العمل|Copier le premier jour ouvert sur tous les jours ouverts
 Today|اليوم|Aujourd'hui

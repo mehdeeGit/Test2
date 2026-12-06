@@ -38,7 +38,7 @@
   const addDaysIso = (iso, n) => B.addDays(iso, n);
 
   /* ---------- navigation (phone back button works) ---------- */
-  const go = (v, id, replace) => { view = { v, id }; (replace ? history.replaceState : history.pushState).call(history, view, ''); render(); scrollTo(0, 0); };
+  const go = (v, id, replace) => { B.$$('.toast.bad').forEach((x) => x.remove()); view = { v, id }; (replace ? history.replaceState : history.pushState).call(history, view, ''); render(); scrollTo(0, 0); };
   addEventListener('popstate', (e) => { view = e.state || { v: 'home' }; B.close(); render(); });
   history.replaceState(view, '');
 
