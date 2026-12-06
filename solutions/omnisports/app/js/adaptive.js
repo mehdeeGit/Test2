@@ -133,10 +133,17 @@
     if (yes) { a.groups = [...new Set([...(a.groups || []), gid])]; a.share = true; a.consentAt = Date.now(); a.consentBy = me().id; }
     OS.save();
   };
-  // upgrade: data shared before per-group consent keeps going to the groups the person was in at that time
+  // upgrade: data shared before per-group consent keeps going only to the groups the person was already in when
+  // they agreed (membership addedAt <= consentAt). Groups joined later, or with no join date, are not shared and
+  // stay askable, so the person (or their carer) is asked about each of them instead of sharing widening silently.
   api.migrateShare = () => {
     let ch = false;
-    D().players.forEach((p) => { const a = p.access; if (a && typeof a === 'object' && !Array.isArray(a.groups)) { a.groups = a.share ? api.groupsOf(p.id).map((gr) => gr.id) : []; a.asked = a.groups.slice(); ch = true; } });
+    D().players.forEach((p) => {
+      const a = p.access; if (!a || typeof a !== 'object' || Array.isArray(a.groups)) return;
+      const at = a.consentAt || 0;
+      a.groups = a.share && at ? api.groupsOf(p.id).filter((gr) => { const m = api.member(gr.id, p.id) || {}; return typeof m.addedAt === 'number' && m.addedAt <= at; }).map((gr) => gr.id) : [];
+      a.asked = a.groups.slice(); ch = true;
+    });
     if (ch) OS.save();
   };
   const load0 = OS.load;
