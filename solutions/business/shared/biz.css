@@ -7,7 +7,7 @@ button,input,select,textarea{font-family:inherit}
 body{background:var(--bg);color:var(--ink);font:15.5px/1.5 "Plus Jakarta Sans","IBM Plex Sans Arabic",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent;-webkit-font-smoothing:antialiased}
 [dir=rtl] body{font-family:"IBM Plex Sans Arabic","Plus Jakarta Sans",system-ui,sans-serif}
 /* Text colours: --acc, --ok, --warn and --bad are fills; the -t versions are for text and icons. A darker accent in light mode and a lighter one in dark mode keep text at 4.5:1 or more on every app colour the owner can pick. */
-@supports not (color:color-mix(in srgb,red,blue)){:root,:root[data-theme]{--acc-t:var(--acc)}}
+@supports not (color:color-mix(in srgb,red,blue)){:root,:root[data-theme],:root:not([data-theme=light]){--acc-t:var(--acc)}}
 a{color:var(--acc-t)}img{max-width:100%}
 h1,h2,h3{letter-spacing:-.015em;line-height:1.2;margin:0}
 h1{font-size:26px;font-weight:800}h2{font-size:19px;font-weight:800}h3{font-size:16px;font-weight:750}
