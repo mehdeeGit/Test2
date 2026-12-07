@@ -13,7 +13,7 @@
   var root = document.documentElement;
   var CATS = ['p', 'a', 'd', 'n', 's', 'q', 'x', 'l'];
   var BK = {}; BD.forEach(function (b) { BK[b.k] = b; });
-  var LIM = { boards: 60, items: 200, btns: 400, label: 60, name: 40, sent: 40, file: 20e6, img: 3e6, snd: 1.5e6 };
+  var LIM = { boards: 60, items: 200, btns: 400, label: 60, name: 40, sent: 40, file: 20e6, img: 3e6, snd: 1.5e6, media: 50e6 };
 
   // ---------------- words ----------------
   var T = {
@@ -48,7 +48,7 @@
       offline: 'Works without internet on this device.', offlineNot: 'Open Sawti once with internet so it can work offline.', ok: 'OK',
       langName: { en: 'English', ar: 'Arabic', fr: 'French' }, camErr: 'That photo could not be opened. Try another one.', board: 'Board',
       limBoards: 'Sawti can keep up to {n} boards and folders. Delete one to make room for another.', limItems: 'A board can hold up to {n} buttons. Put more in a new folder or a new board.', limBtns: 'Sawti can keep up to {n} buttons that you made. Remove some to make room.',
-      impLim: 'Nothing was added. {x}', impFail: 'The boards could not be saved, perhaps because this device is full. Nothing was changed.', impRepQ: 'Replace all your boards, photos and recorded voices with the ones in this file? Your boards on this device will be deleted. This cannot be undone.',
+      impLim: 'Nothing was added. {x}', impFail: 'The boards could not be saved, perhaps because this device is full. Nothing was changed.', impMedia: 'Nothing was added: the photos and voices in this file come to more than {n} MB.', elsewhere: 'This was changed in another window.', impAgain: 'Your boards were changed in another window while this file was opening. Nothing was added. Please open the file again.', impRepQ: 'Replace all your boards, photos and recorded voices with the ones in this file? Your boards on this device will be deleted. This cannot be undone.',
       bn: { core: 'Core words', food: 'Food and drink', feelings: 'Feelings', body: 'Body and pain', places: 'Places', people: 'People', school: 'School', routine: 'Prayer and routine', fruit: 'Fruit' },
       cat: { p: 'People', a: 'Actions', d: 'Describing', n: 'Things', s: 'Social', q: 'Questions', x: 'No and stop', l: 'Places' }
     },
@@ -83,7 +83,7 @@
       offline: 'يعمل دون إنترنت على هذا الجهاز.', offlineNot: 'افتح صوتي مرة واحدة مع الإنترنت ليعمل دون اتصال.', ok: 'حسنًا',
       langName: { en: 'إنجليزي', ar: 'عربي', fr: 'فرنسي' }, camErr: 'تعذّر فتح هذه الصورة. جرّب صورة أخرى.', board: 'لوحة',
       limBoards: 'يحتفظ صوتي بما يصل إلى {n} لوحة ومجلد. احذف واحدة لإفساح المجال لأخرى.', limItems: 'تتسع اللوحة لما يصل إلى {n} زر. ضع الباقي في مجلد جديد أو لوحة جديدة.', limBtns: 'يحتفظ صوتي بما يصل إلى {n} زر من صنعك. احذف بعضها لإفساح المجال.',
-      impLim: 'لم تُضف أي لوحة. {x}', impFail: 'تعذّر حفظ اللوحات، ربما لأن ذاكرة الجهاز ممتلئة. لم يتغيّر شيء.', impRepQ: 'استبدال كل لوحاتك وصورك والأصوات المسجّلة بما في هذا الملف؟ ستُحذف لوحاتك الموجودة على هذا الجهاز. لا يمكن التراجع.',
+      impLim: 'لم تُضف أي لوحة. {x}', impFail: 'تعذّر حفظ اللوحات، ربما لأن ذاكرة الجهاز ممتلئة. لم يتغيّر شيء.', impMedia: 'لم تُضف أي لوحة: الصور والأصوات في هذا الملف أكبر من {n} ميغابايت.', elsewhere: 'تم تغيير هذا في نافذة أخرى.', impAgain: 'تغيّرت لوحاتك في نافذة أخرى أثناء فتح هذا الملف. لم تُضف أي لوحة. افتح الملف مرة أخرى.', impRepQ: 'استبدال كل لوحاتك وصورك والأصوات المسجّلة بما في هذا الملف؟ ستُحذف لوحاتك الموجودة على هذا الجهاز. لا يمكن التراجع.',
       bn: { core: 'الكلمات الأساسية', food: 'الأكل والشرب', feelings: 'المشاعر', body: 'الجسم والألم', places: 'الأماكن', people: 'الناس', school: 'المدرسة', routine: 'الصلاة والروتين', fruit: 'الفواكه' },
       cat: { p: 'الناس', a: 'الأفعال', d: 'الوصف', n: 'الأشياء', s: 'التحية والآداب', q: 'الأسئلة', x: 'لا وتوقّف', l: 'الأماكن' }
     },
@@ -118,7 +118,7 @@
       offline: 'Fonctionne sans internet sur cet appareil.', offlineNot: 'Ouvrez Sawti une fois avec internet pour qu’il marche hors ligne.', ok: 'OK',
       langName: { en: 'anglaise', ar: 'arabe', fr: 'française' }, camErr: "Impossible d'ouvrir cette photo. Essayez-en une autre.", board: 'Tableau',
       limBoards: 'Sawti peut garder jusqu’à {n} tableaux et dossiers. Supprimez-en un pour faire de la place.', limItems: 'Un tableau peut contenir jusqu’à {n} boutons. Mettez les autres dans un nouveau dossier ou un nouveau tableau.', limBtns: 'Sawti peut garder jusqu’à {n} boutons créés par vous. Retirez-en quelques-uns pour faire de la place.',
-      impLim: 'Rien n’a été ajouté. {x}', impFail: 'Les tableaux n’ont pas pu être enregistrés, peut-être parce que cet appareil est plein. Rien n’a changé.', impRepQ: 'Remplacer tous vos tableaux, photos et voix enregistrées par ceux de ce fichier ? Les tableaux de cet appareil seront supprimés. Impossible à annuler.',
+      impLim: 'Rien n’a été ajouté. {x}', impFail: 'Les tableaux n’ont pas pu être enregistrés, peut-être parce que cet appareil est plein. Rien n’a changé.', impMedia: 'Rien n’a été ajouté : les photos et voix de ce fichier dépassent {n} Mo.', elsewhere: 'Ceci a été modifié dans une autre fenêtre.', impAgain: 'Vos tableaux ont été modifiés dans une autre fenêtre pendant l’ouverture de ce fichier. Rien n’a été ajouté. Ouvrez à nouveau le fichier.', impRepQ: 'Remplacer tous vos tableaux, photos et voix enregistrées par ceux de ce fichier ? Les tableaux de cet appareil seront supprimés. Impossible à annuler.',
       bn: { core: 'Mots de base', food: 'Manger et boire', feelings: 'Émotions', body: 'Corps et douleur', places: 'Lieux', people: 'Personnes', school: 'École', routine: 'Prière et routine', fruit: 'Fruits' },
       cat: { p: 'Personnes', a: 'Actions', d: 'Description', n: 'Objets', s: 'Politesse', q: 'Questions', x: 'Non et stop', l: 'Lieux' }
     }
@@ -201,8 +201,20 @@
     s.cur = okId(o.cur) && s.boards.some(function (b) { return b.id === o.cur; }) ? o.cur : s.boards.filter(function (b) { return !b.f; })[0].id;
     return s;
   }
-  var S;
-  try { S = clean(JSON.parse(localStorage.getItem(KEY))); } catch (e) { S = defaults(); }
+  // readable(): a saved state this app wrote and can use (clean() falls back to the starter boards otherwise)
+  function readable(o) { return !!o && typeof o === 'object' && !Array.isArray(o) && cleanData(o).boards.some(function (b) { return !b.f; }); }
+  // FALLBACK: the saved boards could not be read (or storage is blocked), so the app is showing starter boards.
+  // Photos and voices in IndexedDB may then belong to boards we cannot see, so nothing is ever swept while it holds.
+  // KEEP (stored) makes that last across reloads: once boards were unreadable, their media is kept until Erase.
+  var S, FALLBACK = false, KEEP = KEY + ':keepmedia', BUSY = KEY + ':busy';
+  (function () {
+    var raw = null;
+    try { raw = localStorage.getItem(KEY); } catch (e) { FALLBACK = true; S = defaults(); return; }
+    var o = null; try { o = JSON.parse(raw); } catch (e) {}
+    if (raw != null && !readable(o)) { FALLBACK = true; try { localStorage.setItem(KEEP, '1'); localStorage.getItem(KEY + ':unread') == null && localStorage.setItem(KEY + ':unread', String(raw).slice(0, 4e6)); } catch (e) {} }
+    if (raw == null) FALLBACK = 'fresh'; // nothing saved yet: lifted below once IndexedDB is known to be empty
+    S = clean(o); // settings are kept even when the boards could not be read
+  })();
   function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); return true; } catch (e) { toast(t('importBig')); return false; } }
   var ui = { view: null, edit: false, page: 0, trail: [], sent: [] };
 
@@ -220,17 +232,39 @@
   var get = function (store, id) { return tx(store, 'readonly', function (st) { return st.get(id); }); };
   var del = function (store, id) { if (urls[id]) { URL.revokeObjectURL(urls[id]); delete urls[id]; } return tx(store, 'readwrite', function (st) { return st.delete(id); }); };
   var keys = function (store) { return tx(store, 'readonly', function (st) { return st.getAllKeys(); }); };
+  // nothing saved but photos or voices stored: they belong to boards that were lost, so keep them (see KEEP)
+  if (FALLBACK === 'fresh') keysAll().then(function (n) { if (FALLBACK !== 'fresh') return; if (n) { try { localStorage.setItem(KEEP, '1'); } catch (e) {} } FALLBACK = false; }).catch(function () {});
+  function keysAll() { return Promise.all([keys('photos'), keys('voices')]).then(function (a) { return (a[0] || []).length + (a[1] || []).length; }); }
   function wipeMedia() { return Promise.all(['photos', 'voices'].map(function (s) { return keys(s).then(function (ids) { return Promise.all((ids || []).map(function (id) { return del(s, id); })); }); })).catch(function () {}); }
   // sweepMedia(): deletes stored photos and voices that nothing in S points at any more. Deleting only by
   // "nobody uses it" means a photo shared by two buttons is never removed from under the other one.
-  var busy = new Set(); // ids being written right now, not yet in S
+  // ids being written right now, not yet in a saved state. Shared with other tabs through localStorage, so a sweep
+  // in one tab never deletes a photo another tab has stored but not saved yet. Entries older than an hour are stale.
+  var busyHere = new Set();
+  function busyMap() { try { var m = JSON.parse(localStorage.getItem(BUSY)); return m && typeof m === 'object' && !Array.isArray(m) ? m : {}; } catch (e) { return {}; } }
+  function busySet(m) { try { if (Object.keys(m).length) localStorage.setItem(BUSY, JSON.stringify(m)); else localStorage.removeItem(BUSY); } catch (e) {} }
+  var busy = {
+    add: function (id) { busyHere.add(id); var m = busyMap(), now = Date.now(); Object.keys(m).forEach(function (k) { if (!(now - m[k] < 36e5)) delete m[k]; }); m[id] = now; busySet(m); },
+    delete: function (id) { busyHere.delete(id); var m = busyMap(); if (own(m, id)) { delete m[id]; busySet(m); } },
+    has: function (id) { if (busyHere.has(id)) return true; var m = busyMap(); return own(m, id) && Date.now() - m[id] < 36e5; }
+  };
   function mediaRefs(st) {
     var r = new Set(); st.btns.forEach(function (u) { if (u.ph) r.add(u.ph); if (u.vo) r.add(u.vo); });
     Object.keys(st.rec).forEach(function (k) { r.add(st.rec[k]); }); return r;
   }
+  // Before deleting anything it re-reads the state just saved (another tab may have saved newer boards that use
+  // a photo this tab has never seen) and keeps everything either state uses. It does nothing in fallback mode.
   function sweepMedia() {
+    var kept = function () { try { return FALLBACK || localStorage.getItem(KEEP) === '1'; } catch (e) { return true; } };
+    if (kept()) return Promise.resolve();
     return Promise.all(['photos', 'voices'].map(function (s) {
-      return keys(s).then(function (ids) { var r = mediaRefs(S); return Promise.all((ids || []).filter(function (id) { return !r.has(id) && !busy.has(id); }).map(function (id) { return del(s, id); })); });
+      return keys(s).then(function (ids) {
+        if (kept()) return;
+        var o; try { o = JSON.parse(localStorage.getItem(KEY)); } catch (e) { return; }
+        if (!readable(o)) return;
+        var r = mediaRefs(S); mediaRefs(cleanData(o)).forEach(function (id) { r.add(id); });
+        return Promise.all((ids || []).filter(function (id) { return !r.has(id) && !busy.has(id); }).map(function (id) { return del(s, id); }));
+      });
     })).catch(function () {});
   }
   function hydrate(scope) {
@@ -561,7 +595,7 @@
   function edDrop() { if (!ED) return; if (ED.url) URL.revokeObjectURL(ED.url); if (ED.voUrl) URL.revokeObjectURL(ED.voUrl); ED = null; }
   function openEditor(idx, kind) {
     var b = curBoard(), it = idx != null ? b.items[idx] : null, c = it ? info(it.r) : null;
-    ED = { idx: idx, kind: c ? c.kind : kind, label: '', p: null, ph: null, blob: null, url: null, vo: null, voBlob: null, voUrl: null, voDel: false, c: 'n' };
+    ED = { bid: b.id, ref: it ? it.r : null, idx: idx, kind: c ? c.kind : kind, label: '', p: null, ph: null, blob: null, url: null, vo: null, voBlob: null, voUrl: null, voDel: false, c: 'n' };
     if (c && c.kind === 'w') { ED.label = c.label; ED.p = W[it.r].p || it.r; ED.vo = c.rec; ED.c = c.c; ED.word = it.r; }
     if (c && c.kind === 'u') { var u = btnById(it.r.slice(2)); ED.label = u.l; ED.p = u.p; ED.ph = u.ph; ED.vo = u.vo; ED.c = u.c; ED.btn = u; }
     if (c && c.kind === 'b') { ED.label = bname(c.board); ED.p = c.board.ic; ED.board = c.board; }
@@ -609,6 +643,8 @@
     else if (e.p && e.ph && e.picChosen) photoId = null;
     var unbusy = function () { fresh.forEach(function (id) { busy.delete(id); }); };
     Promise.all(jobs).then(function () {
+      if (e.gone) { unbusy(); sweepMedia(); return; } // removed in another tab while the photo was being stored
+      b = boardById(e.bid) || curBoard();
       if (e.kind === 'w') { var rk = vk() + ':' + e.word; if (voiceId) S.rec[rk] = voiceId; else delete S.rec[rk]; }
       else if (e.kind === 'u') {
         var u = e.btn || { id: uid() }; u.l = e.label; u.p = photoId ? null : (e.p || 'star'); u.ph = photoId; u.vo = voiceId; u.c = e.c;
@@ -791,7 +827,7 @@
     erase: function () {
       if (!confirm(t('eraseQ'))) return;
       wipeMedia().then(function () {
-        var lang = S.lang; try { localStorage.removeItem(KEY); } catch (e) {} ui.sent = []; ui.trail = []; ui.page = 0; S = defaults(); S.lang = lang; save(); render(false); toast(t('erased')); document.getElementById('h').focus();
+        var lang = S.lang; try { localStorage.removeItem(KEY); localStorage.removeItem(KEEP); localStorage.removeItem(KEY + ':unread'); } catch (e) {} FALLBACK = false; ui.sent = []; ui.trail = []; ui.page = 0; S = defaults(); S.lang = lang; save(); render(false); toast(t('erased')); document.getElementById('h').focus();
       });
     },
     impAdd: function () { finishImport('add'); },
@@ -950,13 +986,14 @@
       delete u._ph; delete u._vo;
     });
     Object.keys(c.rec).forEach(function (k) { var sid = src(c.rec[k]); if (sid && (mode === 'replace' || !own(ns.rec, k))) jobs.push({ src: sid, kind: 'audio', done: function (id) { ns.rec[k] = id; } }); });
-    var cache = new Map(), written = [];
+    var cache = new Map(), written = [], bytes = 0, base = S;
     var decode = function (j) { var key = j.kind + ':' + j.src; if (!cache.has(key)) cache.set(key, decodeMedia(media[j.src], j.kind).catch(function () { return null; })); return cache.get(key); };
     var undo = function () { return Promise.all(written.map(function (w) { busy.delete(w[1]); return del(w[0], w[1]).catch(function () {}); })); };
     jobs.reduce(function (chain, j) {
       return chain.then(function () {
         return decode(j).then(function (blob) {
           if (!blob) return; // a picture or sound that is not allowed is left out; the button keeps a pictogram
+          bytes += blob.size; if (bytes > LIM.media) throw new Error('media'); // checked before each write
           var store = j.kind === 'image' ? 'photos' : 'voices', id = uid(); busy.add(id); written.push([store, id]);
           return put(store, id, blob).then(function () { j.done(id); }); // a failed write fails the whole import
         });
@@ -965,15 +1002,43 @@
       ns.btns.forEach(function (u) { if (!u.ph && !u.p) u.p = 'star'; });
       var first = boards.filter(function (b) { return !b.f && ns.boards.indexOf(b) >= 0; })[0]; if (first) ns.cur = first.id;
       if (!ns.boards.some(function (b) { return b.id === ns.cur && !b.f; })) ns.cur = ns.boards.filter(function (b) { return !b.f; })[0].id;
+      if (S !== base) throw new Error('again'); // another tab saved boards meanwhile: never overwrite them
       localStorage.setItem(KEY, JSON.stringify(ns)); // throws when the device is full
       S = ns; written.forEach(function (w) { busy.delete(w[1]); }); cache.clear();
       ui.trail = []; ui.page = 0; ui.sent = [];
       sweepMedia(); // only now are the old photos and voices (after Replace) or unused ones removed
       render(false); toast(t('importOk')); document.getElementById('h').focus();
-    }).catch(function () {
-      cache.clear(); undo().then(function () { toast(t('impFail')); });
+    }).catch(function (err) {
+      var m = err && err.message;
+      cache.clear(); undo().then(function () { toast(m === 'media' ? t('impMedia', { n: Math.round(LIM.media / 1e6) }) : m === 'again' ? t('impAgain') : t('impFail')); });
     });
   }
+
+  // ---------------- other tabs ----------------
+  // Another tab (or window) saved: take its boards, keep this tab's place, and re-point an open editor at the
+  // same button. Every later save then starts from the newest boards, so tabs never undo each other's work.
+  function reloadFromStorage() {
+    var o; try { o = JSON.parse(localStorage.getItem(KEY)); } catch (e) { return false; }
+    if (!readable(o)) return false;
+    var cur = S.cur; S = clean(o); if (FALLBACK) FALLBACK = false;
+    if (boardById(cur)) S.cur = cur; else { ui.trail = []; ui.page = 0; }
+    ui.trail = ui.trail.filter(function (id) { return !!boardById(id); });
+    ui.sent = ui.sent.filter(function (r) { return !!info(r); });
+    if (ED) {
+      var bb = boardById(ED.bid), idx = bb && ED.ref ? bb.items.map(function (i) { return i.r; }).indexOf(ED.ref) : null;
+      if (!bb || idx === -1 || (ED.btn && !btnById(ED.btn.id)) || (ED.board && !boardById(ED.board.id))) { ED.gone = true; closeDlg(); toast(t('elsewhere')); }
+      else {
+        if (ED.btn) ED.btn = btnById(ED.btn.id);
+        if (ED.board) ED.board = boardById(ED.board.id);
+        if (idx != null && idx !== ED.idx) { ED.idx = idx; if (!PK.cb) { var a = document.activeElement; edRefresh(a && a.getAttribute && a.getAttribute('data-k')); } }
+      }
+    }
+    return true;
+  }
+  window.addEventListener('storage', function (e) {
+    if (e.key !== KEY && e.key !== null) return;
+    if (reloadFromStorage()) render(!dlg.open);
+  });
 
   // ---------------- start ----------------
   window.addEventListener('hashchange', go);
