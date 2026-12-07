@@ -1,7 +1,7 @@
 /* Sandouq service worker: the app opens without a connection after the first visit (the same pattern as Sawti and Jadwali).
    It only caches the app's own files. Log-in calls to the account server are never cached, and no sales figures pass through here. */
-const CACHE = 'sandouq-4';
-const SHELL = ['./', 'app.css?v=1', 'app.js?v=4', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', '../icon.svg'];
+const CACHE = 'sandouq-5';
+const SHELL = ['./', 'app.css?v=2', 'app.js?v=5', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', '../icon.svg'];
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k.startsWith('sandouq-') && k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim())); });
 async function keep(r) {

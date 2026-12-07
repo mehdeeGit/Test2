@@ -105,6 +105,9 @@ del_me:['Delete my account','Supprimer mon compte','حذف حسابي'],
 confirm_del_me:['Delete your account and personal data from the server? This cannot be undone.','Supprimer votre compte et vos données personnelles du serveur ? C’est définitif.','حذف حسابك وبياناتك الشخصية من الخادم؟ لا يمكن التراجع.'],
 confirm_del_owner:['Delete the Sandouq account for everyone (you and all staff)? This cannot be undone. Sales figures saved in this browser are not deleted.','Supprimer le compte Sandouq pour tous (vous et toute l’équipe) ? C’est définitif. Les chiffres enregistrés dans ce navigateur ne sont pas supprimés.','حذف حساب صندوق للجميع (أنت وكل الموظفين)؟ لا يمكن التراجع. أرقام المبيعات المحفوظة في هذا المتصفح لا تُحذف.'],
 enter_pin:['Enter your PIN to confirm','Saisissez votre PIN pour confirmer','أدخل رمزك السري للتأكيد'],
+cancel:['Cancel','Annuler','إلغاء'],
+reset_pin_for:['Reset PIN for {n}','Réinitialiser le PIN de {n}','إعادة تعيين رمز {n}'],
+temp_pin_note:['{n} logs in once with this PIN, then chooses their own.','{n} se connecte une fois avec ce PIN, puis choisit le sien.','يسجّل {n} الدخول مرة واحدة بهذا الرمز، ثم يختار رمزه الخاص.'],
 deleted:['Account deleted.','Compte supprimé.','تم حذف الحساب.'],
 inactive:['inactive','inactif','معطّل'],
 account:['Your account','Votre compte','حسابك'],
@@ -131,6 +134,7 @@ e_locked:['Too many attempts. Wait a few minutes and try again.','Trop d’essai
 e_owner_exists:['The owner account already exists.','Le compte propriétaire existe déjà.','حساب المالك موجود بالفعل.'],
 e_bad_setup_code:['Wrong setup code.','Code d’installation incorrect.','رمز الإعداد غير صحيح.'],
 e_bad_pin:['PIN must be 6 digits.','Le PIN doit avoir 6 chiffres.','يجب أن يتكون الرمز من 6 أرقام.'],
+e_wrong_pin:['Wrong PIN.','PIN incorrect.','الرمز السري غير صحيح.'],
 e_weak_pin:['This PIN is too easy to guess. Avoid 123456, 000000 and the end of your phone number.','Ce PIN est trop facile à deviner. Évitez 123456, 000000 et la fin de votre numéro.','هذا الرمز سهل التخمين. تجنّب 123456 و000000 وآخر أرقام هاتفك.'],
 e_bad_email:['Enter a valid email or leave it empty.','E-mail invalide : corrigez-le ou laissez vide.','أدخل بريدًا إلكترونيًا صحيحًا أو اتركه فارغًا.'],
 e_not_found:['This account no longer exists.','Ce compte n’existe plus.','هذا الحساب لم يعد موجودًا.'],
@@ -316,6 +320,19 @@ async function rpc(fn,args){let r;
  try{r=await fetch(SB_URL+'/rest/v1/rpc/'+fn,{method:'POST',headers:{'Content-Type':'application/json',apikey:SB_KEY,Authorization:'Bearer '+SB_KEY},body:JSON.stringify(args||{})})}catch(e){throw new Error('network')}
  const txt=await r.text();let j=null;try{j=txt?JSON.parse(txt):null}catch(e){}
  if(!r.ok)throw new Error((j&&j.message)||'error');return j}
+/* In-page PIN dialog (never window.prompt(), which shows the PIN in clear and cannot be translated or styled).
+   o: title, text, label, secret (password field), ok, danger, submit(pin) -> '' to close or an error shown in the dialog.
+   Native <dialog>: focus stays inside, Esc cancels, and focus returns to the button that opened it. */
+function pinDialog(o){const opener=document.activeElement;const d=document.createElement('dialog');d.className='dlg';d.setAttribute('aria-labelledby','dlg-t');if(o.text)d.setAttribute('aria-describedby','dlg-d');
+ d.innerHTML=`<form id='dlg-f' novalidate><h2 id='dlg-t'>${esc(o.title)}</h2>${o.text?`<p id='dlg-d'>${esc(o.text)}</p>`:''}<label for='dlg-i'>${esc(o.label)}</label><input id='dlg-i' name='pin' type='${o.secret?'password':'text'}' inputmode='numeric' maxlength='6' dir='ltr' autocomplete='${o.secret?'current-password':'off'}' aria-describedby='dlg-e' aria-invalid='false'><p class='ferr' id='dlg-e' role='alert'></p><div class='btns'><button type='button' class='btn sec' id='dlg-c'>${esc(t('cancel'))}</button><button class='btn${o.danger?' dng':''}' id='dlg-ok'>${esc(o.ok)}</button></div></form>`;
+ document.body.appendChild(d);const i=d.querySelector('#dlg-i'),er=d.querySelector('#dlg-e'),ok=d.querySelector('#dlg-ok');
+ d.addEventListener('close',()=>{d.remove();if(opener&&opener.isConnected&&opener.focus)opener.focus()});
+ d.querySelector('#dlg-c').onclick=()=>d.close();
+ d.querySelector('form').onsubmit=async ev=>{ev.preventDefault();if(ok.disabled)return;ok.disabled=true;let m='';
+  try{m=await o.submit(i.value.trim().replace(/[٠-٩]/g,c=>String(c.charCodeAt(0)-0x660)))}catch(x){m=errText(x)}
+  ok.disabled=false;if(!d.open)return;if(m){er.textContent=m;i.setAttribute('aria-invalid','true');i.select();i.focus()}else d.close()};
+ i.oninput=()=>{if(er.textContent){er.textContent='';i.setAttribute('aria-invalid','false')}};
+ d.showModal();i.focus()}
 function setSess(s){sess=s;if(s)lsSet(LS.sess,JSON.stringify(s));else lsDel(LS.sess)}
 function setLang(l){if(!LANGS.includes(l))return;lang=l;lsSet(LS.lang,l);render()}
 let toastTimer;function toast(m,bad){const el=$('#toast');if(!el)return;el.textContent=m;el.className='toast show'+(bad?' bad':'');clearTimeout(toastTimer);toastTimer=setTimeout(()=>{el.className='toast'},bad?5000:2600)}
@@ -376,7 +393,7 @@ function changePinView(){return `<main class='pg narrow' id='main'><h1 class='vt
 function bindChangePin(){$('#cp').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);
  if(!/^[0-9]{6}$/.test(String(f.get('n')))){$('#cerr').textContent=t('e_bad_pin');return}
  try{const r=await rpc('sq_change_pin',{p_token:sess.token,p_old:f.get('o'),p_new:f.get('n')});if(r&&r.ok===false)throw new Error(r.error||'invalid_credentials');sess.must_change_pin=false;setSess(sess);render()}
- catch(err){if(String(err.message).includes('unauthorized')){setSess(null);render();return}$('#cerr').textContent=errText(err)}}}
+ catch(err){if(String(err.message).includes('unauthorized')){setSess(null);render();return}$('#cerr').textContent=String(err.message)==='invalid_credentials'?t('e_wrong_pin'):errText(err)}}}
 async function logout(){const s=sess;setSess(null);msg='';render();try{await rpc('sq_logout',{p_token:s.token})}catch(e){}}
 const dateRow=()=>`<div class='row'><label class='g'>${esc(t('date'))}<input type='date' id='dt' value='${esc(date)}' max='9999-12-31'></label></div>`;
 function backupNote(){if(!Object.keys(data.days).length)return '';const last=Number(lsGet(LS.bk))||0;const n=last?Math.floor((Date.now()-last)/864e5):null;
@@ -476,8 +493,9 @@ ${locked||data.adj.length?`<form class='card' id='af2' novalidate><h2>${esc(t('a
 <div class='card'><h2>${esc(t('backup'))}</h2><p class='mut'>${esc(t('backup_note'))}</p>${last?`<p>${esc(tf('backup_ok',{d:new Date(last).toLocaleDateString(LOC[lang])}))}</p>`:''}<div class='btns'><button type='button' class='btn sec' id='bk'>${esc(t('backup_export'))}</button>${own?`<button type='button' class='btn sec' id='bkr'>${esc(t('backup_import'))}</button><input type='file' id='bkf' class='vh' accept='application/json,.json' tabindex='-1' aria-hidden='true'>${lsGet(LS.prev)?`<button type='button' class='btn dng' id='undo'>${esc(t('undo_restore'))}</button>`:''}`:''}</div></div>`}
 async function loadStaff(){const box=$('#stf');if(!box)return;
  try{const staff=await rpc('sq_list_users',{p_token:sess.token});if(!Array.isArray(staff))throw new Error('error');const b=$('#stf');if(!b)return;
-  b.innerHTML=staff.map(u=>{const id=String(u&&u.id||'');const role=String(u&&u.role||'');return `<div class='kv'><span>${esc(u.name)} · <bdi>${esc(u.phone)}</bdi>${roleText(role)?' · '+esc(roleText(role)):''}${u.active?'':' ('+esc(t('inactive'))+')'}</span>${role==='owner'?'':`<span><button type='button' class='lnk' data-rp='${esc(id)}'>${esc(t('reset_pin'))}</button> <button type='button' class='lnk' data-ac='${esc(id)}' data-to='${u.active?0:1}'>${esc(u.active?t('deactivate'):t('activate'))}</button> <button type='button' class='lnk' data-dl='${esc(id)}' data-nm='${esc(u.name)}'>${esc(t('del_staff'))}</button></span>`}</div>`}).join('');
-  b.querySelectorAll('[data-rp]').forEach(x=>x.onclick=async()=>{const p=prompt(t('temp_pin6'));if(!p)return;if(!/^[0-9]{6}$/.test(p)){toast(t('e_bad_pin'),1);return}try{await rpc('sq_reset_staff_pin',{p_token:sess.token,p_user:x.dataset.rp,p_temp_pin:p});toast(t('saved'))}catch(e){toast(errText(e),1)}});
+  b.innerHTML=staff.map(u=>{const id=String(u&&u.id||'');const role=String(u&&u.role||'');return `<div class='kv'><span>${esc(u.name)} · <bdi>${esc(u.phone)}</bdi>${roleText(role)?' · '+esc(roleText(role)):''}${u.active?'':' ('+esc(t('inactive'))+')'}</span>${role==='owner'?'':`<span><button type='button' class='lnk' data-rp='${esc(id)}' data-nm='${esc(u.name)}'>${esc(t('reset_pin'))}</button> <button type='button' class='lnk' data-ac='${esc(id)}' data-to='${u.active?0:1}'>${esc(u.active?t('deactivate'):t('activate'))}</button> <button type='button' class='lnk' data-dl='${esc(id)}' data-nm='${esc(u.name)}'>${esc(t('del_staff'))}</button></span>`}</div>`}).join('');
+  b.querySelectorAll('[data-rp]').forEach(x=>x.onclick=()=>pinDialog({title:tf('reset_pin_for',{n:x.dataset.nm}),text:tf('temp_pin_note',{n:x.dataset.nm}),label:t('temp_pin6'),secret:false,ok:t('reset_pin'),
+   submit:async p=>{if(!/^[0-9]{6}$/.test(p))return t('e_bad_pin');await rpc('sq_reset_staff_pin',{p_token:sess.token,p_user:x.dataset.rp,p_temp_pin:p});toast(t('saved'));return ''}}));
   b.querySelectorAll('[data-ac]').forEach(x=>x.onclick=async()=>{try{await rpc('sq_set_active',{p_token:sess.token,p_user:x.dataset.ac,p_active:x.dataset.to==='1'});loadStaff()}catch(e){toast(errText(e),1)}});
   b.querySelectorAll('[data-dl]').forEach(x=>x.onclick=async()=>{if(!confirm(tf('confirm_del_staff',{n:x.dataset.nm})))return;try{await rpc('sq_delete_staff',{p_token:sess.token,p_user:x.dataset.dl});toast(t('saved'));loadStaff()}catch(e){toast(errText(e),1)}});
  }catch(e){const b=$('#stf');if(b)b.textContent=errText(e)}}
@@ -487,8 +505,11 @@ function parseDenoms(v){const parts=String(v).trim().split(/[\s;]+/).filter(Bool
 function bindSettings(){
  $('#lo').onclick=logout;
  $('#mydata').onclick=async()=>{try{const d=await rpc('sq_my_data',{p_token:sess.token});download(JSON.stringify(d,null,1),'sandouq-my-account-'+Core.isoToday()+'.json','application/json')}catch(e){toast(errText(e),1)}};
- $('#delme').onclick=async()=>{if(!confirm(t(can('owner')?'confirm_del_owner':'confirm_del_me')))return;const p=prompt(t('enter_pin'));if(!p)return;
-  try{const r=await rpc('sq_delete_my_data',{p_token:sess.token,p_pin:p,p_confirm:'DELETE'});if(!r||r.ok!==true)throw new Error(r&&r.error||'invalid_credentials');setSess(null);msg=t('deleted');render()}catch(e){toast(errText(e),1)}};
+ $('#delme').onclick=()=>pinDialog({title:t('del_me'),text:t(can('owner')?'confirm_del_owner':'confirm_del_me'),label:t('enter_pin'),secret:true,ok:t('del_me'),danger:true,
+  submit:async p=>{if(!/^[0-9]{4,6}$/.test(p))return t('e_wrong_pin');
+   const r=await rpc('sq_delete_my_data',{p_token:sess.token,p_pin:p,p_confirm:'DELETE'});
+   if(!r||r.ok!==true){const k=String(r&&r.error||'invalid_credentials');return k==='invalid_credentials'?t('e_wrong_pin'):errText(new Error(k))}
+   setSess(null);msg=t('deleted');render();return ''}});
  const rf=$('#rf');
  if(rf){
   $('#preset').onchange=e=>{const p=e.target.value;$('#dnl').hidden=p!=='custom';if(p!=='custom')$('#cur').value=p};
