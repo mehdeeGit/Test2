@@ -7,9 +7,10 @@ app_name:['Sandouq','Sandouq','صندوق'],
 tagline:['Daily cash book for your restaurant','Le livre de caisse de votre restaurant','دفتر الصندوق اليومي لمطعمك'],
 login:['Log in','Connexion','تسجيل الدخول'],
 phone:['Phone number','Numéro de téléphone','رقم الهاتف'],
-pin:['PIN (4–6 digits)','Code PIN (4 à 6 chiffres)','الرمز السري (4–6 أرقام)'],
+pin:['PIN','Code PIN','الرمز السري'],
+pin6:['PIN (6 digits)','Code PIN (6 chiffres)','الرمز السري (6 أرقام)'],
 old_pin:['Current PIN','PIN actuel','الرمز الحالي'],
-new_pin:['New PIN (4–6 digits)','Nouveau PIN (4 à 6 chiffres)','الرمز الجديد (4–6 أرقام)'],
+new_pin:['New PIN (6 digits)','Nouveau PIN (6 chiffres)','الرمز الجديد (6 أرقام)'],
 first_time:['First time? Set up the owner account','Première fois ? Créer le compte propriétaire','أول مرة؟ أنشئ حساب المالك'],
 back_login:['Back to log in','Retour à la connexion','العودة لتسجيل الدخول'],
 name:['Name','Nom','الاسم'],
@@ -92,10 +93,19 @@ owner:['Owner','Propriétaire','المالك'],
 manager:['Manager','Gérant','مدير'],
 cashier:['Cashier','Caissier','أمين صندوق'],
 temp_pin:['Temporary PIN','PIN temporaire','رمز مؤقت'],
+temp_pin6:['Temporary PIN (6 digits)','PIN temporaire (6 chiffres)','رمز مؤقت (6 أرقام)'],
 add_staff:['Add staff','Ajouter un membre','إضافة موظف'],
 reset_pin:['Reset PIN','Réinitialiser le PIN','إعادة تعيين الرمز'],
 deactivate:['Deactivate','Désactiver','تعطيل'],
 activate:['Activate','Activer','تفعيل'],
+del_staff:['Delete','Supprimer','حذف'],
+confirm_del_staff:['Delete {n} and their personal data? This cannot be undone.','Supprimer {n} et ses données personnelles ? C’est définitif.','حذف {n} وبياناته الشخصية؟ لا يمكن التراجع.'],
+my_data:['Download my data','Télécharger mes données','تنزيل بياناتي'],
+del_me:['Delete my account','Supprimer mon compte','حذف حسابي'],
+confirm_del_me:['Delete your account and personal data from the server? This cannot be undone.','Supprimer votre compte et vos données personnelles du serveur ? C’est définitif.','حذف حسابك وبياناتك الشخصية من الخادم؟ لا يمكن التراجع.'],
+confirm_del_owner:['Delete the Sandouq account for everyone (you and all staff)? This cannot be undone. Sales figures saved in this browser are not deleted.','Supprimer le compte Sandouq pour tous (vous et toute l’équipe) ? C’est définitif. Les chiffres enregistrés dans ce navigateur ne sont pas supprimés.','حذف حساب صندوق للجميع (أنت وكل الموظفين)؟ لا يمكن التراجع. أرقام المبيعات المحفوظة في هذا المتصفح لا تُحذف.'],
+enter_pin:['Enter your PIN to confirm','Saisissez votre PIN pour confirmer','أدخل رمزك السري للتأكيد'],
+deleted:['Account deleted.','Compte supprimé.','تم حذف الحساب.'],
 inactive:['inactive','inactif','معطّل'],
 account:['Your account','Votre compte','حسابك'],
 backup:['Backup and restore','Sauvegarde et restauration','نسخ احتياطي واستعادة'],
@@ -117,10 +127,13 @@ e_qty:['Enter a whole number, for example 3.','Saisissez un nombre entier, par e
 e_denoms:['Enter between 1 and 20 different values, like 500 200 100 0.5.','Saisissez de 1 à 20 valeurs différentes, comme 500 200 100 0,5.','أدخل من 1 إلى 20 قيمة مختلفة، مثل 500 200 100 0.5.'],
 e_storage:['Could not save on this device (storage full or blocked).','Impossible d’enregistrer sur cet appareil (stockage plein ou bloqué).','تعذّر الحفظ على هذا الجهاز (المساحة ممتلئة أو محظورة).'],
 e_invalid_credentials:['Wrong phone number or PIN.','Téléphone ou PIN incorrect.','رقم الهاتف أو الرمز غير صحيح.'],
-e_locked:['Too many attempts. Try again in 15 minutes.','Trop d’essais. Réessayez dans 15 minutes.','محاولات كثيرة. حاول بعد 15 دقيقة.'],
+e_locked:['Too many attempts. Wait a few minutes and try again.','Trop d’essais. Patientez quelques minutes puis réessayez.','محاولات كثيرة. انتظر بضع دقائق ثم حاول من جديد.'],
 e_owner_exists:['The owner account already exists.','Le compte propriétaire existe déjà.','حساب المالك موجود بالفعل.'],
 e_bad_setup_code:['Wrong setup code.','Code d’installation incorrect.','رمز الإعداد غير صحيح.'],
-e_bad_pin:['PIN must be 4 to 6 digits.','Le PIN doit avoir 4 à 6 chiffres.','يجب أن يتكون الرمز من 4 إلى 6 أرقام.'],
+e_bad_pin:['PIN must be 6 digits.','Le PIN doit avoir 6 chiffres.','يجب أن يتكون الرمز من 6 أرقام.'],
+e_weak_pin:['This PIN is too easy to guess. Avoid 123456, 000000 and the end of your phone number.','Ce PIN est trop facile à deviner. Évitez 123456, 000000 et la fin de votre numéro.','هذا الرمز سهل التخمين. تجنّب 123456 و000000 وآخر أرقام هاتفك.'],
+e_bad_email:['Enter a valid email or leave it empty.','E-mail invalide : corrigez-le ou laissez vide.','أدخل بريدًا إلكترونيًا صحيحًا أو اتركه فارغًا.'],
+e_not_found:['This account no longer exists.','Ce compte n’existe plus.','هذا الحساب لم يعد موجودًا.'],
 e_bad_phone:['Enter a valid phone number.','Numéro de téléphone invalide.','أدخل رقم هاتف صحيحًا.'],
 e_user_limit:['Maximum of 4 accounts reached.','Maximum de 4 comptes atteint.','تم بلوغ الحد الأقصى (4 حسابات).'],
 e_forbidden:['Only the owner can do this.','Réservé au propriétaire.','للمالك فقط.'],
@@ -295,7 +308,7 @@ function save(){if(!lsSet(LS.data,JSON.stringify(data))){toast(t('e_storage'),1)
 function commit(fn){try{const raw=lsGet(LS.data);if(raw)data=Core.load(JSON.parse(raw))}catch(e){}fn(data);return save()}
 const restName=()=>data.settings.names[lang]||data.settings.names.fr||data.settings.names.en||data.settings.names.ar||t('app_name');
 function errText(e){const m=String(e&&e.message||e||'');if(m==='network')return t('e_network');
- for(const k of ['invalid_credentials','locked','owner_exists','bad_setup_code','bad_pin','bad_phone','user_limit','forbidden','unauthorized'])if(m.includes(k))return t('e_'+k);
+ for(const k of ['invalid_credentials','locked','owner_exists','bad_setup_code','bad_pin','weak_pin','bad_email','not_found','bad_phone','user_limit','forbidden','unauthorized'])if(m.includes(k))return t('e_'+k);
  if(m.includes('duplicate')||m.includes('unique'))return t('e_duplicate');return t('e_generic')}
 async function rpc(fn,args){let r;
  try{r=await fetch(SB_URL+'/rest/v1/rpc/'+fn,{method:'POST',headers:{'Content-Type':'application/json',apikey:SB_KEY,Authorization:'Bearer '+SB_KEY},body:JSON.stringify(args||{})})}catch(e){throw new Error('network')}
@@ -340,7 +353,7 @@ function authView(){const setup=authMode==='setup';
 <form id='af' autocomplete='on' novalidate>
 ${setup?`<label>${esc(t('name'))}<input name='name' required maxlength='80' autocomplete='name'></label>`:''}
 <label>${esc(t('phone'))}<input name='phone' type='tel' inputmode='tel' required maxlength='20' autocomplete='username' dir='ltr'></label>
-<label>${esc(t('pin'))}<input name='pin' type='password' inputmode='numeric' pattern='[0-9]{4,6}' maxlength='6' required autocomplete='current-password' dir='ltr'></label>
+<label>${esc(setup?t('pin6'):t('pin'))}<input name='pin' type='password' inputmode='numeric' pattern='${setup?'[0-9]{6}':'[0-9]{4,6}'}' maxlength='6' required autocomplete='${setup?'new-password':'current-password'}' dir='ltr'></label>
 ${setup?`<label>${esc(t('email'))}<input name='email' type='email' maxlength='120' autocomplete='email' dir='ltr'></label><label>${esc(t('setup_code'))}<input name='code' required maxlength='64' autocomplete='off'></label>`:''}
 <p class='err' id='aerr' role='alert'>${esc(msg)}</p>
 <button class='btn' type='submit'>${esc(setup?t('create_owner'):t('login'))}</button></form>
@@ -349,17 +362,18 @@ function pilotNote(){return `<p class='pilot'>${esc(t('pilot'))}</p>`}
 function bindAuth(){
  $('#swap').onclick=()=>{authMode=authMode==='login'?'setup':'login';msg='';render();const f=$('#af input');if(f)f.focus()};
  $('#af').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);const btn=e.target.querySelector('button[type=submit]');
-  if(!/^[0-9]{4,6}$/.test(String(f.get('pin')))){msg=t('e_bad_pin');$('#aerr').textContent=msg;return}
+  if(!(authMode==='setup'?/^[0-9]{6}$/:/^[0-9]{4,6}$/).test(String(f.get('pin')))){msg=t(authMode==='setup'?'e_bad_pin':'e_invalid_credentials');$('#aerr').textContent=msg;return}
   btn.disabled=true;
   try{let r;
    if(authMode==='setup')r=await rpc('sq_setup_owner',{p_name:String(f.get('name')).trim(),p_phone:String(f.get('phone')).trim(),p_pin:f.get('pin'),p_email:String(f.get('email')||'').trim(),p_setup_code:String(f.get('code')).trim()});
    else r=await rpc('sq_login',{p_phone:String(f.get('phone')).trim(),p_pin:f.get('pin')});
    if(!r||!r.ok||typeof r.token!=='string')throw new Error(r&&r.error||'invalid_credentials');
-   setSess({token:r.token,role:String(r.role||''),name:String(r.name||''),must_change_pin:r.must_change_pin===true});msg='';view='today';persist();render();const h=$('#vt');if(h)h.focus()
+   setSess({token:r.token,role:String(r.role||''),name:String(r.name||''),must_change_pin:r.must_change_pin===true});msg='';authMode='login';view='today';persist();render();const h=$('#vt');if(h)h.focus()
   }catch(err){msg=errText(err);$('#aerr').textContent=msg;btn.disabled=false}}}
-function changePinView(){return `<main class='pg narrow' id='main'><h1 class='vt'>${esc(t('change_pin_title'))}</h1><form id='cp'><label>${esc(t('old_pin'))}<input name='o' type='password' inputmode='numeric' maxlength='6' required autocomplete='current-password' dir='ltr'></label><label>${esc(t('new_pin'))}<input name='n' type='password' inputmode='numeric' pattern='[0-9]{4,6}' maxlength='6' required autocomplete='new-password' dir='ltr'></label><p class='err' id='cerr' role='alert'></p><button class='btn'>${esc(t('save'))}</button></form></main>`}
+function changePinView(){return `<main class='pg narrow' id='main'><h1 class='vt'>${esc(t('change_pin_title'))}</h1><form id='cp'><label>${esc(t('old_pin'))}<input name='o' type='password' inputmode='numeric' maxlength='6' required autocomplete='current-password' dir='ltr'></label><label>${esc(t('new_pin'))}<input name='n' type='password' inputmode='numeric' pattern='[0-9]{6}' maxlength='6' required autocomplete='new-password' dir='ltr'></label><p class='err' id='cerr' role='alert'></p><button class='btn'>${esc(t('save'))}</button></form></main>`}
 function bindChangePin(){$('#cp').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);
- try{await rpc('sq_change_pin',{p_token:sess.token,p_old:f.get('o'),p_new:f.get('n')});sess.must_change_pin=false;setSess(sess);render()}
+ if(!/^[0-9]{6}$/.test(String(f.get('n')))){$('#cerr').textContent=t('e_bad_pin');return}
+ try{const r=await rpc('sq_change_pin',{p_token:sess.token,p_old:f.get('o'),p_new:f.get('n')});if(r&&r.ok===false)throw new Error(r.error||'invalid_credentials');sess.must_change_pin=false;setSess(sess);render()}
  catch(err){if(String(err.message).includes('unauthorized')){setSess(null);render();return}$('#cerr').textContent=errText(err)}}}
 async function logout(){const s=sess;setSess(null);msg='';render();try{await rpc('sq_logout',{p_token:s.token})}catch(e){}}
 const dateRow=()=>`<div class='row'><label class='g'>${esc(t('date'))}<input type='date' id='dt' value='${esc(date)}' max='9999-12-31'></label></div>`;
@@ -439,7 +453,7 @@ function download(txt,name,type){const a=document.createElement('a');a.href=URL.
 function doBackup(){download(JSON.stringify(data),'sandouq-backup-'+Core.isoToday()+'.json','application/json');lsSet(LS.bk,String(Date.now()));if(view==='today'||view==='settings')render()}
 function settingsView(){const s=data.settings;const own=can('owner');const locked=Core.openingLocked(data);const last=Number(lsGet(LS.bk))||0;
  const curOpts=[...Object.keys(PRESETS),'custom'].map(c=>`<option value='${c}'${s.preset===c?' selected':''}>${esc(c==='custom'?t('custom'):c)}</option>`).join('');
- return `<div class='card'><h2>${esc(t('account'))}</h2><p>${esc(sess.name)}${roleText(sess.role)?' · '+esc(roleText(sess.role)):''}</p><button type='button' class='btn sec' id='lo'>${esc(t('logout'))}</button></div>
+ return `<div class='card'><h2>${esc(t('account'))}</h2><p>${esc(sess.name)}${roleText(sess.role)?' · '+esc(roleText(sess.role)):''}</p><div class='btns'><button type='button' class='btn sec' id='lo'>${esc(t('logout'))}</button><button type='button' class='btn sec' id='mydata'>${esc(t('my_data'))}</button><button type='button' class='btn dng' id='delme'>${esc(t('del_me'))}</button></div></div>
 ${own?`<form class='card' id='rf' novalidate><h2>${esc(t('restaurant'))}</h2>
 <label>${esc(t('rest_name_en'))}<input name='en' maxlength='60' value='${esc(s.names.en)}' dir='auto'></label>
 <label>${esc(t('rest_name_fr'))}<input name='fr' maxlength='60' value='${esc(s.names.fr)}' dir='auto'></label>
@@ -456,19 +470,24 @@ ${locked||data.adj.length?`<form class='card' id='af2' novalidate><h2>${esc(t('a
 <div class='card'><h2>${esc(t('staff'))}</h2><div id='stf' aria-live='polite'>…</div>
 <form id='sf'><label>${esc(t('name'))}<input name='n' required maxlength='80'></label><label>${esc(t('phone'))}<input name='p' type='tel' required maxlength='20' dir='ltr'></label>
 <label>${esc(t('role'))}<select name='r'><option value='cashier'>${esc(t('cashier'))}</option><option value='manager'>${esc(t('manager'))}</option></select></label>
-<label>${esc(t('temp_pin'))}<input name='pin' inputmode='numeric' pattern='[0-9]{4,6}' maxlength='6' required dir='ltr' autocomplete='off'></label><button class='btn'>${esc(t('add_staff'))}</button></form></div>`:''}
+<label>${esc(t('temp_pin6'))}<input name='pin' inputmode='numeric' pattern='[0-9]{6}' maxlength='6' required dir='ltr' autocomplete='off'></label><button class='btn'>${esc(t('add_staff'))}</button></form></div>`:''}
 <div class='card'><h2>${esc(t('backup'))}</h2><p class='mut'>${esc(t('backup_note'))}</p>${last?`<p>${esc(tf('backup_ok',{d:new Date(last).toLocaleDateString(LOC[lang])}))}</p>`:''}<div class='btns'><button type='button' class='btn sec' id='bk'>${esc(t('backup_export'))}</button>${own?`<button type='button' class='btn sec' id='bkr'>${esc(t('backup_import'))}</button><input type='file' id='bkf' class='vh' accept='application/json,.json' tabindex='-1' aria-hidden='true'>${lsGet(LS.prev)?`<button type='button' class='btn dng' id='undo'>${esc(t('undo_restore'))}</button>`:''}`:''}</div></div>`}
 async function loadStaff(){const box=$('#stf');if(!box)return;
  try{const staff=await rpc('sq_list_users',{p_token:sess.token});if(!Array.isArray(staff))throw new Error('error');const b=$('#stf');if(!b)return;
-  b.innerHTML=staff.map(u=>{const id=String(u&&u.id||'');const role=String(u&&u.role||'');return `<div class='kv'><span>${esc(u.name)} · <bdi>${esc(u.phone)}</bdi>${roleText(role)?' · '+esc(roleText(role)):''}${u.active?'':' ('+esc(t('inactive'))+')'}</span>${role==='owner'?'':`<span><button type='button' class='lnk' data-rp='${esc(id)}'>${esc(t('reset_pin'))}</button> <button type='button' class='lnk' data-ac='${esc(id)}' data-to='${u.active?0:1}'>${esc(u.active?t('deactivate'):t('activate'))}</button></span>`}</div>`}).join('');
-  b.querySelectorAll('[data-rp]').forEach(x=>x.onclick=async()=>{const p=prompt(t('temp_pin'));if(!p)return;if(!/^[0-9]{4,6}$/.test(p)){toast(t('e_bad_pin'),1);return}try{await rpc('sq_reset_staff_pin',{p_token:sess.token,p_user:x.dataset.rp,p_temp_pin:p});toast(t('saved'))}catch(e){toast(errText(e),1)}});
+  b.innerHTML=staff.map(u=>{const id=String(u&&u.id||'');const role=String(u&&u.role||'');return `<div class='kv'><span>${esc(u.name)} · <bdi>${esc(u.phone)}</bdi>${roleText(role)?' · '+esc(roleText(role)):''}${u.active?'':' ('+esc(t('inactive'))+')'}</span>${role==='owner'?'':`<span><button type='button' class='lnk' data-rp='${esc(id)}'>${esc(t('reset_pin'))}</button> <button type='button' class='lnk' data-ac='${esc(id)}' data-to='${u.active?0:1}'>${esc(u.active?t('deactivate'):t('activate'))}</button> <button type='button' class='lnk' data-dl='${esc(id)}' data-nm='${esc(u.name)}'>${esc(t('del_staff'))}</button></span>`}</div>`}).join('');
+  b.querySelectorAll('[data-rp]').forEach(x=>x.onclick=async()=>{const p=prompt(t('temp_pin6'));if(!p)return;if(!/^[0-9]{6}$/.test(p)){toast(t('e_bad_pin'),1);return}try{await rpc('sq_reset_staff_pin',{p_token:sess.token,p_user:x.dataset.rp,p_temp_pin:p});toast(t('saved'))}catch(e){toast(errText(e),1)}});
   b.querySelectorAll('[data-ac]').forEach(x=>x.onclick=async()=>{try{await rpc('sq_set_active',{p_token:sess.token,p_user:x.dataset.ac,p_active:x.dataset.to==='1'});loadStaff()}catch(e){toast(errText(e),1)}});
+  b.querySelectorAll('[data-dl]').forEach(x=>x.onclick=async()=>{if(!confirm(tf('confirm_del_staff',{n:x.dataset.nm})))return;try{await rpc('sq_delete_staff',{p_token:sess.token,p_user:x.dataset.dl});toast(t('saved'));loadStaff()}catch(e){toast(errText(e),1)}});
  }catch(e){const b=$('#stf');if(b)b.textContent=errText(e)}}
 function resizeLogo(file,cb){const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,256/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.width*k));c.height=Math.max(1,Math.round(im.height*k));c.getContext('2d').drawImage(im,0,0,c.width,c.height);const u=c.toDataURL('image/png');if(u.length<=MAX_LOGO)cb(u);else toast(t('e_generic'),1)};im.onerror=()=>toast(t('e_generic'),1);im.src=r.result};r.readAsDataURL(file)}
 function parseDenoms(v){const parts=String(v).trim().split(/[\s;]+/).filter(Boolean);const out=[];for(const p of parts){const c=Core.parse(p);if(c===null||c<=0||c>1e8)return null;out.push(c)}
  return out.length&&out.length<=20&&new Set(out).size===out.length?out.sort((a,b)=>b-a):null}
 function bindSettings(){
- $('#lo').onclick=logout;const rf=$('#rf');
+ $('#lo').onclick=logout;
+ $('#mydata').onclick=async()=>{try{const d=await rpc('sq_my_data',{p_token:sess.token});download(JSON.stringify(d,null,1),'sandouq-my-account-'+Core.isoToday()+'.json','application/json')}catch(e){toast(errText(e),1)}};
+ $('#delme').onclick=async()=>{if(!confirm(t(can('owner')?'confirm_del_owner':'confirm_del_me')))return;const p=prompt(t('enter_pin'));if(!p)return;
+  try{const r=await rpc('sq_delete_my_data',{p_token:sess.token,p_pin:p,p_confirm:'DELETE'});if(!r||r.ok!==true)throw new Error(r&&r.error||'invalid_credentials');setSess(null);msg=t('deleted');render()}catch(e){toast(errText(e),1)}};
+ const rf=$('#rf');
  if(rf){
   $('#preset').onchange=e=>{const p=e.target.value;$('#dnl').hidden=p!=='custom';if(p!=='custom')$('#cur').value=p};
   rf.onsubmit=e=>{e.preventDefault();const f=new FormData(rf);const preset=String(f.get('preset'));if(preset!=='custom'&&!PRESETS[preset])return;
@@ -484,7 +503,7 @@ function bindSettings(){
    {const l=Core.lastClosed(data);if(l&&dd<=l){fieldErr($('#adja'),'adja-e',tf('adj_after',{d:l}));return}}
    if(commit(d=>{const l=Core.lastClosed(d);if(l&&dd<=l)return;if(d.adj.length<MAX_ADJ)d.adj.push({id:Date.now(),date:dd,amount:a,note:String(f.get('n')).trim().slice(0,120)})})){render();toast(t('saved'))}};
   $('#sf').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);
-   if(!/^[0-9]{4,6}$/.test(String(f.get('pin')))){toast(t('e_bad_pin'),1);return}
+   if(!/^[0-9]{6}$/.test(String(f.get('pin')))){toast(t('e_bad_pin'),1);return}
    try{await rpc('sq_add_staff',{p_token:sess.token,p_name:String(f.get('n')).trim(),p_phone:String(f.get('p')).trim(),p_role:f.get('r')==='manager'?'manager':'cashier',p_temp_pin:f.get('pin')});e.target.reset();toast(t('saved'));loadStaff()}catch(err){toast(errText(err),1)}};
   loadStaff()}
  $('#bk').onclick=doBackup;
