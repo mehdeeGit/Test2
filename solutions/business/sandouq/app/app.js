@@ -343,7 +343,7 @@ ${setup?`<label>${esc(t('email'))}<input name='email' type='email' maxlength='12
 <p class='err' id='aerr' role='alert'>${esc(msg)}</p>
 <button class='btn' type='submit'>${esc(setup?t('create_owner'):t('login'))}</button></form>
 <button type='button' class='lnk' id='swap'>${esc(setup?t('back_login'):t('first_time'))}</button></main>`}
-function pilotNote(){return ''}
+function pilotNote(){return `<p class='pilot'>${esc(t('pilot'))}</p>`}
 function bindAuth(){
  $('#swap').onclick=()=>{authMode=authMode==='login'?'setup':'login';msg='';render();const f=$('#af input');if(f)f.focus()};
  $('#af').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);const btn=e.target.querySelector('button[type=submit]');
