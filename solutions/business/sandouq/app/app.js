@@ -39,7 +39,8 @@ opening_locked:['The opening balance is fixed because a day has been closed. Add
 adjustments:['Cash adjustments','Ajustements de caisse','تعديلات نقدية'],
 adj_amount:['Amount (use − for money taken out)','Montant (− pour un retrait)','المبلغ (− للمبلغ المسحوب)'],
 adj_add:['Add adjustment','Ajouter l’ajustement','إضافة التعديل'],
-adj_closed:['That day is closed. Choose an open day.','Cette journée est clôturée. Choisissez une journée ouverte.','هذا اليوم مغلق. اختر يومًا مفتوحًا.'],
+adj_after:['Choose a date after the last closed day ({d}).','Choisissez une date après la dernière journée clôturée ({d}).','اختر تاريخًا بعد آخر يوم مغلق ({d}).'],
+before_closed:['This day is before the last closed day ({d}), so it cannot be changed. To change it, the owner reopens the later days first, newest first.','Cette journée précède la dernière journée clôturée ({d}) et ne peut pas être modifiée. Pour la modifier, le propriétaire rouvre d’abord les journées suivantes, de la plus récente à la plus ancienne.','هذا اليوم قبل آخر يوم مغلق ({d})، لذا لا يمكن تغييره. لتغييره، يعيد المالك فتح الأيام اللاحقة أولًا، من الأحدث إلى الأقدم.'],
 open:['Open','Ouvert','مفتوح'],
 closed:['Closed','Clôturé','مغلق'],
 close_day:['Close day','Clôturer la journée','إغلاق اليوم'],
@@ -199,6 +200,8 @@ snapshot(data,d){const r=Core.ledger(data,d)[d];return {expected:r.expected,coun
 month(data,ym){const L=Core.ledger(data);const keys=Object.keys(data.days).filter(k=>k.startsWith(ym)).sort();let rev=0,pur=0,closed=0,vari=0,counted=0;
  keys.forEach(k=>{const x=data.days[k];rev+=x.revenue;pur+=Core.purchTotal(x);if(x.closed)closed++;const v=L[k].variance;if(v!==null){vari+=v;counted++}});
  return {keys,L,rev,pur,closed,vari,counted,pct:rev>0?pur*100/rev:0}},
+lastClosed(data){return Object.keys(data.days).filter(k=>data.days[k].closed).sort().pop()||''},
+frozen(data,d){const l=Core.lastClosed(data);return Core.day(data,d).closed||(!!l&&d<l)},
 openingLocked(data){return Object.keys(data.days).some(k=>data.days[k].closed)},
 /* Fill snapshots for closed days that have none (old data), in date order so each one starts from the frozen day before it. */
 freeze(data){Object.keys(data.days).sort().forEach(k=>{const x=data.days[k];if(x.closed&&!x.snap)x.snap=Core.snapshot(data,k)});return data},
@@ -225,7 +228,6 @@ clean(o){const bad=f=>{throw new Error('bad:'+f)};
  const preset=s.preset==='custom'||PRESETS[s.preset]?s.preset:bad('preset');
  let denoms;if(preset==='custom'){if(!Array.isArray(s.denoms)||!s.denoms.length||s.denoms.length>20||!s.denoms.every(d=>isInt(d,1,1e8))||new Set(s.denoms).size!==s.denoms.length)bad('denoms');denoms=s.denoms.slice().sort((a,b)=>b-a)}
  else denoms=PRESETS[preset].slice();
- const allowed=new Set([...Object.values(PRESETS).flat(),...LEGACY_DENOMS,...denoms].map(String));
  if(!o.days||typeof o.days!=='object'||Array.isArray(o.days))bad('days');
  const dk=Object.keys(o.days);if(dk.length>MAX_DAYS)bad('days');
  const days={};
@@ -233,7 +235,7 @@ clean(o){const bad=f=>{throw new Error('bad:'+f)};
   if(!isInt(x.revenue,0,MAX_CENTS)||!isInt(x.float,0,MAX_CENTS))bad('amount '+k);
   if(typeof x.closed!=='boolean'||typeof x.counted!=='boolean')bad('flags '+k);
   const count={};if(!x.count||typeof x.count!=='object'||Array.isArray(x.count))bad('count '+k);
-  for(const d of Object.keys(x.count)){if(!allowed.has(d)||!isInt(x.count[d],0,MAX_QTY))bad('count '+k);if(x.count[d]>0)count[d]=x.count[d]}
+  for(const d of Object.keys(x.count)){if(!/^[1-9]\d{0,8}$/.test(d)||Number(d)>1e8||!isInt(x.count[d],0,MAX_QTY))bad('count '+k);if(x.count[d]>0)count[d]=x.count[d]}
   if(!Array.isArray(x.purchases)||x.purchases.length>MAX_PURCH)bad('purchases '+k);
   const purchases=x.purchases.map((p,i)=>{if(!p||typeof p!=='object'||!isInt(p.amount,1,MAX_CENTS)||!CATS.includes(p.category))bad('purchase '+k);
    if(p.supplier!=null&&typeof p.supplier!=='string'||p.note!=null&&typeof p.note!=='string')bad('purchase '+k);
@@ -363,9 +365,9 @@ async function logout(){const s=sess;setSess(null);msg='';render();try{await rpc
 const dateRow=()=>`<div class='row'><label class='g'>${esc(t('date'))}<input type='date' id='dt' value='${esc(date)}' max='9999-12-31'></label></div>`;
 function backupNote(){if(!Object.keys(data.days).length)return '';const last=Number(lsGet(LS.bk))||0;const n=last?Math.floor((Date.now()-last)/864e5):null;
  if(n!==null&&n<7)return '';return `<div class='note' role='status'><p>${esc(n===null?t('backup_none'):tf('backup_days',{n}))}</p><button type='button' class='btn' id='bk2'>${esc(t('backup_export'))}</button></div>`}
-function todayView(){const x=Core.day(data,date),r=Core.ledger(data,date)[date];const lock=x.closed;
- return `${backupNote()}${dateRow()}<p class='pill ${lock?'c':'o'}'>${esc(lock?t('closed'):t('open'))}</p>
-${lock?`<p class='mut'>${esc(t('day_locked'))}</p>`:''}
+function todayView(){const x=Core.day(data,date),r=Core.ledger(data,date)[date];const lock=Core.frozen(data,date);
+ return `${backupNote()}${dateRow()}<p class='pill ${x.closed?'c':'o'}'>${esc(x.closed?t('closed'):t('open'))}</p>
+${lockMsg()}
 <div class='card'><label>${esc(t('revenue'))}<input id='rev' inputmode='decimal' autocomplete='off' value='${esc(inputVal(x.revenue))}' ${lock?'disabled':''} aria-describedby='rev-e'><span class='ferr' id='rev-e'></span></label>
 <label>${esc(t('float'))}<input id='flt' inputmode='decimal' autocomplete='off' value='${esc(inputVal(x.float))}' ${lock?'disabled':''} aria-describedby='flt-h flt-e'><span class='hint' id='flt-h'>${esc(t('float_hint'))}</span><span class='ferr' id='flt-e'></span></label>
 <div class='kv'><span>${esc(t('start_cash'))}</span><b>${money(r.start)}</b></div>
@@ -373,20 +375,21 @@ ${lock?`<p class='mut'>${esc(t('day_locked'))}</p>`:''}
 <div class='kv big'><span>${esc(t('expected'))}</span><b>${money(r.expected)}</b></div>
 <div class='kv'><span>${esc(t('counted'))}</span><b>${r.counted===null?esc(t('not_counted')):money(r.counted)}</b></div>
 <div class='kv'><span>${esc(t('variance'))}</span><b class='${r.variance===null?'':r.variance<0?'neg':r.variance>0?'pos':''}'>${r.variance===null?'—':money(r.variance)}</b></div>
-<div class='btns'>${lock?(can('owner')?`<button type='button' class='btn sec' id='reopen'>${esc(t('reopen_day'))}</button>`:''):`<button type='button' class='btn' id='saveday'>${esc(t('save'))}</button>${can('close')?`<button type='button' class='btn sec' id='closeday'>${esc(t('close_day'))}</button>`:''}`}
+<div class='btns'>${lock?(x.closed&&date===Core.lastClosed(data)&&can('owner')?`<button type='button' class='btn sec' id='reopen'>${esc(t('reopen_day'))}</button>`:''):`<button type='button' class='btn' id='saveday'>${esc(t('save'))}</button>${can('close')?`<button type='button' class='btn sec' id='closeday'>${esc(t('close_day'))}</button>`:''}`}
 <button type='button' class='btn sec' id='prt'>${esc(t('print'))}</button></div></div>`}
+function lockMsg(){if(!Core.frozen(data,date))return '';const x=Core.day(data,date);return `<p class='mut' role='note'>${esc(x.closed?t('day_locked'):tf('before_closed',{d:Core.lastClosed(data)}))}</p>`}
 function bindDate(){$('#dt').onchange=e=>{setDate(e.target.value);render()};const b=$('#bk2');if(b)b.onclick=doBackup}
 function bindToday(){bindDate();
  const sv=()=>{const r=$('#rev').value.trim(),f=$('#flt').value.trim();const rv=r===''?0:Core.parse(r),fv=f===''?0:Core.parse(f);
   fieldErr($('#flt'),'flt-e',fv===null?t('e_amount'):'');fieldErr($('#rev'),'rev-e',rv===null?t('e_amount'):'');if(rv===null||fv===null)return false;
-  return commit(d=>{const x=d.days[date]||(d.days[date]=Core.emptyDay());if(x.closed)return;x.revenue=rv;x.float=fv})};
+  return commit(d=>{const x=d.days[date]||(d.days[date]=Core.emptyDay());if(Core.frozen(d,date))return;x.revenue=rv;x.float=fv})};
  const s=$('#saveday');if(s)s.onclick=()=>{if(sv()){render();toast(t('saved'))}};
  const c=$('#closeday');if(c)c.onclick=()=>{if(!sv())return;if(!Core.day(data,date).counted&&!confirm(t('not_counted_close')))return;
-  commit(d=>{const x=d.days[date];if(!x||x.closed)return;x.snap=Core.snapshot(d,date);x.closed=true});render();toast(t('saved'))};
- const o=$('#reopen');if(o)o.onclick=()=>{if(!can('owner'))return;commit(d=>{const x=d.days[date];if(x){x.closed=false;x.snap=null}});render()};
+  commit(d=>{const x=d.days[date];if(!x||Core.frozen(d,date))return;x.snap=Core.snapshot(d,date);x.closed=true});render();toast(t('saved'))};
+ const o=$('#reopen');if(o)o.onclick=()=>{if(!can('owner'))return;commit(d=>{const x=d.days[date];if(x&&date===Core.lastClosed(d)){x.closed=false;x.snap=null}});render()};
  $('#prt').onclick=()=>window.print()}
 function denomList(x){const ds=data.settings.denoms.slice();Object.keys(x.count||{}).map(Number).forEach(d=>{if(!ds.includes(d))ds.push(d)});return ds.sort((a,b)=>b-a)}
-function cashView(){const x=Core.day(data,date),lock=x.closed;const r=Core.ledger(data,date)[date];
+function cashView(){const x=Core.day(data,date),lock=Core.frozen(data,date);const r=Core.ledger(data,date)[date];
  return `${dateRow()}<div class='card'><table class='tb'><caption class='vh'>${esc(t('cash'))}</caption><thead><tr><th scope='col'>${esc(t('denomination'))}</th><th scope='col'>${esc(t('quantity'))}</th><th scope='col' class='num'>${esc(t('subtotal'))}</th></tr></thead><tbody>
 ${denomList(x).map(d=>{const q=(x.count||{})[d]||0;return `<tr><th scope='row'><bdi class='num'>${esc(denomText(d))}</bdi></th><td><input class='q' id='q${d}' data-d='${d}' inputmode='numeric' autocomplete='off' value='${q?esc(q):''}' ${lock?'disabled':''} aria-label='${esc(tf('qty_of',{d:denomText(d)}))}'></td><td class='num'>${money(d*q)}</td></tr>`}).join('')}</tbody></table>
 <p class='ferr' id='q-e' role='alert'></p>
@@ -394,27 +397,27 @@ ${denomList(x).map(d=>{const q=(x.count||{})[d]||0;return `<tr><th scope='row'><
 <div class='kv'><span>${esc(t('expected'))}</span><b>${money(r.expected)}</b></div>
 <div class='kv big'><span>${esc(t('variance'))}</span><b class='${r.variance===null?'':r.variance<0?'neg':r.variance>0?'pos':''}'>${r.variance===null?'—':money(r.variance)}</b></div>
 <p class='hint'>${esc(t('variance_hint'))}</p>
-${lock?`<p class='mut'>${esc(t('day_locked'))}</p>`:`<div class='btns'><button type='button' class='btn' id='savecnt'>${esc(t('save'))}</button>${x.counted?`<button type='button' class='btn sec' id='clrcnt'>${esc(t('clear_count'))}</button>`:''}</div>`}</div>`}
+${lock?lockMsg():`<div class='btns'><button type='button' class='btn' id='savecnt'>${esc(t('save'))}</button>${x.counted?`<button type='button' class='btn sec' id='clrcnt'>${esc(t('clear_count'))}</button>`:''}</div>`}</div>`}
 function bindCash(){bindDate();
  const s=$('#savecnt');if(s)s.onclick=()=>{const count={};let badEl=null;
   document.querySelectorAll('.q').forEach(i=>{const v=i.value.trim().replace(/[٠-٩]/g,c=>String(c.charCodeAt(0)-0x660));if(v===''){i.setAttribute('aria-invalid','false');return}
    if(!/^\d{1,6}$/.test(v)){i.setAttribute('aria-invalid','true');badEl=badEl||i;return}i.setAttribute('aria-invalid','false');const n=Number(v);if(n>0)count[i.dataset.d]=n});
   if(badEl){$('#q-e').textContent=t('e_qty');badEl.focus();return}
-  if(commit(d=>{const x=d.days[date]||(d.days[date]=Core.emptyDay());if(x.closed)return;x.count=count;x.counted=true})){render();toast(t('saved'))}};
- const c=$('#clrcnt');if(c)c.onclick=()=>{commit(d=>{const x=d.days[date];if(x&&!x.closed){x.count={};x.counted=false}});render()}}
-function purchView(){const x=Core.day(data,date),lock=x.closed;
+  if(commit(d=>{const x=d.days[date]||(d.days[date]=Core.emptyDay());if(Core.frozen(d,date))return;x.count=count;x.counted=true})){render();toast(t('saved'))}};
+ const c=$('#clrcnt');if(c)c.onclick=()=>{commit(d=>{const x=d.days[date];if(x&&!Core.frozen(d,date)){x.count={};x.counted=false}});render()}}
+function purchView(){const x=Core.day(data,date),lock=Core.frozen(data,date);
  return `${dateRow()}<div class='cols'><div class='card'><h2>${esc(t('purchases'))}</h2>${x.purchases.length?`<table class='tb'><tbody>${x.purchases.map(p=>`<tr><td>${esc(p.supplier||'—')}<br><small class='mut'>${esc(t('c_'+p.category))}${p.note?' · '+esc(p.note):''}</small></td><td class='num'>${money(p.amount)}</td><td>${lock?'':`<button type='button' class='x' data-del='${esc(p.id)}' aria-label='${esc(t('remove')+': '+(p.supplier||t('c_'+p.category))+' '+moneyText(p.amount))}'>✕</button>`}</td></tr>`).join('')}</tbody></table>`:`<p class='mut'>${esc(t('none_yet'))}</p>`}
 <div class='kv'><span>${esc(t('total_purchases'))}</span><b>${money(Core.purchTotal(x))}</b></div></div>
-${lock?`<p class='mut'>${esc(t('day_locked'))}</p>`:`<form class='card' id='pf' novalidate><h2>${esc(t('add'))}</h2><label>${esc(t('supplier'))}<input name='s' id='ps' maxlength='60' autocomplete='off'></label>
+${lock?lockMsg():`<form class='card' id='pf' novalidate><h2>${esc(t('add'))}</h2><label>${esc(t('supplier'))}<input name='s' id='ps' maxlength='60' autocomplete='off'></label>
 <label>${esc(t('category'))}<select name='c' id='pc'>${CATS.map(c=>`<option value='${c}'>${esc(t('c_'+c))}</option>`).join('')}</select></label>
 <label>${esc(t('amount'))}<input name='a' id='pa' inputmode='decimal' autocomplete='off' required aria-describedby='pa-e'><span class='ferr' id='pa-e'></span></label><label>${esc(t('note'))}<input name='n' id='pn' maxlength='120' autocomplete='off'></label>
 <button class='btn' id='padd'>${esc(t('add'))}</button></form>`}</div>`}
 function bindPurch(){bindDate();
- document.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{if(!confirm(t('remove_purchase')))return;const id=Number(b.dataset.del);commit(d=>{const x=d.days[date];if(x&&!x.closed)x.purchases=x.purchases.filter(p=>p.id!==id)});render();const h=$('#padd')||$('#vt');if(h)h.focus()});
+ document.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{if(!confirm(t('remove_purchase')))return;const id=Number(b.dataset.del);commit(d=>{const x=d.days[date];if(x&&!Core.frozen(d,date))x.purchases=x.purchases.filter(p=>p.id!==id)});render();const h=$('#padd')||$('#vt');if(h)h.focus()});
  const f=$('#pf');if(f)f.onsubmit=e=>{e.preventDefault();const fd=new FormData(f);const a=Core.parse(fd.get('a'));const cat=String(fd.get('c'));
   if(a===null||a<=0){fieldErr($('#pa'),'pa-e',a===null?t('e_amount'):t('e_amount_pos'));return}fieldErr($('#pa'),'pa-e','');if(!CATS.includes(cat))return;
   const p={id:Date.now()*10+Math.floor(Math.random()*10),supplier:String(fd.get('s')).trim().slice(0,60),category:cat,amount:a,note:String(fd.get('n')).trim().slice(0,120)};
-  if(commit(d=>{const x=d.days[date]||(d.days[date]=Core.emptyDay());if(x.closed||x.purchases.length>=MAX_PURCH)return;x.purchases.push(p)})){render();toast(t('saved'));const s=$('#ps');if(s)s.focus()}}}
+  if(commit(d=>{const x=d.days[date]||(d.days[date]=Core.emptyDay());if(Core.frozen(d,date)||x.purchases.length>=MAX_PURCH)return;x.purchases.push(p)})){render();toast(t('saved'));const s=$('#ps');if(s)s.focus()}}}
 function dashView(){const m=Core.month(data,month);const max=Math.max(1,...m.keys.map(k=>Math.max(data.days[k].revenue,Core.purchTotal(data.days[k]))));
  const bars=m.keys.map((k,i)=>{const x=data.days[k],w=100/Math.max(1,m.keys.length);const rh=x.revenue/max*100,ph=Core.purchTotal(x)/max*100;const f=n=>Number(n.toFixed(3));
   return `<rect class='r' x='${f(i*w+w*.08)}' y='${f(100-rh)}' width='${f(w*.38)}' height='${f(rh)}'/><rect class='p' x='${f(i*w+w*.5)}' y='${f(100-ph)}' width='${f(w*.38)}' height='${f(ph)}'/>`}).join('');
@@ -478,8 +481,8 @@ function bindSettings(){
   const rm=$('#rmlogo');if(rm)rm.onclick=()=>{commit(d=>{d.settings.logo=''});render()};
   const af=$('#af2');if(af)af.onsubmit=e=>{e.preventDefault();const f=new FormData(af);const dd=String(f.get('d'));const a=Core.parseSigned(f.get('a'));
    if(!DAY_RE.test(dd))return;if(a===null||a===0){fieldErr($('#adja'),'adja-e',t('e_amount'));return}
-   if(Core.day(data,dd).closed){fieldErr($('#adja'),'adja-e',t('adj_closed'));return}
-   if(commit(d=>{if(d.days[dd]&&d.days[dd].closed)return;if(d.adj.length<MAX_ADJ)d.adj.push({id:Date.now(),date:dd,amount:a,note:String(f.get('n')).trim().slice(0,120)})})){render();toast(t('saved'))}};
+   {const l=Core.lastClosed(data);if(l&&dd<=l){fieldErr($('#adja'),'adja-e',tf('adj_after',{d:l}));return}}
+   if(commit(d=>{const l=Core.lastClosed(d);if(l&&dd<=l)return;if(d.adj.length<MAX_ADJ)d.adj.push({id:Date.now(),date:dd,amount:a,note:String(f.get('n')).trim().slice(0,120)})})){render();toast(t('saved'))}};
   $('#sf').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);
    if(!/^[0-9]{4,6}$/.test(String(f.get('pin')))){toast(t('e_bad_pin'),1);return}
    try{await rpc('sq_add_staff',{p_token:sess.token,p_name:String(f.get('n')).trim(),p_phone:String(f.get('p')).trim(),p_role:f.get('r')==='manager'?'manager':'cashier',p_temp_pin:f.get('pin')});e.target.reset();toast(t('saved'));loadStaff()}catch(err){toast(errText(err),1)}};
@@ -487,7 +490,7 @@ function bindSettings(){
  $('#bk').onclick=doBackup;
  const br=$('#bkr');if(br)br.onclick=()=>$('#bkf').click();
  const bf=$('#bkf');if(bf)bf.onchange=e=>{const fl=e.target.files[0];e.target.value='';if(!fl||!can('owner'))return;if(fl.size>8e6){toast(t('e_backup'),1);return}
-  const r=new FileReader();r.onload=()=>{let d;try{d=Core.load(JSON.parse(r.result))}catch(x){toast(t('e_backup'),1);return}
+  const r=new FileReader();r.onload=()=>{let d;try{let o=JSON.parse(r.result);if(o&&typeof o==='object'&&!Array.isArray(o)&&!('days' in o)&&typeof o.sq_data_v1==='string')o=JSON.parse(o.sq_data_v1);d=Core.load(o)}catch(x){toast(t('e_backup'),1);return}
    const ks=Object.keys(d.days).sort();if(!confirm(tf('confirm_restore',{n:ks.length,a:ks[0]||'—',b:ks[ks.length-1]||'—'})))return;
    const cur=lsGet(LS.data);if(cur&&!lsSet(LS.prev,cur)){toast(t('e_storage'),1);return}
    data=d;if(save()){render();toast(t('restored'))}};r.readAsText(fl)};
