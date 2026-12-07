@@ -43,5 +43,4 @@ document.addEventListener('click',ddClose);
 // Escape closes the open dropdown (or else the phone menu) and puts focus back on the button that opened it.
 document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;const o=document.querySelector('.dd.o');if(o){ddClose();o.firstElementChild.focus();return}if(nv.classList.contains('o')){setM(false);bg.focus()}});
 const bg=document.getElementById('bg'),nv=document.getElementById('nav');const setM=o=>{nv.classList.toggle('o',o);bg.setAttribute('aria-expanded',o);bg.textContent=o?'✕':'☰';bg.setAttribute('aria-label',o?'Close menu':'Open menu');document.body.style.overflow=o?'hidden':''};bg.onclick=e=>{e.stopPropagation();setM(!nv.classList.contains('o'))};nv.addEventListener('click',e=>{e.stopPropagation();if(e.target.closest('a'))setM(false)});document.addEventListener('click',()=>setM(false));
-const cf=document.getElementById('cf');if(cf)cf.addEventListener('submit',e=>{e.preventDefault();const to=['abboub.mehdi','gmail.com'].join('@');location.href='mailto:'+to+'?subject='+encodeURIComponent('[Auress Labs] '+cf.t.value+': '+cf.s.value)+'&body='+encodeURIComponent(cf.m.value)});
 </script></body></html>
