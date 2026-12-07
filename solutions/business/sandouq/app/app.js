@@ -305,7 +305,9 @@ const inputVal=c=>c?Core.plain(c,lang==='fr'?',':'.'):'';
 const denomText=c=>fmtNum(c)+' '+data.settings.currency;
 function save(){if(!lsSet(LS.data,JSON.stringify(data))){toast(t('e_storage'),1);return false}return true}
 /* Every change re-reads the stored book first, so a second tab's work is never overwritten, then applies the change and saves. */
-function commit(fn){try{const raw=lsGet(LS.data);if(raw)data=Core.load(JSON.parse(raw))}catch(e){}fn(data);return save()}
+/* commit(): re-reads the saved data (another tab may have changed it), applies fn and saves. fn returns false to change
+   nothing: then nothing is saved and the screen is redrawn, so a day closed meanwhile shows as locked. */
+function commit(fn){try{const raw=lsGet(LS.data);if(raw)data=Core.load(JSON.parse(raw))}catch(e){}if(fn(data)===false){render();if(Core.frozen(data,date))toast(Core.day(data,date).closed?t('day_locked'):tf('before_closed',{d:Core.lastClosed(data)}));return false}return save()}
 const restName=()=>data.settings.names[lang]||data.settings.names.fr||data.settings.names.en||data.settings.names.ar||t('app_name');
 function errText(e){const m=String(e&&e.message||e||'');if(m==='network')return t('e_network');
  for(const k of ['invalid_credentials','locked','owner_exists','bad_setup_code','bad_pin','weak_pin','bad_email','not_found','bad_phone','user_limit','forbidden','unauthorized'])if(m.includes(k))return t('e_'+k);
@@ -396,10 +398,10 @@ function bindDate(){$('#dt').onchange=e=>{setDate(e.target.value);render()};cons
 function bindToday(){bindDate();
  const sv=()=>{const r=$('#rev').value.trim(),f=$('#flt').value.trim();const rv=r===''?0:Core.parse(r),fv=f===''?0:Core.parse(f);
   fieldErr($('#flt'),'flt-e',fv===null?t('e_amount'):'');fieldErr($('#rev'),'rev-e',rv===null?t('e_amount'):'');if(rv===null||fv===null)return false;
-  return commit(d=>{const x=d.days[date]||(d.days[date]=Core.emptyDay());if(Core.frozen(d,date))return;x.revenue=rv;x.float=fv})};
+  return commit(d=>{if(Core.frozen(d,date))return false;const x=d.days[date]||(d.days[date]=Core.emptyDay());x.revenue=rv;x.float=fv})};
  const s=$('#saveday');if(s)s.onclick=()=>{if(sv()){render();toast(t('saved'))}};
  const c=$('#closeday');if(c)c.onclick=()=>{if(!sv())return;if(!Core.day(data,date).counted&&!confirm(t('not_counted_close')))return;
-  commit(d=>{const x=d.days[date];if(!x||Core.frozen(d,date))return;x.snap=Core.snapshot(d,date);x.closed=true});render();toast(t('saved'))};
+  if(commit(d=>{const x=d.days[date];if(!x||Core.frozen(d,date))return false;x.snap=Core.snapshot(d,date);x.closed=true})){render();toast(t('saved'))}};
  const o=$('#reopen');if(o)o.onclick=()=>{if(!can('owner'))return;commit(d=>{const x=d.days[date];if(x&&date===Core.lastClosed(d)){x.closed=false;x.snap=null}});render()};
  $('#prt').onclick=()=>window.print()}
 function denomList(x){const ds=data.settings.denoms.slice();Object.keys(x.count||{}).map(Number).forEach(d=>{if(!ds.includes(d))ds.push(d)});return ds.sort((a,b)=>b-a)}
@@ -417,7 +419,7 @@ function bindCash(){bindDate();
   document.querySelectorAll('.q').forEach(i=>{const v=i.value.trim().replace(/[٠-٩]/g,c=>String(c.charCodeAt(0)-0x660));if(v===''){i.setAttribute('aria-invalid','false');return}
    if(!/^\d{1,6}$/.test(v)){i.setAttribute('aria-invalid','true');badEl=badEl||i;return}i.setAttribute('aria-invalid','false');const n=Number(v);if(n>0)count[i.dataset.d]=n});
   if(badEl){$('#q-e').textContent=t('e_qty');badEl.focus();return}
-  if(commit(d=>{const x=d.days[date]||(d.days[date]=Core.emptyDay());if(Core.frozen(d,date))return;x.count=count;x.counted=true})){render();toast(t('saved'))}};
+  if(commit(d=>{if(Core.frozen(d,date))return false;const x=d.days[date]||(d.days[date]=Core.emptyDay());x.count=count;x.counted=true})){render();toast(t('saved'))}};
  const c=$('#clrcnt');if(c)c.onclick=()=>{commit(d=>{const x=d.days[date];if(x&&!Core.frozen(d,date)){x.count={};x.counted=false}});render()}}
 function purchView(){const x=Core.day(data,date),lock=Core.frozen(data,date);
  return `${dateRow()}<div class='cols'><div class='card'><h2>${esc(t('purchases'))}</h2>${x.purchases.length?`<table class='tb'><tbody>${x.purchases.map(p=>`<tr><td>${esc(p.supplier||'—')}<br><small class='mut'>${esc(t('c_'+p.category))}${p.note?' · '+esc(p.note):''}</small></td><td class='num'>${money(p.amount)}</td><td>${lock?'':`<button type='button' class='x' data-del='${esc(p.id)}' aria-label='${esc(t('remove')+': '+(p.supplier||t('c_'+p.category))+' '+moneyText(p.amount))}'>✕</button>`}</td></tr>`).join('')}</tbody></table>`:`<p class='mut'>${esc(t('none_yet'))}</p>`}
@@ -431,7 +433,7 @@ function bindPurch(){bindDate();
  const f=$('#pf');if(f)f.onsubmit=e=>{e.preventDefault();const fd=new FormData(f);const a=Core.parse(fd.get('a'));const cat=String(fd.get('c'));
   if(a===null||a<=0){fieldErr($('#pa'),'pa-e',a===null?t('e_amount'):t('e_amount_pos'));return}fieldErr($('#pa'),'pa-e','');if(!CATS.includes(cat))return;
   const p={id:Date.now()*10+Math.floor(Math.random()*10),supplier:String(fd.get('s')).trim().slice(0,60),category:cat,amount:a,note:String(fd.get('n')).trim().slice(0,120)};
-  if(commit(d=>{const x=d.days[date]||(d.days[date]=Core.emptyDay());if(Core.frozen(d,date)||x.purchases.length>=MAX_PURCH)return;x.purchases.push(p)})){render();toast(t('saved'));const s=$('#ps');if(s)s.focus()}}}
+  if(commit(d=>{if(Core.frozen(d,date))return false;const x=d.days[date]||(d.days[date]=Core.emptyDay());if(x.purchases.length>=MAX_PURCH)return false;x.purchases.push(p)})){render();toast(t('saved'));const s=$('#ps');if(s)s.focus()}}}
 function dashView(){const m=Core.month(data,month);const max=Math.max(1,...m.keys.map(k=>Math.max(data.days[k].revenue,Core.purchTotal(data.days[k]))));
  const bars=m.keys.map((k,i)=>{const x=data.days[k],w=100/Math.max(1,m.keys.length);const rh=x.revenue/max*100,ph=Core.purchTotal(x)/max*100;const f=n=>Number(n.toFixed(3));
   return `<rect class='r' x='${f(i*w+w*.08)}' y='${f(100-rh)}' width='${f(w*.38)}' height='${f(rh)}'/><rect class='p' x='${f(i*w+w*.5)}' y='${f(100-ph)}' width='${f(w*.38)}' height='${f(ph)}'/>`}).join('');
