@@ -322,14 +322,15 @@ async function rpc(fn,args){let r;
  if(!r.ok)throw new Error((j&&j.message)||'error');return j}
 /* In-page PIN dialog (never window.prompt(), which shows the PIN in clear and cannot be translated or styled).
    o: title, text, label, secret (password field), ok, danger, submit(pin) -> '' to close or an error shown in the dialog.
-   Native <dialog>: focus stays inside, Esc cancels, and focus returns to the button that opened it. */
+   Native <dialog>: focus stays inside, Esc cancels, and focus returns to the button that opened it.
+   A session that ended on the server (unauthorized) closes the dialog and goes back to the login screen. */
 function pinDialog(o){const opener=document.activeElement;const d=document.createElement('dialog');d.className='dlg';d.setAttribute('aria-labelledby','dlg-t');if(o.text)d.setAttribute('aria-describedby','dlg-d');
  d.innerHTML=`<form id='dlg-f' novalidate><h2 id='dlg-t'>${esc(o.title)}</h2>${o.text?`<p id='dlg-d'>${esc(o.text)}</p>`:''}<label for='dlg-i'>${esc(o.label)}</label><input id='dlg-i' name='pin' type='${o.secret?'password':'text'}' inputmode='numeric' maxlength='6' dir='ltr' autocomplete='${o.secret?'current-password':'off'}' aria-describedby='dlg-e' aria-invalid='false'><p class='ferr' id='dlg-e' role='alert'></p><div class='btns'><button type='button' class='btn sec' id='dlg-c'>${esc(t('cancel'))}</button><button class='btn${o.danger?' dng':''}' id='dlg-ok'>${esc(o.ok)}</button></div></form>`;
  document.body.appendChild(d);const i=d.querySelector('#dlg-i'),er=d.querySelector('#dlg-e'),ok=d.querySelector('#dlg-ok');
  d.addEventListener('close',()=>{d.remove();if(opener&&opener.isConnected&&opener.focus)opener.focus()});
  d.querySelector('#dlg-c').onclick=()=>d.close();
  d.querySelector('form').onsubmit=async ev=>{ev.preventDefault();if(ok.disabled)return;ok.disabled=true;let m='';
-  try{m=await o.submit(i.value.trim().replace(/[٠-٩]/g,c=>String(c.charCodeAt(0)-0x660)))}catch(x){m=errText(x)}
+  try{m=await o.submit(i.value.trim().replace(/[٠-٩]/g,c=>String(c.charCodeAt(0)-0x660)))}catch(x){if(String(x&&x.message).includes('unauthorized')){d.close();setSess(null);render();return}m=errText(x)}
   ok.disabled=false;if(!d.open)return;if(m){er.textContent=m;i.setAttribute('aria-invalid','true');i.select();i.focus()}else d.close()};
  i.oninput=()=>{if(er.textContent){er.textContent='';i.setAttribute('aria-invalid','false')}};
  d.showModal();i.focus()}
