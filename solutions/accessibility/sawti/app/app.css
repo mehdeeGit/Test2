@@ -172,11 +172,15 @@ dialog::backdrop{background:rgba(10,12,14,.55)}
 .field input[type=text],.field select{min-height:48px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);padding:10px 12px;width:100%}
 .note{border-inline-start:4px solid var(--acc);background:var(--acc-soft);padding:12px 14px;border-radius:12px;color:var(--ink)!important}
 .warn{color:var(--warn)!important}
+.oldbar{display:flex;align-items:center;gap:10px;min-height:48px;margin-bottom:8px;padding:8px 14px;border:var(--bw) solid var(--warn);border-radius:14px;background:var(--card);color:var(--ink);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.oldbar svg,.card.old h2 svg{width:22px;height:22px;flex:none;color:var(--warn)}
+.card.old{grid-column:1/-1;border-color:var(--warn)}.card.old h2{display:flex;align-items:center;gap:10px}
+.set .card.old p{color:var(--ink)}
 .toast{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom));inset-inline:16px;margin:0 auto;max-width:460px;background:var(--ink);color:var(--bg);padding:14px 16px;border-radius:14px;z-index:70;font-weight:700;text-align:center}
 .foot{color:var(--mute);font-size:.9rem;margin-top:20px;text-align:center}
 
 /* small phones: keep six columns at 48px or more */
-@media (max-width:380px){main{padding:8px 6px 12px}.grid{gap:3px}.cell{padding:3px;border-radius:12px}.brand b{display:none}.speak{min-width:64px}.barbtns{gap:4px}.iconbtn{width:48px;height:48px}.bar{gap:4px;padding:4px}}
+@media (max-width:380px){main{padding:8px 6px 12px}.grid{gap:3px}.cell{padding:3px;border-radius:12px}.brand b{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.speak{min-width:64px}.barbtns{gap:4px}.iconbtn{width:48px;height:48px}.bar{gap:4px;padding:4px}}
 @media (min-width:900px){main{padding:14px 20px 20px}.grid{gap:10px}.bar{padding:8px}.sent{min-height:84px}.chipw .pic{width:56px;height:56px}.chipw{max-width:110px;font-size:1rem}.speak{min-width:120px;font-size:1.15rem}}
 @media (forced-colors:active){.chip[aria-pressed=true],.tab[aria-pressed=true]{outline:3px solid CanvasText}#scanbox{border-color:Highlight}}
 
