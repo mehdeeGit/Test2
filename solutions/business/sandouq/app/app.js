@@ -394,7 +394,7 @@ function changePinView(){return `<main class='pg narrow' id='main'><h1 class='vt
 function bindChangePin(){$('#cp').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);
  if(!/^[0-9]{6}$/.test(String(f.get('n')))){$('#cerr').textContent=t('e_bad_pin');return}
  try{const r=await rpc('sq_change_pin',{p_token:sess.token,p_old:f.get('o'),p_new:f.get('n')});if(r&&r.ok===false)throw new Error(r.error||'invalid_credentials');sess.must_change_pin=false;setSess(sess);render()}
- catch(err){if(String(err.message).includes('unauthorized')){setSess(null);render();return}$('#cerr').textContent=String(err.message)==='invalid_credentials'?t('e_wrong_pin'):errText(err)}}}
+ catch(err){if(String(err.message).includes('unauthorized')){setSess(null);msg=t('e_unauthorized');render();const ph=document.querySelector('#af input[name=phone]');if(ph)ph.focus();return}$('#cerr').textContent=String(err.message)==='invalid_credentials'?t('e_wrong_pin'):errText(err)}}}
 async function logout(){const s=sess;setSess(null);msg='';render();try{await rpc('sq_logout',{p_token:s.token})}catch(e){}}
 const dateRow=()=>`<div class='row'><label class='g'>${esc(t('date'))}<input type='date' id='dt' value='${esc(date)}' max='9999-12-31'></label></div>`;
 function backupNote(){if(!Object.keys(data.days).length)return '';const last=Number(lsGet(LS.bk))||0;const n=last?Math.floor((Date.now()-last)/864e5):null;
