@@ -203,7 +203,7 @@
     if ([1000, 1500, 2000, 3000].indexOf(o.scanMs) >= 0) s.scanMs = o.scanMs;
     var c = cleanData(o);
     if (c.boards.some(function (b) { return !b.f; })) { s.boards = c.boards; s.btns = c.btns; s.rec = c.rec; }
-    s.rev = okId(o.rev) ? o.rev : null; s.anc = Array.isArray(o.anc) ? o.anc.filter(okId).slice(0, 12) : [];
+    s.rev = okId(o.rev) ? o.rev : null; s.anc = Array.isArray(o.anc) ? o.anc.filter(okId).slice(0, ANC) : [];
     s.cur = okId(o.cur) && s.boards.some(function (b) { return b.id === o.cur; }) ? o.cur : s.boards.filter(function (b) { return !b.f; })[0].id;
     return s;
   }
@@ -244,12 +244,16 @@
   // can both start from the same older boards, and the later one would write over the earlier. PEND remembers this
   // tab's own saves until another tab's state shows it was built on them; until then, a state that was not built
   // on them gets this tab's change put back on top (merge3) and saved again (see incoming()).
+  // ANC: how many earlier saves each save names. PTTL: PEND is dropped this long after this tab's last
+  // save. A tab that has not seen another tab's saves for longer than that only takes them, never merges into them,
+  // so a tab woken from the background (or a long gap) can never bring back what was deleted meanwhile.
+  var ANC = 12, PTTL = 8000;
   var PEND = null; // { base: the state this tab's changes started from, mine: its last save, revs: its save ids, hist: rev -> save }
-  function stamp(st) { st.anc = (st.rev ? [st.rev] : []).concat(st.anc || []).filter(okId).slice(0, 12); st.rev = uid(); }
+  function stamp(st) { st.anc = (st.rev ? [st.rev] : []).concat(st.anc || []).filter(okId).slice(0, ANC); st.rev = uid(); }
   function wrote(prevText, st) {
     var mine = JSON.parse(JSON.stringify(st));
     if (!PEND) { var b = null; try { b = JSON.parse(prevText); } catch (e) {} if (prevText == null) b = BOOT; BOOT = null; PEND = { base: readable(b) ? b : null, revs: [], hist: {} }; } // nothing readable before: nothing to merge
-    PEND.mine = mine; PEND.revs.push(st.rev); PEND.hist[st.rev] = mine;
+    PEND.mine = mine; PEND.revs.push(st.rev); PEND.hist[st.rev] = mine; PEND.at = Date.now();
     while (PEND.revs.length > 6) delete PEND.hist[PEND.revs.shift()];
   }
   var seen = function (o, r) { return !!o && (o.rev === r || (Array.isArray(o.anc) && o.anc.indexOf(r) >= 0)); };
@@ -1141,26 +1145,34 @@
     var o; try { o = JSON.parse(raw); } catch (e) { return false; }
     if (!readable(o)) return false;
     if (descends(o)) PEND = null; // the other tab built on this tab's saves: nothing of ours is missing
+    if (PEND && !(Date.now() - PEND.at < PTTL)) PEND = null; // too long ago to merge safely (see PTTL)
+    if (!okId(o.rev)) PEND = null; // saved by an older Sawti (v3) that does not stamp its saves: take it as it is
     if (!PEND) return reloadFromStorage(raw);
     // the other tab saved without having seen this tab's last change: put that change back on top and save
     var base = known(o); if (!base) { PEND = null; return reloadFromStorage(raw); }
     var m = merge3(base, PEND.mine, o);
-    m.rev = o.rev; m.anc = PEND.revs.slice().reverse().concat(o.anc || []).slice(0, 11);
+    m.rev = o.rev; m.anc = PEND.revs.slice().reverse().concat(o.anc || []).slice(0, ANC - 1);
     reloadFromStorage(JSON.stringify(m));
     PEND.base = o; save(true); // anc now names both tabs' saves, so the other tab takes this one as it is
     return true;
   }
-  // merge3(): theirs, plus what this tab changed between base and mine. Their changes stay; where both changed the
-  // same thing, this tab's (the later) change wins. Built from clean() states, so the result is as safe as either.
+  // merge3(): theirs, plus what this tab changed between base and mine, field by field. The tab doing the merge is
+  // the one whose save was written over, so its save was the earlier one: where both tabs changed the same field,
+  // theirs (the later save) stands. Built from clean() states, so the result is as safe as either.
   function merge3(b0, m0, t0) {
     var B = clean(b0), M = clean(m0), R = clean(t0);
-    ['lang', 'dial', 'g', 'theme', 'big', 'still', 'hc', 'tts', 'recFirst', 'tapSay', 'rate', 'cols', 'rows', 'scan', 'scanMs'].forEach(function (k) { if (M[k] !== B[k]) R[k] = M[k]; });
+    // take: this tab's value for field k, unless the other tab changed that field too
+    var take = function (r, b, m, k) { if (m[k] !== b[k] && r[k] === b[k]) r[k] = m[k]; };
+    ['lang', 'dial', 'g', 'theme', 'big', 'still', 'hc', 'tts', 'recFirst', 'tapSay', 'rate', 'cols', 'rows', 'scan', 'scanMs'].forEach(function (k) { take(R, B, M, k); });
     var byId = function (l) { var x = new Map(); l.forEach(function (i) { x.set(i.id, i); }); return x; };
     var bB = byId(B.btns), rB = byId(R.btns);
     M.btns.forEach(function (u) {
       var o = bB.get(u.id), r = rB.get(u.id);
-      if (!o) { if (!r) R.btns.push(u); else R.btns[R.btns.indexOf(r)] = u; } // added here
-      else if (r && JSON.stringify(o) !== JSON.stringify(u)) R.btns[R.btns.indexOf(r)] = u; // changed here
+      if (!o) { if (!r) R.btns.push(u); return; } // added here
+      if (!r) return; // removed in the other tab: that stands
+      // changed here: a new picture is one change (ph and p together), the label, voice and colour are each their own
+      if ((u.ph !== o.ph || u.p !== o.p) && r.ph === o.ph && r.p === o.p) { r.ph = u.ph; r.p = u.p; }
+      ['l', 'vo', 'c'].forEach(function (k) { take(r, o, u, k); });
     });
     var bBd = byId(B.boards), mBd = byId(M.boards);
     B.boards.forEach(function (b) { if (!mBd.has(b.id)) { R.boards = R.boards.filter(function (x) { return x.id !== b.id; }); R.boards.forEach(function (x) { x.items = x.items.filter(function (i) { return i.r !== 'b:' + b.id; }); }); } });
@@ -1168,11 +1180,11 @@
       var bb = bBd.get(mb.id), rb = byId(R.boards).get(mb.id);
       if (!bb) { if (!rb) R.boards.push(mb); return; } // a board or folder added here
       if (!rb) return; // deleted in the other tab: that stands
-      ['n', 'k', 'ic', 'f'].forEach(function (k) { if (mb[k] !== bb[k]) rb[k] = mb[k]; });
+      ['n', 'k', 'ic', 'f'].forEach(function (k) { take(rb, bb, mb, k); });
       rb.items = mergeItems(bb.items, mb.items, rb.items);
     });
     var ks = {}; Object.keys(B.rec).concat(Object.keys(M.rec)).forEach(function (k) { ks[k] = 1; });
-    Object.keys(ks).forEach(function (k) { var bv = own(B.rec, k) ? B.rec[k] : null, mv = own(M.rec, k) ? M.rec[k] : null; if (bv !== mv) { if (mv) R.rec[k] = mv; else delete R.rec[k]; } });
+    Object.keys(ks).forEach(function (k) { var bv = own(B.rec, k) ? B.rec[k] : null, mv = own(M.rec, k) ? M.rec[k] : null; var rv = own(R.rec, k) ? R.rec[k] : null; if (bv !== mv && rv === bv) { if (mv) R.rec[k] = mv; else delete R.rec[k]; } });
     gc(R);
     if (!R.boards.some(function (b) { return !b.f; })) return clean(t0); // never leave no boards: keep theirs
     return R;
@@ -1182,7 +1194,8 @@
     var kb = key(b), km = key(m);
     var out = r.filter(function (i) { return !(kb.has(i.r) && !km.has(i.r)); }).map(function (i) { return { r: i.r, h: i.h }; }); // removed here
     var ko = key(out);
-    m.forEach(function (i) { var o = kb.get(i.r), x = ko.get(i.r); if (o && x && o.h !== i.h) x.h = i.h; }); // hidden or shown here
+    var kr = key(r);
+    m.forEach(function (i) { var o = kb.get(i.r), x = ko.get(i.r), t = kr.get(i.r); if (o && x && t && o.h !== i.h && t.h === o.h) x.h = i.h; }); // hidden or shown here
     var both = new Set(b.filter(function (i) { return km.has(i.r); }).map(function (i) { return i.r; }));
     var seq = function (l) { return l.filter(function (i) { return both.has(i.r); }).map(function (i) { return i.r; }).join('\n'); };
     if (seq(b) !== seq(m)) { // moved here: the buttons both sides had follow this tab's order, the rest keep their places
@@ -1192,6 +1205,8 @@
     m.forEach(function (i) { if (!kb.has(i.r) && !ko.has(i.r)) { out.push({ r: i.r, h: i.h }); ko.set(i.r, 1); } }); // added here
     return out;
   }
+  // back from the back-forward cache: storage events were missed meanwhile, so take the saved boards as they are
+  window.addEventListener('pageshow', function (e) { if (!e.persisted) return; PEND = null; if (sync()) render(!dlg.open); });
   window.addEventListener('storage', function (e) {
     if (e.key === UNREAD) { if (!dlg.open) render(true); return; } // the old boards were deleted in another tab
     if (e.key !== KEY && e.key !== null) return;
