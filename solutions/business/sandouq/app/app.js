@@ -330,7 +330,7 @@ function pinDialog(o){const opener=document.activeElement;const d=document.creat
  d.addEventListener('close',()=>{d.remove();if(opener&&opener.isConnected&&opener.focus)opener.focus()});
  d.querySelector('#dlg-c').onclick=()=>d.close();
  d.querySelector('form').onsubmit=async ev=>{ev.preventDefault();if(ok.disabled)return;ok.disabled=true;let m='';
-  try{m=await o.submit(i.value.trim().replace(/[٠-٩]/g,c=>String(c.charCodeAt(0)-0x660)))}catch(x){if(String(x&&x.message).includes('unauthorized')){d.close();setSess(null);render();return}m=errText(x)}
+  try{m=await o.submit(i.value.trim().replace(/[٠-٩]/g,c=>String(c.charCodeAt(0)-0x660)))}catch(x){if(String(x&&x.message).includes('unauthorized')){d.close();setSess(null);msg=t('e_unauthorized');render();const ph=document.querySelector('#af input[name=phone]');if(ph)ph.focus();return}m=errText(x)}
   ok.disabled=false;if(!d.open)return;if(m){er.textContent=m;i.setAttribute('aria-invalid','true');i.select();i.focus()}else d.close()};
  i.oninput=()=>{if(er.textContent){er.textContent='';i.setAttribute('aria-invalid','false')}};
  d.showModal();i.focus()}
