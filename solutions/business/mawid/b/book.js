@@ -97,7 +97,7 @@ Ref|المرجع|Réf.
     $$('[data-svc]').forEach((b) => { b.onclick = () => { sel.svc = b.dataset.svc; sel.slot = null; sel.day = null; render(); }; });
     $$('[data-staff]').forEach((b) => { b.onclick = () => { sel.staff = b.dataset.staff; sel.slot = null; render(); }; });
     $$('[data-day]').forEach((b) => { b.onclick = () => { sel.day = b.dataset.day; sel.slot = null; render(); }; });
-    $$('[data-at]').forEach((b) => { b.onclick = () => { sel.slot = { at: +b.dataset.at, staff: b.dataset.st }; render(); setTimeout(() => { const f = $('#who'); if (f) f.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 30); }; });
+    $$('[data-at]').forEach((b) => { b.onclick = () => { sel.slot = { at: +b.dataset.at, staff: b.dataset.st }; render(); setTimeout(() => { const f = $('#who'); if (f) f.scrollIntoView({ behavior: (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'), block: 'center' }); }, 30); }; });
     const go = $('#go'); if (go) go.onclick = submit;
     const day = $('.day.on'); if (day) day.scrollIntoView({ block: 'nearest', inline: 'center' });
   }

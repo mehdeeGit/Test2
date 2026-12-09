@@ -343,4 +343,16 @@
     const f = (ms) => new Date(ms).toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
     return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Auress Labs//OmniSports//EN', 'BEGIN:VEVENT', 'UID:os-' + m.id + '@omnisports', 'DTSTAMP:' + f(Date.now()), 'DTSTART:' + f(m.startsAt), 'DTEND:' + f(m.startsAt + 90 * 60000), 'SUMMARY:' + m.title, 'LOCATION:' + (m.place || ''), 'DESCRIPTION:' + (m.mapUrl || ''), 'BEGIN:VALARM', 'TRIGGER:-PT2H', 'ACTION:DISPLAY', 'DESCRIPTION:' + m.title, 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
   };
+  // Every ".field > label" names its control for screen readers: labels written without for= are linked to the
+  // field's first input, select or textarea that has no aria-label of its own (so "Mobile number" goes to the number,
+  // not to the country picker). Runs on every render and sheet; it only adds ids and for=, it never moves anything.
+  let lblN = 0;
+  OS.linkLabels = (root) => {
+    (root || document).querySelectorAll('.field > label:not([for])').forEach((l) => {
+      const cs = [].slice.call(l.parentElement.querySelectorAll('input:not([type=hidden]),select,textarea'));
+      const c = cs.find((x) => !x.hasAttribute('aria-label') && !x.hasAttribute('aria-labelledby')) || cs[0];
+      if (!c) return; if (!c.id) c.id = 'fl' + (++lblN); l.htmlFor = c.id;
+    });
+  };
+  if (typeof MutationObserver === 'function' && document.body) new MutationObserver(() => OS.linkLabels()).observe(document.body, { childList: true, subtree: true });
 })(window.OS);

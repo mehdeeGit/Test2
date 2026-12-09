@@ -3,8 +3,8 @@
      version numbers, so an old copy is never used by mistake.
    - The page itself: the phone's copy opens at once and the latest one is fetched in the background,
      so the next visit gets any new release. Without a saved copy it comes from the network as before. */
-const CACHE = 'omnisports-web-118';
-const SHELL = ['./', 'index.html', 'app.css?v=118', 'js/app.js?v=118', 't.html', 'manifest.webmanifest', 'icons/icon.svg'];
+const CACHE = 'omnisports-web-119';
+const SHELL = ['./', 'index.html', 'app.css?v=119', 'js/app.js?v=119', 't.html', 'manifest.webmanifest', 'icons/icon.svg'];
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim())); });
 const save = (req, r) => { if (r && r.ok) { const copy = r.clone(); caches.open(CACHE).then((c) => c.put(req, copy)); } return r; };

@@ -578,7 +578,7 @@
     return { html: h, after: r.after };
   };
   OS.reroute('/match/:id', (id) => OS.matchPage(id));
-  OS.reroute('/match/:id/money', (id) => { const r = OS.matchPage(id); return { html: r.html, after: (v) => { if (r.after) r.after(v); const el = OS.$('#sec-money'); if (el) el.scrollIntoView({ behavior: 'smooth' }); } }; });
+  OS.reroute('/match/:id/money', (id) => { const r = OS.matchPage(id); return { html: r.html, after: (v) => { if (r.after) r.after(v); const el = OS.$('#sec-money'); if (el) el.scrollIntoView({ behavior: OS.scrollMode() }); } }; });
 
   OS.rotaSection = (m, admin, gr, past) => {
     const rota = m.rota || [];
