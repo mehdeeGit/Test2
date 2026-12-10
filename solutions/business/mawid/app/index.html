@@ -10,7 +10,7 @@
 <link rel="manifest" href="/solutions/business/mawid/app/manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/solutions/business/shared/biz.css?v=7">
+<link rel="stylesheet" href="/solutions/business/shared/biz.css?v=8">
 <style>
 :root{--acc:#6D28D9}
 .types{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
@@ -34,6 +34,19 @@
 .nowline{height:2px;background:var(--bad);margin:2px 0;border-radius:2px}
 @media (min-width:900px){.hours-h{margin-top:0}}
 .cover-pv{height:110px;border-radius:14px;background:var(--acc) center/cover;margin-bottom:10px}
+/* Mawid Care */
+.crow{align-items:center;cursor:default}
+.crow .cmain{flex:1;min-width:0;min-height:48px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;background:none;border:0;padding:0;color:inherit;font:inherit;text-align:start;cursor:pointer}
+.crow .cmain .t,.crow .cmain .s{display:block;max-width:100%}.cchips{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}.cchips:empty{display:none}
+.attb{display:flex;gap:6px;flex:none}.attb .btn{flex:none;padding:0 12px}
+.wa-i{color:var(--wa)}
+.cday{margin:18px 0 8px;font-size:15px;color:var(--mute)}
+.csteps{list-style:none;margin:0;padding:0}.csteps li{display:flex;align-items:center;gap:12px;min-height:56px;border-top:1px solid var(--line)}.csteps li:first-child{border-top:0}
+.csteps .n{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:14px;background:var(--bg2);flex:none}.csteps li.done .n{background:color-mix(in srgb,var(--ok) 18%,transparent);color:var(--ok-t)}.csteps li.done .grow{color:var(--mute);text-decoration:line-through}
+table.att{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}table.att th,table.att td{padding:10px 8px;text-align:center;border-top:1px solid var(--line)}table.att thead th{border-top:0;font-size:13px;color:var(--mute)}table.att th[scope=row]{text-align:start;font-weight:700}
+.consent{align-items:flex-start;padding:10px 12px;border-radius:14px;background:var(--bg2);margin-top:6px}.consent input{margin-top:2px}
+.li .ic{font-weight:800}
+@media (max-width:380px){.attb .btn{padding:0 10px}}
 </style>
 </head>
 <body>
@@ -42,9 +55,9 @@
   <nav class="nav" id="nav" hidden></nav>
   <main class="main" id="main"><div class="ob"><div class="sk" style="height:30px;width:50%"></div><div class="sk" style="height:120px;margin-top:20px"></div><div class="sk" style="height:120px;margin-top:14px"></div></div></main>
 </div>
-<script src="/solutions/business/shared/biz.js?v=3"></script>
+<script src="/solutions/business/shared/biz.js?v=4"></script>
 <script src="/solutions/business/shared/qr.js?v=1"></script>
-<script src="/solutions/business/mawid/core.js?v=1"></script>
-<script src="/solutions/business/mawid/app/app.js?v=3"></script>
+<script src="/solutions/business/mawid/core.js?v=2"></script>
+<script src="/solutions/business/mawid/app/app.js?v=4"></script>
 </body>
 </html>

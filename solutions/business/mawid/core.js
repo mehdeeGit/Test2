@@ -5,7 +5,7 @@
   const t = B.t;
   M.TYPES = [
     ['salon', '💇‍♀️', 'Hair salon'], ['barber', '💈', 'Barber'], ['nails', '💅', 'Nails and beauty'], ['clinic', '🩺', 'Clinic'], ['physio', '🦴', 'Physio and massage'],
-    ['tutor', '📚', 'Tutor'], ['car', '🚗', 'Car care'], ['fitness', '🏋️', 'Personal trainer'], ['photo', '📷', 'Photographer'], ['other', '✨', 'Other'],
+    ['tutor', '📚', 'Tutor'], ['car', '🚗', 'Car care'], ['fitness', '🏋️', 'Personal trainer'], ['photo', '📷', 'Photographer'], ['therapy', '🧩', 'Therapy centre or school'], ['other', '✨', 'Other'],
   ];
   M.typeOf = (k) => M.TYPES.find((x) => x[0] === k) || M.TYPES[M.TYPES.length - 1];
   const S = (name, min, price, from) => ({ name, min, price: price * 100, from: !!from });
@@ -19,6 +19,7 @@
     car: [S('Exterior wash', 30, 40), S('Full wash inside and out', 60, 90), S('Polish', 120, 300, 1)],
     fitness: [S('Personal training', 60, 200), S('Trial session', 30, 0)],
     photo: [S('Portrait session', 60, 500), S('Event photography (per hour)', 60, 600, 1)],
+    therapy: [S('Speech therapy session', 45, 0), S('Occupational therapy session', 45, 0), S('Parent meeting', 30, 0)],
     other: [S('Appointment', 30, 0)],
   };
   // Gulf week: Saturday to Thursday all day, Friday afternoon
@@ -55,6 +56,17 @@
     decline: (p, r) => t('Hi {0}, sorry, we cannot take your booking on {1} at {2}.', r.name.split(' ')[0], B.fmtDate(r.at, null, p.tz), B.fmtTime(r.at, p.tz)) + '\n' + t('Choose another time here: {0}', M.bookingUrl(p.slug)),
     remind: (p, r) => t('Hi {0}, a reminder of your booking at {1}:', r.name.split(' ')[0], p.name) + '\n📅 ' + B.fmtDate(r.at, { weekday: 'long', day: 'numeric', month: 'long' }, p.tz) + ' · ' + B.fmtTime(r.at, p.tz) + '\n✂️ ' + r.svcName + '\n' + t('Reply if you need to change it. See you soon!'),
     moved: (p, r) => t('Hi {0}, your booking at {1} has moved to:', r.name.split(' ')[0], p.name) + '\n📅 ' + B.fmtDate(r.at, { weekday: 'long', day: 'numeric', month: 'long' }, p.tz) + ' · ' + B.fmtTime(r.at, p.tz) + '\n' + t('Reply if this time does not suit you.'),
+  };
+  // Mawid Care: messages to a family, written in the family's own language (c.lang). The owner sends them from WhatsApp.
+  M.familyUrl = (slug, c) => location.origin + '/solutions/business/mawid/family/?lang=' + (c.lang || 'en') + '#' + slug + '.' + c.tok;
+  const when = (p, at) => B.fmtDate(at, { weekday: 'long', day: 'numeric', month: 'long' }, p.tz) + ' · ' + B.fmtTime(at, p.tz);
+  const who = (r) => (r.staffName ? '\n👤 ' + r.staffName : '') + (r.roomName ? ' · ' + r.roomName : '');
+  M.care = {
+    link: (p, c) => B.inLang(c.lang, () => t('Hello {0}, this is the private page for {1} at {2}. Confirm or cancel sessions and read the home practice here:', c.guardian, c.child, p.name) + '\n' + M.familyUrl(p.slug, c) + '\n' + t('Please keep this link private.')),
+    remind: (p, r, c) => B.inLang(c.lang, () => t('Hello {0}, a reminder of the session for {1} at {2}:', c.guardian, c.child, p.name) + '\n📅 ' + when(p, r.at) + who(r) + '\n' + t('Please confirm or cancel here:') + '\n' + M.familyUrl(p.slug, c)),
+    note: (p, r, c) => B.inLang(c.lang, () => t('Hello {0}, the home practice for {1} from the session on {2} is ready:', c.guardian, c.child, B.fmtDate(r.at, { weekday: 'long', day: 'numeric', month: 'long' }, p.tz)) + '\n' + M.familyUrl(p.slug, c)),
+    moved: (p, r, c) => B.inLang(c.lang, () => t('Hello {0}, the session for {1} at {2} has moved to:', c.guardian, c.child, p.name) + '\n📅 ' + when(p, r.at) + who(r) + '\n' + t('Please confirm or cancel here:') + '\n' + M.familyUrl(p.slug, c)),
+    cancelled: (p, r, c, n) => B.inLang(c.lang, () => (n > 1 ? t('Hello {0}, {1} sessions for {2} at {3} are cancelled, from {4}.', c.guardian, n, c.child, p.name, when(p, r.at)) : t('Hello {0}, the session for {1} at {2} on {3} is cancelled.', c.guardian, c.child, p.name, when(p, r.at))) + '\n' + t('Reply if you have any questions.')),
   };
   M.ics = (p, r) => {
     const f = (ms) => new Date(ms).toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '');
@@ -99,6 +111,19 @@ Trial session|جلسة تجريبية|Séance d'essai
 Portrait session|جلسة تصوير شخصية|Séance portrait
 Event photography (per hour)|تصوير مناسبات (بالساعة)|Photo d'événement (par heure)
 Appointment|موعد|Rendez-vous
+Therapy centre or school|مركز علاج أو مدرسة|Centre de thérapie ou école
+Speech therapy session|جلسة علاج النطق|Séance d'orthophonie
+Occupational therapy session|جلسة علاج وظيفي|Séance d'ergothérapie
+Parent meeting|لقاء مع وليّ الأمر|Rendez-vous parents
+Hello {0}, this is the private page for {1} at {2}. Confirm or cancel sessions and read the home practice here:|مرحباً {0}، هذه الصفحة الخاصة بـ{1} لدى {2}. أكّد الجلسات أو ألغها واقرأ تمارين البيت من هنا:|Bonjour {0}, voici la page privée de {1} chez {2}. Confirmez ou annulez les séances et lisez les exercices à la maison ici :
+Please keep this link private.|يرجى الاحتفاظ بهذا الرابط لنفسك.|Merci de garder ce lien privé.
+Hello {0}, a reminder of the session for {1} at {2}:|مرحباً {0}، تذكير بجلسة {1} لدى {2}:|Bonjour {0}, rappel de la séance de {1} chez {2} :
+Please confirm or cancel here:|يرجى التأكيد أو الإلغاء من هنا:|Merci de confirmer ou d'annuler ici :
+Hello {0}, the home practice for {1} from the session on {2} is ready:|مرحباً {0}، تمارين البيت لـ{1} من جلسة {2} جاهزة:|Bonjour {0}, les exercices à la maison de {1} après la séance du {2} sont prêts :
+Hello {0}, the session for {1} at {2} has moved to:|مرحباً {0}، تم نقل جلسة {1} لدى {2} إلى:|Bonjour {0}, la séance de {1} chez {2} est déplacée au :
+Hello {0}, {1} sessions for {2} at {3} are cancelled, from {4}.|مرحباً {0}، أُلغيت {1} جلسات لـ{2} لدى {3}، ابتداءً من {4}.|Bonjour {0}, {1} séances de {2} chez {3} sont annulées, à partir du {4}.
+Hello {0}, the session for {1} at {2} on {3} is cancelled.|مرحباً {0}، أُلغيت جلسة {1} لدى {2} يوم {3}.|Bonjour {0}, la séance de {1} chez {2} le {3} est annulée.
+Reply if you have any questions.|ردّ إذا كان لديك أي سؤال.|Répondez si vous avez une question.
 h|س|h
 min|د|min
 from|من|à partir de

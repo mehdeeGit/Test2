@@ -3,7 +3,8 @@
 (() => {
   const esc = B.esc; const $ = (s) => document.querySelector(s); const main = $('#main');
   const KEY = 'auress.admin';
-  const APPN = { mawid: 'Mawid', souq: 'Souq Link', fatoora: 'Fatoora Lite' };
+  const APPN = { mawid: 'Mawid', souq: 'Souq Link', fatoora: 'Fatoora Lite', care: 'Mawid Care' };
+  const KIND = (app) => (app === 'care' ? 'mawid' : app); // Mawid Care is an add-on for a Mawid page
   const DAY = 864e5;
   // an admin link (#a=...) moves the key to this device and is removed from the address bar at once
   const m = /#a=([A-Za-z0-9_-]{20,})/.exec(location.hash);
@@ -53,15 +54,16 @@
     const now = Date.now(); const live = keys.filter((k) => !k.revoked && k.until > now);
     main.innerHTML = '<div class="row between" style="margin-bottom:14px"><div><h1 style="margin:0">Pro licences</h1><p class="small mute" style="margin:4px 0 0">' + live.length + ' active · ' + keys.length + ' issued</p></div><button class="btn sm" id="lnk">Admin link</button></div>' +
       '<div class="card"><h2 style="margin:0">Turn Pro on</h2><p class="small mute" style="margin:4px 0 0">After the client has paid you. Pro starts now, or when their free trial ends, and runs for the months you choose.</p>' +
-      '<form id="g" autocomplete="off"><div class="grid2"><div><label class="f" for="app">App</label><select class="in" id="app" name="app"><option value="mawid">Mawid (booking page)</option><option value="souq">Souq Link (shop)</option><option value="fatoora">Fatoora Lite (invoices)</option></select></div>' +
+      '<form id="g" autocomplete="off"><div class="grid2"><div><label class="f" for="app">App</label><select class="in" id="app" name="app"><option value="mawid">Mawid (booking page)</option><option value="souq">Souq Link (shop)</option><option value="fatoora">Fatoora Lite (invoices)</option><option value="care">Mawid Care (add-on for a Mawid page)</option></select></div>' +
       '<div><label class="f" for="months">How long</label><select class="in" id="months" name="months"><option value="1">1 month</option><option value="3">3 months</option><option value="6">6 months</option><option value="12" selected>12 months</option></select></div></div>' +
       '<div id="bizRow"><label class="f" for="slug">Their link</label><input class="in" id="slug" name="slug" placeholder="auresslabs.com/b/their-name" required><div class="found" id="found"></div></div>' +
+      '<p class="small mute" id="careHint" hidden>Mawid Care works on top of Mawid Pro: turn Pro on for the same link too. For a pilot, give both the same months.</p>' +
       '<p class="small mute" id="fatHint" hidden>Fatoora Lite keeps data on the client\'s phone, so you get a key to send them. They paste it in Settings, Plan, “I have a license key”.</p>' +
       '<label class="f" for="note">Note for you</label><input class="in" id="note" name="note" placeholder="e.g. Paid QAR 468 by Fawran on 4 Dec, Petit Gâteau" maxlength="200">' +
       '<button class="btn p block" style="margin-top:14px" type="submit">Turn Pro on</button></form></div>' +
       '<div class="card" style="margin-top:14px"><h2 style="margin:0 0 6px">Issued</h2>' + (keys.length ? keys.map(row).join('') : '<p class="mute">Nothing yet. Licences you issue appear here.</p>') + '</div>';
     $('#lnk').onclick = () => saveLinkSheet(false);
-    const sync = () => { const f = $('#app').value === 'fatoora'; $('#bizRow').hidden = f; $('#slug').required = !f; $('#fatHint').hidden = !f; };
+    const sync = () => { const f = $('#app').value === 'fatoora'; $('#bizRow').hidden = f; $('#slug').required = !f; $('#fatHint').hidden = !f; $('#careHint').hidden = $('#app').value !== 'care'; $('#g button[type=submit]').textContent = $('#app').value === 'care' ? 'Turn Mawid Care on' : 'Turn Pro on'; if ($('#slug').value) lookup(); };
     $('#app').onchange = sync; sync();
     let lk = 0; $('#slug').oninput = () => { clearTimeout(lk); lk = setTimeout(lookup, 450); };
     $('#g').onsubmit = grant;
@@ -82,23 +84,27 @@
     const f = $('#found'); const slug = slugOf($('#slug').value); if (slug.length < 3) { f.textContent = ''; return; }
     try { const r = await call('GET', 'business/' + encodeURIComponent(slug));
       if (r.missing) { f.innerHTML = '<span style="color:var(--bad-t)">No business at that link.</span>'; return; }
-      const app = $('#app').value; const wrong = r.kind !== app;
+      const app = $('#app').value; const wrong = r.kind !== KIND(app);
+      const careOn = r.care && r.care.until > Date.now();
       f.innerHTML = '<b>' + esc(r.name) + '</b> · ' + esc(APPN[r.kind] || r.kind) + ' · now on ' + (r.plan === 'pro' ? 'Pro' + (r.license && r.license.until ? ' until ' + esc(fmt(r.license.until)) : '') + (r.license && r.license.trial ? ' (free trial)' : '') : 'Free') +
-        (wrong ? '<div style="color:var(--bad-t)">This is a ' + esc(APPN[r.kind]) + ' link. Change the app above.</div>' : '');
+        (r.kind === 'mawid' ? ' · Mawid Care ' + (careOn ? 'on until ' + esc(fmt(r.care.until)) : 'off') : '') +
+        (app === 'care' && !wrong && r.plan !== 'pro' ? '<div style="color:var(--warn-t)">Not on Pro yet: Mawid Care only works with Pro. Turn Pro on for this link too.</div>' : '') +
+        (wrong ? '<div style="color:var(--bad-t)">This is a ' + esc(APPN[r.kind]) + ' link. ' + (app === 'care' ? 'Mawid Care is only for Mawid pages.' : 'Change the app above.') + '</div>' : '');
     } catch (e) { f.innerHTML = '<span style="color:var(--bad-t)">Use their link, like auresslabs.com/b/their-name.</span>'; }
   }
   async function grant(e) {
     e.preventDefault(); const d = B.formData(e.target); const body = { app: d.app, months: +d.months, note: d.note };
     if (d.app !== 'fatoora') body.slug = slugOf(d.slug);
     try { const r = await call('POST', 'grant', body);
-      B.toast('★ Pro is on until ' + fmt(r.k.until));
+      B.toast('★ ' + (d.app === 'care' ? 'Mawid Care' : 'Pro') + ' is on until ' + fmt(r.k.until));
       if (d.app === 'fatoora') sendKey(r.code, r.k); else thanks(r.k);
       start();
     } catch (er) { B.toast({ not_found: 'No business at that link.', other_app: 'That link belongs to another app.', slug: 'Check their link.' }[er.code] || 'That did not work. Try again.', true); }
   }
   function thanks(k) {
-    const text = 'Thank you! Your ' + APPN[k.app] + ' Pro is on until ' + fmt(k.until) + '. Open your app and you will see ★ Pro under Settings. — Auress Labs';
-    const s = B.sheet('<h2>Pro is on</h2><p class="mute">Let them know. This opens WhatsApp with the message written; choose their chat.</p><p class="card small">' + esc(text) + '</p><div class="btns"><button class="btn" id="x">Close</button><a class="btn p" target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent(text) + '">Send on WhatsApp</a></div>');
+    const text = k.app === 'care' ? 'Thank you! Mawid Care is on until ' + fmt(k.until) + '. Open your Mawid app: you will see a new Care tab. — Auress Labs'
+      : 'Thank you! Your ' + APPN[k.app] + ' Pro is on until ' + fmt(k.until) + '. Open your app and you will see ★ Pro under Settings. — Auress Labs';
+    const s = B.sheet('<h2>' + (k.app === 'care' ? 'Mawid Care is on' : 'Pro is on') + '</h2><p class="mute">Let them know. This opens WhatsApp with the message written; choose their chat.</p><p class="card small">' + esc(text) + '</p><div class="btns"><button class="btn" id="x">Close</button><a class="btn p" target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent(text) + '">Send on WhatsApp</a></div>');
     s.querySelector('#x').onclick = B.close;
   }
   function sendKey(code, k) {
@@ -108,9 +114,9 @@
   }
   async function act(a, code, k) {
     if (a === 'send') return sendKey(code, k);
-    if (a === 'off' && !(await B.confirm('Turn Pro off?', 'Their app goes back to the free plan straight away. You can turn it back on with +1 month.', 'Turn off', true))) return;
+    if (a === 'off' && !(await B.confirm(k && k.app === 'care' ? 'Turn Mawid Care off?' : 'Turn Pro off?', k && k.app === 'care' ? 'The Care tab and family links pause straight away. Their families and sessions are kept. You can turn it back on with +1 month.' : 'Their app goes back to the free plan straight away. You can turn it back on with +1 month.', 'Turn off', true))) return;
     try { const r = await call('POST', a === 'off' ? 'revoke' : 'extend', { code, months: a === 'ext12' ? 12 : 1 });
-      B.toast(a === 'off' ? 'Pro is off' : '★ Now until ' + fmt(r.k.until)); start();
+      B.toast(a === 'off' ? (k && k.app === 'care' ? 'Mawid Care is off' : 'Pro is off') : '★ Now until ' + fmt(r.k.until)); start();
     } catch (e) { B.toast('That did not work. Try again.', true); }
   }
   start();

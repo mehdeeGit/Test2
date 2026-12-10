@@ -18,6 +18,7 @@
   B.words = (rows) => rows.trim().split('\n').forEach((r) => { const p = r.split('|'); if (p.length >= 3) DICT[p[0].trim()] = [p[0].trim(), p[1].trim(), p[2].trim()]; });
   B.lang = (() => { const q = new URLSearchParams(location.search).get('lang'); if (LANGS.includes(q)) return q; const s = B.get('auress.biz.lang', null); if (LANGS.includes(s)) return s; const n = (navigator.language || 'en').slice(0, 2); return LANGS.includes(n) ? n : 'en'; })();
   B.t = (s, ...a) => { const r = DICT[s]; let o = r ? r[LANGS.indexOf(B.lang)] || s : s; a.forEach((v, i) => { o = o.split('{' + i + '}').join(v); }); return o; };
+  B.inLang = (l, fn) => { const o = B.lang; B.lang = LANGS.includes(l) ? l : o; try { return fn(); } finally { B.lang = o; } }; // write a message in another language (e.g. the family's)
   B.applyLang = () => { document.documentElement.lang = B.lang; document.documentElement.dir = B.lang === 'ar' ? 'rtl' : 'ltr'; };
   B.setLang = (l, keep) => { B.lang = l; if (!keep) B.set('auress.biz.lang', l); B.applyLang(); if (B.onLang) B.onLang(); };
   B.langSelect = () => '<select class="lang" aria-label="Language · اللغة · Langue" onchange="B.setLang(this.value)">' + [['en', 'English'], ['ar', 'العربية'], ['fr', 'Français']].map(([v, l]) => '<option value="' + v + '"' + (v === B.lang ? ' selected' : '') + '>' + l + '</option>').join('') + '</select>';
@@ -95,7 +96,7 @@
     wa: 'M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3zM8.5 8.5c.2-.5.6-.5.9-.5h.5c.2 0 .4.1.5.4l.7 1.6c.1.2 0 .5-.1.6l-.5.6c-.1.1-.2.3 0 .5.6 1 1.4 1.8 2.5 2.3.2.1.4.1.5-.1l.7-.8c.1-.2.4-.2.6-.1l1.6.8c.2.1.3.3.3.5 0 .5-.2 1.1-.7 1.4-.6.4-1.4.6-2.4.3-2-.6-4.3-2.6-5-4.6-.3-1-.2-1.8 0-2.5z',
     bell: 'M6 16V11a6 6 0 1 1 12 0v5l2 2H4zM10 21h4', star: 'M12 3l2.8 5.8 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.3l1-6.2L3 9.7l6.2-.9z', cart: 'M3 4h2l2.4 11h11L21 7H6.2M9 20a1 1 0 1 0 0-2 1 1 0 0 0 0 2zM18 20a1 1 0 1 0 0-2 1 1 0 0 0 0 2z',
     pin: 'M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21zM12 12a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z', phone: 'M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z',
-    money: 'M3 6h18v12H3zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6 9v.01M18 15v.01', send: 'M22 2 11 13M22 2l-7 20-4-9-9-4z', lock: 'M5 11h14v10H5zM8 11V7a4 4 0 0 1 8 0v4',
+    money: 'M3 6h18v12H3zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6 9v.01M18 15v.01', send: 'M22 2 11 13M22 2l-7 20-4-9-9-4z', kbd: 'M3 6h18v12H3zM7 10h.01M11 10h.01M15 10h.01M19 10h.01M7 14h10', heart: 'M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z', lock: 'M5 11h14v10H5zM8 11V7a4 4 0 0 1 8 0v4',
   };
   B.icon = (n, cls) => '<svg class="' + (cls || '') + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + (P[n] || '') + '"/></svg>';
 
@@ -122,6 +123,19 @@
 
   /* ---------- QR codes (qrcode-generator, MIT) ---------- */
   B.qrSvg = (text, opt) => { if (!window.qrcode) return ''; qrcode.stringToBytes = qrcode.stringToBytesFuncs['UTF-8']; const q = qrcode(0, (opt && opt.ec) || 'M'); q.addData(text); q.make(); return q.createSvgTag({ cellSize: 6, margin: (opt && opt.margin) != null ? opt.margin : 2, scalable: true }); };
+
+  /* ---------- Counter Talk: a free type-to-talk screen for deaf and hard-of-hearing customers at the counter ----------
+     The business's own phrases travel in the address fragment (#p=...), so the tool needs no account and stores nothing. */
+  const b64u = (s) => btoa(unescape(encodeURIComponent(s))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  B.ctUrl = (p, lang) => { const ph = ((p && p.ct && p.ct.phrases) || []).slice(0, 12); return '/solutions/accessibility/counter-talk/app/?lang=' + (lang || B.lang) + (ph.length || (p && p.name) ? '#p=' + b64u(JSON.stringify({ n: (p && p.name) || '', p: ph })) : ''); };
+  B.ctCard = (p, pro) => { const ct = p.ct || {};
+    return '<div class="card" id="ctCard"><div class="row between"><h2>' + esc(B.t('Counter Talk')) + '</h2><span class="chip ok">' + esc(B.t('Free')) + '</span></div><p class="small mute" style="margin:6px 0 12px">' + esc(B.t('A big two-way typing screen for a deaf or hard-of-hearing customer at your counter. Nothing is saved or sent.')) + '</p>' +
+      '<a class="btn block" href="' + esc(B.ctUrl(p)) + '" target="_blank" rel="noopener">' + B.icon('kbd') + esc(B.t('Open Counter Talk')) + '</a>' +
+      '<form id="ctf" onsubmit="return false" style="margin-top:14px"><label class="f"><span>' + esc(B.t('Your own quick phrases (one per line, up to 12)')) + '</span><textarea class="in" name="phrases" rows="4" maxlength="1100" placeholder="' + esc(B.t('e.g. Your order is ready')) + '">' + esc((ct.phrases || []).join('\n')) + '</textarea></label>' +
+      '<label class="sw"><input type="checkbox" name="badge"' + (ct.badge && pro ? ' checked' : '') + (pro ? '' : ' disabled') + '><span>' + esc(B.t('Show "Counter Talk available" on my public page')) + (pro ? '' : ' <span class="chip pro">★ Pro</span>') + '</span></label>' +
+      '<button class="btn p block" style="margin-top:10px" data-act="ctSave">' + esc(B.t('Save Counter Talk')) + '</button></form></div>'; };
+  B.ctRead = () => { const f = B.$('#ctf'); return { badge: !!(f.badge && f.badge.checked), phrases: f.phrases.value.split('\n').map((x) => x.trim()).filter(Boolean).slice(0, 12) }; };
+  B.ctBadge = (p) => (p && p.ct && p.ct.badge ? '<a class="ctb" href="' + esc(B.ctUrl(p)) + '" target="_blank" rel="noopener"><span class="ctb-i" aria-hidden="true">' + B.icon('kbd') + '</span><span><b>' + esc(B.t('Counter Talk available')) + '</b><small>' + esc(B.t('Deaf or hard of hearing? We can type with you at the counter.')) + '</small></span></a>' : '');
 
   /* ---------- Pro ---------- */
   let cfgP = null;
@@ -244,6 +258,15 @@ Activate|تفعيل|Activer
 Not now|ليس الآن|Plus tard
 Pro is on. Thank you!|تم تفعيل برو. شكراً لك!|Pro est activé. Merci !
 That key did not work. Check it and try again.|لم يعمل هذا المفتاح. تحقق منه وحاول مرة أخرى.|Cette clé n'a pas fonctionné. Vérifiez-la et réessayez.
+Counter Talk|تحدّث بالكتابة|Counter Talk
+Counter Talk available|«تحدّث بالكتابة» متاح|Counter Talk disponible
+Deaf or hard of hearing? We can type with you at the counter.|من ذوي الإعاقة السمعية أو ضعاف السمع؟ يمكننا الكتابة معك عند الكاونتر.|Sourd ou malentendant ? Nous pouvons écrire avec vous au comptoir.
+A big two-way typing screen for a deaf or hard-of-hearing customer at your counter. Nothing is saved or sent.|شاشة كتابة كبيرة باتجاهين لعميل من ذوي الإعاقة السمعية أو ضعيف السمع عند الكاونتر. لا يُحفظ شيء ولا يُرسل.|Un grand écran pour écrire à deux avec un client sourd ou malentendant au comptoir. Rien n'est enregistré ni envoyé.
+Open Counter Talk|افتح «تحدّث بالكتابة»|Ouvrir Counter Talk
+Your own quick phrases (one per line, up to 12)|عباراتك السريعة الخاصة (عبارة في كل سطر، حتى 12)|Vos phrases rapides (une par ligne, 12 max.)
+e.g. Your order is ready|مثلاً: طلبك جاهز|ex. Votre commande est prête
+Show "Counter Talk available" on my public page|اعرض «تحدّث بالكتابة متاح» في صفحتي العامة|Afficher « Counter Talk disponible » sur ma page publique
+Save Counter Talk|احفظ إعدادات «تحدّث بالكتابة»|Enregistrer Counter Talk
 A product of Auress Labs|من منتجات Auress Labs|Un produit Auress Labs
 Made with {0}|صُنع باستخدام {0}|Fait avec {0}
 Free|مجاني|Gratuit

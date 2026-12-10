@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" content="#F4F6F5">
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; font-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Counter Talk</title>
+<link rel="icon" href="/solutions/accessibility/counter-talk/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="app.css?v=1">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><img src="/solutions/accessibility/counter-talk/icon.svg" alt="" width="36" height="36"><span><b id="bname">Counter Talk</b><small id="bbiz" dir="auto" hidden></small></span></div>
+  <div class="tools">
+    <button type="button" class="tb" id="face" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h16M4 15h16M8 5l-4 4 4 4M16 11l4 4-4 4"/></svg><span class="tl" id="faceL">Face to face</span></button>
+    <button type="button" class="tb" id="size"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19l5-13 5 13M5 14h6M15 19l3.5-9 3.5 9M16.2 16h4.6"/></svg><span class="tl" id="sizeL">Text size</span></button>
+    <button type="button" class="tb" id="newc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg><span class="tl" id="newL">New conversation</span></button>
+    <button type="button" class="tb" id="help"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17.2v.1"/></svg><span class="tl" id="helpL">How it works</span></button>
+  </div>
+</header>
+<main id="main" class="stage">
+  <section class="half them" id="them" aria-labelledby="who-them">
+    <h2 class="vh" id="who-them">Other person</h2>
+    <div class="said"><div class="saidl"><span class="saidk"></span><span class="typing" hidden></span><button type="button" class="sp" hidden></button><button type="button" class="lb" data-lang="them">EN</button></div><p class="saidt" dir="auto"></p></div>
+    <div class="compose"><label class="vh" for="in-them"></label><textarea id="in-them" class="in" rows="1" maxlength="500" autocomplete="off"></textarea></div>
+    <div class="acts"><button type="button" class="b p" data-a="show"></button><button type="button" class="b" data-a="repeat"></button><button type="button" class="b" data-a="clear"></button></div>
+    <div class="phr" role="group"></div>
+  </section>
+  <section class="half me" id="me" aria-labelledby="who-me">
+    <h2 class="vh" id="who-me">You</h2>
+    <div class="said"><div class="saidl"><span class="saidk"></span><span class="typing" hidden></span><button type="button" class="sp" hidden></button><button type="button" class="lb" data-lang="me">EN</button></div><p class="saidt" dir="auto"></p></div>
+    <div class="compose"><label class="vh" for="in-me"></label><textarea id="in-me" class="in" rows="1" maxlength="500" autocomplete="off"></textarea></div>
+    <div class="acts"><button type="button" class="b p" data-a="show"></button><button type="button" class="b" data-a="repeat"></button><button type="button" class="b" data-a="clear"></button></div>
+    <div class="phr" role="group"></div>
+  </section>
+</main>
+<dialog id="dlg" aria-labelledby="dlgT"><div class="dlg"><div class="dh"><h2 id="dlgT">How it works</h2><button type="button" class="tb" id="dlgX"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span class="vh" id="dlgXL">Close</span></button></div><div id="dlgB"></div></div></dialog>
+<div id="sr" class="vh" aria-live="polite"></div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<noscript><p class="nojs">Counter Talk needs JavaScript. · يحتاج هذا التطبيق إلى JavaScript. · Counter Talk a besoin de JavaScript.</p></noscript>
+<script src="app.js?v=1"></script>
+</body>
+</html>
