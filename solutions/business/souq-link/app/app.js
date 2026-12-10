@@ -3,7 +3,7 @@
   'use strict';
   const { $, $$, esc, t } = B;
   const main = $('#main'); const nav = $('#nav');
-  const ACCOUNT = 'souq.acct';
+  const ACCOUNT = 'souq.acct'; let trials = {}; // free trials this page can still start (from /me)
   const COLORS = ['#0F766E', '#B45309', '#DB2777', '#6D28D9', '#2563EB', '#111827', '#BE123C', '#15803D'];
   let acct = B.get(ACCOUNT, null);
   let p = null; let plan = 'free'; let license = null;
@@ -110,7 +110,7 @@
   B.onLang = render;
 
   async function boot() {
-    try { const me = await api('GET', 'me'); p = me.profile; plan = me.plan; license = me.license; }
+    try { const me = await api('GET', 'me'); p = me.profile; plan = me.plan; license = me.license; trials = me.trials || {}; }
     catch (e) {
       if (e.code === 'forbidden' || e.status === 404) { B.del(ACCOUNT); acct = null; render(); B.toast(t('This device is not signed in as the owner.'), true); return; }
       main.innerHTML = '<div class="empty" style="padding-top:60px"><div class="e">📶</div><h3>' + esc(B.errText(e)) + '</h3><button class="btn p" data-act="reload">' + esc(t('Try again')) + '</button></div>'; return;
@@ -287,7 +287,7 @@
     return '<div class="card"><div class="row between"><h2>' + esc(t('Your plan')) + '</h2><span class="chip">' + esc(t('Free')) + '</span></div><p class="small mute" style="margin:6px 0 12px">' + esc(t('{0} of {1} products', p.items.length, LIMIT)) + '</p><div style="height:8px;border-radius:4px;background:var(--bg2);overflow:hidden"><div style="height:100%;width:' + Math.min(100, (p.items.length / LIMIT) * 100) + '%;background:var(--acc)"></div></div><button class="btn p block" style="margin-top:14px" data-act="pro">★ ' + esc(t('Go Pro')) + '</button></div>';
   }
   function proSheet(title) {
-    B.pro({ app: 'souq', title: title || t('Souq Link Pro'), why: t('For shops that sell every day.'), perks: [t('Up to 400 products with photos'), t('No "Made with Souq Link" badge'), t('Order history export (CSV)'), t('Up to 40 categories')], price: '$12', period: t('a month'), checkout: '',
+    B.pro({ app: 'souq', title: title || t('Souq Link Pro'), why: t('For shops that sell every day.'), perks: [t('Up to 400 products with photos'), t('No "Made with Souq Link" badge'), t('Order history export (CSV)'), t('Up to 40 categories')], price: '$12', period: t('a month'), checkout: '', trial: !!trials.pro,
       onKey: async (k) => { await api('POST', 'license', { key: k }); await boot(); } });
   }
   function readySheet(first) {
@@ -298,7 +298,7 @@
   }
   function csv() {
     const rows = [['Ref', 'Status', 'Date', 'How', 'Customer', 'Phone', 'Items', 'Delivery fee', 'Total', 'Address', 'Note']].concat(orders().sort((a, b) => a.created - b.created).map((o) => [o.ref, o.status, new Date(o.created).toISOString().slice(0, 16).replace('T', ' '), o.how, o.name, '+' + o.phone, o.lines.map((l) => l.qty + 'x ' + l.name + (l.picks && l.picks.length ? ' (' + l.picks.join(', ') + ')' : '')).join('; '), B.plain(o.fee), B.plain(o.total), o.address || o.table || '', o.note || '']));
-    const s = '﻿' + rows.map((r) => r.map((c) => '"' + String(c).replace(/"/g, '""') + '"').join(',')).join('\r\n');
+    const s = '﻿' + rows.map((r) => r.map(B.csvCell).join(',')).join('\r\n');
     const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([s], { type: 'text/csv' })); a.download = 'souq-' + acct.slug + '-orders.csv'; a.click();
   }
 

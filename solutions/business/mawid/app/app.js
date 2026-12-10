@@ -10,7 +10,7 @@
   let p = null; let plan = 'free'; let license = null; let usage = { month: 0 };
   let items = []; let lastPoll = 0; let pollT = 0;
   let tab = B.get('mawid.tab', 'today'); let reqFilter = 'new'; let calDay = null;
-  let care = { on: false }; let clients = []; let careSeg = B.get('mawid.careSeg', 'sessions'); let attMonth = null; let cfg = {}; // Mawid Care
+  let care = { on: false }; let clients = []; let careSeg = B.get('mawid.careSeg', 'sessions'); let attMonth = null; let cfg = {}; let trials = {}; let careShow = false; // Mawid Care
 
   /* ---------- sign-in by owner link: /solutions/business/mawid/app/#k=<slug>.<key> ---------- */
   const hm = /#k=([a-z0-9-]+)\.([A-Za-z0-9_-]{20,})/.exec(location.hash);
@@ -122,7 +122,7 @@
   B.onLang = render;
 
   async function boot() {
-    try { const me = await api('GET', 'me'); p = me.profile; plan = me.plan; license = me.license; usage = me.usage; care = me.care || { on: false }; cfg = await B.config(); if (care.on) await loadCare(); }
+    try { const me = await api('GET', 'me'); p = me.profile; plan = me.plan; license = me.license; usage = me.usage; care = me.care || { on: false }; trials = me.trials || {}; cfg = await B.config(); if (care.on) await loadCare(); }
     catch (e) {
       if (e.code === 'forbidden' || e.status === 404) { B.del(ACCOUNT); acct = null; render(); B.toast(t('This device is not signed in as the owner.'), true); return; }
       main.innerHTML = '<div class="empty" style="padding-top:60px"><div class="e">📶</div><h3>' + esc(B.errText(e)) + '</h3><button class="btn p" data-act="reload">' + esc(t('Try again')) + '</button></div>'; return;
@@ -250,7 +250,13 @@
   function moveSheet(id) {
     const r = items.find((x) => x.id === id); const zz = z(r.at);
     const s = B.sheet('<h2>' + esc(t('Reschedule')) + '</h2><p class="mute small">' + esc(r.name) + ' · ' + esc(t(r.svcName)) + '</p><div class="grid g2" style="margin-top:12px"><label class="f"><span>' + esc(t('Day')) + '</span><input class="in" type="date" id="mvD" value="' + zz.iso + '"></label><label class="f"><span>' + esc(t('Time')) + '</span><input class="in" type="time" id="mvT" step="300" value="' + String(zz.hh).padStart(2, '0') + ':' + String(zz.mm).padStart(2, '0') + '"></label></div><div class="btns"><button class="btn" onclick="B.close()">' + esc(t('Cancel')) + '</button><button class="btn wa" id="mvGo">' + B.icon('wa') + esc(t('Move and tell on WhatsApp')) + '</button></div>');
-    $('#mvGo', s).onclick = async () => { const at = B.zepoch($('#mvD', s).value, $('#mvT', s).value, p.tz); const c = r.care && cl(r.client); B.openWa(r.phone, c ? M.care.moved(p, Object.assign({}, r, { at }), c) : M.msg.moved(p, mine(Object.assign({}, r, { at })))); if (await setSt(id, 'confirmed', at)) B.toast(t('Booking moved')); };
+    $('#mvGo', s).onclick = async () => { const at = B.zepoch($('#mvD', s).value, $('#mvT', s).value, p.tz); const c = r.care && cl(r.client);
+      if (r.care) { // Care sessions move on the server with the therapist, room and family clash checks; WhatsApp opens only once it is saved
+        const w = c ? window.open('about:blank', '_blank') : null;
+        try { const x = await api('POST', 'care/move/' + id, { at }); const i = items.findIndex((y) => y.id === id); if (i >= 0) items[i] = x.item; if (w) w.location = B.wa(c.phone, M.care.moved(p, x.item, c)); B.close(); B.toast(t('Booking moved')); render(); }
+        catch (e) { if (w) w.close(); B.toast(e.code === 'clash' ? t(WHY[e.data && e.data.why] || 'That time overlaps another booking.') : B.errText(e), true); }
+        return;
+      } B.openWa(r.phone, c ? M.care.moved(p, Object.assign({}, r, { at }), c) : M.msg.moved(p, mine(Object.assign({}, r, { at })))); if (await setSt(id, 'confirmed', at)) B.toast(t('Booking moved')); };
   }
 
   /* ---------- Services, team and hours ---------- */
@@ -316,7 +322,7 @@
     return '<div class="card"><div class="row between"><h2>' + esc(t('Your plan')) + '</h2><span class="chip">' + esc(t('Free')) + '</span></div><p class="small mute" style="margin:6px 0 12px">' + esc(t('{0} of 50 free bookings used this month.', usage.month)) + '</p><div style="height:8px;border-radius:4px;background:var(--bg2);overflow:hidden"><div style="height:100%;width:' + Math.min(100, usage.month * 2) + '%;background:var(--acc)"></div></div><button class="btn p block" style="margin-top:14px" data-act="pro">★ ' + esc(t('Go Pro')) + '</button></div>';
   }
   function proSheet(title) {
-    B.pro({ app: 'mawid', title: title || t('Mawid Pro'), why: t('For busy businesses and teams.'), perks: [t('Unlimited bookings'), t('Up to 15 team members, each with their own calendar'), t('Deposit link in every confirmation'), t('No "Made with Mawid" badge'), t('Cover photo and export to Excel (CSV)')], price: '$15', period: t('a month'), checkout: '',
+    B.pro({ app: 'mawid', title: title || t('Mawid Pro'), why: t('For busy businesses and teams.'), perks: [t('Unlimited bookings'), t('Up to 15 team members, each with their own calendar'), t('Deposit link in every confirmation'), t('No "Made with Mawid" badge'), t('Cover photo and export to Excel (CSV)')], price: '$15', period: t('a month'), checkout: '', trial: !!trials.pro,
       onKey: async (k) => { await api('POST', 'license', { key: k }); await boot(); } });
   }
   function readySheet(first) {
@@ -333,7 +339,7 @@
   }
   function csv() {
     const rows = [['Ref', 'Status', 'Date', 'Time', 'Service', 'Minutes', 'Price', 'Staff', 'Customer', 'Phone', 'Note']].concat(bookings().sort((a, b) => a.at - b.at).map((r) => { const x = z(r.at); return [r.ref, r.status, x.iso, String(x.hh).padStart(2, '0') + ':' + String(x.mm).padStart(2, '0'), r.svcName, r.min, B.plain(r.price), r.staffName, r.name, '+' + r.phone, r.note || '']; }));
-    const s = '﻿' + rows.map((r) => r.map((c) => '"' + String(c).replace(/"/g, '""') + '"').join(',')).join('\r\n');
+    const s = '﻿' + rows.map((r) => r.map(B.csvCell).join(',')).join('\r\n');
     const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([s], { type: 'text/csv' })); a.download = 'mawid-' + acct.slug + '-bookings.csv'; a.click();
   }
 
@@ -387,7 +393,7 @@
     if (!clients.length) return h + '<div class="card empty"><div class="e">👪</div><h3>' + esc(t('No families yet')) + '</h3><p class="small">' + esc(t('Add a family, then book their weekly sessions.')) + '</p></div>';
     return h + '<div class="card" style="padding:0;overflow:hidden">' + clients.map((c) => { const nx = sessions().filter((r) => r.client === c.id && live(r) && r.at > now).sort((a, b) => a.at - b.at)[0];
       return '<button class="li" data-act="cFam" data-id="' + c.id + '"><div class="ic" aria-hidden="true">' + esc((c.child || '?').slice(0, 1).toUpperCase()) + '</div><div class="grow"><div class="t ell"><bdi>' + esc(c.child) + '</bdi></div><div class="s ell"><bdi>' + esc(c.guardian) + '</bdi> · <span dir="ltr">' + esc(B.prettyPhone(c.phone)) + '</span></div></div><span class="small mute">' + (nx ? esc(t('Next: {0}', B.fmtDate(nx.at, null, p.tz))) : esc(t('No sessions booked'))) + '</span></button>'; }).join('') + '</div>' +
-      '<p class="small mute" style="margin-top:12px">' + esc(t('A family is deleted with all its sessions 180 days after its last session. You can delete one sooner at any time.')) + '</p>';
+      '<p class="small mute" style="margin-top:12px">' + esc(t('A family is deleted with all its sessions 180 days after its last session. You can delete one sooner at any time.')) + ' ' + esc(t('If Mawid Care is switched off, all its families, sessions and notes are deleted after 90 days.')) + '</p>';
   }
   function cAttendance() {
     const now = Date.now(); const m = attMonth || z(now).iso.slice(0, 7);
@@ -470,7 +476,7 @@
     if (!past && live(r)) a = (c ? '<button class="btn wa" data-act="cRemind" data-id="' + id + '">' + B.icon('wa') + esc(t('Send reminder')) + '</button>' : '') + '<button class="btn" data-act="move" data-id="' + id + '">' + B.icon('clock') + esc(t('Reschedule')) + '</button><button class="btn danger" data-act="cCancel" data-id="' + id + '">' + esc(t('Cancel session')) + '</button>';
     const att = started && r.status !== 'cancelled' ? '<div class="small b" style="margin:16px 0 8px">' + esc(t('Attendance')) + '</div><div class="pills" role="group" aria-label="' + esc(t('Attendance')) + '"><button class="pill' + (r.status === 'done' ? ' on' : '') + '" data-act="cAtt" data-st="done" data-id="' + id + '" aria-pressed="' + (r.status === 'done') + '">✓ ' + esc(t('Attended')) + '</button><button class="pill' + (r.status === 'noshow' ? ' on' : '') + '" data-act="cAtt" data-st="noshow" data-id="' + id + '" aria-pressed="' + (r.status === 'noshow') + '">✕ ' + esc(t('Absent')) + '</button></div>' : '';
     const hp = r.status !== 'cancelled' ? '<label class="f" style="margin-top:16px"><span>' + esc(t('Home practice for the family')) + '</span><textarea class="in" id="hpT" rows="4" maxlength="600" placeholder="' + esc(t('e.g. 5 minutes a day: name the pictures together, praise every try.')) + '">' + esc(r.hp ? r.hp.text : '') + '</textarea><small class="hint">' + esc(t('What to practise at home. No diagnosis or medical details. The family reads it on their private page.')) + '</small></label><div class="btns"><button class="btn" data-act="cNote" data-id="' + id + '">' + esc(t('Save note')) + '</button>' + (c ? '<button class="btn wa" data-act="cNoteSend" data-id="' + id + '">' + B.icon('wa') + esc(t('Save and tell the family')) + '</button>' : '') + '</div>' : '';
-    B.sheet('<div class="row between"><span class="chip acc">' + esc(r.ref) + '</span>' + (famChip(r) || chip(r)) + '</div><h2 style="margin-top:12px"><bdi>' + esc(r.name) + '</bdi></h2>' + (c ? '<div class="mute"><bdi>' + esc(c.guardian) + '</bdi> · <a dir="ltr" href="tel:+' + esc(c.phone) + '">' + esc(B.prettyPhone(c.phone)) + '</a></div>' : '') +
+    B.sheet('<div class="row between"><span class="chip acc">' + esc(r.ref) + '</span>' + (famChip(r) || chip(r)) + '</div><h2 style="margin-top:12px"><bdi>' + esc(r.name) + '</bdi></h2>' + (c ? '<div class="mute"><bdi>' + esc(c.guardian) + '</bdi> · <a dir="ltr" style="display:inline-flex;align-items:center;min-height:48px" href="tel:+' + esc(c.phone) + '">' + esc(B.prettyPhone(c.phone)) + '</a></div>' : '') +
       '<div class="card" style="margin-top:14px;box-shadow:none"><div class="b">' + esc(t(r.svcName)) + '</div><div class="mute">📅 ' + esc(B.fmtDate(r.at, { weekday: 'long', day: 'numeric', month: 'long' }, p.tz)) + ' · ' + esc(B.fmtTime(r.at, p.tz)) + '</div><div class="mute">👤 ' + sub(r) + '</div>' + (r.series ? '<div class="mute">🔁 ' + esc(t('Every week')) + (later ? ' · ' + esc(t('{0} more booked', later)) : '') + '</div>' : '') + '</div>' +
       (a ? '<div class="btns" style="margin-top:14px;flex-wrap:wrap">' + a + '</div>' : '') + att + hp, { wide: true });
   }
@@ -494,15 +500,17 @@
     catch (e) { B.toast(B.errText(e), true); return null; }
   }
   function careCard() {
+    if (!care.on && !care.paid && !care.wipeAt && p.type !== 'therapy' && !careShow) return '<button class="btn ghost block" data-act="cShow">' + B.icon('heart') + esc(t('Mawid Care for therapy centres')) + '</button>'; // only shown to other kinds of business on request
+    const wipe = !care.on && care.wipeAt ? '<div class="banner" style="margin-bottom:12px"><span>🗑️</span><div class="small">' + esc(t('Mawid Care is off. Its families, sessions and notes will be deleted on {0} unless it is turned back on.', B.fmtDate(care.wipeAt, { year: 'numeric', weekday: undefined }))) + '</div></div>' : '';
     if (care.on) return '<div class="card"><div class="row between"><h2>' + esc(t('Mawid Care')) + '</h2><span class="chip ok">' + esc(t('Active')) + '</span></div><p class="small mute" style="margin:6px 0 12px">' + (care.until ? esc(t('Active until {0}', B.fmtDate(care.until, { year: 'numeric', weekday: undefined }))) : esc(t('Active'))) + (care.trial ? ' · ' + esc(t('Free trial')) : '') + '</p><button class="btn block" data-act="tab" data-id="care">' + B.icon('heart') + esc(t('Open Mawid Care')) + '</button></div>';
-    return '<div class="card"><div class="row between"><h2>' + esc(t('Mawid Care')) + '</h2><span class="chip">' + esc(t('Add-on')) + '</span></div><p class="small mute" style="margin:6px 0 12px">' + esc(t('For therapy centres and special-needs schools: weekly sessions with therapist and room, reminders families confirm from a private link, home-practice notes and an attendance log. An add-on to Mawid Pro.')) + '</p>' +
+    return '<div class="card"><div class="row between"><h2>' + esc(t('Mawid Care')) + '</h2><span class="chip">' + esc(t('Add-on')) + '</span></div>' + wipe + '<p class="small mute" style="margin:6px 0 12px">' + esc(t('For therapy centres and special-needs schools: weekly sessions with therapist and room, reminders families confirm from a private link, home-practice notes and an attendance log. An add-on to Mawid Pro.')) + '</p>' +
       (care.paid && !isPro() ? '<div class="banner" style="margin-bottom:12px"><span>★</span><div class="small">' + esc(t('Mawid Care is ready but needs Mawid Pro. Turn Pro back on to use it.')) + '</div></div><button class="btn p block" data-act="pro">★ ' + esc(t('Go Pro')) + '</button>'
-        : '<div class="btns" style="flex-wrap:wrap"><a class="btn" href="/solutions/business/mawid/#care" target="_blank" rel="noopener">' + esc(t('Learn more')) + '</a><a class="btn" href="/contact/" target="_blank" rel="noopener">' + esc(t('Ask us to set it up')) + '</a></div>' + (cfg.testMode && isPro() ? '<button class="btn p block" style="margin-top:10px" data-act="cTrial">' + esc(t('Try Mawid Care free for 30 days')) + '</button>' : '')) +
+        : '<div class="btns" style="flex-wrap:wrap"><a class="btn" href="/solutions/business/mawid/#care" target="_blank" rel="noopener">' + esc(t('Learn more')) + '</a><a class="btn" href="/contact/" target="_blank" rel="noopener">' + esc(t('Ask us to set it up')) + '</a></div>' + (trials.care && isPro() ? '<button class="btn p block" style="margin-top:10px" data-act="cTrial">' + esc(t('Try Mawid Care free for 30 days')) + '</button>' : '')) +
       '<details style="margin-top:12px"><summary class="small mute" style="cursor:pointer;min-height:48px;display:flex;align-items:center">' + esc(t('I have a Mawid Care key')) + '</summary><div class="row" style="margin-top:8px"><label class="vh" for="ck">' + esc(t('Mawid Care key')) + '</label><input class="in" id="ck" placeholder="AL-XXXX-XXXX-XXXX" dir="ltr" autocomplete="off"><button class="btn" data-act="cKey">' + esc(t('Activate')) + '</button></div></details></div>';
   }
   function careCsv(m) {
     const rows = [['Date', 'Time', 'Child', 'Parent', 'Service', 'Therapist', 'Room', 'Attendance', 'Cancelled by', 'Family reply']].concat(sessions().filter((r) => z(r.at).iso.slice(0, 7) === m && (ended(r) || r.status === 'cancelled')).sort((a, b) => a.at - b.at).map((r) => { const x = z(r.at); return [x.iso, String(x.hh).padStart(2, '0') + ':' + String(x.mm).padStart(2, '0'), r.name, r.guardian || '', r.svcName, r.staffName, r.roomName || '', { done: 'attended', noshow: 'absent', cancelled: 'cancelled', confirmed: 'not marked' }[r.status] || r.status, r.status === 'cancelled' ? r.cby || 'centre' : '', r.pc ? (r.pc.a === 'yes' ? 'confirmed' : 'cancelled') : '']; }));
-    const s = '﻿' + rows.map((r) => r.map((c) => '"' + String(c).replace(/"/g, '""') + '"').join(',')).join('\r\n');
+    const s = '﻿' + rows.map((r) => r.map(B.csvCell).join(',')).join('\r\n');
     const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([s], { type: 'text/csv' })); a.download = 'mawid-care-' + acct.slug + '-' + m + '.csv'; a.click();
   }
   const CARE_ACT = {
@@ -519,7 +527,8 @@
     cRoomAdd: () => { const box = $('#roomRows'); const n = box.children.length; if (n >= 20) return; const d = document.createElement('div'); d.innerHTML = roomRow({ id: '', name: '' }, n); box.appendChild(d.firstElementChild); box.lastElementChild.querySelector('input').focus(); },
     cRoomDel: (id, b) => { b.closest('[data-rid]').remove(); },
     cRoomsSave: () => saveProfile({ rooms: $$('#roomRows [data-rid]').map((r) => ({ id: r.dataset.rid || B.uid().slice(0, 8), name: r.querySelector('input').value.trim() })).filter((r) => r.name) }, t('Rooms saved')),
-    cTrial: async () => { try { const r = await api('POST', 'license', { key: 'TRIAL', addon: 'care' }); care = r.care; await loadCare(); B.toast(t('Mawid Care is on. Welcome!')); tab = 'care'; render(); } catch (e) { B.toast(B.errText(e), true); } },
+    cTrial: async () => { try { const r = await api('POST', 'license', { key: 'TRIAL', addon: 'care' }); care = r.care; trials.care = false; await loadCare(); B.toast(t('Mawid Care is on. Welcome!')); tab = 'care'; render(); } catch (e) { B.toast(e.code === 'trial_used' ? t('This page has already used its free trial.') : e.code === 'needs_pro' ? t('Mawid Care is ready but needs Mawid Pro. Turn Pro back on to use it.') : B.errText(e), true); } },
+    cShow: () => { careShow = true; render(); },
     cKey: async () => { const k = $('#ck').value.trim(); if (!k) return; try { const r = await api('POST', 'license', { key: k, addon: 'care' }); care = r.care; await loadCare(); B.toast(t('Mawid Care is on. Welcome!')); tab = 'care'; render(); } catch (e) { B.toast(t('That key did not work. Check it and try again.'), true); } },
     ctSave: () => saveProfile({ ct: B.ctRead() }, t('Saved')),
   };
@@ -721,7 +730,11 @@ Care|الرعاية|Care
 Mawid Care|موعد للرعاية|Mawid Care
 Attended|حضر|Présent
 Absent|غائب|Absent
-Family confirmed|أكّدت العائلة|Famille a confirmé
+Family confirmed|أكّدت العائلة|La famille a confirmé
+Mawid Care for therapy centres|موعد للرعاية لمراكز العلاج|Mawid Care pour les centres de thérapie
+Mawid Care is off. Its families, sessions and notes will be deleted on {0} unless it is turned back on.|موعد للرعاية متوقّف. ستُحذف بيانات العائلات والجلسات والملاحظات يوم {0} ما لم يُعَد تشغيله.|Mawid Care est désactivé. Ses familles, séances et notes seront supprimées le {0}, sauf s'il est réactivé.
+If Mawid Care is switched off, all its families, sessions and notes are deleted after 90 days.|إذا أُوقف موعد للرعاية، تُحذف كل بيانات العائلات والجلسات والملاحظات بعد 90 يوماً.|Si Mawid Care est désactivé, toutes ses familles, séances et notes sont supprimées après 90 jours.
+This page has already used its free trial.|استخدمت هذه الصفحة تجربتها المجانية من قبل.|Cette page a déjà utilisé son essai gratuit.
 Family cancelled|ألغت العائلة|Famille a annulé
 Cancelled|ملغاة|Annulée
 Reminder sent|أُرسل التذكير|Rappel envoyé
@@ -746,7 +759,7 @@ Previous month|الشهر السابق|Mois précédent
 Next month|الشهر التالي|Mois suivant
 Cancelled by the family|ألغتها العائلة|Annulées par la famille
 Attendance rate|نسبة الحضور|Taux de présence
-{0} past sessions have no attendance yet.|{0} جلسات سابقة بلا تسجيل حضور بعد.|{0} séances passées n'ont pas encore de présence.
+{0} past sessions have no attendance yet.|جلسات سابقة بلا تسجيل حضور بعد: {0}|{0} séances passées n'ont pas encore de présence.
 Mark|سجّل|Noter
 No sessions this month yet|لا جلسات هذا الشهر بعد|Pas encore de séance ce mois-ci
 Attendance by child|الحضور حسب الطفل|Présence par enfant
@@ -787,7 +800,7 @@ The old link stops working at once. Send the new one to the family.|يتوقف �
 New link ready|الرابط الجديد جاهز|Nouveau lien prêt
 Delete family|احذف العائلة|Supprimer la famille
 Delete {0}?|حذف {0}؟|Supprimer {0} ?
-This deletes the family's details, sessions, attendance and notes. It cannot be undone.|سيُحذف بيانات العائلة وجلساتها وحضورها وملاحظاتها. لا يمكن التراجع.|Cela supprime les coordonnées de la famille, ses séances, sa présence et ses notes. C'est définitif.
+This deletes the family's details, sessions, attendance and notes. It cannot be undone.|ستُحذف بيانات العائلة وجلساتها وحضورها وملاحظاتها. لا يمكن التراجع.|Cela supprime les coordonnées de la famille, ses séances, sa présence et ses notes. C'est définitif.
 Deleted|تم الحذف|Supprimé
 Consent recorded on {0}.|سُجّلت الموافقة في {0}.|Accord enregistré le {0}.
 Please add the child, the parent and a WhatsApp number.|يرجى إضافة الطفل ووليّ الأمر ورقم واتساب.|Ajoutez l'enfant, le parent et un numéro WhatsApp.
@@ -803,7 +816,7 @@ Times that clash with the therapist or the room are skipped, and we tell you whi
 Book|احجز|Réserver
 Choose a day and a time.|اختر يوماً ووقتاً.|Choisissez un jour et une heure.
 1 session booked|تم حجز جلسة واحدة|1 séance réservée
-{0} sessions booked|تم حجز {0} جلسات|{0} séances réservées
+{0} sessions booked|عدد الجلسات المحجوزة: {0}|{0} séances réservées
 {0} times were skipped|تم تخطّي {0} مواعيد|{0} créneaux ont été sautés
 Nothing was booked|لم يُحجز شيء|Rien n'a été réservé
 These times clash. Book them at another time or with another therapist or room.|هذه الأوقات متعارضة. احجزها في وقت آخر أو مع معالج أو غرفة أخرى.|Ces créneaux sont en conflit. Réservez-les à une autre heure, ou avec un autre thérapeute ou une autre salle.
@@ -812,7 +825,7 @@ The room is taken|الغرفة محجوزة|La salle est prise
 The child already has a session|لدى الطفل جلسة في هذا الوقت|L'enfant a déjà une séance
 Cancel session|ألغِ الجلسة|Annuler la séance
 Session cancelled|أُلغيت الجلسة|Séance annulée
-{0} sessions cancelled|أُلغيت {0} جلسات|{0} séances annulées
+{0} sessions cancelled|عدد الجلسات الملغاة: {0}|{0} séances annulées
 Attendance|الحضور|Présence
 Home practice for the family|تمارين البيت للعائلة|Exercices à la maison pour la famille
 e.g. 5 minutes a day: name the pictures together, praise every try.|مثلاً: 5 دقائق يومياً: سمّوا الصور معاً، وامدحوا كل محاولة.|ex. 5 minutes par jour : nommez les images ensemble, félicitez chaque essai.
@@ -822,7 +835,7 @@ Note saved|تم حفظ الملاحظة|Note enregistrée
 Save and tell the family|احفظ وأخبر العائلة|Enregistrer et prévenir la famille
 Write the home practice first.|اكتب تمارين البيت أولاً.|Écrivez d'abord les exercices à la maison.
 Every week|كل أسبوع|Chaque semaine
-{0} more booked|{0} أخرى محجوزة|{0} autres réservées
+{0} more booked|الجلسات التالية المحجوزة: {0}|{0} autres réservées
 Only this session|هذه الجلسة فقط|Seulement cette séance
 This and the {0} after it|هذه و{0} بعدها|Celle-ci et les {0} suivantes
 Tell the family on WhatsApp|أخبر العائلة عبر واتساب|Prévenir la famille sur WhatsApp
@@ -840,7 +853,7 @@ Reminder marked as sent|تم تسجيل إرسال التذكير|Rappel noté c
 Mawid Care is on. Welcome!|تم تفعيل موعد للرعاية. أهلاً بك!|Mawid Care est activé. Bienvenue !
 Sessions|الجلسات|Séances
 A family replied|ردّت عائلة|Une famille a répondu
-{0} families replied|ردّت {0} عائلات|{0} familles ont répondu
+{0} families replied|عدد العائلات التي ردّت: {0}|{0} familles ont répondu
 `);
 
   if (acct) boot(); else render();

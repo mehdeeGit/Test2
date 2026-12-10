@@ -87,7 +87,7 @@
       const app = $('#app').value; const wrong = r.kind !== KIND(app);
       const careOn = r.care && r.care.until > Date.now();
       f.innerHTML = '<b>' + esc(r.name) + '</b> · ' + esc(APPN[r.kind] || r.kind) + ' · now on ' + (r.plan === 'pro' ? 'Pro' + (r.license && r.license.until ? ' until ' + esc(fmt(r.license.until)) : '') + (r.license && r.license.trial ? ' (free trial)' : '') : 'Free') +
-        (r.kind === 'mawid' ? ' · Mawid Care ' + (careOn ? 'on until ' + esc(fmt(r.care.until)) : 'off') : '') +
+        (r.kind === 'mawid' ? ' · Mawid Care ' + (careOn ? 'on until ' + esc(fmt(r.care.until)) : 'off') + (!careOn && r.careOff ? ' (its data is deleted on ' + esc(fmt(r.careOff + 90 * 864e5)) + ')' : '') : '') +
         (app === 'care' && !wrong && r.plan !== 'pro' ? '<div style="color:var(--warn-t)">Not on Pro yet: Mawid Care only works with Pro. Turn Pro on for this link too.</div>' : '') +
         (wrong ? '<div style="color:var(--bad-t)">This is a ' + esc(APPN[r.kind]) + ' link. ' + (app === 'care' ? 'Mawid Care is only for Mawid pages.' : 'Change the app above.') + '</div>' : '');
     } catch (e) { f.innerHTML = '<span style="color:var(--bad-t)">Use their link, like auresslabs.com/b/their-name.</span>'; }
@@ -114,7 +114,7 @@
   }
   async function act(a, code, k) {
     if (a === 'send') return sendKey(code, k);
-    if (a === 'off' && !(await B.confirm(k && k.app === 'care' ? 'Turn Mawid Care off?' : 'Turn Pro off?', k && k.app === 'care' ? 'The Care tab and family links pause straight away. Their families and sessions are kept. You can turn it back on with +1 month.' : 'Their app goes back to the free plan straight away. You can turn it back on with +1 month.', 'Turn off', true))) return;
+    if (a === 'off' && !(await B.confirm(k && k.app === 'care' ? 'Turn Mawid Care off?' : 'Turn Pro off?', k && k.app === 'care' ? 'The Care tab and family links pause straight away. Their families, sessions and notes are kept for 90 days, then deleted. You can turn it back on with +1 month before then.' : 'Their app goes back to the free plan straight away. You can turn it back on with +1 month.', 'Turn off', true))) return;
     try { const r = await call('POST', a === 'off' ? 'revoke' : 'extend', { code, months: a === 'ext12' ? 12 : 1 });
       B.toast(a === 'off' ? (k && k.app === 'care' ? 'Mawid Care is off' : 'Pro is off') : '★ Now until ' + fmt(r.k.until)); start();
     } catch (e) { B.toast('That did not work. Try again.', true); }

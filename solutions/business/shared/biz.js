@@ -17,7 +17,7 @@
   const DICT = {};
   B.words = (rows) => rows.trim().split('\n').forEach((r) => { const p = r.split('|'); if (p.length >= 3) DICT[p[0].trim()] = [p[0].trim(), p[1].trim(), p[2].trim()]; });
   B.lang = (() => { const q = new URLSearchParams(location.search).get('lang'); if (LANGS.includes(q)) return q; const s = B.get('auress.biz.lang', null); if (LANGS.includes(s)) return s; const n = (navigator.language || 'en').slice(0, 2); return LANGS.includes(n) ? n : 'en'; })();
-  B.t = (s, ...a) => { const r = DICT[s]; let o = r ? r[LANGS.indexOf(B.lang)] || s : s; a.forEach((v, i) => { o = o.split('{' + i + '}').join(v); }); return o; };
+  B.t = (s, ...a) => { const r = DICT[s]; let o = r ? r[LANGS.indexOf(B.lang)] || s : s; return a.length ? o.replace(/\{(\d)\}/g, (m, i) => (+i < a.length ? String(a[+i]) : m)) : o; }; // one pass: a name that contains {1} is never filled in again
   B.inLang = (l, fn) => { const o = B.lang; B.lang = LANGS.includes(l) ? l : o; try { return fn(); } finally { B.lang = o; } }; // write a message in another language (e.g. the family's)
   B.applyLang = () => { document.documentElement.lang = B.lang; document.documentElement.dir = B.lang === 'ar' ? 'rtl' : 'ltr'; };
   B.setLang = (l, keep) => { B.lang = l; if (!keep) B.set('auress.biz.lang', l); B.applyLang(); if (B.onLang) B.onLang(); };
@@ -105,7 +105,7 @@
     const h = { accept: 'application/json' }; if (body) h['content-type'] = 'application/json'; if (key) h['x-owner-key'] = key;
     let r; try { r = await fetch('/api/biz/' + path, { method, headers: h, body: body ? JSON.stringify(body) : undefined, cache: 'no-store' }); } catch (e) { const er = new Error('offline'); er.code = 'offline'; throw er; }
     let j = {}; try { j = await r.json(); } catch (e) { /* empty */ }
-    if (!r.ok) { const er = new Error(j.error || j.reason || 'error'); er.code = j.error || j.reason || 'error'; er.status = r.status; throw er; }
+    if (!r.ok) { const er = new Error(j.error || j.reason || 'error'); er.code = j.error || j.reason || 'error'; er.status = r.status; er.data = j; throw er; }
     return j;
   };
   B.errText = (e) => ({ offline: B.t('No internet connection. Try again.'), taken: B.t('That link name is taken. Try another.'), slug: B.t('Use 3–40 small letters, numbers or dashes.'), name: B.t('Please add the business name.'), phone: B.t('Please add a WhatsApp number.'), customer: B.t('Please add your name and WhatsApp number.'), taken_slot: B.t('Someone just booked that time. Please pick another.'), time: B.t('That time is no longer available.'), full: B.t('Online booking is full this month. Message the business on WhatsApp instead.'), slow_down: B.t('Too many requests. Please wait a few minutes.'), limit_images: B.t('Photo limit reached on the free plan.'), image: B.t('That photo could not be used. Try a JPG or PNG.'), forbidden: B.t('This device is not signed in as the owner.') }[e.code] || B.t('Something went wrong. Please try again.'));
@@ -137,9 +137,11 @@
   B.ctRead = () => { const f = B.$('#ctf'); return { badge: !!(f.badge && f.badge.checked), phrases: f.phrases.value.split('\n').map((x) => x.trim()).filter(Boolean).slice(0, 12) }; };
   B.ctBadge = (p) => (p && p.ct && p.ct.badge ? '<a class="ctb" href="' + esc(B.ctUrl(p)) + '" target="_blank" rel="noopener"><span class="ctb-i" aria-hidden="true">' + B.icon('kbd') + '</span><span><b>' + esc(B.t('Counter Talk available')) + '</b><small>' + esc(B.t('Deaf or hard of hearing? We can type with you at the counter.')) + '</small></span></a>' : '');
 
+  // a CSV cell that a spreadsheet will never run as a formula (=, +, -, @, tab or return at the start get a leading ')
+  B.csvCell = (v) => { let x = String(v == null ? '' : v); if (/^[=+\-@\t\r]/.test(x)) x = "'" + x; return '"' + x.replace(/"/g, '""') + '"'; };
   /* ---------- Pro ---------- */
   let cfgP = null;
-  B.config = () => cfgP || (cfgP = B.api('GET', 'config').catch(() => ({ testMode: false, payments: false })));
+  B.config = () => cfgP || (cfgP = B.api('GET', 'config').catch(() => ({ trial: false, payments: false })));
   // opt: { app, title, why, perks[], price, period, checkout, onKey(key) -> Promise }
   B.pro = async (opt) => {
     const c = await B.config();
@@ -147,11 +149,11 @@
       '<ul style="padding-inline-start:20px;line-height:1.9;margin:14px 0">' + opt.perks.map((p) => '<li>' + esc(p) + '</li>').join('') + '</ul>' +
       '<p style="margin:0 0 14px"><b style="font-size:30px;letter-spacing:-.02em">' + esc(opt.price) + '</b> <span class="mute">' + esc(opt.period || '') + '</span></p>' +
       (c.payments && opt.checkout ? '<a class="btn p block" href="' + esc(opt.checkout) + '" target="_blank" rel="noopener">' + esc(B.t('Buy Pro')) + '</a><p class="hint">' + esc(B.t('After paying you receive a license key by email. Paste it below.')) + '</p>'
-        : c.testMode ? '<div class="banner"><span>🎁</span><div><b>' + esc(B.t('Launch offer')) + '</b><div class="small mute">' + esc(B.t('Payments are not switched on yet. Try Pro free for 30 days, no card needed.')) + '</div></div></div><button class="btn p block" style="margin-top:12px" data-k="TRIAL">' + esc(B.t('Start 30 days free')) + '</button>'
+        : (opt.trial != null ? opt.trial : c.trial) ? '<div class="banner"><span>🎁</span><div><b>' + esc(B.t('Launch offer')) + '</b><div class="small mute">' + esc(B.t('Payments are not switched on yet. Try Pro free for 30 days, no card needed.')) + '</div></div></div><button class="btn p block" style="margin-top:12px" data-k="TRIAL">' + esc(B.t('Start 30 days free')) + '</button>'
         : '<p class="hint">' + esc(B.t('Payments open soon.')) + '</p>') +
       '<details style="margin-top:14px"><summary class="small mute" style="cursor:pointer;min-height:40px;display:flex;align-items:center">' + esc(B.t('I have a license key')) + '</summary><div class="row" style="margin-top:8px"><input class="in" id="lk" placeholder="XXXX-XXXX-XXXX" dir="ltr" autocomplete="off"><button class="btn" id="lkGo">' + esc(B.t('Activate')) + '</button></div></details>' +
       '<button class="btn ghost block" style="margin-top:12px" onclick="B.close()">' + esc(B.t('Not now')) + '</button>');
-    const go = async (k) => { try { await opt.onKey(k); B.close(); B.toast('★ ' + B.t('Pro is on. Thank you!')); } catch (e) { B.toast(e.code === 'payments_off' ? B.t('Payments open soon.') : B.t('That key did not work. Check it and try again.'), true); } };
+    const go = async (k) => { try { await opt.onKey(k); B.close(); B.toast('★ ' + B.t('Pro is on. Thank you!')); } catch (e) { B.toast(e.code === 'payments_off' ? B.t('Payments open soon.') : e.code === 'trial_used' ? B.t('This page has already used its free trial.') : B.t('That key did not work. Check it and try again.'), true); } };
     s.querySelectorAll('[data-k]').forEach((b) => { b.onclick = () => go(b.dataset.k); });
     B.$('#lkGo', s).onclick = () => { const k = B.$('#lk', s).value.trim(); if (k) go(k); };
   };
@@ -169,6 +171,7 @@ Colour|اللون|Couleur
 Copy|نسخ|Copier
 Currency|العملة|Devise
 Customer details are kept for 90 days, then deleted.|تُحفظ بيانات العملاء 90 يوماً ثم تُحذف.|Les données clients sont gardées 90 jours, puis supprimées.
+This page has already used its free trial.|استخدمت هذه الصفحة تجربتها المجانية من قبل.|Cette page a déjà utilisé son essai gratuit.
 Danger zone|منطقة الخطر|Zone sensible
 Decline|رفض|Refuser
 Delete forever|احذف نهائياً|Supprimer définitivement

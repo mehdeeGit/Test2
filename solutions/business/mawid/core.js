@@ -121,7 +121,7 @@ Hello {0}, a reminder of the session for {1} at {2}:|مرحباً {0}، تذكي
 Please confirm or cancel here:|يرجى التأكيد أو الإلغاء من هنا:|Merci de confirmer ou d'annuler ici :
 Hello {0}, the home practice for {1} from the session on {2} is ready:|مرحباً {0}، تمارين البيت لـ{1} من جلسة {2} جاهزة:|Bonjour {0}, les exercices à la maison de {1} après la séance du {2} sont prêts :
 Hello {0}, the session for {1} at {2} has moved to:|مرحباً {0}، تم نقل جلسة {1} لدى {2} إلى:|Bonjour {0}, la séance de {1} chez {2} est déplacée au :
-Hello {0}, {1} sessions for {2} at {3} are cancelled, from {4}.|مرحباً {0}، أُلغيت {1} جلسات لـ{2} لدى {3}، ابتداءً من {4}.|Bonjour {0}, {1} séances de {2} chez {3} sont annulées, à partir du {4}.
+Hello {0}, {1} sessions for {2} at {3} are cancelled, from {4}.|مرحباً {0}، أُلغيت جلسات {2} لدى {3} ابتداءً من {4} (عدد الجلسات: {1}).|Bonjour {0}, {1} séances de {2} chez {3} sont annulées, à partir du {4}.
 Hello {0}, the session for {1} at {2} on {3} is cancelled.|مرحباً {0}، أُلغيت جلسة {1} لدى {2} يوم {3}.|Bonjour {0}, la séance de {1} chez {2} le {3} est annulée.
 Reply if you have any questions.|ردّ إذا كان لديك أي سؤال.|Répondez si vous avez une question.
 h|س|h
