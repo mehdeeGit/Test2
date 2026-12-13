@@ -36,8 +36,8 @@
     if (last) render(last, false);
   }
   function bookmarklet() {
-    const src = location.origin + '/solutions/accessibility/waslah/app/wb.js?v=1&l=' + L;
-    return 'javascript:(function(d){var s=d.createElement("script");s.src=' + JSON.stringify(src) + ';s.onerror=function(){alert(' + JSON.stringify(t('bmNote')) + ')};(d.body||d.documentElement).appendChild(s)})(document)';
+    const src = location.origin + '/solutions/accessibility/waslah/app/wb.js?v=2&l=' + L;
+    return 'javascript:(function(d){var s=d.createElement("script");s.charset="utf-8";s.src=' + JSON.stringify(src) + ';s.onerror=function(){alert(' + JSON.stringify(t('bmNote')) + ')};(d.body||d.documentElement).appendChild(s)})(document)';
   }
 
   // ---- status, errors ----
@@ -96,20 +96,27 @@
   }
 
   // ---- 3. results from the bookmark (wb.js), sent by the page that opened us ----
+  // The page names its origin in our #fragment (#from=bm&o=<origin>). "ready" goes only to that origin, so if the window
+  // that opened us is somewhere else the browser drops it; the result is accepted only from that window, from that origin,
+  // for an address on that origin. Even so, the results come from the page itself and the report says so.
   function fromBookmark() {
-    if (!/^#from=bm$/.test(location.hash) || !window.opener) return;
+    const m = /^#from=bm&o=([^&]+)$/.exec(location.hash); const op = window.opener;
+    if (!m || !op) return;
+    let want; try { const o = new URL(decodeURIComponent(m[1])); if (!/^https?:$/.test(o.protocol)) return; want = o.origin; } catch (e) { return; }
     status(t('busy'), true);
-    const op = window.opener;
     const onMsg = (e) => {
-      if (e.source !== op || !e.data || e.data.waslah !== 'result') return;
+      if (e.source !== op || e.origin !== want || !e.data || e.data.waslah !== 'result') return;
+      const raw = e.data.data; let path;
+      try { const u = new URL(String(raw && raw.url)); if (u.origin !== e.origin) return; path = u.pathname; } catch (x) { return; }
       window.removeEventListener('message', onMsg);
       try { window.opener = null; } catch (x) { /* read-only in some browsers */ }
       history.replaceState(null, '', location.pathname + location.search);
-      const d = cleanAxe(e.data.data); if (!d) { status(t('e_parse')); return; }
+      const d = cleanAxe(raw); if (!d) { status(t('e_parse')); return; }
+      d.url = e.origin + path; // the address shown is built from the sender's real origin
       done(d);
     };
     window.addEventListener('message', onMsg);
-    op.postMessage({ waslah: 'ready' }, '*'); // carries no data; the result is accepted only from this same window
+    try { op.postMessage({ waslah: 'ready' }, want); } catch (e) { /* the opener went away */ }
   }
   const s = (v, n) => String(v == null ? '' : v).slice(0, n);
   const arr = (v, n) => (Array.isArray(v) ? v.slice(0, n) : []);
@@ -153,12 +160,13 @@
     if (rep.url) row(meta, t('repFor'), rep.url, true);
     row(meta, t('repWhen'), new Date(rep.when).toLocaleString(L === 'ar' ? 'ar-QA-u-nu-latn' : L === 'fr' ? 'fr-FR' : 'en-GB', { dateStyle: 'medium', timeStyle: 'short' }));
     row(meta, t('repHow'), rep.mode === 'server' ? t('mServer') : rep.mode === 'paste' ? t('mPaste') : t('mAxe', { v: rep.axe || '' }));
+    if (rep.mode === 'axe') row(meta, t('repSrc'), t('mSrcPage'));
     const cut = $('cut'); cut.hidden = !rep.cut; cut.textContent = rep.cut ? t('cut') : '';
     // summary
     const fails = res.findings.filter((f) => f.kind === 'fail'), checks = res.findings.filter((f) => f.kind === 'check');
     const nF = fails.reduce((a, f) => a + f.n, 0), nC = checks.reduce((a, f) => a + f.n, 0);
     const sum = $('sum'); sum.textContent = '';
-    const tile = (cls, n, label) => { const d = el('div', 'tile ' + cls); d.append(el('b', null, String(n)), el('span', null, label)); return d; };
+    const tile = (cls, n, label) => { const d = el('div', 'tile ' + cls); d.append(el('b', null, String(n)), document.createTextNode(' '), el('span', null, label)); return d; };
     sum.append(tile('fail', nF, t('sumFail')), tile('chk', nC, t('sumCheck')));
     const bySev = SEV.map((k) => t(k) + ' ' + fails.filter((f) => f.sev === k).reduce((a, f) => a + f.n, 0)).join(' · ');
     sum.append(el('p', 'sevs', bySev + (res.rulesRun ? ' — ' + t('sumRules', { n: res.rulesRun }) : '')));

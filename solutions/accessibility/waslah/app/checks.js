@@ -26,9 +26,9 @@
   const RTL_LANGS = /^(ar|he|iw|fa|ur|ps|sd|ckb|ug|yi|dv)(-|$)/i;
   const LANG_RE = /^[a-z]{2,3}(-[a-z0-9]{1,8})*$/i;
   const VAGUE = new Set(['click here', 'click', 'here', 'more', 'read more', 'learn more', 'link', 'this link', 'details', 'more info', 'continue', 'go',
-    'اضغط هنا', 'انقر هنا', 'هنا', 'المزيد', 'اقرأ المزيد', 'التفاصيل', 'تفاصيل', 'اضغط', 'انقر', 'رابط', 'المزيد من المعلومات',
-    'cliquez ici', 'ici', 'plus', 'lire la suite', 'en savoir plus', 'suite', 'lien', 'détails', 'voir plus']);
-  const GENERIC_ALT = /^(image|img|photo|picture|pic|graphic|icon|banner|logo image|untitled|placeholder|spacer|صورة|صوره|ايقونة|أيقونة|شعار الصورة|بانر|illustration|visuel)$/i;
+    '\u0627\u0636\u063a\u0637 \u0647\u0646\u0627', '\u0627\u0646\u0642\u0631 \u0647\u0646\u0627', '\u0647\u0646\u0627', '\u0627\u0644\u0645\u0632\u064a\u062f', '\u0627\u0642\u0631\u0623 \u0627\u0644\u0645\u0632\u064a\u062f', '\u0627\u0644\u062a\u0641\u0627\u0635\u064a\u0644', '\u062a\u0641\u0627\u0635\u064a\u0644', '\u0627\u0636\u063a\u0637', '\u0627\u0646\u0642\u0631', '\u0631\u0627\u0628\u0637', '\u0627\u0644\u0645\u0632\u064a\u062f \u0645\u0646 \u0627\u0644\u0645\u0639\u0644\u0648\u0645\u0627\u062a',
+    'cliquez ici', 'ici', 'plus', 'lire la suite', 'en savoir plus', 'suite', 'lien', 'd\u00e9tails', 'voir plus']);
+  const GENERIC_ALT = /^(image|img|photo|picture|pic|graphic|icon|banner|logo image|untitled|placeholder|spacer|\u0635\u0648\u0631\u0629|\u0635\u0648\u0631\u0647|\u0627\u064a\u0642\u0648\u0646\u0629|\u0623\u064a\u0642\u0648\u0646\u0629|\u0634\u0639\u0627\u0631 \u0627\u0644\u0635\u0648\u0631\u0629|\u0628\u0627\u0646\u0631|illustration|visuel)$/i;
   const FILE_ALT = /(\.(jpe?g|png|gif|webp|svg|avif|bmp|tiff?)$)|^(img|dsc|dscn|pxl|screenshot|screen shot|whatsapp image)[ _-]?\d/i;
 
   const low = (s) => String(s || '').toLowerCase();
@@ -90,9 +90,9 @@
     if (!el || el.nodeType !== 1) return '';
     const tag = el.tagName.toLowerCase();
     let s = '<' + tag;
-    for (const a of el.attributes) { let v = a.value; if (/^data:/i.test(v)) v = v.slice(0, 30) + '…'; else if (v.length > 80) v = v.slice(0, 77) + '…'; s += ' ' + a.name + (a.value === '' ? '' : '="' + v.replace(/"/g, '&quot;') + '"'); if (s.length > 260) { s += ' …'; break; } }
+    for (const a of el.attributes) { let v = a.value; if (/^data:/i.test(v)) v = v.slice(0, 30) + '\u2026'; else if (v.length > 80) v = v.slice(0, 77) + '\u2026'; s += ' ' + a.name + (a.value === '' ? '' : '="' + v.replace(/"/g, '&quot;') + '"'); if (s.length > 260) { s += ' \u2026'; break; } }
     s += '>';
-    if (!/^(img|input|br|hr|meta|link|area|source|track|wbr|col|embed|base|param)$/.test(tag)) { const tx = clean(el.textContent); s += (tx.length > 60 ? tx.slice(0, 57) + '…' : tx) + '</' + tag + '>'; }
+    if (!/^(img|input|br|hr|meta|link|area|source|track|wbr|col|embed|base|param)$/.test(tag)) { const tx = clean(el.textContent); s += (tx.length > 60 ? tx.slice(0, 57) + '\u2026' : tx) + '</' + tag + '>'; }
     return s.slice(0, 340);
   }
   function where(el) {
@@ -153,7 +153,7 @@
     // language and direction
     const lang = clean(attr(html, 'lang') || attr(html, 'xml:lang'));
     if (!lang) add('html-lang', null, { snip: '<html>' }); else if (!LANG_RE.test(lang)) add('html-lang-valid', null, { lang });
-    const bodyText = clean(textOf(body, doc, 0)); const arab = (bodyText.match(/[؀-ۿݐ-ݿﭐ-﷿ﹰ-﻿]/g) || []).length, latin = (bodyText.match(/[A-Za-zÀ-ɏ]/g) || []).length;
+    const bodyText = clean(textOf(body, doc, 0)); const arab = (bodyText.match(/[\u0600-\u06ff\u0750-\u077f\ufb50-\ufdff\ufe70-\ufeff]/g) || []).length, latin = (bodyText.match(/[A-Za-z\u00c0-\u024f]/g) || []).length;
     if (lang && LANG_RE.test(lang) && arab + latin >= 200) {
       if (arab / (arab + latin) > 0.6 && !RTL_LANGS.test(lang)) add('lang-mismatch', null, { lang, script: 'ar', share: Math.round(100 * arab / (arab + latin)) });
       else if (/^ar(-|$)/i.test(lang) && latin / (arab + latin) > 0.8) add('lang-mismatch', null, { lang, script: 'latin', share: Math.round(100 * latin / (arab + latin)) });
@@ -204,7 +204,7 @@
       if (el.tagName !== 'A' || !has(el, 'href')) continue; links++;
       const n = name(el, doc);
       if (!n) add('link-name', el);
-      else if (VAGUE.has(low(n).replace(/[.…:!»«>›→←]+/g, '').trim())) add('link-vague', el, { text: n.slice(0, 40) });
+      else if (VAGUE.has(low(n).replace(/[.\u2026:!\u00bb\u00ab>\u203a\u2192\u2190]+/g, '').trim())) add('link-vague', el, { text: n.slice(0, 40) });
     }
 
     // headings and page structure
