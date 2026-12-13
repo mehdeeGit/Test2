@@ -107,7 +107,7 @@ No results|لا نتائج|Aucun résultat
     groups.filter(([c]) => !cat || c === cat).forEach(([c, xs]) => { if (c) h += '<h2 class="secT">' + esc(t(c)) + '</h2>'; h += '<div class="items">' + xs.map(card).join('') + '</div>'; });
     if (p.badge) h += '<div class="center" style="margin:38px 0 10px"><a class="badge-ad" href="/solutions/business/souq-link/?ref=' + esc(slug) + '">🛍️ ' + esc(t('Made with {0}', 'Souq Link')) + ' · Auress Labs</a></div>';
     pg.innerHTML = h; drawBar();
-    $$('[data-cat]').forEach((b) => { b.onclick = () => { cat = b.dataset.cat; render(); const c = $('#cats'); if (c) scrollTo({ top: c.offsetTop - 4, behavior: 'smooth' }); }; });
+    $$('[data-cat]').forEach((b) => { b.onclick = () => { cat = b.dataset.cat; render(); const c = $('#cats'); if (c) scrollTo({ top: c.offsetTop - 4, behavior: (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth') }); }; });
     $$('[data-item]').forEach((b) => { b.onclick = () => openItem(b.dataset.item); });
     const on = $('#cats .on'); if (on) on.scrollIntoView({ block: 'nearest', inline: 'center' });
   }

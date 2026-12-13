@@ -4,6 +4,7 @@
 (function (OS) {
   const RAW = `
 Home|الرئيسية|Accueil|Inicio
+Country|الدولة|Pays|País
 Matches|المباريات|Matchs|Partidos
 Events|الفعاليات|Événements|Eventos
 Chat|الدردشة|Discussion|Chat

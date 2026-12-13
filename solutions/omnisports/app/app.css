@@ -169,6 +169,8 @@ hr.sep { border: 0; border-top: 1px solid var(--line); margin: 12px 0; }
 .chips::-webkit-scrollbar { display: none; }
 .fchip { min-height: 38px; padding: 0 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); font-weight: 700; font-size: .88em; white-space: nowrap; cursor: pointer; color: var(--muted); }
 .fchip.on { background: var(--text); color: var(--bg); border-color: var(--text); }
+/* language buttons on the sign-in and welcome screens: full 48px touch targets (EN, AR, FR, ES) */
+.fchip[data-a=lang] { min-height: 48px; min-width: 48px; }
 
 .seg { display: flex; padding: 4px; background: var(--surface-2); border-radius: 14px; gap: 4px; border: 1px solid var(--line); }
 .seg button { flex: 1; min-height: 40px; border: 0; border-radius: 10px; background: none; font-weight: 750; color: var(--muted); cursor: pointer; font-size: .9em; }

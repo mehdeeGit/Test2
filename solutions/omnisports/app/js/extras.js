@@ -233,7 +233,7 @@
       '<div class="btnrow" style="margin-top:12px">' + (shown < aw.length ? '<button class="btn primary" style="flex:2" data-a="awReveal">🎉 ' + t('Reveal next award') + ' (' + (shown + 1) + '/' + aw.length + ')</button><button class="btn ghost" data-a="awAll">' + t('Reveal all') + '</button>' : '<button class="btn primary" data-a="awShare">' + OS.icon('share', 'sm') + t('Share the poster') + '</button><button class="btn ghost" data-a="awReset">↺ ' + t('Start again') + '</button>') + '</div>';
   });
   OS.on('awPeriod', (v) => { awPeriod = v; reveal = 0; OS.render(false); });
-  OS.on('awReveal', () => { reveal++; OS.haptic && OS.haptic(40); OS.render(false); OS.confetti(); const c = OS.$$('.award-in'); if (c.length) c[c.length - 1].scrollIntoView({ behavior: 'smooth', block: 'center' }); });
+  OS.on('awReveal', () => { reveal++; OS.haptic && OS.haptic(40); OS.render(false); OS.confetti(); const c = OS.$$('.award-in'); if (c.length) c[c.length - 1].scrollIntoView({ behavior: OS.scrollMode(), block: 'center' }); });
   OS.on('awAll', () => { reveal = 99; OS.render(false); OS.confetti(); });
   OS.on('awReset', () => { reveal = 0; OS.render(false); });
   OS.on('awShare', () => {

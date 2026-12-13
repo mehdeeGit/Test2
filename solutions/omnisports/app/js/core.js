@@ -165,6 +165,8 @@ window.OS = window.OS || {};
   const KEY = 'omnisports.db.v1';
   // ?embed (landing-page demo) keeps its own sandboxed copy so it never signs a visitor into the real app
   OS.embed = /[?&]embed\b/.test(location.search);
+  // smooth scrolling only for people who have not asked their device for reduced motion
+  OS.scrollMode = () => (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth');
   const sk = (k) => (OS.embed ? 'embed:' : '') + k;
   OS.lsGet = (k, d) => { try { const v = localStorage.getItem(sk(k)); return v == null ? d : JSON.parse(v); } catch (e) { return d; } };
   OS.lsSet = (k, v) => { try { localStorage.setItem(sk(k), JSON.stringify(v)); return true; } catch (e) { return false; } };

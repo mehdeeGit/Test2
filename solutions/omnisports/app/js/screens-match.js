@@ -88,7 +88,7 @@
 
   /* ======================= match page ======================= */
   OS.route('/match/:id', (id) => OS.matchPage(id));
-  OS.route('/match/:id/money', (id) => { const r = OS.matchPage(id); return { html: r.html, after: (v) => { r.after(v); const el = OS.$('#sec-money'); if (el) el.scrollIntoView({ behavior: 'smooth' }); } }; });
+  OS.route('/match/:id/money', (id) => { const r = OS.matchPage(id); return { html: r.html, after: (v) => { r.after(v); const el = OS.$('#sec-money'); if (el) el.scrollIntoView({ behavior: OS.scrollMode() }); } }; });
   OS.matchPage = (id) => {
     const m = api.match(id); if (!m || m.deleted) return OS.empty('🤷', 'Match not found', '');
     const gr = api.group(m.groupId); const admin = api.amAdmin(gr.id); const a = api.att(m, me().id);

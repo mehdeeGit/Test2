@@ -168,6 +168,8 @@ window.OS = window.OS || {};
   const KEY = 'omnisports.db.v1';
   // ?embed (landing-page demo) keeps its own sandboxed copy so it never signs a visitor into the real app
   OS.embed = /[?&]embed\b/.test(location.search);
+  // smooth scrolling only for people who have not asked their device for reduced motion
+  OS.scrollMode = () => (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth');
   const sk = (k) => (OS.embed ? 'embed:' : '') + k;
   OS.lsGet = (k, d) => { try { const v = localStorage.getItem(sk(k)); return v == null ? d : JSON.parse(v); } catch (e) { return d; } };
   OS.lsSet = (k, v) => { try { localStorage.setItem(sk(k), JSON.stringify(v)); return true; } catch (e) { return false; } };
@@ -315,6 +317,7 @@ window.OS = window.OS || {};
 (function (OS) {
   const RAW = `
 Home|الرئيسية|Accueil|Inicio
+Country|الدولة|Pays|País
 Matches|المباريات|Matchs|Partidos
 Events|الفعاليات|Événements|Eventos
 Chat|الدردشة|Discussion|Chat
@@ -1800,6 +1803,18 @@ pts|نقاط|pts|pts
     const f = (ms) => new Date(ms).toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
     return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Auress Labs//OmniSports//EN', 'BEGIN:VEVENT', 'UID:os-' + m.id + '@omnisports', 'DTSTAMP:' + f(Date.now()), 'DTSTART:' + f(m.startsAt), 'DTEND:' + f(m.startsAt + 90 * 60000), 'SUMMARY:' + m.title, 'LOCATION:' + (m.place || ''), 'DESCRIPTION:' + (m.mapUrl || ''), 'BEGIN:VALARM', 'TRIGGER:-PT2H', 'ACTION:DISPLAY', 'DESCRIPTION:' + m.title, 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
   };
+  // Every ".field > label" names its control for screen readers: labels written without for= are linked to the
+  // field's first input, select or textarea that has no aria-label of its own (so "Mobile number" goes to the number,
+  // not to the country picker). Runs on every render and sheet; it only adds ids and for=, it never moves anything.
+  let lblN = 0;
+  OS.linkLabels = (root) => {
+    (root || document).querySelectorAll('.field > label:not([for])').forEach((l) => {
+      const cs = [].slice.call(l.parentElement.querySelectorAll('input:not([type=hidden]),select,textarea'));
+      const c = cs.find((x) => !x.hasAttribute('aria-label') && !x.hasAttribute('aria-labelledby')) || cs[0];
+      if (!c) return; if (!c.id) c.id = 'fl' + (++lblN); l.htmlFor = c.id;
+    });
+  };
+  if (typeof MutationObserver === 'function' && document.body) new MutationObserver(() => OS.linkLabels()).observe(document.body, { childList: true, subtree: true });
 })(window.OS);
 
 ;
@@ -1818,13 +1833,13 @@ pts|نقاط|pts|pts
     const cc = OS.lsGet('omnisports.cc', 'QA');
     const c = OS.COUNTRIES.find((x) => x[0] === cc) || OS.COUNTRIES[0];
     const num = last && last.startsWith(c[2]) ? last.slice(c[2].length) : '';
-    const sel = '<select class="input ccode" name="cc" aria-label="Country">' + OS.COUNTRIES.map((x, i) => (i === 5 ? '<option disabled>──────</option>' : '') + '<option value="' + x[0] + '"' + (x[0] === cc ? ' selected' : '') + '>' + x[4] + ' +' + x[2] + '</option>').join('') + '</select>';
-    const phoneField = '<div class="field"><label>' + t('Mobile number') + '</label><div class="inputrow">' + sel + '<input class="input" name="num" inputmode="numeric" autocomplete="tel-national" placeholder="5555 1234" value="' + esc(num) + '" required></div></div>';
+    const sel = '<select class="input ccode" name="cc" aria-label="' + esc(t('Country')) + '">' + OS.COUNTRIES.map((x, i) => (i === 5 ? '<option disabled>──────</option>' : '') + '<option value="' + x[0] + '"' + (x[0] === cc ? ' selected' : '') + '>' + x[4] + ' +' + x[2] + '</option>').join('') + '</select>';
+    const phoneField = '<div class="field"><label for="auNum">' + t('Mobile number') + '</label><div class="inputrow">' + sel + '<input class="input" id="auNum" name="num" inputmode="numeric" autocomplete="tel-national" placeholder="5555 1234" value="' + esc(num) + '" required></div></div>';
     const html = authMode === 'signin'
-      ? '<form data-f="signin">' + phoneField + '<div class="field"><label>' + t('PIN') + '</label><input class="input pin" name="pin" type="password" inputmode="numeric" maxlength="8" autocomplete="current-password" required></div><button class="btn primary block">' + t('Sign in') + '</button></form><div class="btnrow" style="margin-top:12px"><button class="btn ghost" data-a="authMode" data-v="register">' + t('Create account') + '</button><button class="btn ghost" data-a="pinHelp">' + t('Forgot PIN?') + '</button></div>'
-      : '<form data-f="register"><div class="field"><label>' + t('Full name') + '</label><input class="input" name="name" autocomplete="name" required></div>' + phoneField + '<div class="grid2"><div class="field"><label>' + t('Create a 4-digit PIN') + '</label><input class="input pin" name="pin" type="password" inputmode="numeric" maxlength="8" required></div><div class="field"><label>' + t('Confirm PIN') + '</label><input class="input pin" name="pin2" type="password" inputmode="numeric" maxlength="8" required></div></div><div class="field"><label>' + t('Email (optional)') + '</label><input class="input" name="email" type="email" autocomplete="email"></div><button class="btn primary block">' + t('Create account') + '</button></form><button class="btn ghost block" style="margin-top:10px" data-a="authMode" data-v="signin">' + t('Sign in') + '</button>';
+      ? '<form data-f="signin">' + phoneField + '<div class="field"><label for="auPin">' + t('PIN') + '</label><input class="input pin" id="auPin" name="pin" type="password" inputmode="numeric" maxlength="8" autocomplete="current-password" required></div><button class="btn primary block">' + t('Sign in') + '</button></form><div class="btnrow" style="margin-top:12px"><button class="btn ghost" data-a="authMode" data-v="register">' + t('Create account') + '</button><button class="btn ghost" data-a="pinHelp">' + t('Forgot PIN?') + '</button></div>'
+      : '<form data-f="register"><div class="field"><label for="auName">' + t('Full name') + '</label><input class="input" id="auName" name="name" autocomplete="name" required></div>' + phoneField + '<div class="grid2"><div class="field"><label for="auPin">' + t('Create a 4-digit PIN') + '</label><input class="input pin" id="auPin" name="pin" type="password" inputmode="numeric" maxlength="8" required></div><div class="field"><label for="auPin2">' + t('Confirm PIN') + '</label><input class="input pin" id="auPin2" name="pin2" type="password" inputmode="numeric" maxlength="8" required></div></div><div class="field"><label for="auEmail">' + t('Email (optional)') + '</label><input class="input" id="auEmail" name="email" type="email" autocomplete="email"></div><button class="btn primary block">' + t('Create account') + '</button></form><button class="btn ghost block" style="margin-top:10px" data-a="authMode" data-v="signin">' + t('Sign in') + '</button>';
     OS.$('#app').innerHTML = '<div class="auth"><div class="bg"></div>' + OS.logoSvg(64) + '<h1>' + (authMode === 'signin' ? 'Welcome to<br>OmniSports' : 'Join<br>OmniSports') + '</h1><p class="muted" style="margin:8px 0 26px">' + t('Every sport. One app.') + ' ' + t('Play together · Split fair') + '</p>' + html +
-      '<div class="card flat" style="margin-top:22px"><div class="row"><span style="font-size:26px">✨</span><div class="grow"><b>' + t('Explore the demo') + '</b><div class="small muted">Sign in as Sami, admin of Omni FC, with live demo data.</div></div><button class="btn sm primary" data-a="demo">Go</button></div></div>' +
+      '<div class="card flat" style="margin-top:22px"><div class="row"><span style="font-size:26px">✨</span><div class="grow"><b>' + t('Explore the demo') + '</b><div class="small muted">Sign in as Sami, admin of Omni FC, with live demo data.</div></div><button class="btn primary" data-a="demo">Go</button></div></div>' +
       '<div class="row" style="margin-top:18px;justify-content:center;gap:6px">' + OS.LANGS.map(([k, n]) => '<button class="fchip' + (OS.lang === k ? ' on' : '') + '" data-a="lang" data-v="' + k + '">' + n + '</button>').join('') + '</div>' +
       '<p class="footer-note">OmniSports is a product of ' + OS.PUBLISHER + ' · v' + OS.VERSION + '</p></div>';
   };
@@ -2244,7 +2259,7 @@ pts|نقاط|pts|pts
 
   /* ======================= match page ======================= */
   OS.route('/match/:id', (id) => OS.matchPage(id));
-  OS.route('/match/:id/money', (id) => { const r = OS.matchPage(id); return { html: r.html, after: (v) => { r.after(v); const el = OS.$('#sec-money'); if (el) el.scrollIntoView({ behavior: 'smooth' }); } }; });
+  OS.route('/match/:id/money', (id) => { const r = OS.matchPage(id); return { html: r.html, after: (v) => { r.after(v); const el = OS.$('#sec-money'); if (el) el.scrollIntoView({ behavior: OS.scrollMode() }); } }; });
   OS.matchPage = (id) => {
     const m = api.match(id); if (!m || m.deleted) return OS.empty('🤷', 'Match not found', '');
     const gr = api.group(m.groupId); const admin = api.amAdmin(gr.id); const a = api.att(m, me().id);
@@ -3412,7 +3427,7 @@ pts|نقاط|pts|pts
       '<div class="btnrow" style="margin-top:12px">' + (shown < aw.length ? '<button class="btn primary" style="flex:2" data-a="awReveal">🎉 ' + t('Reveal next award') + ' (' + (shown + 1) + '/' + aw.length + ')</button><button class="btn ghost" data-a="awAll">' + t('Reveal all') + '</button>' : '<button class="btn primary" data-a="awShare">' + OS.icon('share', 'sm') + t('Share the poster') + '</button><button class="btn ghost" data-a="awReset">↺ ' + t('Start again') + '</button>') + '</div>';
   });
   OS.on('awPeriod', (v) => { awPeriod = v; reveal = 0; OS.render(false); });
-  OS.on('awReveal', () => { reveal++; OS.haptic && OS.haptic(40); OS.render(false); OS.confetti(); const c = OS.$$('.award-in'); if (c.length) c[c.length - 1].scrollIntoView({ behavior: 'smooth', block: 'center' }); });
+  OS.on('awReveal', () => { reveal++; OS.haptic && OS.haptic(40); OS.render(false); OS.confetti(); const c = OS.$$('.award-in'); if (c.length) c[c.length - 1].scrollIntoView({ behavior: OS.scrollMode(), block: 'center' }); });
   OS.on('awAll', () => { reveal = 99; OS.render(false); OS.confetti(); });
   OS.on('awReset', () => { reveal = 0; OS.render(false); });
   OS.on('awShare', () => {
@@ -4361,7 +4376,7 @@ Don’t share|لا تشارك|Ne pas partager|No compartir
     return { html: h, after: r.after };
   };
   OS.reroute('/match/:id', (id) => OS.matchPage(id));
-  OS.reroute('/match/:id/money', (id) => { const r = OS.matchPage(id); return { html: r.html, after: (v) => { if (r.after) r.after(v); const el = OS.$('#sec-money'); if (el) el.scrollIntoView({ behavior: 'smooth' }); } }; });
+  OS.reroute('/match/:id/money', (id) => { const r = OS.matchPage(id); return { html: r.html, after: (v) => { if (r.after) r.after(v); const el = OS.$('#sec-money'); if (el) el.scrollIntoView({ behavior: OS.scrollMode() }); } }; });
 
   OS.rotaSection = (m, admin, gr, past) => {
     const rota = m.rota || [];
