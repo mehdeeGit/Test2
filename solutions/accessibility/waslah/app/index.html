@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#F5F7FB">
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Waslah Check</title>
+<link rel="icon" href="/solutions/accessibility/waslah/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="app.css?v=1">
+</head>
+<body>
+<a class="skip" href="#main" data-t="skip">Skip to main content</a>
+<header class="top">
+  <a class="brand" href="/solutions/accessibility/waslah/" id="home"><img src="/solutions/accessibility/waslah/icon.svg" alt="" width="40" height="40"><span><b data-t="title">Waslah Check</b><small data-t="sub">Website accessibility check</small></span></a>
+  <div class="langs" role="group" aria-label="Language · اللغة · Langue">
+    <button type="button" data-l="ar" lang="ar">العربية</button><button type="button" data-l="en" lang="en">English</button><button type="button" data-l="fr" lang="fr">Français</button>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+  <section class="intro" aria-labelledby="h1">
+    <h1 id="h1" data-t="h1">Check a web page for accessibility problems</h1>
+    <p class="lede" data-t="lede"></p>
+    <form id="f" class="card" novalidate>
+      <label for="url" data-t="urlL">Page address</label>
+      <p class="hint" id="urlH" data-t="urlH"></p>
+      <div class="row">
+        <input id="url" name="url" type="url" inputmode="url" autocomplete="url" spellcheck="false" dir="ltr" required aria-describedby="urlH err" placeholder="https://">
+        <button type="submit" class="b p" id="go" data-t="go">Check this page</button>
+      </div>
+      <p class="err" id="err" hidden></p>
+    </form>
+    <details class="card" id="paste">
+      <summary><span data-t="pasteH">Paste the HTML</span></summary>
+      <p data-t="pasteP"></p>
+      <label for="html" data-t="pasteL">HTML of the page</label>
+      <textarea id="html" rows="6" dir="ltr" spellcheck="false" autocomplete="off" aria-describedby="perr"></textarea>
+      <p class="err" id="perr" hidden></p>
+      <button type="button" class="b" id="pgo" data-t="pasteGo">Check this HTML</button>
+    </details>
+    <details class="card" id="bm">
+      <summary><span data-t="bmH">Check the page as your browser shows it</span></summary>
+      <p data-t="bmP"></p>
+      <ol class="steps">
+        <li><span data-t="bm1"></span> <a class="b bml" id="bml" href="#" draggable="true" data-t="bmLink">Waslah: check this page</a></li>
+        <li data-t="bm2"></li>
+        <li data-t="bm3"></li>
+      </ol>
+      <button type="button" class="b" id="bmc" data-t="bmCopy">Copy the bookmark code</button>
+      <p class="hint" data-t="bmNote"></p>
+    </details>
+  </section>
+  <p id="status" class="status" role="status" aria-live="polite"></p>
+  <section id="report" class="report" aria-labelledby="repH" hidden>
+    <div class="ph-print" aria-hidden="true"><img src="/solutions/accessibility/waslah/icon.svg" alt="" width="28" height="28"> <b data-t="title">Waslah Check</b></div>
+    <h2 id="repH" tabindex="-1"></h2>
+    <dl class="meta" id="meta"></dl>
+    <p class="warn" id="cut" hidden></p>
+    <div class="sum" id="sum"></div>
+    <div class="acts"><button type="button" class="b p" id="print" data-t="print">Print or save as PDF</button><button type="button" class="b" id="again" data-t="again">Check another page</button></div>
+    <section class="card facts" aria-labelledby="factsH"><h3 id="factsH" data-t="facts">About this page</h3><dl id="facts"></dl><div id="outline"></div></section>
+    <h3 class="sect" data-t="byCrit">Results by WCAG 2.2 success criterion</h3>
+    <div id="groups"></div>
+    <section class="card limits" aria-labelledby="limH"><h3 id="limH" data-t="limitsH"></h3><p id="limHow"></p><p data-t="limitsP"></p><ul><li data-t="l1"></li><li data-t="l2"></li><li data-t="l3"></li><li data-t="l4"></li><li data-t="l5"></li><li data-t="l6"></li><li data-t="l7"></li><li data-t="l8"></li></ul></section>
+    <section class="card" aria-labelledby="lawH"><h3 id="lawH" data-t="lawH"></h3><p data-t="lawP"></p><ul><li data-t="law1"></li><li data-t="law2"></li><li data-t="law3"></li></ul><p class="note" data-t="lawNote"></p></section>
+    <section class="card honest" aria-labelledby="honH"><h3 id="honH" data-t="honestH"></h3><p data-t="honestP"></p></section>
+    <p class="foot" data-t="foot"></p>
+  </section>
+</main>
+<footer class="ft"><a href="/solutions/accessibility/waslah/" data-t="back">About Waslah Check</a><a href="/solutions/accessibility/waslah/app/axe-LICENSE.txt">axe-core · MPL-2.0</a></footer>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<noscript><p class="nojs">Waslah Check needs JavaScript. · يحتاج «وصلة» إلى JavaScript. · Waslah Check a besoin de JavaScript.</p></noscript>
+<script src="i18n.js?v=2"></script>
+<script src="checks.js?v=2"></script>
+<script src="app.js?v=2"></script>
+</body>
+</html>

@@ -3,7 +3,7 @@
   'use strict';
   const { $, $$, esc, t } = B;
   const main = $('#main'); const nav = $('#nav');
-  const ACCOUNT = 'souq.acct';
+  const ACCOUNT = 'souq.acct'; let trials = {}; // free trials this page can still start (from /me)
   const COLORS = ['#0F766E', '#B45309', '#DB2777', '#6D28D9', '#2563EB', '#111827', '#BE123C', '#15803D'];
   let acct = B.get(ACCOUNT, null);
   let p = null; let plan = 'free'; let license = null;
@@ -110,7 +110,7 @@
   B.onLang = render;
 
   async function boot() {
-    try { const me = await api('GET', 'me'); p = me.profile; plan = me.plan; license = me.license; }
+    try { const me = await api('GET', 'me'); p = me.profile; plan = me.plan; license = me.license; trials = me.trials || {}; }
     catch (e) {
       if (e.code === 'forbidden' || e.status === 404) { B.del(ACCOUNT); acct = null; render(); B.toast(t('This device is not signed in as the owner.'), true); return; }
       main.innerHTML = '<div class="empty" style="padding-top:60px"><div class="e">📶</div><h3>' + esc(B.errText(e)) + '</h3><button class="btn p" data-act="reload">' + esc(t('Try again')) + '</button></div>'; return;
@@ -276,7 +276,7 @@
       '<div class="grid g2"><label class="f"><span>' + esc(t('Delivery fee')) + '</span><input class="in" name="fee" inputmode="decimal" value="' + (p.fee ? B.plain(p.fee) : '') + '" placeholder="0"></label><label class="f"><span>' + esc(t('Minimum order')) + '</span><input class="in" name="min" inputmode="decimal" value="' + (p.min ? B.plain(p.min) : '') + '" placeholder="0"></label></div>' +
       '<label class="f"><span>' + esc(t('Areas you deliver to (optional)')) + '</span><input class="in" name="areas" value="' + esc(p.areas) + '" maxlength="300"></label>' +
       '<div class="grid g2"><label class="f"><span>' + esc(t('Usual preparation time (min)')) + '</span><input class="in" name="prep" type="number" min="0" max="600" value="' + (p.prep || 20) + '"></label><label class="f"><span>' + esc(t('Payment link (optional)')) + '</span><input class="in" name="payLink" value="' + esc(p.payLink) + '" placeholder="https://…" dir="ltr"></label></div>' +
-      '<button class="btn p block" data-act="saveProfile">' + esc(t('Save')) + '</button></form></div><div>' + planCard() +
+      '<button class="btn p block" data-act="saveProfile">' + esc(t('Save')) + '</button></form></div><div>' + planCard() + B.ctCard(p, isPro()) +
       '<div class="card"><h2>' + esc(t('Your devices')) + '</h2><p class="small mute" style="margin:6px 0 12px">' + esc(t('Your owner link signs a phone or computer in to this page. Keep it private, like a password.')) + '</p><div class="btns"><button class="btn" data-act="ownerLink">' + B.icon('lock') + esc(t('Owner link')) + '</button><button class="btn" data-act="ownerQr">' + B.icon('qr') + esc(t('Add a device')) + '</button></div></div>' +
       '<div class="card"><h2>' + esc(t('Danger zone')) + '</h2><div class="btns" style="margin-top:12px"><button class="btn" data-act="signOut">' + esc(t('Sign out of this device')) + '</button><button class="btn danger" data-act="deletePage">' + B.icon('trash') + esc(t('Delete my shop')) + '</button></div></div>' +
       '<p class="small mute center" style="margin-top:16px">' + esc(t('Customer details are kept for 90 days, then deleted.')) + ' <a href="/solutions/business/souq-link/#privacy">' + esc(t('Privacy')) + '</a></p></div></div>';
@@ -287,7 +287,7 @@
     return '<div class="card"><div class="row between"><h2>' + esc(t('Your plan')) + '</h2><span class="chip">' + esc(t('Free')) + '</span></div><p class="small mute" style="margin:6px 0 12px">' + esc(t('{0} of {1} products', p.items.length, LIMIT)) + '</p><div style="height:8px;border-radius:4px;background:var(--bg2);overflow:hidden"><div style="height:100%;width:' + Math.min(100, (p.items.length / LIMIT) * 100) + '%;background:var(--acc)"></div></div><button class="btn p block" style="margin-top:14px" data-act="pro">★ ' + esc(t('Go Pro')) + '</button></div>';
   }
   function proSheet(title) {
-    B.pro({ app: 'souq', title: title || t('Souq Link Pro'), why: t('For shops that sell every day.'), perks: [t('Up to 400 products with photos'), t('No "Made with Souq Link" badge'), t('Order history export (CSV)'), t('Up to 40 categories')], price: '$12', period: t('a month'), checkout: '',
+    B.pro({ app: 'souq', title: title || t('Souq Link Pro'), why: t('For shops that sell every day.'), perks: [t('Up to 400 products with photos'), t('No "Made with Souq Link" badge'), t('Order history export (CSV)'), t('Up to 40 categories')], price: '$12', period: t('a month'), checkout: '', trial: !!trials.pro,
       onKey: async (k) => { await api('POST', 'license', { key: k }); await boot(); } });
   }
   function readySheet(first) {
@@ -298,7 +298,7 @@
   }
   function csv() {
     const rows = [['Ref', 'Status', 'Date', 'How', 'Customer', 'Phone', 'Items', 'Delivery fee', 'Total', 'Address', 'Note']].concat(orders().sort((a, b) => a.created - b.created).map((o) => [o.ref, o.status, new Date(o.created).toISOString().slice(0, 16).replace('T', ' '), o.how, o.name, '+' + o.phone, o.lines.map((l) => l.qty + 'x ' + l.name + (l.picks && l.picks.length ? ' (' + l.picks.join(', ') + ')' : '')).join('; '), B.plain(o.fee), B.plain(o.total), o.address || o.table || '', o.note || '']));
-    const s = '﻿' + rows.map((r) => r.map((c) => '"' + String(c).replace(/"/g, '""') + '"').join(',')).join('\r\n');
+    const s = '﻿' + rows.map((r) => r.map(B.csvCell).join(',')).join('\r\n');
     const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([s], { type: 'text/csv' })); a.download = 'souq-' + acct.slug + '-orders.csv'; a.click();
   }
 
@@ -323,6 +323,7 @@
     stock: (id, b) => { const list = p.items.map((it) => (it.id === id ? Object.assign({}, it, { out: !b.checked }) : it)); saveProfile({ items: list }, b.checked ? t('Back in stock') : t('Marked sold out')); },
     saveProfile: () => { const f = $('#pf'); const d = B.formData(f); d.phone = B.phoneFrom(f, 'phone'); delete d.phone_cc; d.fee = B.cents(d.fee); d.min = B.cents(d.min); d.prep = +d.prep || 0; if (!d.pickup && !d.delivery && !d.dineIn) return B.toast(t('Choose at least one way to get the order.'), true); saveProfile(d); },
     rmImg: (id) => saveProfile({ [id]: '' }),
+    ctSave: () => saveProfile({ ct: B.ctRead() }),
     copyLink: () => B.copy(link()), shareLink: () => B.share(p.name, t('Order from {0} here:', p.name), link()), copyOwner: () => B.copy(ownerLink()),
     poster: () => printWin('<h1>' + esc(p.name) + '</h1><p>' + esc(t('Order online')) + ' · ' + esc(t('Scan with your phone camera')) + '</p><div class="q" style="width:340px;margin:24px auto">' + B.qrSvg(link(), { margin: 1 }) + '</div><p><b>' + esc(link().replace(/^https?:\/\//, '')) + '</b></p>'),
     tables: () => { const n = Math.max(1, Math.min(60, +$('#nt').value || 10)); B.set('souq.tables', n); let h = '<h1 style="font-size:26px">' + esc(p.name) + '</h1><p>' + esc(t('Scan to order from your table')) + '</p><div class="g">'; for (let i = 1; i <= n; i++) h += '<div><div class="q">' + B.qrSvg(link() + '?table=' + i, { margin: 1 }) + '</div><b>' + esc(t('Table {0}', i)) + '</b></div>'; printWin(h + '</div>'); },

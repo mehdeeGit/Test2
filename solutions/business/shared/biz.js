@@ -17,7 +17,8 @@
   const DICT = {};
   B.words = (rows) => rows.trim().split('\n').forEach((r) => { const p = r.split('|'); if (p.length >= 3) DICT[p[0].trim()] = [p[0].trim(), p[1].trim(), p[2].trim()]; });
   B.lang = (() => { const q = new URLSearchParams(location.search).get('lang'); if (LANGS.includes(q)) return q; const s = B.get('auress.biz.lang', null); if (LANGS.includes(s)) return s; const n = (navigator.language || 'en').slice(0, 2); return LANGS.includes(n) ? n : 'en'; })();
-  B.t = (s, ...a) => { const r = DICT[s]; let o = r ? r[LANGS.indexOf(B.lang)] || s : s; a.forEach((v, i) => { o = o.split('{' + i + '}').join(v); }); return o; };
+  B.t = (s, ...a) => { const r = DICT[s]; let o = r ? r[LANGS.indexOf(B.lang)] || s : s; return a.length ? o.replace(/\{(\d)\}/g, (m, i) => (+i < a.length ? String(a[+i]) : m)) : o; }; // one pass: a name that contains {1} is never filled in again
+  B.inLang = (l, fn) => { const o = B.lang; B.lang = LANGS.includes(l) ? l : o; try { return fn(); } finally { B.lang = o; } }; // write a message in another language (e.g. the family's)
   B.applyLang = () => { document.documentElement.lang = B.lang; document.documentElement.dir = B.lang === 'ar' ? 'rtl' : 'ltr'; };
   B.setLang = (l, keep) => { B.lang = l; if (!keep) B.set('auress.biz.lang', l); B.applyLang(); if (B.onLang) B.onLang(); };
   B.langSelect = () => '<select class="lang" aria-label="Language · اللغة · Langue" onchange="B.setLang(this.value)">' + [['en', 'English'], ['ar', 'العربية'], ['fr', 'Français']].map(([v, l]) => '<option value="' + v + '"' + (v === B.lang ? ' selected' : '') + '>' + l + '</option>').join('') + '</select>';
@@ -95,7 +96,7 @@
     wa: 'M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3zM8.5 8.5c.2-.5.6-.5.9-.5h.5c.2 0 .4.1.5.4l.7 1.6c.1.2 0 .5-.1.6l-.5.6c-.1.1-.2.3 0 .5.6 1 1.4 1.8 2.5 2.3.2.1.4.1.5-.1l.7-.8c.1-.2.4-.2.6-.1l1.6.8c.2.1.3.3.3.5 0 .5-.2 1.1-.7 1.4-.6.4-1.4.6-2.4.3-2-.6-4.3-2.6-5-4.6-.3-1-.2-1.8 0-2.5z',
     bell: 'M6 16V11a6 6 0 1 1 12 0v5l2 2H4zM10 21h4', star: 'M12 3l2.8 5.8 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.3l1-6.2L3 9.7l6.2-.9z', cart: 'M3 4h2l2.4 11h11L21 7H6.2M9 20a1 1 0 1 0 0-2 1 1 0 0 0 0 2zM18 20a1 1 0 1 0 0-2 1 1 0 0 0 0 2z',
     pin: 'M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21zM12 12a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z', phone: 'M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z',
-    money: 'M3 6h18v12H3zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6 9v.01M18 15v.01', send: 'M22 2 11 13M22 2l-7 20-4-9-9-4z', lock: 'M5 11h14v10H5zM8 11V7a4 4 0 0 1 8 0v4',
+    money: 'M3 6h18v12H3zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6 9v.01M18 15v.01', send: 'M22 2 11 13M22 2l-7 20-4-9-9-4z', kbd: 'M3 6h18v12H3zM7 10h.01M11 10h.01M15 10h.01M19 10h.01M7 14h10', heart: 'M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z', lock: 'M5 11h14v10H5zM8 11V7a4 4 0 0 1 8 0v4',
   };
   B.icon = (n, cls) => '<svg class="' + (cls || '') + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + (P[n] || '') + '"/></svg>';
 
@@ -104,7 +105,7 @@
     const h = { accept: 'application/json' }; if (body) h['content-type'] = 'application/json'; if (key) h['x-owner-key'] = key;
     let r; try { r = await fetch('/api/biz/' + path, { method, headers: h, body: body ? JSON.stringify(body) : undefined, cache: 'no-store' }); } catch (e) { const er = new Error('offline'); er.code = 'offline'; throw er; }
     let j = {}; try { j = await r.json(); } catch (e) { /* empty */ }
-    if (!r.ok) { const er = new Error(j.error || j.reason || 'error'); er.code = j.error || j.reason || 'error'; er.status = r.status; throw er; }
+    if (!r.ok) { const er = new Error(j.error || j.reason || 'error'); er.code = j.error || j.reason || 'error'; er.status = r.status; er.data = j; throw er; }
     return j;
   };
   B.errText = (e) => ({ offline: B.t('No internet connection. Try again.'), taken: B.t('That link name is taken. Try another.'), slug: B.t('Use 3–40 small letters, numbers or dashes.'), name: B.t('Please add the business name.'), phone: B.t('Please add a WhatsApp number.'), customer: B.t('Please add your name and WhatsApp number.'), taken_slot: B.t('Someone just booked that time. Please pick another.'), time: B.t('That time is no longer available.'), full: B.t('Online booking is full this month. Message the business on WhatsApp instead.'), slow_down: B.t('Too many requests. Please wait a few minutes.'), limit_images: B.t('Photo limit reached on the free plan.'), image: B.t('That photo could not be used. Try a JPG or PNG.'), forbidden: B.t('This device is not signed in as the owner.') }[e.code] || B.t('Something went wrong. Please try again.'));
@@ -123,9 +124,24 @@
   /* ---------- QR codes (qrcode-generator, MIT) ---------- */
   B.qrSvg = (text, opt) => { if (!window.qrcode) return ''; qrcode.stringToBytes = qrcode.stringToBytesFuncs['UTF-8']; const q = qrcode(0, (opt && opt.ec) || 'M'); q.addData(text); q.make(); return q.createSvgTag({ cellSize: 6, margin: (opt && opt.margin) != null ? opt.margin : 2, scalable: true }); };
 
+  /* ---------- Counter Talk: a free type-to-talk screen for deaf and hard-of-hearing customers at the counter ----------
+     The business's own phrases travel in the address fragment (#p=...), so the tool needs no account and stores nothing. */
+  const b64u = (s) => btoa(unescape(encodeURIComponent(s))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  B.ctUrl = (p, lang) => { const ph = ((p && p.ct && p.ct.phrases) || []).slice(0, 12); return '/solutions/accessibility/counter-talk/app/?lang=' + (lang || B.lang) + (ph.length || (p && p.name) ? '#p=' + b64u(JSON.stringify({ n: (p && p.name) || '', p: ph })) : ''); };
+  B.ctCard = (p, pro) => { const ct = p.ct || {};
+    return '<div class="card" id="ctCard"><div class="row between"><h2>' + esc(B.t('Counter Talk')) + '</h2><span class="chip ok">' + esc(B.t('Free')) + '</span></div><p class="small mute" style="margin:6px 0 12px">' + esc(B.t('A big two-way typing screen for a deaf or hard-of-hearing customer at your counter. Nothing is saved or sent.')) + '</p>' +
+      '<a class="btn block" href="' + esc(B.ctUrl(p)) + '" target="_blank" rel="noopener">' + B.icon('kbd') + esc(B.t('Open Counter Talk')) + '</a>' +
+      '<form id="ctf" onsubmit="return false" style="margin-top:14px"><label class="f"><span>' + esc(B.t('Your own quick phrases (one per line, up to 12)')) + '</span><textarea class="in" name="phrases" rows="4" maxlength="1100" placeholder="' + esc(B.t('e.g. Your order is ready')) + '">' + esc((ct.phrases || []).join('\n')) + '</textarea></label>' +
+      '<label class="sw"><input type="checkbox" name="badge"' + (ct.badge && pro ? ' checked' : '') + (pro ? '' : ' disabled') + '><span>' + esc(B.t('Show "Counter Talk available" on my public page')) + (pro ? '' : ' <span class="chip pro">★ Pro</span>') + '</span></label>' +
+      '<button class="btn p block" style="margin-top:10px" data-act="ctSave">' + esc(B.t('Save Counter Talk')) + '</button></form></div>'; };
+  B.ctRead = () => { const f = B.$('#ctf'); return { badge: !!(f.badge && f.badge.checked), phrases: f.phrases.value.split('\n').map((x) => x.trim()).filter(Boolean).slice(0, 12) }; };
+  B.ctBadge = (p) => (p && p.ct && p.ct.badge ? '<a class="ctb" href="' + esc(B.ctUrl(p)) + '" target="_blank" rel="noopener"><span class="ctb-i" aria-hidden="true">' + B.icon('kbd') + '</span><span><b>' + esc(B.t('Counter Talk available')) + '</b><small>' + esc(B.t('Deaf or hard of hearing? We can type with you at the counter.')) + '</small></span></a>' : '');
+
+  // a CSV cell that a spreadsheet will never run as a formula (=, +, -, @, tab or return at the start get a leading ')
+  B.csvCell = (v) => { let x = String(v == null ? '' : v); if (/^[=+\-@\t\r]/.test(x)) x = "'" + x; return '"' + x.replace(/"/g, '""') + '"'; };
   /* ---------- Pro ---------- */
   let cfgP = null;
-  B.config = () => cfgP || (cfgP = B.api('GET', 'config').catch(() => ({ testMode: false, payments: false })));
+  B.config = () => cfgP || (cfgP = B.api('GET', 'config').catch(() => ({ trial: false, payments: false })));
   // opt: { app, title, why, perks[], price, period, checkout, onKey(key) -> Promise }
   B.pro = async (opt) => {
     const c = await B.config();
@@ -133,11 +149,11 @@
       '<ul style="padding-inline-start:20px;line-height:1.9;margin:14px 0">' + opt.perks.map((p) => '<li>' + esc(p) + '</li>').join('') + '</ul>' +
       '<p style="margin:0 0 14px"><b style="font-size:30px;letter-spacing:-.02em">' + esc(opt.price) + '</b> <span class="mute">' + esc(opt.period || '') + '</span></p>' +
       (c.payments && opt.checkout ? '<a class="btn p block" href="' + esc(opt.checkout) + '" target="_blank" rel="noopener">' + esc(B.t('Buy Pro')) + '</a><p class="hint">' + esc(B.t('After paying you receive a license key by email. Paste it below.')) + '</p>'
-        : c.testMode ? '<div class="banner"><span>🎁</span><div><b>' + esc(B.t('Launch offer')) + '</b><div class="small mute">' + esc(B.t('Payments are not switched on yet. Try Pro free for 30 days, no card needed.')) + '</div></div></div><button class="btn p block" style="margin-top:12px" data-k="TRIAL">' + esc(B.t('Start 30 days free')) + '</button>'
+        : (opt.trial != null ? opt.trial : c.trial) ? '<div class="banner"><span>🎁</span><div><b>' + esc(B.t('Launch offer')) + '</b><div class="small mute">' + esc(B.t('Payments are not switched on yet. Try Pro free for 30 days, no card needed.')) + '</div></div></div><button class="btn p block" style="margin-top:12px" data-k="TRIAL">' + esc(B.t('Start 30 days free')) + '</button>'
         : '<p class="hint">' + esc(B.t('Payments open soon.')) + '</p>') +
       '<details style="margin-top:14px"><summary class="small mute" style="cursor:pointer;min-height:40px;display:flex;align-items:center">' + esc(B.t('I have a license key')) + '</summary><div class="row" style="margin-top:8px"><input class="in" id="lk" placeholder="XXXX-XXXX-XXXX" dir="ltr" autocomplete="off"><button class="btn" id="lkGo">' + esc(B.t('Activate')) + '</button></div></details>' +
       '<button class="btn ghost block" style="margin-top:12px" onclick="B.close()">' + esc(B.t('Not now')) + '</button>');
-    const go = async (k) => { try { await opt.onKey(k); B.close(); B.toast('★ ' + B.t('Pro is on. Thank you!')); } catch (e) { B.toast(e.code === 'payments_off' ? B.t('Payments open soon.') : B.t('That key did not work. Check it and try again.'), true); } };
+    const go = async (k) => { try { await opt.onKey(k); B.close(); B.toast('★ ' + B.t('Pro is on. Thank you!')); } catch (e) { B.toast(e.code === 'payments_off' ? B.t('Payments open soon.') : e.code === 'trial_used' ? B.t('This page has already used its free trial.') : B.t('That key did not work. Check it and try again.'), true); } };
     s.querySelectorAll('[data-k]').forEach((b) => { b.onclick = () => go(b.dataset.k); });
     B.$('#lkGo', s).onclick = () => { const k = B.$('#lk', s).value.trim(); if (k) go(k); };
   };
@@ -155,6 +171,7 @@ Colour|اللون|Couleur
 Copy|نسخ|Copier
 Currency|العملة|Devise
 Customer details are kept for 90 days, then deleted.|تُحفظ بيانات العملاء 90 يوماً ثم تُحذف.|Les données clients sont gardées 90 jours, puis supprimées.
+This page has already used its free trial.|استخدمت هذه الصفحة تجربتها المجانية من قبل.|Cette page a déjà utilisé son essai gratuit.
 Danger zone|منطقة الخطر|Zone sensible
 Decline|رفض|Refuser
 Delete forever|احذف نهائياً|Supprimer définitivement
@@ -244,6 +261,15 @@ Activate|تفعيل|Activer
 Not now|ليس الآن|Plus tard
 Pro is on. Thank you!|تم تفعيل برو. شكراً لك!|Pro est activé. Merci !
 That key did not work. Check it and try again.|لم يعمل هذا المفتاح. تحقق منه وحاول مرة أخرى.|Cette clé n'a pas fonctionné. Vérifiez-la et réessayez.
+Counter Talk|تحدّث بالكتابة|Counter Talk
+Counter Talk available|«تحدّث بالكتابة» متاح|Counter Talk disponible
+Deaf or hard of hearing? We can type with you at the counter.|من ذوي الإعاقة السمعية أو ضعاف السمع؟ يمكننا الكتابة معك عند الكاونتر.|Sourd ou malentendant ? Nous pouvons écrire avec vous au comptoir.
+A big two-way typing screen for a deaf or hard-of-hearing customer at your counter. Nothing is saved or sent.|شاشة كتابة كبيرة باتجاهين لعميل من ذوي الإعاقة السمعية أو ضعيف السمع عند الكاونتر. لا يُحفظ شيء ولا يُرسل.|Un grand écran pour écrire à deux avec un client sourd ou malentendant au comptoir. Rien n'est enregistré ni envoyé.
+Open Counter Talk|افتح «تحدّث بالكتابة»|Ouvrir Counter Talk
+Your own quick phrases (one per line, up to 12)|عباراتك السريعة الخاصة (عبارة في كل سطر، حتى 12)|Vos phrases rapides (une par ligne, 12 max.)
+e.g. Your order is ready|مثلاً: طلبك جاهز|ex. Votre commande est prête
+Show "Counter Talk available" on my public page|اعرض «تحدّث بالكتابة متاح» في صفحتي العامة|Afficher « Counter Talk disponible » sur ma page publique
+Save Counter Talk|احفظ إعدادات «تحدّث بالكتابة»|Enregistrer Counter Talk
 A product of Auress Labs|من منتجات Auress Labs|Un produit Auress Labs
 Made with {0}|صُنع باستخدام {0}|Fait avec {0}
 Free|مجاني|Gratuit
