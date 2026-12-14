@@ -52,3 +52,4 @@ details.done-list summary{min-height:48px;display:flex;align-items:center;cursor
 @media (min-width:900px){.grid2{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}.grid2>.card+.card{margin-top:0}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}.btn:active{transform:none}}
 @media print{.nav,.top,.btns,.skip{display:none!important}.main{padding:0}}
+.picks{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}.picks .btn{justify-content:flex-start;white-space:normal;text-align:start;line-height:1.25;padding:8px 14px}

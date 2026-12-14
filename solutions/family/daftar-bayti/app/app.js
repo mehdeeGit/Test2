@@ -7,6 +7,9 @@
   const t = B.t, esc = B.esc, $ = B.$, $$ = B.$$;
   const KEY = 'daftar.v1';
   const VERSION = '1.0';
+  // Google Calendar drops the alarms (VALARM) of an imported .ics file, so we never promise that alarms ring everywhere
+  const ALARM_TIP = 'Alarms ring in Apple Calendar and most phone calendars. On Google Calendar, check the reminder after adding.';
+  let tipNow = false; // shown once, right after a calendar file is made
   const REVIEWED = '2026-12-14'; // the day the guidance below was last checked against public guides
   const own = (o, k) => typeof k === 'string' && Object.prototype.hasOwnProperty.call(o, k);
   const pad = (n) => String(n).padStart(2, '0');
@@ -53,8 +56,11 @@
   const next = (it) => it.rep === 'yearly' ? addMonths(it.due, 12) : it.rep === 'monthly' ? addMonths(it.due, 1) : it.rep === 'summer' ? nextSummer(it.due) : it.due;
   const nextOn = (mm, dd) => { const tdy = today(); const y = +tdy.slice(0, 4); const c = ymd(y, mm, dd); return c > tdy ? c : ymd(y + 1, mm, dd); };
   const fmt = (iso, long) => B.fmtDate(ms(iso), long ? { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' } : { weekday: undefined, day: 'numeric', month: 'short', year: 'numeric' }, 'UTC');
-  const rel = (iso) => { const n = days(today(), iso); if (n === 0) return t('Today'); if (n === 1) return t('Tomorrow'); if (n === -1) return t('1 day late'); if (n < 0) return t('{0} days late', -n); return t('In {0} days', n); };
-  const leadText = (n) => n === 1 ? t('1 day before') : n === 7 ? t('1 week before') : n === 14 ? t('2 weeks before') : n === 30 ? t('1 month before') : n === 60 ? t('2 months before') : n === 90 ? t('3 months before') : n === 180 ? t('6 months before') : t('{0} days before', n);
+  const nd = (n) => (B.lang === 'ar' ? arDays(n) : n); // Arabic counts: يومان، 3 أيام، 11 يوماً
+  const arDays = (n) => (n === 1 ? 'يوم واحد' : n === 2 ? 'يومين' : n <= 10 ? n + ' أيام' : n + ' يوماً');
+  const nr = (n) => (B.lang === 'ar' ? (n === 1 ? 'تذكير واحد' : n === 2 ? 'تذكيران' : n >= 3 && n <= 10 ? n + ' تذكيرات' : n + ' تذكيراً') : n);
+  const rel = (iso) => { const n = days(today(), iso); if (n === 0) return t('Today'); if (n === 1) return t('Tomorrow'); if (n === -1) return t('1 day late'); if (n < 0) return t('{0} days late', nd(-n)); return t('In {0} days', nd(n)); };
+  const leadText = (n) => n === 1 ? t('1 day before') : n === 7 ? t('1 week before') : n === 14 ? t('2 weeks before') : n === 30 ? t('1 month before') : n === 60 ? t('2 months before') : n === 90 ? t('3 months before') : n === 180 ? t('6 months before') : t('{0} days before', nd(n));
   const repText = (r) => ({ none: t('Once'), yearly: t('Every year'), monthly: t('Every month'), summer: t('Monthly, June to September') }[r] || t('Once'));
 
   /* ---------- state ---------- */
@@ -121,11 +127,13 @@
   async function exportCal(items, name) {
     if (!items.length) { B.toast(t('Add a reminder first.'), true); return; }
     const done = await giveFile(ics(items), name || 'daftar-bayti.ics', 'text/calendar');
-    if (done && !name) { S.settings.exportedAt = Date.now(); save(false); B.toast(t('Calendar file ready. Open it to add the reminders.')); render(); }
+    if (done) B.toast(t('Calendar file ready. Open it to add the reminders.') + ' ' + t(ALARM_TIP));
+    if (done && !name) { S.settings.exportedAt = Date.now(); save(false); tipNow = true; render(); }
   }
 
   /* ---------- backup (JSON, optionally locked with a passphrase: AES-GCM, key from PBKDF2-SHA-256) ---------- */
-  const b64 = (u8) => btoa(String.fromCharCode(...u8)), unb64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+  const b64 = (u8) => { let s = ''; for (let i = 0; i < u8.length; i += 8192) s += String.fromCharCode.apply(null, u8.subarray(i, i + 8192)); return btoa(s); }, // in chunks: one big spread fails above ~64 KB on Safari
+    unb64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
   async function keyFrom(pass, salt) { const k = await crypto.subtle.importKey('raw', new TextEncoder().encode(pass), 'PBKDF2', false, ['deriveKey']); return crypto.subtle.deriveKey({ name: 'PBKDF2', salt, iterations: 250000, hash: 'SHA-256' }, k, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']); }
   async function backup(pass) {
     const data = clean(S); let file;
@@ -143,7 +151,7 @@
       try { const pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: unb64(j.enc.iv) }, await keyFrom(pass, unb64(j.enc.salt)), unb64(j.enc.ct)); data = JSON.parse(new TextDecoder().decode(pt)); } catch (e) { B.toast(t('Wrong passphrase, or the file is damaged.'), true); return; }
     }
     const next0 = clean(data);
-    const ok = await B.confirm(t('Replace this notebook?'), t('The backup has {0} reminders. Everything now on this phone is replaced.', next0.items.length), t('Replace'), true);
+    const ok = await B.confirm(t('Replace this notebook?'), t('The backup has {0} reminders. Everything now on this phone is replaced.', nr(next0.items.length)), t('Replace'), true);
     if (!ok) return; S = next0; save(); B.toast(t('Backup opened')); go('home');
   }
   const askPass = () => new Promise((res) => {
@@ -166,7 +174,8 @@
     $('#bname').textContent = t('Daftar Bayti'); $('#bsub').textContent = t('My home notebook'); $('#skip').textContent = t('Skip to content');
     $('#nav').setAttribute('aria-label', t('Daftar Bayti'));
     $('#nav').innerHTML = NAV.map(([k, ic, l]) => '<button type="button" data-go="' + k + '"' + (view === k ? ' class="on" aria-current="page"' : '') + '>' + B.icon(ic) + '<span>' + esc(t(l)) + '</span></button>').join('');
-    $('#main').innerHTML = '<div class="wrapw">' + (view === 'house' ? house() : view === 'more' ? more() : home()) + '<p class="foot"><a href="/solutions/family/daftar-bayti/?lang=' + B.lang + '">' + esc(t('About Daftar Bayti')) + '</a> · ' + esc(t('A product of Auress Labs')) + '</p></div>';
+    const tip = tipNow ? '<div class="rule" role="status" style="margin:0 0 14px"><b>📅 ' + esc(t('Calendar file ready. Open it to add the reminders.')) + '</b><p class="small">' + esc(t(ALARM_TIP)) + '</p></div>' : ''; tipNow = false;
+    $('#main').innerHTML = '<div class="wrapw">' + tip + (view === 'house' ? house() : view === 'more' ? more() : home()) + '<p class="foot"><a href="/solutions/family/daftar-bayti/?lang=' + B.lang + '">' + esc(t('About Daftar Bayti')) + '</a> · ' + esc(t('A product of Auress Labs')) + '</p></div>';
   }
   const itemRow = (it, tdy) => {
     const n = days(tdy, it.due), late = !it.done && n < 0, soon = !it.done && n >= 0 && n <= Math.max(7, ...(it.lead.length ? [it.lead[it.lead.length - 1]] : [0]));
@@ -178,9 +187,9 @@
     const tdy = today(), open = S.items.filter((i) => !i.done).sort((a, b) => (a.due < b.due ? -1 : a.due > b.due ? 1 : 0));
     const late = open.filter((i) => i.due < tdy), soon = open.filter((i) => i.due >= tdy && days(tdy, i.due) <= 90), later = open.filter((i) => days(tdy, i.due) > 90);
     const done = S.items.filter((i) => i.done).sort((a, b) => (a.doneAt < b.doneAt ? 1 : -1)).slice(0, 30);
-    let h = '<div class="row between wrap"><div><h1>' + esc(t('Timeline')) + '</h1><p class="lead">' + esc(open.length ? t('{0} reminders · {1} in the next 90 days', open.length, late.length + soon.length) : t('Every renewal and home job in one private list.')) + '</p></div>' +
+    let h = '<div class="row between wrap"><div><h1>' + esc(t('Timeline')) + '</h1><p class="lead">' + esc(open.length ? t('{0} reminders · {1} in the next 90 days', nr(open.length), late.length + soon.length) : t('Every renewal and home job in one private list.')) + '</p></div>' +
       '<button type="button" class="btn p" data-act="add">' + B.icon('plus') + esc(t('Add a reminder')) + '</button></div>';
-    if (S.items.length && S.settings.changedAt > S.settings.exportedAt) h += '<div class="banner notice" role="status"><span aria-hidden="true">📅</span><div class="grow"><b>' + esc(S.settings.exportedAt ? t('Your calendar is out of date') : t('Get alarms on your phone')) + '</b><div class="small mute">' + esc(S.settings.exportedAt ? t('You changed reminders since the last calendar file. Make a new one so your calendar matches.') : t('Daftar Bayti rings through your phone’s own calendar. Make the calendar file once you have added your dates.')) + '</div><button type="button" class="btn sm" style="margin-top:10px" data-act="cal">' + B.icon('down') + esc(t('Make the calendar file')) + '</button></div></div>';
+    if (S.items.length && S.settings.changedAt > S.settings.exportedAt) h += '<div class="banner notice" role="status"><span aria-hidden="true">📅</span><div class="grow"><b>' + esc(S.settings.exportedAt ? t('Your calendar is out of date') : t('Get alarms on your phone')) + '</b><div class="small mute">' + esc(S.settings.exportedAt ? t('You changed reminders since the last calendar file. Make a new one so your calendar matches.') : t('Daftar Bayti reminds you through your phone’s own calendar. Make the calendar file once you have added your dates.')) + '</div><button type="button" class="btn sm" style="margin-top:10px" data-act="cal">' + B.icon('down') + esc(t('Make the calendar file')) + '</button></div></div>';
     if (!S.items.length) h += '<div class="card notice"><h2>' + esc(t('Start in three steps')) + '</h2><ol class="steps">' +
       '<li class="' + (S.people.length || S.things.length ? 'ok' : '') + '"><span class="n">1</span><span class="grow">' + esc(t('Add your household: nicknames and the car.')) + '</span><button type="button" class="btn sm" data-go="house">' + esc(t('Household')) + '</button></li>' +
       '<li class="' + (S.settings.pack ? 'ok' : '') + '"><span class="n">2</span><span class="grow">' + esc(t('Add the Gulf season pack for the AC and the water tank.')) + '</span><button type="button" class="btn sm" data-act="pack">' + esc(t('Season pack')) + '</button></li>' +
@@ -199,8 +208,8 @@
       (S.settings.pack ? '' : '<button type="button" class="btn p block" style="margin-top:14px" data-act="pack">' + esc(t('Add the season pack')) + '</button>') + '</div>';
   }
   function house() {
-    const ppl = S.people.map((p) => '<button type="button" class="li" data-person="' + p.id + '"><span class="ic" aria-hidden="true"><span class="dot" style="background:' + p.colour + '"></span></span><span class="grow"><span class="t" dir="auto">' + esc(p.nick) + '</span><span class="s">' + esc(t('{0} reminders', S.items.filter((i) => i.owner === p.id && !i.done).length)) + '</span></span>' + B.icon('edit') + '</button>').join('');
-    const th = S.things.map((x) => '<button type="button" class="li" data-thing="' + x.id + '"><span class="ic" aria-hidden="true">' + KINDS[x.kind] + '</span><span class="grow"><span class="t" dir="auto">' + esc(x.label) + '</span><span class="s">' + esc(t('{0} reminders', S.items.filter((i) => i.owner === x.id && !i.done).length)) + '</span></span>' + B.icon('edit') + '</button>').join('');
+    const ppl = S.people.map((p) => '<button type="button" class="li" data-person="' + p.id + '"><span class="ic" aria-hidden="true"><span class="dot" style="background:' + p.colour + '"></span></span><span class="grow"><span class="t" dir="auto">' + esc(p.nick) + '</span><span class="s">' + esc(t('{0} reminders', nr(S.items.filter((i) => i.owner === p.id && !i.done).length))) + '</span></span>' + B.icon('edit') + '</button>').join('');
+    const th = S.things.map((x) => '<button type="button" class="li" data-thing="' + x.id + '"><span class="ic" aria-hidden="true">' + KINDS[x.kind] + '</span><span class="grow"><span class="t" dir="auto">' + esc(x.label) + '</span><span class="s">' + esc(t('{0} reminders', nr(S.items.filter((i) => i.owner === x.id && !i.done).length))) + '</span></span>' + B.icon('edit') + '</button>').join('');
     return '<h1>' + esc(t('Household')) + '</h1><p class="lead">' + esc(t('Nicknames only. Reminders can belong to a person, a car or the home.')) + '</p><div class="grid2" style="margin-top:18px">' +
       '<div class="card"><div class="row between"><h2>' + esc(t('People')) + '</h2><button type="button" class="btn sm" data-act="person">' + B.icon('plus') + esc(t('Add a person')) + '</button></div>' + (ppl ? '<div class="list" style="margin-top:12px">' + ppl + '</div>' : '<p class="small mute">' + esc(t('For example: Mum, Dad, Sara, Grandma.')) + '</p>') + '</div>' +
       '<div class="card"><div class="row between"><h2>' + esc(t('Cars and home')) + '</h2><button type="button" class="btn sm" data-act="thing">' + B.icon('plus') + esc(t('Add')) + '</button></div>' + (th ? '<div class="list" style="margin-top:12px">' + th + '</div>' : '<p class="small mute">' + esc(t('For example: White Land Cruiser, The villa.')) + '</p>') + '</div></div>' +
@@ -209,7 +218,7 @@
   function more() {
     const n = S.items.filter((i) => !i.done).length;
     return '<h1>' + esc(t('Calendar and backup')) + '</h1><div class="grid2" style="margin-top:18px">' +
-      '<div class="card"><h2>📅 ' + esc(t('Reminders in your calendar')) + '</h2><p class="small mute" style="margin:6px 0 12px">' + esc(t('Make one calendar file with all {0} open reminders and their alarms. Open it on this phone to add them to your calendar: the alarms ring even offline, with no app open.', n)) + '</p>' +
+      '<div class="card"><h2>📅 ' + esc(t('Reminders in your calendar')) + '</h2><p class="small mute" style="margin:6px 0 12px">' + esc(t('Make one calendar file with all {0} open reminders and their alarms. Open it on this phone to add them to your calendar.', n)) + '</p><p class="small" style="margin:0 0 12px">ℹ️ ' + esc(t(ALARM_TIP)) + '</p>' +
       '<button type="button" class="btn p block" data-act="cal"' + (n ? '' : ' disabled') + '>' + B.icon('down') + esc(t('Make the calendar file')) + '</button><p class="hint">' + esc(S.settings.exportedAt ? t('Last made {0}.', B.fmtDate(S.settings.exportedAt, { day: 'numeric', month: 'long', year: 'numeric' })) + ' ' : '') + esc(t('After changes, make a new file. Most calendars update the events with the same name; if you see doubles, delete the old ones.')) + '</p></div>' +
       '<div class="card"><h2>💾 ' + esc(t('Backup')) + '</h2><p class="small mute" style="margin:6px 0 12px">' + esc(t('Everything lives in this browser only. Save a backup file and keep it somewhere safe, for a new phone or if the browser is cleared.')) + '</p>' +
       '<form id="bf"><label class="f"><span>' + esc(t('Passphrase (optional, to lock the file)')) + '</span><input class="in" type="password" name="p" autocomplete="new-password" minlength="6"></label><button class="btn p block">' + B.icon('down') + esc(t('Save a backup file')) + '</button></form>' +
@@ -248,6 +257,12 @@
         save(); B.close(); render();
       }
     }));
+  }
+  // "Add a reminder" first asks what it is, grouped, so nobody starts on the Istimara by accident
+  function chooser() {
+    const s = sheet('<h2>' + esc(t('What do you want to remember?')) + '</h2>' + GROUPS.map(([g, gl]) => '<h3 class="small mute" style="margin:16px 0 8px">' + esc(t(gl)) + '</h3><div class="picks">' + Object.keys(TYPES).filter((k) => TYPES[k].g === g).map((k) => '<button type="button" class="btn" data-pick="' + k + '"><span aria-hidden="true">' + TYPES[k].i + '</span>' + esc(t(TYPES[k].n)) + '</button>').join('') + '</div>').join('') + '<div class="btns"><button type="button" class="btn" data-x="cancel">' + esc(t('Cancel')) + '</button></div>', { wide: true });
+    $('[data-x=cancel]', s).onclick = () => B.close();
+    s.addEventListener('click', (e) => { const b = e.target.closest('[data-pick]'); if (b) { const k = b.dataset.pick; B.close(); edit(null, k); } });
   }
   function edit(it, preset) {
     const isNew = !it; const type0 = it ? it.type : own(TYPES, preset) ? preset : 'istimara';
@@ -315,7 +330,7 @@
     const th = e.target.closest('[data-thing]'); if (th) return editOwner('thing', th.dataset.thing);
     const a = e.target.closest('[data-act]'); if (!a) return;
     const act = a.dataset.act;
-    if (act === 'add') edit(null, a.dataset.type);
+    if (act === 'add') { if (a.dataset.type) edit(null, a.dataset.type); else chooser(); }
     else if (act === 'pack') addPack();
     else if (act === 'cal') exportCal(S.items.filter((i) => !i.done));
     else if (act === 'person') editOwner('person');
@@ -373,8 +388,8 @@ your health centre or the official health app|مركزك الصحي أو الت�
 Today|اليوم|Aujourd'hui
 Tomorrow|غداً|Demain
 1 day late|متأخر يوماً واحداً|1 jour de retard
-{0} days late|متأخر {0} يوم|{0} jours de retard
-In {0} days|بعد {0} يوم|Dans {0} jours
+{0} days late|متأخر {0}|{0} jours de retard
+In {0} days|بعد {0}|Dans {0} jours
 1 day before|قبل يوم|1 jour avant
 1 week before|قبل أسبوع|1 semaine avant
 2 weeks before|قبل أسبوعين|2 semaines avant
@@ -382,7 +397,7 @@ In {0} days|بعد {0} يوم|Dans {0} jours
 2 months before|قبل شهرين|2 mois avant
 3 months before|قبل 3 أشهر|3 mois avant
 6 months before|قبل 6 أشهر|6 mois avant
-{0} days before|قبل {0} يوم|{0} jours avant
+{0} days before|قبل {0}|{0} jours avant
 Once|مرة واحدة|Une fois
 Every year|كل سنة|Chaque année
 Every month|كل شهر|Chaque mois
@@ -397,18 +412,18 @@ That file is too big to be a Daftar Bayti backup.|هذا الملف أكبر م�
 That is not a Daftar Bayti backup.|هذا ليس نسخة احتياطية لدفتر بيتي.|Ce n'est pas une sauvegarde Daftar Bayti.
 Wrong passphrase, or the file is damaged.|عبارة المرور خاطئة أو الملف تالف.|Phrase secrète incorrecte, ou fichier abîmé.
 Replace this notebook?|استبدال هذا الدفتر؟|Remplacer ce carnet ?
-The backup has {0} reminders. Everything now on this phone is replaced.|تحتوي النسخة الاحتياطية على {0} تذكير. سيُستبدل كل ما على هذا الهاتف الآن.|La sauvegarde contient {0} rappels. Tout ce qui est sur ce téléphone sera remplacé.
+The backup has {0} reminders. Everything now on this phone is replaced.|تحتوي النسخة الاحتياطية على {0}. سيُستبدل كل ما على هذا الهاتف الآن.|La sauvegarde contient {0} rappels. Tout ce qui est sur ce téléphone sera remplacé.
 Replace|استبدال|Remplacer
 Backup opened|تم فتح النسخة الاحتياطية|Sauvegarde ouverte
 Passphrase|عبارة المرور|Phrase secrète
 The passphrase used for this backup|عبارة المرور المستخدمة لهذه النسخة|La phrase secrète de cette sauvegarde
-{0} reminders · {1} in the next 90 days|{0} تذكير · {1} خلال الـ90 يوماً القادمة|{0} rappels · {1} dans les 90 prochains jours
+{0} reminders · {1} in the next 90 days|{0} · {1} خلال الـ90 يوماً القادمة|{0} rappels · {1} dans les 90 prochains jours
 Every renewal and home job in one private list.|كل التجديدات وأعمال البيت في قائمة خاصة واحدة.|Tous les renouvellements et travaux de la maison dans une liste privée.
 Add a reminder|أضف تذكيراً|Ajouter un rappel
 Your calendar is out of date|تقويمك غير محدَّث|Votre agenda n'est plus à jour
 Get alarms on your phone|احصل على تنبيهات في هاتفك|Recevez des alarmes sur votre téléphone
 You changed reminders since the last calendar file. Make a new one so your calendar matches.|غيّرت تذكيرات بعد آخر ملف تقويم. أنشئ ملفاً جديداً ليتطابق تقويمك.|Vous avez modifié des rappels depuis le dernier fichier d'agenda. Créez-en un nouveau pour que votre agenda corresponde.
-Daftar Bayti rings through your phone’s own calendar. Make the calendar file once you have added your dates.|ينبّهك دفتر بيتي من خلال تقويم هاتفك نفسه. أنشئ ملف التقويم بعد إضافة تواريخك.|Daftar Bayti sonne via l'agenda de votre téléphone. Créez le fichier d'agenda une fois vos dates ajoutées.
+Daftar Bayti reminds you through your phone’s own calendar. Make the calendar file once you have added your dates.|يذكّرك دفتر بيتي من خلال تقويم هاتفك نفسه. أنشئ ملف التقويم بعد إضافة تواريخك.|Daftar Bayti vous rappelle les dates via l'agenda de votre téléphone. Créez le fichier d'agenda une fois vos dates ajoutées.
 Make the calendar file|أنشئ ملف التقويم|Créer le fichier d'agenda
 Start in three steps|ابدأ في ثلاث خطوات|Commencez en trois étapes
 Add your household: nicknames and the car.|أضف أفراد البيت: الأسماء المختصرة والسيارة.|Ajoutez votre foyer : les surnoms et la voiture.
@@ -430,7 +445,7 @@ AC service in April, before technicians get busy|صيانة المكيّف في 
 Check the AC filters on the 1st of each month, June to September|افحص فلاتر المكيّف في أول كل شهر، من يونيو إلى سبتمبر|Vérifier les filtres de la clim le 1er de chaque mois, de juin à septembre
 Clean the water tank in May, before the summer|نظّف خزان الماء في مايو، قبل الصيف|Nettoyer le réservoir d'eau en mai, avant l'été
 Add the season pack|أضف باقة المواسم|Ajouter le pack saisons
-{0} reminders|{0} تذكير|{0} rappels
+{0} reminders|{0}|{0} rappels
 Nicknames only. Reminders can belong to a person, a car or the home.|أسماء مختصرة فقط. يمكن أن يخص التذكير شخصاً أو سيارة أو البيت.|Surnoms uniquement. Un rappel peut concerner une personne, une voiture ou la maison.
 People|الأشخاص|Personnes
 Add a person|أضف شخصاً|Ajouter une personne
@@ -439,7 +454,7 @@ Cars and home|السيارات والبيت|Voitures et maison
 For example: White Land Cruiser, The villa.|مثلاً: اللاندكروزر الأبيض، الفيلا.|Par exemple : Land Cruiser blanc, La villa.
 Never type ID, passport, card or plate numbers. Daftar Bayti has no field for them, on purpose.|لا تكتب أبداً أرقام الهوية أو الجواز أو البطاقات أو اللوحات. لا يوجد في دفتر بيتي حقل لها، عن قصد.|Ne tapez jamais de numéro d'identité, de passeport, de carte ou de plaque. Daftar Bayti n'a pas de champ pour cela, exprès.
 Reminders in your calendar|التذكيرات في تقويمك|Les rappels dans votre agenda
-Make one calendar file with all {0} open reminders and their alarms. Open it on this phone to add them to your calendar: the alarms ring even offline, with no app open.|أنشئ ملف تقويم واحداً فيه كل التذكيرات المفتوحة ({0}) مع تنبيهاتها. افتحه على هذا الهاتف لإضافتها إلى تقويمك: ترنّ التنبيهات حتى دون إنترنت ودون فتح أي تطبيق.|Créez un fichier d'agenda avec les {0} rappels ouverts et leurs alarmes. Ouvrez-le sur ce téléphone pour les ajouter à votre agenda : les alarmes sonnent même hors ligne, sans app ouverte.
+Make one calendar file with all {0} open reminders and their alarms. Open it on this phone to add them to your calendar.|أنشئ ملف تقويم واحداً فيه كل التذكيرات المفتوحة ({0}) مع تنبيهاتها. افتحه على هذا الهاتف لإضافتها إلى تقويمك.|Créez un seul fichier d'agenda avec les {0} rappels ouverts et leurs alarmes. Ouvrez-le sur ce téléphone pour les ajouter à votre agenda.
 Last made {0}.|آخر ملف: {0}.|Dernier fichier : {0}.
 After changes, make a new file. Most calendars update the events with the same name; if you see doubles, delete the old ones.|بعد أي تغيير أنشئ ملفاً جديداً. معظم التقاويم تحدّث المواعيد نفسها؛ وإن ظهرت مكررة فاحذف القديمة.|Après des changements, créez un nouveau fichier. La plupart des agendas mettent à jour les mêmes événements ; si vous voyez des doublons, supprimez les anciens.
 Backup|النسخ الاحتياطي|Sauvegarde
@@ -473,13 +488,13 @@ Check with the official source|تحقّق من المصدر الرسمي|Vérifi
 Rules and fees change. Check the current rules with {0}.|القواعد والرسوم تتغير. تحقّق من القواعد الحالية عبر {0}.|Règles et frais changent. Vérifiez les règles actuelles auprès de {0}.
 Not done yet|لم يتم بعد|Pas encore fait
 Done, set the next date|تم، حدّد الموعد التالي|Fait, date suivante
-Mark as done|تحديد كمنجز|Marquer comme fait
+Mark as done|تم|Marquer comme fait
 Send on WhatsApp|أرسل عبر واتساب|Envoyer sur WhatsApp
 Calendar file|ملف تقويم|Fichier d'agenda
 Reminder from Daftar Bayti|تذكير من دفتر بيتي|Rappel de Daftar Bayti
 Delete this reminder?|حذف هذا التذكير؟|Supprimer ce rappel ?
 Deleted|تم الحذف|Supprimé
-Marked as done|تم التحديد كمنجز|Marqué comme fait
+Marked as done|أُنجز|Marqué comme fait
 Next date: {0}|الموعد التالي: {0}|Prochaine date : {0}
 Whole family|كل العائلة|Toute la famille
 Edit reminder|تعديل التذكير|Modifier le rappel
@@ -517,6 +532,8 @@ Delete everything?|حذف كل شيء؟|Tout supprimer ?
 All people, cars and reminders on this phone are deleted. Events already in your calendar stay there. Save a backup first if you may need them.|سيُحذف كل الأشخاص والسيارات والتذكيرات على هذا الهاتف. المواعيد الموجودة في تقويمك تبقى هناك. احفظ نسخة احتياطية أولاً إن كنت قد تحتاجها.|Toutes les personnes, voitures et rappels de ce téléphone seront supprimés. Les événements déjà dans votre agenda y restent. Faites d'abord une sauvegarde si besoin.
 Delete everything|احذف كل شيء|Tout supprimer
 Use at least 6 characters, or leave it empty.|استخدم 6 أحرف على الأقل، أو اتركها فارغة.|Utilisez au moins 6 caractères, ou laissez vide.
+Alarms ring in Apple Calendar and most phone calendars. On Google Calendar, check the reminder after adding.|ترنّ التنبيهات في تقويم Apple ومعظم تقاويم الهواتف. في تقويم Google، تأكد من التذكير بعد الإضافة.|Les alarmes sonnent dans Calendrier d'Apple et la plupart des agendas de téléphone. Sur Google Agenda, vérifiez le rappel après l'ajout.
+What do you want to remember?|ماذا تريد أن تتذكر؟|Que voulez-vous retenir ?
 `);
 
   render();

@@ -1,8 +1,8 @@
 /* Daftar Bayti service worker: the app opens without a connection after the first visit (the same pattern as Counter Talk,
    Jadwali and Sandouq). It caches only the app's own files and the shared kit. The notebook itself lives in localStorage
    and never passes through here. */
-const CACHE = 'daftar-1';
-const SHELL = ['./', 'app.css?v=1', 'app.js?v=1', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', '../icon.svg', '/solutions/business/shared/biz.css?v=8', '/solutions/business/shared/biz.js?v=4'];
+const CACHE = 'daftar-2';
+const SHELL = ['./', 'app.css?v=2', 'app.js?v=2', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', '../icon.svg', '/solutions/business/shared/biz.css?v=8', '/solutions/business/shared/biz.js?v=4'];
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k.startsWith('daftar-') && k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim())); });
 async function keep(r) {
