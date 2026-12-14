@@ -427,7 +427,7 @@
   function famSheet(id) {
     const c = cl(id) || { id: '', child: '', guardian: '', phone: '', lang: p.lang }; const cc = (B.CODES.find((x) => p.phone.startsWith(x[0])) || ['974'])[0];
     const s = B.sheet('<h2>' + esc(id ? c.child : t('Add a family')) + '</h2><form id="famF" onsubmit="return false" style="margin-top:12px">' +
-      '<label class="f"><span>' + esc(t('Child\'s first name or initials')) + '</span><input class="in" name="child" value="' + esc(c.child) + '" maxlength="40" required autocomplete="off"></label>' +
+      '<label class="f"><span>' + esc(t('Child\'s initials (recommended) or first name')) + '</span><input class="in" name="child" value="' + esc(c.child) + '" maxlength="40" required autocomplete="off"></label>' +
       '<label class="f"><span>' + esc(t('Parent or guardian name')) + '</span><input class="in" name="guardian" value="' + esc(c.guardian) + '" maxlength="60" required autocomplete="off"></label>' +
       '<label class="f"><span>' + esc(t('Parent\'s WhatsApp number')) + '</span>' + B.phoneInput('phone', c.phone, cc) + '</label>' +
       '<label class="f"><span>' + esc(t('Language for their messages and page')) + '</span><select class="in" name="lang">' + [['ar', 'العربية'], ['en', 'English'], ['fr', 'Français']].map(([k, n]) => '<option value="' + k + '"' + (k === c.lang ? ' selected' : '') + '>' + n + '</option>').join('') + '</select></label>' +
@@ -786,6 +786,7 @@ e.g. Blue room|مثلاً: الغرفة الزرقاء|ex. Salle bleue
 Room|الغرفة|Salle
 No room|بدون غرفة|Sans salle
 Child's first name or initials|الاسم الأول للطفل أو أحرفه الأولى|Prénom ou initiales de l'enfant
+Child's initials (recommended) or first name|الأحرف الأولى من اسم الطفل (يُنصح بها) أو اسمه الأول|Initiales de l'enfant (recommandé) ou prénom
 Parent or guardian name|اسم وليّ الأمر|Nom du parent ou tuteur
 Parent's WhatsApp number|رقم واتساب وليّ الأمر|Numéro WhatsApp du parent
 Language for their messages and page|لغة رسائلهم وصفحتهم|Langue de leurs messages et de leur page

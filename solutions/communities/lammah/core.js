@@ -89,7 +89,7 @@
     return lines.join('\n');
   };
   // who keeps the data, where, and how to ask about it (PDPPL basics), shown on the guest page and in the host's settings
-  L.privacyMore = () => '<p class="small mute" style="margin:6px 0 0">' + B.esc(t('Auress Labs runs Lammah and keeps this data. It is stored with our hosting provider, Cloudflare, possibly outside Qatar.')) + '</p><p class="small" style="margin:2px 0 0"><a class="plink" href="/contact/?lang=' + B.lang + '">' + B.esc(t('Questions about your data? Contact us')) + '</a></p>';
+  L.privacyMore = () => '<p class="small mute" style="margin:6px 0 0">' + B.esc(t('Auress Labs runs Lammah and keeps this data. It is stored with our hosting provider, Cloudflare, possibly outside Qatar, and Cloudflare uses it only on our instructions.')) + '</p><p class="small" style="margin:2px 0 0"><a class="plink" href="/contact/?topic=privacy&lang=' + B.lang + '">' + B.esc(t('To see, correct or delete your data, or to complain, contact us')) + '</a></p><p class="small" style="margin:0"><a class="plink" href="/privacy/lammah/?lang=' + B.lang + '">' + B.esc(t('Full privacy notice')) + '</a></p>';
   L.langSelect = () => '<label class="vh" for="lang">' + B.esc(t('Language')) + '</label><select class="in lang" id="lang">' + [['en', 'English'], ['ar', 'العربية'], ['fr', 'Français']].map(([v, l]) => '<option value="' + v + '" lang="' + v + '"' + (v === B.lang ? ' selected' : '') + '>' + l + '</option>').join('') + '</select>';
 
   /* ---------- words: English | Arabic | French ---------- */
@@ -317,8 +317,12 @@ Open Beenatna|افتح بيناتنا|Ouvrir Beenatna
 {0} going|{0} سيحضرون|{0} viennent
 {0} maybe|{0} ربما|{0} peut-être
 {0} not coming|{0} لن يحضروا|{0} ne viennent pas
-Auress Labs runs Lammah and keeps this data. It is stored with our hosting provider, Cloudflare, possibly outside Qatar.|تدير Auress Labs لمّة وتحتفظ بهذه البيانات. وهي مخزّنة لدى مزوّد الاستضافة لدينا، Cloudflare، وقد تكون خارج قطر.|Auress Labs gère Lammah et conserve ces données. Elles sont stockées chez notre hébergeur, Cloudflare, peut-être hors du Qatar.
-Questions about your data? Contact us|أسئلة عن بياناتك؟ تواصل معنا|Des questions sur vos données ? Contactez-nous
+Auress Labs runs Lammah and keeps this data. It is stored with our hosting provider, Cloudflare, possibly outside Qatar, and Cloudflare uses it only on our instructions.|تدير Auress Labs لمّة وتحتفظ بهذه البيانات. وهي مخزّنة لدى مزوّد الاستضافة لدينا، Cloudflare، وقد تكون خارج قطر، ولا تستخدمها Cloudflare إلا وفق تعليماتنا.|Auress Labs gère Lammah et conserve ces données. Elles sont stockées chez notre hébergeur, Cloudflare, peut-être hors du Qatar, et Cloudflare ne les utilise que selon nos instructions.
+To see, correct or delete your data, or to complain, contact us|للاطلاع على بياناتك أو تصحيحها أو حذفها، أو لتقديم شكوى، تواصل معنا|Pour consulter, corriger ou supprimer vos données, ou faire une réclamation, contactez-nous
+Full privacy notice|إشعار الخصوصية الكامل|Politique de confidentialité complète
+We use it only so the host can plan this gathering. By sending your answer, you agree to this.|نستخدمها فقط ليتمكّن المضيف من التحضير لهذه الجمعة. بإرسال ردّك، فإنك توافق على ذلك.|Nous l'utilisons seulement pour que l'organisateur prépare cette réunion. En envoyant votre réponse, vous l'acceptez.
+We store your gathering only to run its link. We never sell it, never use it for advertising and never message your guests.|نخزّن جمعتك فقط لتشغيل رابطها. لا نبيعها أبداً، ولا نستخدمها للإعلانات، ولا نراسل ضيوفك.|Nous gardons votre réunion uniquement pour faire fonctionner son lien. Nous ne la vendons jamais, ne l'utilisons pas pour de la publicité et n'écrivons jamais à vos invités.
+Please only add what your guests would expect: no ID numbers, health details or bank details.|يرجى إضافة ما يتوقعه ضيوفك فقط: لا أرقام هويات، ولا معلومات صحية، ولا بيانات بنكية.|N'ajoutez que ce que vos invités attendent : ni numéro d'identité, ni détail de santé, ni coordonnées bancaires.
 Please don't include health or other sensitive details.|يرجى عدم كتابة معلومات صحية أو أي تفاصيل حساسة أخرى.|Merci de ne pas indiquer d'informations de santé ou d'autres détails sensibles.
 `);
 })();

@@ -1,0 +1,15 @@
+{
+  "_note": "THE ONE PLACE for who runs the apps (the data controller) and the notice dates. Change it here, run `node _privacy/build.mjs`, commit. Use the legal name and address once the Founder and the lawyer approve them. Never put a personal name, phone number or email address here: this repository is public.",
+  "controller": {
+    "en": "Auress Labs (operated by its founder)",
+    "ar": "Auress Labs (يديرها مؤسسها)",
+    "fr": "Auress Labs (exploitée par son fondateur)"
+  },
+  "place": {
+    "en": "Doha, Qatar",
+    "ar": "الدوحة، قطر",
+    "fr": "Doha, Qatar"
+  },
+  "lammah_updated": "2026-12-14",
+  "reply_days": 30
+}
