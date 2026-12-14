@@ -82,8 +82,8 @@ const N=${js(N)};
 const hasL=k=>Object.prototype.hasOwnProperty.call(D,k);let l=new URLSearchParams(location.search).get('lang');if(!hasL(l)&&l!=='en'){l=(navigator.language||'').slice(0,2);if(!hasL(l))l='en'}
 const LANG=l,TX=Object.assign({},${js(t.en)},hasL(l)?Object.assign({},N[l],D[l]):{});
 document.querySelectorAll('.langs a').forEach(a=>a.setAttribute('aria-current',a.dataset.l===l?'true':'false'));
-// links to the other studio pages and the category pages keep the language
-document.querySelectorAll('a[href^="/services/"],a[href^="/process/"],a[href^="/start/"],a[href^="/work/"],a[href^="/privacy/"],a[href^="/solutions/accessibility/"],a[href^="/solutions/family/"],a[href^="/solutions/communities/"],a[href^="/b/"],a[href^="/s/"]').forEach(a=>{if(a.hasAttribute('data-app')||a.closest('.langs'))return;const u=new URL(a.href);if(l!=='en'||u.searchParams.has('lang')){u.searchParams.set('lang',l);a.href=u.pathname+u.search+u.hash}});
+// links to the contact form, the other studio pages and the category pages keep the language
+document.querySelectorAll('a[href^="/contact/"],a[href^="/services/"],a[href^="/process/"],a[href^="/start/"],a[href^="/work/"],a[href^="/privacy/"],a[href^="/solutions/accessibility/"],a[href^="/solutions/family/"],a[href^="/solutions/communities/"],a[href^="/b/"],a[href^="/s/"]').forEach(a=>{if(a.hasAttribute('data-app')||a.closest('.langs'))return;const u=new URL(a.href);if(l!=='en'||u.searchParams.has('lang')){u.searchParams.set('lang',l);a.href=u.pathname+u.search+u.hash}});
 if(hasL(l)){const d=TX;ML.o=d.xOpen;ML.c=d.xClose;bg.setAttribute('aria-label',d.xOpen);
 document.querySelectorAll('[data-ta]').forEach(e=>{const p=e.dataset.ta.split(':'),v=d[p[1]];if(v!=null)e.setAttribute(p[0],v)});document.documentElement.lang=l;if(l==='ar')document.documentElement.dir='rtl';document.title=d.title;
 const md=document.querySelector('meta[name=description]');if(md)md.setAttribute('content',d.desc);const cn=document.querySelector('link[rel=canonical]');if(cn)cn.href=cn.href.split('?')[0]+'?lang='+l;
@@ -210,8 +210,8 @@ function message(){const b=bz.value.trim().replace(/\\s+/g,' ');const name=nm.va
 function el(tag,cls,txt,attrs){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;for(const k in attrs||{})e.setAttribute(k,attrs[k]);return e}
 function build(){const m=message();document.getElementById('msg').textContent=m;const box=document.getElementById('send');box.textContent='';
  if(/^\\d{8,15}$/.test(WHATSAPP)){box.append(el('a','btn bp big',TX.send,{href:'https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent(m),target:'_blank',rel:'noopener'}));
-  const p=el('p','hint');p.append(el('a','more',TX.fallback,{href:'/contact/?topic=project&m='+encodeURIComponent(m.slice(0,800))}));box.append(p);return}
- box.append(el('a','btn bp big',TX.start_form,{href:'/contact/?topic=project&m='+encodeURIComponent(m.slice(0,800))}));
+  const p=el('p','hint');p.append(el('a','more',TX.fallback,{href:'/contact/?topic=project'+(l!=='en'?'&lang='+l:'')+'&m='+encodeURIComponent(m.slice(0,800))}));box.append(p);return}
+ box.append(el('a','btn bp big',TX.start_form,{href:'/contact/?topic=project'+(l!=='en'?'&lang='+l:'')+'&m='+encodeURIComponent(m.slice(0,800))}));
  const c=el('button','btn sec',TX.start_copy,{type:'button'});c.onclick=async()=>{try{await navigator.clipboard.writeText(m)}catch(e){const r=document.createRange();r.selectNodeContents(document.getElementById('msg'));const s=getSelection();s.removeAllRanges();s.addRange(r);document.execCommand('copy')}c.textContent=TX.start_copied;setTimeout(()=>c.textContent=TX.start_copy,2500)};
  box.append(c,el('p','hint',TX.start_form_hint))}
 // ?need=<option> (from the Services page) answers the first question
