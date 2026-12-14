@@ -49,8 +49,10 @@
   L.rel = (ev) => {
     const a = B.zparts(Date.now(), ev.tz).iso, b = B.zparts(ev.start, ev.tz).iso;
     const n = Math.round((Date.parse(b + 'T00:00:00Z') - Date.parse(a + 'T00:00:00Z')) / 864e5);
-    if (n === 0) return t('Today'); if (n === 1) return t('Tomorrow'); if (n < 0) return t('Past'); return t('In {0} days', n);
+    if (n === 0) return t('Today'); if (n === 1) return t('Tomorrow'); if (n < 0) return t('Past'); return t('In {0} days', L.nd(n));
   };
+  // Arabic counts agree with the number: يوم واحد، يومين، 3 أيام، 11 يوماً
+  L.nd = (n) => (B.lang === 'ar' ? (n === 1 ? 'يوم واحد' : n === 2 ? 'يومين' : n <= 10 ? n + ' أيام' : n + ' يوماً') : n);
   L.deleteOn = (expiresAt, tz) => B.fmtDate(expiresAt, { weekday: undefined, day: 'numeric', month: 'long', year: 'numeric' }, tz);
 
   /* ---------- calendar file (.ics) with two alarms ---------- */
@@ -86,6 +88,8 @@
     if (ev.host) lines.push('', t('From {0}', ev.host));
     return lines.join('\n');
   };
+  // who keeps the data, where, and how to ask about it (PDPPL basics), shown on the guest page and in the host's settings
+  L.privacyMore = () => '<p class="small mute" style="margin:6px 0 0">' + B.esc(t('Auress Labs runs Lammah and keeps this data. It is stored with our hosting provider, Cloudflare, possibly outside Qatar.')) + '</p><p class="small" style="margin:2px 0 0"><a class="plink" href="/contact/?lang=' + B.lang + '">' + B.esc(t('Questions about your data? Contact us')) + '</a></p>';
   L.langSelect = () => '<label class="vh" for="lang">' + B.esc(t('Language')) + '</label><select class="in lang" id="lang">' + [['en', 'English'], ['ar', 'العربية'], ['fr', 'Français']].map(([v, l]) => '<option value="' + v + '" lang="' + v + '"' + (v === B.lang ? ' selected' : '') + '>' + l + '</option>').join('') + '</select>';
 
   /* ---------- words: English | Arabic | French ---------- */
@@ -132,7 +136,7 @@ This gathering was not found. It may have been deleted.|لم نجد هذه ال�
 This gathering has ended and was deleted.|انتهت هذه الجمعة وحُذفت.|Cette réunion est terminée et a été supprimée.
 Too many changes in a minute. Wait a moment and try again.|تغييرات كثيرة خلال دقيقة. انتظر قليلاً وحاول مجدداً.|Trop de changements en une minute. Attendez un peu et réessayez.
 Too many changes this hour. Try again later.|تغييرات كثيرة خلال هذه الساعة. حاول لاحقاً.|Trop de changements cette heure-ci. Réessayez plus tard.
-Lammah is busy right now. Try again in a few minutes.|لمّة مشغول الآن. حاول بعد دقائق.|Lammah est occupé. Réessayez dans quelques minutes.
+Lammah is busy right now. Try again in a few minutes.|لمّة مشغولة الآن. حاول بعد دقائق.|Lammah est occupé. Réessayez dans quelques minutes.
 Someone took that just now.|أخذه شخص آخر للتو.|Quelqu'un vient de le prendre.
 This link does not allow that.|هذا الرابط لا يسمح بذلك.|Ce lien ne le permet pas.
 This gathering has the most answers it can take.|وصلت هذه الجمعة إلى أقصى عدد من الردود.|Cette réunion a atteint le nombre maximum de réponses.
@@ -144,7 +148,7 @@ Something went wrong. Try again.|حدث خطأ. حاول مرة أخرى.|Un pro
 Today|اليوم|Aujourd'hui
 Tomorrow|غداً|Demain
 Past|انتهت|Passée
-In {0} days|بعد {0} أيام|Dans {0} jours
+In {0} days|بعد {0}|Dans {0} jours
 Lammah link: {0}|رابط لمّة: {0}|Lien Lammah : {0}
 Tap to say if you are coming:|اضغط لتخبرنا إن كنت ستحضر:|Touchez pour dire si vous venez :
 From {0}|من {0}|De la part de {0}
@@ -174,7 +178,7 @@ Taken|محجوز|Pris
 {0} of {1} taken|{0} من {1} محجوز|{0} sur {1} pris
 Someone|شخص ما|Quelqu'un
 Nothing on the list yet.|لا شيء في القائمة بعد.|Rien sur la liste pour l'instant.
-Lammah never moves money.|لمّة لا يحوّل أي أموال.|Lammah ne déplace jamais d'argent.
+Lammah never moves money.|لمّة لا تحوّل أي أموال.|Lammah ne déplace jamais d'argent.
 Your answer|ردك|Votre réponse
 Are you coming?|هل ستحضر؟|Vous venez ?
 Your first name|اسمك الأول|Votre prénom
@@ -193,7 +197,7 @@ Answer saved|تم حفظ الرد|Réponse enregistrée
 Answer removed|تم حذف الرد|Réponse supprimée
 Answer first, then take something from the list.|أجب أولاً، ثم اختر شيئاً من القائمة.|Répondez d'abord, puis choisissez dans la liste.
 Your privacy|خصوصيتك|Votre vie privée
-Lammah keeps only the first name and headcount you give, for this gathering only. Only the host sees your note. No phone number, no email, no account.|يحتفظ لمّة فقط بالاسم الأول وعدد الحضور الذي تكتبه، ولهذه الجمعة فقط. ملاحظتك يراها المضيف وحده. لا رقم هاتف ولا بريد ولا حساب.|Lammah garde seulement le prénom et le nombre de personnes que vous indiquez, pour cette réunion seulement. Seul l'organisateur voit votre mot. Ni numéro, ni e-mail, ni compte.
+Lammah keeps only the first name and headcount you give, for this gathering only. Only the host sees your note. No phone number, no email, no account.|تحتفظ لمّة فقط بالاسم الأول وعدد الحضور الذي تكتبه، ولهذه الجمعة فقط. ملاحظتك يراها المضيف وحده. لا رقم هاتف ولا بريد ولا حساب.|Lammah garde seulement le prénom et le nombre de personnes que vous indiquez, pour cette réunion seulement. Seul l'organisateur voit votre mot. Ni numéro, ni e-mail, ni compte.
 Everything is deleted on {0}, 60 days after the gathering. You can remove your answer at any time.|يُحذف كل شيء في {0}، بعد 60 يوماً من الجمعة. ويمكنك حذف ردك في أي وقت.|Tout est supprimé le {0}, 60 jours après la réunion. Vous pouvez supprimer votre réponse à tout moment.
 Only the host sees who is coming. You see the totals.|المضيف وحده يرى من سيحضر. وأنت ترى الأعداد.|Seul l'organisateur voit qui vient. Vous voyez les totaux.
 Who is coming|من سيحضر|Qui vient
@@ -280,7 +284,7 @@ Nobody yet|لا أحد بعد|Personne pour l'instant
 Assign|عيّن|Attribuer
 Free it|ألغِ التعيين|Libérer
 Hi! Just a reminder about {0}. Can you tell me if you are coming?|مرحباً! تذكير بـ {0}. هل تخبرني إن كنت ستحضر؟|Bonjour ! Petit rappel pour {0}. Pouvez-vous me dire si vous venez ?
-Paid|دفع|Payé
+Paid|مدفوع|Payé
 Not yet|لم يدفع|Pas encore
 How|الطريقة|Comment
 cash|نقداً|espèces
@@ -289,7 +293,7 @@ other|أخرى|autre
 Expected|المتوقع|Prévu
 Ticked as paid|المؤشَّر كمدفوع|Coché payé
 Still to settle|المتبقي|Reste à régler
-Ticks are only for you. Guests never see them, and Lammah never takes or sends money.|العلامات لك وحدك. لا يراها الضيوف، ولمّة لا يأخذ أو يرسل أي أموال.|Les coches sont pour vous seul. Les invités ne les voient pas, et Lammah ne prend ni n'envoie d'argent.
+Ticks are only for you. Guests never see them, and Lammah never takes or sends money.|العلامات لك وحدك. لا يراها الضيوف، ولمّة لا تأخذ ولا ترسل أي أموال.|Les coches sont pour vous seul. Les invités ne les voient pas, et Lammah ne prend ni n'envoie d'argent.
 No cost to share for this gathering.|لا تكلفة مقسّمة لهذه الجمعة.|Pas de frais à partager pour cette réunion.
 Set a share|حدّد حصة|Fixer une part
 Export the guest list (CSV)|صدّر قائمة الضيوف (CSV)|Exporter la liste (CSV)
@@ -302,7 +306,7 @@ Gatherings on this phone|الجمعات على هذا الهاتف|Réunions sur
 Your host links are kept only in this browser. If you clear it, open the gathering again from the host link you copied.|روابط المضيف محفوظة في هذا المتصفح فقط. إذا مسحته، افتح الجمعة مرة أخرى من رابط المضيف الذي نسخته.|Vos liens d'organisateur restent seulement dans ce navigateur. Si vous l'effacez, rouvrez la réunion avec le lien d'organisateur copié.
 Forget on this phone|انسَ على هذا الهاتف|Oublier sur ce téléphone
 Privacy|الخصوصية|Confidentialité
-Lammah keeps each gathering on our server only until 60 days after it ends, then deletes it by itself. Guests give a first name and a headcount; no phone numbers, emails or accounts. We never send messages for you: WhatsApp opens with the text ready, and you tap send.|يحتفظ لمّة بكل جمعة على خادمنا حتى 60 يوماً بعد انتهائها فقط، ثم يحذفها تلقائياً. يكتب الضيوف الاسم الأول وعدد الحضور فقط؛ بلا أرقام هواتف أو بريد أو حسابات. لا نرسل رسائل نيابة عنك: يفتح واتساب والنص جاهز، وأنت تضغط إرسال.|Lammah garde chaque réunion sur notre serveur seulement jusqu'à 60 jours après sa fin, puis la supprime tout seul. Les invités donnent un prénom et un nombre de personnes ; ni numéro, ni e-mail, ni compte. Nous n'envoyons jamais de message pour vous : WhatsApp s'ouvre avec le texte prêt, et vous touchez Envoyer.
+Lammah keeps each gathering on our server only until 60 days after it ends, then deletes it by itself. Guests give a first name and a headcount; no phone numbers, emails or accounts. We never send messages for you: WhatsApp opens with the text ready, and you tap send.|تحتفظ لمّة بكل جمعة على خادمنا حتى 60 يوماً بعد انتهائها فقط، ثم يحذفها تلقائياً. يكتب الضيوف الاسم الأول وعدد الحضور فقط؛ بلا أرقام هواتف أو بريد أو حسابات. لا نرسل رسائل نيابة عنك: يفتح واتساب والنص جاهز، وأنت تضغط إرسال.|Lammah garde chaque réunion sur notre serveur seulement jusqu'à 60 jours après sa fin, puis la supprime tout seul. Les invités donnent un prénom et un nombre de personnes ; ni numéro, ni e-mail, ni compte. Nous n'envoyons jamais de message pour vous : WhatsApp s'ouvre avec le texte prêt, et vous touchez Envoyer.
 Gathering created. Now send the link.|تم إنشاء الجمعة. أرسل الرابط الآن.|Réunion créée. Envoyez maintenant le lien.
 Back|رجوع|Retour
 Opened from the host link|فُتحت من رابط المضيف|Ouverte depuis le lien d'organisateur
@@ -313,5 +317,8 @@ Open Beenatna|افتح بيناتنا|Ouvrir Beenatna
 {0} going|{0} سيحضرون|{0} viennent
 {0} maybe|{0} ربما|{0} peut-être
 {0} not coming|{0} لن يحضروا|{0} ne viennent pas
+Auress Labs runs Lammah and keeps this data. It is stored with our hosting provider, Cloudflare, possibly outside Qatar.|تدير Auress Labs لمّة وتحتفظ بهذه البيانات. وهي مخزّنة لدى مزوّد الاستضافة لدينا، Cloudflare، وقد تكون خارج قطر.|Auress Labs gère Lammah et conserve ces données. Elles sont stockées chez notre hébergeur, Cloudflare, peut-être hors du Qatar.
+Questions about your data? Contact us|أسئلة عن بياناتك؟ تواصل معنا|Des questions sur vos données ? Contactez-nous
+Please don't include health or other sensitive details.|يرجى عدم كتابة معلومات صحية أو أي تفاصيل حساسة أخرى.|Merci de ne pas indiquer d'informations de santé ou d'autres détails sensibles.
 `);
 })();

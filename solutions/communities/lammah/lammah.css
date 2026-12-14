@@ -89,3 +89,4 @@ legend{font-size:13px;font-weight:650;color:var(--mute);margin:0 0 6px;padding:0
 .icon-btn svg{margin:0}
 .btn{min-width:48px}
 @media (max-width:420px){.tabs button{padding:0 10px;font-size:14px}}
+.plink{display:inline-flex;align-items:center;min-height:48px}
