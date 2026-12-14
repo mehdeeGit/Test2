@@ -17,7 +17,8 @@ const flat = (o, p = '', r = {}) => { for (const [k, v] of Object.entries(o)) { 
 const T = {}; // T[page][lang][key]
 for (const pg of ['services', 'process', 'start', 'work']) { T[pg] = {}; for (const l of LANGS) T[pg][l] = Object.assign(flat(COPY[pg][l]), EXTRA[l]); }
 for (const [key, v] of Object.entries(TERMS.copy)) { const [pg, ...k] = key.split('.'); for (const l of LANGS) { if (typeof v[l] !== 'string') throw new Error('terms.json ' + key + ' has no ' + l); if (!(k.join('.') in T[pg][l])) throw new Error('terms.json ' + key + ' is not a copy key'); T[pg][l][k.join('.')] = v[l]; } }
-const PRICE = /\b(QAR|QR|riyal)\b|ر\.ق|ريال|\d+\s?%/i;
+// AuressQA: also plural and French spellings (riyals, rials), "QR1500", other currencies, "pour cent", and Arabic digits with the Arabic percent sign
+const PRICE = /\b(QAR|QR|riyals?|rials?|USD|EUR|GBP|dollars?|euros?)\b|\bQR\s?\d|ر\.ق|ريال|[€$£]\s?[\d٠-٩]|[\d٠-٩]+\s?(%|٪)|٪|pour\s?cent|بالمئة|في المئة|بالمائة/i;
 for (const pg in T) for (const l of LANGS) for (const [k, v] of Object.entries(T[pg][l])) if (typeof v === 'string' && PRICE.test(v)) throw new Error('A price or percentage in ' + pg + '.' + l + '.' + k + ': prices never go on a page');
 
 // ---- the shared menu and footer, from the family page ----
