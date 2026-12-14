@@ -1,0 +1,66 @@
+{
+  "_read_me": "THE ONE PLACE for the services terms and the WhatsApp number. Edit here, run `node _studio/build.mjs`, commit. Every line below overrides the same key in copy.json, in all three languages. No prices, ever: this repo is public.",
+  "config": {
+    "_whatsapp": "The number /start/ sends to: digits only, international format, e.g. 974XXXXXXXX. Empty = the last step offers the contact form and a copy button instead. Never invent one.",
+    "whatsapp": ""
+  },
+  "copy": {
+    "process.s2_body": {
+      "_term": "Scope and quote time: 2 working days (Auress plan; AuressCFO did not set a different one).",
+      "en": "Within two working days, you get a written scope and a fixed quote. If it doesn't fit, you owe nothing.",
+      "ar": "خلال يومَي عمل يصلك نطاق عمل مكتوب وعرض سعر ثابت. وإذا ما ناسبك، ما عليك شيء.",
+      "fr": "Sous deux jours ouvrés, vous recevez un périmètre écrit et un devis ferme. S'il ne vous convient pas, vous ne devez rien."
+    },
+    "process.s3_title": {
+      "_term": "Payment to start (AuressCFO 3.1): a deposit for websites and custom apps, the set-up fee up front for a branded app. No percentage on the page.",
+      "en": "Deposit and start date",
+      "ar": "الدفعة المقدمة وموعد البدء",
+      "fr": "Acompte et date de début"
+    },
+    "process.s3_body": {
+      "en": "You approve the scope and pay to book your start: a deposit for a website or custom app, or the set-up fee for a branded app. We agree the date together.",
+      "ar": "توافق على نطاق العمل وتدفع لحجز موعد البدء: دفعة مقدمة للموقع أو التطبيق المخصص، أو رسوم التجهيز للتطبيق الجاهز باسمك. ونتفق على الموعد معًا.",
+      "fr": "Vous validez le périmètre et payez pour réserver votre début : un acompte pour un site ou une appli sur mesure, ou les frais de mise en place pour une appli à votre marque. Nous fixons la date ensemble."
+    },
+    "process.s5_title": {
+      "_term": "Change rounds (AuressCFO 3.2): 2 included.",
+      "en": "Two rounds of changes",
+      "ar": "جولتان من التعديلات",
+      "fr": "Deux séries de retouches"
+    },
+    "process.s5_body": {
+      "en": "You send your changes in one list, twice. Anything outside the scope is quoted first, never added silently.",
+      "ar": "ترسل تعديلاتك في قائمة واحدة، مرتين. وأي شيء خارج النطاق نعطيك سعره أولًا، ولا نضيفه بدون علمك.",
+      "fr": "Vous envoyez vos changements en une liste, deux fois. Tout ce qui sort du périmètre est chiffré d'abord, jamais ajouté en silence."
+    },
+    "process.s6_body": {
+      "_term": "30-day fix warranty after launch (AuressCFO 3.2).",
+      "en": "We go live on your domain or link. You get the logins, a short guide, and everything in your name. For 30 days after launch, anything that doesn't work as the scope says is fixed free.",
+      "ar": "نطلق المشروع على نطاقك أو رابطك. تستلم بيانات الدخول ودليلًا قصيرًا، وكل شيء باسمك. وخلال 30 يومًا بعد الإطلاق، نصلح مجانًا أي شيء لا يعمل كما في نطاق العمل.",
+      "fr": "Nous mettons en ligne sur votre domaine ou votre lien. Vous recevez les accès, un petit guide, et tout est à votre nom. Pendant 30 jours après le lancement, tout ce qui ne fonctionne pas comme prévu dans le périmètre est corrigé gratuitement."
+    },
+    "process.seo_description": {
+      "en": "Seven clear steps from first WhatsApp chat to launch: written scope, fixed quote, preview link, two rounds of changes and a 30-day fix warranty. Website and app design in Qatar.",
+      "ar": "سبع خطوات واضحة من أول محادثة واتساب حتى الإطلاق: نطاق عمل مكتوب، عرض سعر ثابت، رابط معاينة، جولتان من التعديلات وضمان إصلاح لمدة 30 يومًا. تصميم مواقع وتطبيقات في قطر.",
+      "fr": "Sept étapes claires, du premier échange WhatsApp au lancement : périmètre écrit, devis ferme, lien d'aperçu, deux séries de retouches et 30 jours de corrections. Création web au Qatar."
+    },
+    "process.own_body": {
+      "_term": "Ownership (AuressCFO 3.5 and 3.6): the client owns content, domain and the code we wrote once FULLY paid; sites run on the client's own accounts from day one.",
+      "en": "Your domain, your content and your customers' data are yours. Your site runs on your own accounts from day one, with us added as helpers, so it never depends on us. Once the project is fully paid, the code we wrote for you is yours too. Ready-made apps like Mawid stay ours; you use your branded edition under its plan.",
+      "ar": "نطاقك ومحتواك وبيانات عملائك ملكك. ويعمل موقعك على حساباتك أنت من اليوم الأول، ونُضاف إليها كمساعدين فقط، فلا يتوقف على وجودنا. وبعد سداد قيمة المشروع كاملة، يصير الكود الذي كتبناه لك ملكك أيضًا. أما التطبيقات الجاهزة مثل «موعد» فتبقى ملكنا، وتستخدم نسختك باسمك ضمن خطتها.",
+      "fr": "Votre domaine, vos contenus et les données de vos clients vous appartiennent. Votre site tourne sur vos propres comptes dès le premier jour, où nous sommes ajoutés comme collaborateurs : il ne dépend jamais de nous. Une fois le projet entièrement payé, le code écrit pour vous vous appartient aussi. Les applis toutes faites comme Mawid restent les nôtres ; vous utilisez votre édition à votre marque selon son forfait."
+    },
+    "services.B_hosting": {
+      "_term": "No hostage sites (AuressCFO 3.6): the client's own free hosting accounts.",
+      "en": "Hosting costs you nothing. The site runs on your own domain and your own free hosting account, so it stays yours and keeps running even if you stop working with us.",
+      "ar": "الاستضافة لا تكلّفك شيئًا. يعمل الموقع على نطاقك وعلى حساب استضافة مجاني باسمك، فيبقى ملكك ويستمر في العمل حتى لو توقفت عن التعامل معنا.",
+      "fr": "L'hébergement ne vous coûte rien. Le site tourne sur votre propre domaine et votre propre compte d'hébergement gratuit : il reste à vous et continue de fonctionner, même si vous arrêtez de travailler avec nous."
+    },
+    "services.D_note": {
+      "_term": "Care response time (AuressCFO 3.4): next working day, Sun-Thu, Doha time. Never 24/7.",
+      "en": "We reply by the next working day (Sunday to Thursday, Doha time). We don't offer 24/7 support.",
+      "ar": "نرد في يوم العمل التالي على الأكثر (من الأحد إلى الخميس، بتوقيت الدوحة). لا نقدّم دعمًا على مدار الساعة.",
+      "fr": "Nous répondons au plus tard le jour ouvré suivant (du dimanche au jeudi, heure de Doha). Pas de support 24 h/24."
+    }
+  }
+}
