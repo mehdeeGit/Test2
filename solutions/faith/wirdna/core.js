@@ -42,7 +42,7 @@
   const strc = (v, n) => String(v == null ? '' : v).replace(/[\u0000-\u001f\u007f\u2028\u2029]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, n);
   WD.strc = strc;
   // Numbers that look like a phone, ID or card number are kept out of names and titles (8 or more digits)
-  WD.looksLikeNumber = (s) => String(s || '').replace(/[٠-٩]/g, '0').replace(/\D/g, '').length >= 8;
+  WD.looksLikeNumber = (s) => String(s || '').replace(/[٠-٩۰-۹]/g, '0').replace(/\D/g, '').length >= 8;
   WD.blankKhatma = (split, n) => ({ n, parts: Array.from({ length: WD.count(split) }, (_, i) => ({ p: i + 1, who: null, done: false, at: null })) });
   WD.cleanCircle = (c) => {
     if (!c || typeof c !== 'object') return null;
