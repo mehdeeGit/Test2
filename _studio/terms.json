@@ -2,7 +2,7 @@
   "_read_me": "THE ONE PLACE for the services terms and the WhatsApp number. Edit here, run `node _studio/build.mjs`, commit. Every line below overrides the same key in copy.json, in all three languages. No prices, ever: this repo is public.",
   "config": {
     "_whatsapp": "The number /start/ sends to: digits only, international format, e.g. 974XXXXXXXX. Empty = the last step offers the contact form and a copy button instead. Never invent one.",
-    "whatsapp": ""
+    "whatsapp": "97455642274"
   },
   "copy": {
     "process.s2_body": {
