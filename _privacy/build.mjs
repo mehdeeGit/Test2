@@ -1,4 +1,4 @@
-// Builds the privacy pages /privacy/, /privacy/lammah/, /privacy/nawbah/, /privacy/qissati/ and /privacy/jawazi/ (EN, AR, FR).
+// Builds the privacy pages /privacy/, /privacy/lammah/, /privacy/nawbah/, /privacy/wirdna/, /privacy/qissati/ and /privacy/jawazi/ (EN, AR, FR).
 //   _privacy/config.json  THE ONE PLACE for who runs the apps (the controller), the place and the notice date
 //   this file             the notice text (from AuressCFO's PDPPL review, 1.5), with the facts checked against the code
 // The header menu, its translations and the footer come from solutions/family/index.html, so the pages share one menu.
@@ -8,7 +8,7 @@ const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const rd = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8');
 const C = JSON.parse(rd('_privacy/config.json'));
 const LANGS = ['en', 'ar', 'fr'], ORIGIN = 'https://auresslabs.com';
-for (const k of ['lammah_updated', 'nawbah_updated', 'qissati_updated', 'jawazi_updated']) if (!/^\d{4}-\d{2}-\d{2}$/.test(C[k])) throw new Error('config.json ' + k + ' must be YYYY-MM-DD');
+for (const k of ['lammah_updated', 'nawbah_updated', 'wirdna_updated', 'qissati_updated', 'jawazi_updated']) if (!/^\d{4}-\d{2}-\d{2}$/.test(C[k])) throw new Error('config.json ' + k + ' must be YYYY-MM-DD');
 // the repository is public: refuse anything that looks like a personal email or phone number in the controller lines
 for (const l of LANGS) for (const k of ['controller', 'place']) { const v = C[k][l]; if (typeof v !== 'string' || !v) throw new Error('config.json ' + k + '.' + l + ' is missing'); if (/@|\+?\d[\d\s-]{6,}/.test(v)) throw new Error('config.json ' + k + '.' + l + ': no email or phone number here'); }
 
@@ -261,11 +261,61 @@ const JAWAZI = {
 };
 
 // ---- /privacy/ : the short index ----
+// ---- /privacy/wirdna/ : the notice, one block per language (facts checked against solutions/faith/wirdna/core.js: WD.snapshot, and app/app.js: 'wirdna.v1') ----
+// Wirdna has no server. Joining a khatma can say something about a person's faith (sensitive data), so the notice says plainly what the link carries.
+const WIRDNA = {
+  en: {
+    title: 'Wirdna privacy notice — Auress Labs', desc: 'Wirdna keeps your khatma on your phone. Here is exactly what the board link carries, who can see it, and your rights.',
+    h1: 'Wirdna privacy notice', lead: 'Wirdna has no account and no server. Your khatma stays on your phone. The only thing that leaves it is what you choose to send.',
+    body: [
+      ['Who we are', `<p>Wirdna is made by ${WHO('en')}, ${WHERE('en')} (“we”). To reach us, use ${contact('en', 'our contact form')} and choose “Privacy request”.</p>`],
+      ['What stays on your phone', `<p>The khatma title, the line about who it is for, the names you add, any WhatsApp numbers, who has which part, what is done, your reading plan and your settings are saved only in your own browser. They are never sent to us. The WhatsApp messages, the picture, the QR code, the calendar file and the backup file are all made on your phone.</p>`],
+      ['What the board link carries', `<p>When you share the board, Wirdna packs it into the link itself, after the # sign. The link holds only what you typed: the title, the line about who it is for, the target date, the first names of the people who have a part, which part each one has and which parts are done. It <b>never</b> holds phone numbers. The part after the # is not sent to any server when someone opens the link, so we do not receive it.</p>`],
+      ['Who can see it', `<p>Anyone who has the board link can see what it holds. Send it only to your group. If someone should no longer see it, start a new round or change the names, and share the new link: the old link keeps showing the board as it was when you shared it.</p>`],
+      ['Faith is a sensitive matter', `<p>Taking part in a khatma can say something about a person’s faith. Please ask people before you add their name, and use a nickname if they prefer. Wirdna does not need surnames.</p>`],
+      ['What we receive', `<p>Like any web page, Cloudflare and GitHub, our hosts, handle your IP address to deliver and protect the pages. We do not keep it. Our public pages, such as the Wirdna product page, use Cloudflare Web Analytics to count visits, without cookies. The Wirdna app and the board link block it, so nothing you type is counted or seen. We use no cookies or advertising, and we never sell data.</p>`],
+      ['Links to quran.com', `<p>Each part opens on quran.com, a separate website with its own privacy policy. Wirdna does not host the Quran text.</p>`],
+      ['Your rights', `<p>Your data is on your phone, so you can change or delete it at any time: in Wirdna, open “About and data”, then “Delete everything on this phone”. If your name is on someone’s board, ask the organiser to remove it. You can also ${contact('en', 'send us a privacy request')}. We will reply within ${DAYS} days. If you are not satisfied, you can complain to Qatar’s personal data protection authority.</p>`],
+      ['Changes', `<p>If we change this notice, we update the date above.</p>`],
+    ],
+  },
+  ar: {
+    title: 'إشعار الخصوصية في وِردنا — Auress Labs', desc: 'يحفظ وِردنا ختمتك على هاتفك. هذا بالضبط ما يحمله رابط اللوحة، ومن يستطيع رؤيته، وما حقوقك.',
+    h1: 'إشعار الخصوصية في وِردنا', lead: 'وِردنا بلا حساب وبلا خادم. ختمتك تبقى على هاتفك، ولا يخرج منه إلا ما تختار أنت إرساله.',
+    body: [
+      ['من نحن', `<p>يصنع وِردنا ${WHO('ar')}، ${WHERE('ar')} («نحن»). للتواصل معنا، استخدم ${contact('ar', 'نموذج التواصل')} واختر «طلب خصوصية».</p>`],
+      ['ما يبقى على هاتفك', `<p>عنوان الختمة، والسطر الذي يذكر لمن هي، والأسماء التي تضيفها، وأي أرقام واتساب، ومن أخذ أي جزء، وما اكتمل، وخطة قراءتك، وإعداداتك، كلها تُحفظ في متصفحك فقط ولا تُرسل إلينا أبداً. وتُصنع رسائل واتساب والصورة ورمز QR وملف التقويم وملف النسخة الاحتياطية كلها على هاتفك.</p>`],
+      ['ما يحمله رابط اللوحة', `<p>عندما تشارك اللوحة، يضعها وِردنا داخل الرابط نفسه بعد علامة #. ويحمل الرابط ما كتبته أنت فقط: العنوان، والسطر الذي يذكر لمن هي الختمة، والتاريخ المستهدف، والأسماء الأولى لمن لديهم أجزاء، وأي جزء مع كل واحد، وما اكتمل من الأجزاء. ولا يحمل أرقام الهواتف <b>أبداً</b>. والجزء الذي بعد علامة # لا يُرسل إلى أي خادم عند فتح الرابط، فلا يصلنا.</p>`],
+      ['من يستطيع رؤيتها', `<p>كل من لديه رابط اللوحة يستطيع رؤية ما فيه، فأرسله إلى مجموعتك فقط. وإن أردت ألا يراها أحد بعد الآن، فابدأ جولة جديدة أو غيّر الأسماء وشارك الرابط الجديد: الرابط القديم يبقى يعرض اللوحة كما كانت وقت مشاركتها.</p>`],
+      ['الإيمان أمر حساس', `<p>المشاركة في ختمة قد تكشف شيئاً عن إيمان الشخص. فاستأذن الناس قبل إضافة أسمائهم، واستخدم اسماً مختصراً إن فضّلوا ذلك. ولا يحتاج وِردنا إلى أسماء العائلة.</p>`],
+      ['ما يصلنا', `<p>كأي صفحة ويب، تتعامل Cloudflare وGitHub، مزوّدا الاستضافة لدينا، مع عنوان IP الخاص بك لتوصيل الصفحات وحمايتها. لا نحتفظ به. تستخدم صفحاتنا العامة، مثل صفحة تعريف وِردنا، أداة Cloudflare Web Analytics لعدّ الزيارات دون ملفات تعريف الارتباط. أما تطبيق وِردنا ورابط اللوحة فيمنعانها، فلا يُعَدّ ولا يُرى شيء مما تكتبه. ولا نستخدم ملفات تعريف الارتباط ولا الإعلانات، ولا نبيع البيانات أبداً.</p>`],
+      ['روابط quran.com', `<p>يُفتح كل جزء على quran.com، وهو موقع مستقل له سياسة خصوصية خاصة به. ولا يستضيف وِردنا نص القرآن.</p>`],
+      ['حقوقك', `<p>بياناتك على هاتفك، فتستطيع تعديلها أو حذفها في أي وقت: في وِردنا افتح «حول التطبيق والبيانات» ثم «احذف كل شيء من هذا الهاتف». وإن كان اسمك في لوحة أحدهم، فاطلب من المنظّم إزالته. ويمكنك أيضاً ${contact('ar', 'إرسال طلب خصوصية إلينا')}، وسنرد خلال ${DAYS} يوماً. وإن لم تكن راضياً، يمكنك تقديم شكوى إلى الجهة المختصة بحماية البيانات الشخصية في قطر.</p>`],
+      ['التغييرات', `<p>إذا غيّرنا هذا الإشعار، نحدّث التاريخ أعلاه.</p>`],
+    ],
+  },
+  fr: {
+    title: 'Confidentialité de Wirdna — Auress Labs', desc: 'Wirdna garde votre khatma sur votre téléphone. Voici exactement ce que contient le lien du tableau, qui peut le voir, et vos droits.',
+    h1: 'Politique de confidentialité de Wirdna', lead: 'Wirdna n’a ni compte ni serveur. Votre khatma reste sur votre téléphone. Seul ce que vous choisissez d’envoyer en sort.',
+    body: [
+      ['Qui sommes-nous', `<p>Wirdna est conçue par ${WHO('fr')}, ${WHERE('fr')} (« nous »). Pour nous joindre, utilisez ${contact('fr', 'notre formulaire de contact')} et choisissez « Demande de confidentialité ».</p>`],
+      ['Ce qui reste sur votre téléphone', `<p>Le titre de la khatma, la ligne qui dit pour qui elle est, les noms que vous ajoutez, les éventuels numéros WhatsApp, qui a quelle partie, ce qui est terminé, votre plan de lecture et vos réglages sont enregistrés uniquement dans votre navigateur. Ils ne nous sont jamais envoyés. Les messages WhatsApp, l’image, le code QR, le fichier d’agenda et la sauvegarde sont tous créés sur votre téléphone.</p>`],
+      ['Ce que contient le lien du tableau', `<p>Quand vous partagez le tableau, Wirdna le place dans le lien lui-même, après le signe #. Le lien contient uniquement ce que vous avez saisi : le titre, la ligne qui dit pour qui elle est, la date visée, les prénoms des personnes qui ont une partie, la partie de chacun et les parties terminées. Il ne contient <b>jamais</b> de numéro de téléphone. La partie après le # n’est envoyée à aucun serveur quand on ouvre le lien : nous ne la recevons pas.</p>`],
+      ['Qui peut le voir', `<p>Toute personne qui a le lien du tableau peut voir ce qu’il contient. Envoyez-le seulement à votre groupe. Si quelqu’un ne doit plus le voir, commencez un nouveau tour ou changez les noms, puis partagez le nouveau lien : l’ancien lien montre toujours le tableau tel qu’il était au moment du partage.</p>`],
+      ['La foi est un sujet sensible', `<p>Participer à une khatma peut dire quelque chose de la foi d’une personne. Demandez l’accord des personnes avant d’ajouter leur nom, et utilisez un surnom si elles le préfèrent. Wirdna n’a pas besoin des noms de famille.</p>`],
+      ['Ce que nous recevons', `<p>Comme pour toute page web, Cloudflare et GitHub, nos hébergeurs, traitent votre adresse IP pour livrer et protéger les pages. Nous ne la gardons pas. Nos pages publiques, comme la page de présentation de Wirdna, utilisent Cloudflare Web Analytics pour compter les visites, sans cookies. L’app Wirdna et le lien du tableau le bloquent : rien de ce que vous saisissez n’est compté ni vu. Nous n’utilisons ni cookies ni publicité, et nous ne vendons jamais de données.</p>`],
+      ['Liens vers quran.com', `<p>Chaque partie s’ouvre sur quran.com, un site distinct qui a sa propre politique de confidentialité. Wirdna n’héberge pas le texte du Coran.</p>`],
+      ['Vos droits', `<p>Vos données sont sur votre téléphone : vous pouvez les modifier ou les supprimer à tout moment. Dans Wirdna, ouvrez « À propos et données », puis « Tout supprimer de ce téléphone ». Si votre nom figure sur le tableau de quelqu’un, demandez à l’organisateur de le retirer. Vous pouvez aussi ${contact('fr', 'nous envoyer une demande de confidentialité')}. Nous répondons sous ${DAYS} jours. Si la réponse ne vous satisfait pas, vous pouvez vous plaindre auprès de l’autorité qatarienne de protection des données personnelles.</p>`],
+      ['Modifications', `<p>Si nous modifions cette politique, nous changeons la date ci-dessus.</p>`],
+    ],
+  },
+};
+
 const INDEX = {
   en: {
     title: 'Privacy — Auress Labs', desc: 'How Auress Labs apps treat your data, and how to ask about it.', h1: 'Privacy', lead: 'Our apps collect as little as they can, never show ads and never sell data. Each app that keeps personal data has its own notice.',
     body: [
-      ['Notices', `<ul class="pl"><li><a href="/privacy/lammah/">Lammah privacy notice</a></li><li><a href="/privacy/nawbah/">Nawbah privacy notice</a></li><li><a href="/privacy/qissati/">Qissati privacy notice</a></li><li><a href="/privacy/jawazi/">Jawazi privacy notice</a></li><li><a href="https://beenatna.pplx.app/privacy.html">Beenatna privacy policy</a></li></ul>`],
+      ['Notices', `<ul class="pl"><li><a href="/privacy/lammah/">Lammah privacy notice</a></li><li><a href="/privacy/nawbah/">Nawbah privacy notice</a></li><li><a href="/privacy/wirdna/">Wirdna privacy notice</a></li><li><a href="https://beenatna.pplx.app/privacy.html">Beenatna privacy policy</a></li><li><a href="/privacy/qissati/">Qissati privacy notice</a></li><li><a href="/privacy/jawazi/">Jawazi privacy notice</a></li></ul>`],
       ['Who runs the apps', `<p>${WHO('en')}, ${WHERE('en')}.</p>`],
       ['Ask about your data', `<p>To see, correct or delete your data, or to complain, ${contact('en', 'send us a privacy request')}. We will reply within ${DAYS} days.</p>`],
     ],
@@ -273,7 +323,7 @@ const INDEX = {
   ar: {
     title: 'الخصوصية — Auress Labs', desc: 'كيف تتعامل تطبيقات Auress Labs مع بياناتك، وكيف تسأل عنها.', h1: 'الخصوصية', lead: 'تجمع تطبيقاتنا أقل ما يمكن، ولا تعرض إعلانات، ولا تبيع البيانات أبداً. ولكل تطبيق يحفظ بيانات شخصية إشعاره الخاص.',
     body: [
-      ['الإشعارات', `<ul class="pl"><li><a href="/privacy/lammah/?lang=ar">إشعار الخصوصية في لمّة</a></li><li><a href="/privacy/nawbah/?lang=ar">إشعار الخصوصية في نوبة</a></li><li><a href="/privacy/qissati/?lang=ar">إشعار الخصوصية في قصّتي</a></li><li><a href="/privacy/jawazi/?lang=ar">إشعار الخصوصية في جوازي</a></li><li><a href="https://beenatna.pplx.app/privacy.html">سياسة الخصوصية في Beenatna</a></li></ul>`],
+      ['الإشعارات', `<ul class="pl"><li><a href="/privacy/lammah/?lang=ar">إشعار الخصوصية في لمّة</a></li><li><a href="/privacy/nawbah/?lang=ar">إشعار الخصوصية في نوبة</a></li><li><a href="/privacy/wirdna/?lang=ar">إشعار الخصوصية في وِردنا</a></li><li><a href="https://beenatna.pplx.app/privacy.html">سياسة الخصوصية في Beenatna</a></li><li><a href="/privacy/qissati/?lang=ar">إشعار الخصوصية في قصّتي</a></li><li><a href="/privacy/jawazi/?lang=ar">إشعار الخصوصية في جوازي</a></li></ul>`],
       ['من يدير التطبيقات', `<p>${WHO('ar')}، ${WHERE('ar')}.</p>`],
       ['اسأل عن بياناتك', `<p>للاطلاع على بياناتك أو تصحيحها أو حذفها، أو لتقديم شكوى، ${contact('ar', 'أرسل لنا طلب خصوصية')}. وسنرد خلال ${DAYS} يوماً.</p>`],
     ],
@@ -281,7 +331,7 @@ const INDEX = {
   fr: {
     title: 'Confidentialité — Auress Labs', desc: 'Comment les apps d’Auress Labs traitent vos données, et comment nous interroger.', h1: 'Confidentialité', lead: 'Nos apps collectent le moins possible, n’affichent pas de publicité et ne vendent jamais de données. Chaque app qui garde des données personnelles a sa propre politique.',
     body: [
-      ['Politiques', `<ul class="pl"><li><a href="/privacy/lammah/?lang=fr">Politique de confidentialité de Lammah</a></li><li><a href="/privacy/nawbah/?lang=fr">Politique de confidentialité de Nawbah</a></li><li><a href="/privacy/qissati/?lang=fr">Politique de confidentialité de Qissati</a></li><li><a href="/privacy/jawazi/?lang=fr">Politique de confidentialité de Jawazi</a></li><li><a href="https://beenatna.pplx.app/privacy.html">Politique de confidentialité de Beenatna</a></li></ul>`],
+      ['Politiques', `<ul class="pl"><li><a href="/privacy/lammah/?lang=fr">Politique de confidentialité de Lammah</a></li><li><a href="/privacy/nawbah/?lang=fr">Politique de confidentialité de Nawbah</a></li><li><a href="/privacy/wirdna/?lang=fr">Politique de confidentialité de Wirdna</a></li><li><a href="https://beenatna.pplx.app/privacy.html">Politique de confidentialité de Beenatna</a></li><li><a href="/privacy/qissati/?lang=fr">Politique de confidentialité de Qissati</a></li><li><a href="/privacy/jawazi/?lang=fr">Politique de confidentialité de Jawazi</a></li></ul>`],
       ['Qui gère les apps', `<p>${WHO('fr')}, ${WHERE('fr')}.</p>`],
       ['Vos données', `<p>Pour consulter, corriger ou supprimer vos données, ou pour vous plaindre, ${contact('fr', 'envoyez-nous une demande de confidentialité')}. Nous répondons sous ${DAYS} jours.</p>`],
     ],
@@ -342,7 +392,7 @@ const N=${js(N)};
 const hasL=k=>Object.prototype.hasOwnProperty.call(D,k);let l=new URLSearchParams(location.search).get('lang');if(!hasL(l)&&l!=='en'){l=(navigator.language||'').slice(0,2);if(!hasL(l))l='en'}
 document.querySelectorAll('.langs a').forEach(a=>a.setAttribute('aria-current',a.dataset.l===l?'true':'false'));
 document.querySelectorAll('article.pv').forEach(a=>{a.hidden=a.dataset.l!==l});
-document.querySelectorAll('a[href^="/privacy/"],a[href^="/solutions/accessibility/"],a[href^="/solutions/family/"],a[href^="/solutions/communities/"],a[href^="/solutions/productivity/"]').forEach(a=>{if(a.closest('article.pv'))return;const u=new URL(a.href);if(l!=='en'){u.searchParams.set('lang',l);a.href=u.pathname+u.search+u.hash}});
+document.querySelectorAll('a[href^="/privacy/"],a[href^="/solutions/accessibility/"],a[href^="/solutions/family/"],a[href^="/solutions/communities/"],a[href^="/solutions/productivity/"],a[href^="/solutions/faith/"]').forEach(a=>{if(a.closest('article.pv'))return;const u=new URL(a.href);if(l!=='en'){u.searchParams.set('lang',l);a.href=u.pathname+u.search+u.hash}});
 if(!hasL(l))return;const d=Object.assign({},N[l],D[l]);ML.o=d.xOpen;ML.c=d.xClose;bg.setAttribute('aria-label',d.xOpen);
 document.querySelectorAll('[data-ta]').forEach(e=>{const p=e.dataset.ta.split(':'),v=d[p[1]];if(v!=null)e.setAttribute(p[0],v)});document.documentElement.lang=l;if(l==='ar')document.documentElement.dir='rtl';document.title=d.title;
 const md=document.querySelector('meta[name=description]');if(md)md.setAttribute('content',d.desc);
@@ -356,5 +406,6 @@ const out = (rel, html) => { const f = path.join(ROOT, rel); fs.mkdirSync(path.d
 out('privacy/index.html', page('privacy/', '<span data-t="privacy">Privacy</span>', INDEX, ''));
 out('privacy/lammah/index.html', page('privacy/lammah/', '<a href="/privacy/" data-t="privacy">Privacy</a> / <span data-t="xLam">Lammah</span>', LAMMAH, 'lammah_updated'));
 out('privacy/nawbah/index.html', page('privacy/nawbah/', '<a href="/privacy/" data-t="privacy">Privacy</a> / <span data-t="xNaw">Nawbah</span>', NAWBAH, 'nawbah_updated'));
+out('privacy/wirdna/index.html', page('privacy/wirdna/', '<a href="/privacy/" data-t="privacy">Privacy</a> / <span data-t="xWird">Wirdna</span>', WIRDNA, 'wirdna_updated'));
 out('privacy/qissati/index.html', page('privacy/qissati/', '<a href="/privacy/" data-t="privacy">Privacy</a> / <span data-t="xQis">Qissati</span>', QISSATI, 'qissati_updated'));
 out('privacy/jawazi/index.html', page('privacy/jawazi/', '<a href="/privacy/" data-t="privacy">Privacy</a> / <span data-t="xJaw">Jawazi</span>', JAWAZI, 'jawazi_updated'));
