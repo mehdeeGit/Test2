@@ -1,4 +1,4 @@
-// Builds the privacy pages /privacy/ and /privacy/lammah/ (EN, AR, FR).
+// Builds the privacy pages /privacy/, /privacy/lammah/ and /privacy/nawbah/ (EN, AR, FR).
 //   _privacy/config.json  THE ONE PLACE for who runs the apps (the controller), the place and the notice date
 //   this file             the notice text (from AuressCFO's PDPPL review, 1.5), with the facts checked against the code
 // The header menu, its translations and the footer come from solutions/family/index.html, so the pages share one menu.
@@ -8,7 +8,7 @@ const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const rd = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8');
 const C = JSON.parse(rd('_privacy/config.json'));
 const LANGS = ['en', 'ar', 'fr'], ORIGIN = 'https://auresslabs.com';
-if (!/^\d{4}-\d{2}-\d{2}$/.test(C.lammah_updated)) throw new Error('config.json lammah_updated must be YYYY-MM-DD');
+for (const k of ['lammah_updated', 'nawbah_updated']) if (!/^\d{4}-\d{2}-\d{2}$/.test(C[k])) throw new Error('config.json ' + k + ' must be YYYY-MM-DD');
 // the repository is public: refuse anything that looks like a personal email or phone number in the controller lines
 for (const l of LANGS) for (const k of ['controller', 'place']) { const v = C[k][l]; if (typeof v !== 'string' || !v) throw new Error('config.json ' + k + '.' + l + ' is missing'); if (/@|\+?\d[\d\s-]{6,}/.test(v)) throw new Error('config.json ' + k + '.' + l + ': no email or phone number here'); }
 
@@ -20,7 +20,7 @@ if (!FOOTER.includes('href="/privacy/"')) FOOTER = FOOTER.replace('<a href="/con
 const N = JSON.parse(/const N=(\{.*?\});\n/.exec(FAM)[1]);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const js = (o) => JSON.stringify(o).replace(/</g, '\\u003c');
-const date = (l) => new Date(C.lammah_updated + 'T12:00:00Z').toLocaleDateString(l === 'ar' ? 'ar-QA-u-nu-latn' : l === 'fr' ? 'fr-FR' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const date = (l, k) => new Date(C[k] + 'T12:00:00Z').toLocaleDateString(l === 'ar' ? 'ar-QA-u-nu-latn' : l === 'fr' ? 'fr-FR' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 const WHO = (l) => esc(C.controller[l]), WHERE = (l) => esc(C.place[l]), DAYS = String(C.reply_days);
 const contact = (l, label) => `<a href="/contact/?topic=privacy${l === 'en' ? '' : '&amp;lang=' + l}">${label}</a>`;
 
@@ -86,12 +86,70 @@ const LAMMAH = {
   },
 };
 
+// ---- /privacy/nawbah/ : the notice, one block per language (facts checked against the nawbah() code in biz-worker.js) ----
+const NAWBAH = {
+  en: {
+    title: 'Nawbah privacy notice — Auress Labs', desc: 'What Nawbah keeps when a manager shares a staff rota, why, who sees it, where it is stored, how long it is kept, and your rights.',
+    h1: 'Nawbah privacy notice', lead: 'Nawbah helps a manager plan the team’s shifts and share them. Most of it stays on the manager’s phone. Here is exactly what reaches us, and for how long.',
+    body: [
+      ['Who we are', `<p>Nawbah is run by ${WHO('en')}, ${WHERE('en')} (“we”). We decide how the published roster is stored and used. The manager decides what to put in the roster and who gets the link. To reach us about your data, use ${contact('en', 'our contact form')} and choose “Privacy request”.</p>`],
+      ['What stays on the manager’s phone', `<p>The team list, roles, WhatsApp numbers, each person’s language and usual day off, every week the manager plans and the reminder settings are saved only in the manager’s own browser. They are never sent to us. The picture of the week and the WhatsApp messages are made on that phone too.</p>`],
+      ['What we keep when a week is published', `<ul><li><b>The roster:</b> the business name, the team’s week start, time zone and language, and for each published week the display names (a first name or nickname), a colour per person, the shift times and shift names, days off, the Ramadan flag and the manager’s short note.</li><li><b>For the manager:</b> when the roster was made, the end of the free trial, how many times weeks were published, and on how many days the team link was opened (a count, with no names). The manager’s key is stored only as a one-way code (a hash).</li><li><b>Technical:</b> your IP address, used only to stop abuse (rate limits). We never store it. To count requests, we keep a one-way code made from it (a hash that changes every day) in the server’s memory only, and it is deleted within two hours. Cloudflare, our host, also handles IP addresses to deliver and protect the pages.</li><li>We do <b>not</b> collect phone numbers, emails, roles, accounts, ID numbers or payment details. We do not use advertising or tracking cookies. The name a team member picks on the team link is remembered only in their own browser.</li></ul>`],
+      ['Why, and on what basis', `<p>We use this data only to show the roster to the team the manager shared it with. We process it because the manager asked us to provide this service. The manager is responsible for telling the team that the roster is shared this way, and for using first names or nicknames only. We never sell data, never use it for advertising and never send messages for anyone: WhatsApp messages are sent by the manager or the team member, from their own phone.</p>`],
+      ['Who can see it', `<p>Anyone who has the team link or scans its QR code can see the published weeks: the business name, display names, colours, shift times and the note. The link is long and random and is hidden from search engines. Only the manager’s phone, which holds the key, can change or delete the roster. We can technically access stored data. We look at it only to fix a problem or to answer a request from you.</p>`],
+      ['Where it is stored', `<p>On Cloudflare, our hosting provider. Its servers may be outside Qatar. Cloudflare processes the data only on our instructions and under its data processing terms.</p>`],
+      ['How long', `<p>Each published week is deleted automatically 8 weeks after it ends. When no week is left, the whole roster is deleted. The manager can take a week down, or turn off the team link and delete everything, at any time.</p>`],
+      ['Your rights', `<p>You may ask to:</p><ul><li>see the data we hold about you and get a copy;</li><li>correct it;</li><li>delete it;</li><li>object to its use.</li></ul><p>If you are on a team’s roster, the quickest way is to ask your manager, who can change or remove your name at once. You can also ${contact('en', 'send us a privacy request')}. We will reply within ${DAYS} days. If you are not satisfied, you can complain to Qatar’s personal data protection authority.</p>`],
+      ['Sensitive details', `<p>Please don’t write health, religious or other sensitive details in names, shift names or notes. A shift marked “off” does not say why. Nawbah does not need the reason.</p>`],
+      ['Reminders are not legal advice', `<p>The hour and rest-day reminders are limits the manager chooses on their own phone. Nawbah does not check labour law.</p>`],
+      ['Security', `<p>Links are random and unlisted. Only the manager’s key can change a roster. Changes are rate-limited, and the team pages are not indexed by search engines, send no referrer and are not cached. If a breach could seriously harm you, we will tell the managers and post a notice on the affected pages, and we will inform the authority.</p>`],
+      ['Changes', `<p>If we change this notice, we update the date above. Important changes are shown on Nawbah’s pages.</p>`],
+    ],
+  },
+  ar: {
+    title: 'إشعار الخصوصية في نوبة — Auress Labs', desc: 'ما الذي تحفظه نوبة عندما يشارك المدير جدول المناوبات، ولماذا، ومن يراه، وأين يُخزَّن، وكم يُحفظ، وما حقوقك.',
+    h1: 'إشعار الخصوصية في نوبة', lead: 'تساعد نوبة المدير على تخطيط مناوبات فريقه ومشاركتها. معظم البيانات تبقى على هاتف المدير. هذا بالضبط ما يصل إلينا، ولأي مدة.',
+    body: [
+      ['من نحن', `<p>تُدير نوبة ${WHO('ar')}، ${WHERE('ar')} («نحن»). نحن من نحدد كيفية تخزين الجدول المنشور واستخدامه، والمدير هو من يقرر ما يضعه في الجدول ومن يحصل على الرابط. للتواصل معنا بشأن بياناتك، استخدم ${contact('ar', 'نموذج التواصل')} واختر «طلب خصوصية».</p>`],
+      ['ما يبقى على هاتف المدير', `<p>قائمة الفريق والأدوار وأرقام واتساب ولغة كل شخص وإجازته المعتادة وكل أسبوع يخطّطه المدير وإعدادات التنبيهات تُحفظ فقط في متصفح المدير، ولا تُرسل إلينا أبداً. وتُصنع صورة الأسبوع ورسائل واتساب على ذلك الهاتف أيضاً.</p>`],
+      ['ما نحفظه عند نشر أسبوع', `<ul><li><b>الجدول:</b> اسم النشاط، وبداية أسبوع الفريق ومنطقته الزمنية ولغته، ولكل أسبوع منشور: الأسماء الظاهرة (اسم أول أو اسم مختصر)، ولون لكل شخص، وأوقات المناوبات وأسماؤها، والإجازات، وعلامة رمضان، وملاحظة المدير القصيرة.</li><li><b>للمدير:</b> وقت إنشاء الجدول، ونهاية الفترة التجريبية المجانية، وعدد مرات النشر، وعدد الأيام التي فُتح فيها رابط الفريق (عدد فقط، بلا أسماء). ويُحفظ مفتاح المدير كرمز أحادي الاتجاه فقط (بصمة).</li><li><b>بيانات تقنية:</b> عنوان IP الخاص بك، نستخدمه فقط لمنع إساءة الاستخدام (حدود عدد الطلبات). لا نخزّنه أبداً؛ ولعدّ الطلبات نحتفظ برمز أحادي الاتجاه مشتق منه (بصمة تتغير كل يوم) في ذاكرة الخادم فقط، ويُحذف خلال ساعتين. وتتعامل Cloudflare، مزوّد الاستضافة لدينا، أيضاً مع عناوين IP لتوصيل الصفحات وحمايتها.</li><li>لا نجمع أرقام الهواتف ولا البريد الإلكتروني ولا الأدوار ولا الحسابات ولا أرقام الهويات ولا بيانات الدفع. ولا نستخدم ملفات تعريف الارتباط للإعلانات أو التتبع. والاسم الذي يختاره عضو الفريق في رابط الفريق يُحفظ في متصفحه فقط.</li></ul>`],
+      ['لماذا، وعلى أي أساس', `<p>نستخدم هذه البيانات فقط لعرض الجدول على الفريق الذي شاركه المدير معه. ونعالجها لأن المدير طلب منا تقديم هذه الخدمة. والمدير مسؤول عن إخبار فريقه بأن الجدول يُشارك بهذه الطريقة، وعن استخدام الأسماء الأولى أو الأسماء المختصرة فقط. لا نبيع البيانات أبداً، ولا نستخدمها للإعلانات، ولا نرسل رسائل نيابة عن أحد: يرسل المدير أو عضو الفريق رسائل واتساب من هاتفه.</p>`],
+      ['من يستطيع رؤيتها', `<p>كل من لديه رابط الفريق أو يمسح رمز QR الخاص به يستطيع رؤية الأسابيع المنشورة: اسم النشاط والأسماء الظاهرة والألوان وأوقات المناوبات والملاحظة. الرابط طويل وعشوائي ومخفي عن محركات البحث. وهاتف المدير وحده، الذي يحمل المفتاح، يستطيع تعديل الجدول أو حذفه. نستطيع تقنياً الوصول إلى البيانات المخزّنة، ولا نطّلع عليها إلا لإصلاح خلل أو للرد على طلب منك.</p>`],
+      ['أين تُخزَّن', `<p>لدى Cloudflare، مزوّد الاستضافة لدينا، وقد تكون خوادمها خارج قطر. ولا تعالج Cloudflare البيانات إلا وفق تعليماتنا وبموجب شروطها لمعالجة البيانات.</p>`],
+      ['مدة الاحتفاظ', `<p>يُحذف كل أسبوع منشور تلقائياً بعد 8 أسابيع من نهايته، وعندما لا يبقى أي أسبوع يُحذف الجدول كاملاً. ويستطيع المدير إزالة أسبوع، أو إيقاف رابط الفريق وحذف كل شيء، في أي وقت.</p>`],
+      ['حقوقك', `<p>يحق لك أن تطلب:</p><ul><li>الاطلاع على بياناتك لدينا والحصول على نسخة منها؛</li><li>تصحيحها؛</li><li>حذفها؛</li><li>الاعتراض على استخدامها.</li></ul><p>إن كنت في جدول أحد الفرق، فأسرع طريقة أن تطلب من مديرك، فهو يستطيع تغيير اسمك أو إزالته فوراً. ويمكنك أيضاً ${contact('ar', 'إرسال طلب خصوصية إلينا')}، وسنرد خلال ${DAYS} يوماً. وإن لم تكن راضياً، يمكنك تقديم شكوى إلى الجهة المختصة بحماية البيانات الشخصية في قطر.</p>`],
+      ['التفاصيل الحساسة', `<p>يرجى عدم كتابة معلومات صحية أو دينية أو غيرها من التفاصيل الحساسة في الأسماء أو أسماء المناوبات أو الملاحظات. الإجازة في الجدول لا تذكر سببها، ونوبة لا تحتاج إلى السبب.</p>`],
+      ['التنبيهات ليست استشارة قانونية', `<p>تنبيهات الساعات وأيام الراحة حدود يختارها المدير على هاتفه. ونوبة لا تتحقق من قانون العمل.</p>`],
+      ['الأمان', `<p>الروابط عشوائية وغير مُدرجة في محركات البحث، ومفتاح المدير وحده يستطيع تعديل الجدول، وعدد التعديلات محدود، وصفحات الفريق لا تُفهرس ولا ترسل رابط الإحالة ولا تُحفظ مؤقتاً. وإذا وقع اختراق قد يُلحق بك ضرراً جسيماً، فسنُبلغ المديرين وننشر إشعاراً على الصفحات المتأثرة ونُبلغ الجهة المختصة.</p>`],
+      ['التغييرات', `<p>إذا غيّرنا هذا الإشعار، نحدّث التاريخ أعلاه، ونعرض التغييرات المهمة على صفحات نوبة.</p>`],
+    ],
+  },
+  fr: {
+    title: 'Confidentialité de Nawbah — Auress Labs', desc: 'Ce que Nawbah garde quand un responsable partage un planning, pourquoi, qui le voit, où c’est stocké, combien de temps, et vos droits.',
+    h1: 'Politique de confidentialité de Nawbah', lead: 'Nawbah aide un responsable à planifier les services de son équipe et à les partager. L’essentiel reste sur son téléphone. Voici exactement ce qui nous parvient, et combien de temps.',
+    body: [
+      ['Qui sommes-nous', `<p>Nawbah est gérée par ${WHO('fr')}, ${WHERE('fr')} (« nous »). Nous décidons comment le planning publié est stocké et utilisé. Le responsable décide de ce qu’il met dans le planning et de qui reçoit le lien. Pour nous écrire au sujet de vos données, utilisez ${contact('fr', 'notre formulaire de contact')} et choisissez « Demande de confidentialité ».</p>`],
+      ['Ce qui reste sur le téléphone du responsable', `<p>La liste de l’équipe, les rôles, les numéros WhatsApp, la langue et le jour de repos habituel de chacun, chaque semaine planifiée et les réglages des rappels sont enregistrés uniquement dans le navigateur du responsable. Ils ne nous sont jamais envoyés. L’image de la semaine et les messages WhatsApp sont aussi créés sur ce téléphone.</p>`],
+      ['Ce que nous gardons quand une semaine est publiée', `<ul><li><b>Le planning :</b> le nom de l’établissement, le début de semaine, le fuseau horaire et la langue de l’équipe, et pour chaque semaine publiée les noms affichés (prénom ou surnom), une couleur par personne, les horaires et noms des services, les jours de repos, l’indication Ramadan et le court mot du responsable.</li><li><b>Pour le responsable :</b> la date de création du planning, la fin de l’essai gratuit, le nombre de publications, et le nombre de jours où le lien d’équipe a été ouvert (un nombre, sans noms). La clé du responsable n’est gardée que sous forme de code à sens unique (une empreinte).</li><li><b>Technique :</b> votre adresse IP, utilisée seulement contre les abus (limites de requêtes). Nous ne la stockons jamais : pour compter les requêtes, nous gardons un code à sens unique calculé à partir d’elle (une empreinte qui change chaque jour), uniquement en mémoire du serveur, effacé sous deux heures. Cloudflare, notre hébergeur, traite aussi les adresses IP pour livrer et protéger les pages.</li><li>Nous ne collectons <b>pas</b> de numéros de téléphone, d’e-mails, de rôles, de comptes, de numéros d’identité ni de données de paiement. Pas de cookies publicitaires ni de suivi. Le nom qu’un membre de l’équipe choisit sur le lien d’équipe n’est retenu que dans son propre navigateur.</li></ul>`],
+      ['Pourquoi, et sur quelle base', `<p>Nous utilisons ces données uniquement pour montrer le planning à l’équipe avec qui le responsable l’a partagé. Nous les traitons parce que le responsable nous a demandé ce service. Le responsable doit prévenir son équipe que le planning est partagé ainsi, et n’utiliser que des prénoms ou des surnoms. Nous ne vendons jamais de données, ne faisons pas de publicité et n’envoyons de messages pour personne : les messages WhatsApp sont envoyés par le responsable ou le membre de l’équipe, depuis son téléphone.</p>`],
+      ['Qui peut les voir', `<p>Toute personne qui a le lien d’équipe ou scanne son QR code peut voir les semaines publiées : le nom de l’établissement, les noms affichés, les couleurs, les horaires et le mot. Le lien est long, aléatoire et caché des moteurs de recherche. Seul le téléphone du responsable, qui détient la clé, peut modifier ou supprimer le planning. Nous pouvons techniquement accéder aux données stockées. Nous ne les consultons que pour corriger un problème ou répondre à votre demande.</p>`],
+      ['Où elles sont stockées', `<p>Chez Cloudflare, notre hébergeur. Ses serveurs peuvent se trouver hors du Qatar. Cloudflare ne traite les données que sur nos instructions et selon ses conditions de traitement des données.</p>`],
+      ['Combien de temps', `<p>Chaque semaine publiée est supprimée automatiquement 8 semaines après sa fin. Quand il ne reste aucune semaine, tout le planning est supprimé. Le responsable peut retirer une semaine, ou désactiver le lien d’équipe et tout supprimer, à tout moment.</p>`],
+      ['Vos droits', `<p>Vous pouvez demander à :</p><ul><li>consulter les données que nous avons sur vous et en obtenir une copie ;</li><li>les corriger ;</li><li>les supprimer ;</li><li>vous opposer à leur utilisation.</li></ul><p>Si vous figurez dans le planning d’une équipe, le plus rapide est de demander à votre responsable, qui peut modifier ou retirer votre nom tout de suite. Vous pouvez aussi ${contact('fr', 'nous envoyer une demande de confidentialité')}. Nous répondons sous ${DAYS} jours. Si vous n’êtes pas satisfait, vous pouvez vous plaindre auprès de l’autorité qatarie de protection des données personnelles.</p>`],
+      ['Détails sensibles', `<p>N’écrivez pas d’informations de santé, de religion ou d’autres détails sensibles dans les noms, les noms de services ou les mots. Un jour marqué « repos » ne dit pas pourquoi. Nawbah n’a pas besoin de la raison.</p>`],
+      ['Les rappels ne sont pas un conseil juridique', `<p>Les rappels d’heures et de jours de repos sont des limites que le responsable choisit sur son téléphone. Nawbah ne vérifie pas le droit du travail.</p>`],
+      ['Sécurité', `<p>Les liens sont aléatoires et non répertoriés. Seule la clé du responsable peut modifier un planning. Les modifications sont limitées, et les pages d’équipe ne sont pas indexées, n’envoient pas de référent et ne sont pas mises en cache. Si une fuite pouvait vous causer un préjudice grave, nous préviendrons les responsables, publierons un avis sur les pages concernées et informerons l’autorité.</p>`],
+      ['Modifications', `<p>Si nous modifions cette politique, nous changeons la date ci-dessus. Les changements importants sont signalés sur les pages de Nawbah.</p>`],
+    ],
+  },
+};
+
 // ---- /privacy/ : the short index ----
 const INDEX = {
   en: {
     title: 'Privacy — Auress Labs', desc: 'How Auress Labs apps treat your data, and how to ask about it.', h1: 'Privacy', lead: 'Our apps collect as little as they can, never show ads and never sell data. Each app that keeps personal data has its own notice.',
     body: [
-      ['Notices', `<ul class="pl"><li><a href="/privacy/lammah/">Lammah privacy notice</a></li><li><a href="https://beenatna.pplx.app/privacy.html">Beenatna privacy policy</a></li></ul>`],
+      ['Notices', `<ul class="pl"><li><a href="/privacy/lammah/">Lammah privacy notice</a></li><li><a href="/privacy/nawbah/">Nawbah privacy notice</a></li><li><a href="https://beenatna.pplx.app/privacy.html">Beenatna privacy policy</a></li></ul>`],
       ['Who runs the apps', `<p>${WHO('en')}, ${WHERE('en')}.</p>`],
       ['Ask about your data', `<p>To see, correct or delete your data, or to complain, ${contact('en', 'send us a privacy request')}. We will reply within ${DAYS} days.</p>`],
     ],
@@ -99,7 +157,7 @@ const INDEX = {
   ar: {
     title: 'الخصوصية — Auress Labs', desc: 'كيف تتعامل تطبيقات Auress Labs مع بياناتك، وكيف تسأل عنها.', h1: 'الخصوصية', lead: 'تجمع تطبيقاتنا أقل ما يمكن، ولا تعرض إعلانات، ولا تبيع البيانات أبداً. ولكل تطبيق يحفظ بيانات شخصية إشعاره الخاص.',
     body: [
-      ['الإشعارات', `<ul class="pl"><li><a href="/privacy/lammah/?lang=ar">إشعار الخصوصية في لمّة</a></li><li><a href="https://beenatna.pplx.app/privacy.html">سياسة الخصوصية في Beenatna</a></li></ul>`],
+      ['الإشعارات', `<ul class="pl"><li><a href="/privacy/lammah/?lang=ar">إشعار الخصوصية في لمّة</a></li><li><a href="/privacy/nawbah/?lang=ar">إشعار الخصوصية في نوبة</a></li><li><a href="https://beenatna.pplx.app/privacy.html">سياسة الخصوصية في Beenatna</a></li></ul>`],
       ['من يدير التطبيقات', `<p>${WHO('ar')}، ${WHERE('ar')}.</p>`],
       ['اسأل عن بياناتك', `<p>للاطلاع على بياناتك أو تصحيحها أو حذفها، أو لتقديم شكوى، ${contact('ar', 'أرسل لنا طلب خصوصية')}. وسنرد خلال ${DAYS} يوماً.</p>`],
     ],
@@ -107,21 +165,22 @@ const INDEX = {
   fr: {
     title: 'Confidentialité — Auress Labs', desc: 'Comment les apps d’Auress Labs traitent vos données, et comment nous interroger.', h1: 'Confidentialité', lead: 'Nos apps collectent le moins possible, n’affichent pas de publicité et ne vendent jamais de données. Chaque app qui garde des données personnelles a sa propre politique.',
     body: [
-      ['Politiques', `<ul class="pl"><li><a href="/privacy/lammah/?lang=fr">Politique de confidentialité de Lammah</a></li><li><a href="https://beenatna.pplx.app/privacy.html">Politique de confidentialité de Beenatna</a></li></ul>`],
+      ['Politiques', `<ul class="pl"><li><a href="/privacy/lammah/?lang=fr">Politique de confidentialité de Lammah</a></li><li><a href="/privacy/nawbah/?lang=fr">Politique de confidentialité de Nawbah</a></li><li><a href="https://beenatna.pplx.app/privacy.html">Politique de confidentialité de Beenatna</a></li></ul>`],
       ['Qui gère les apps', `<p>${WHO('fr')}, ${WHERE('fr')}.</p>`],
       ['Vos données', `<p>Pour consulter, corriger ou supprimer vos données, ou pour vous plaindre, ${contact('fr', 'envoyez-nous une demande de confidentialité')}. Nous répondons sous ${DAYS} jours.</p>`],
     ],
   },
 };
 
-function page(slug, crumbs, P, showDate) {
+function page(slug, crumbs, P, dk) {
+  const showDate = !!dk;
   const url = ORIGIN + '/' + slug, en = P.en;
   const art = (l) => `<article class="pv" lang="${l}" dir="${l === 'ar' ? 'rtl' : 'ltr'}" data-l="${l}"${l === 'en' ? '' : ' hidden'}>
-<h1>${esc(P[l].h1)}</h1><p class="lead2">${esc(P[l].lead)}</p>${showDate ? `<p class="upd">${UI[l].updated}: <time datetime="${C.lammah_updated}">${date(l)}</time></p>` : ''}
+<h1>${esc(P[l].h1)}</h1><p class="lead2">${esc(P[l].lead)}</p>${showDate ? `<p class="upd">${UI[l].updated}: <time datetime="${C[dk]}">${date(l, dk)}</time></p>` : ''}
 ${P[l].body.map(([h, b]) => `<h2>${esc(h)}</h2>${b}`).join('\n')}
 </article>`;
   const D = {}; for (const l of ['ar', 'fr']) D[l] = Object.assign({ title: P[l].title, desc: P[l].desc }, UI[l]);
-  const ld = { '@context': 'https://schema.org', '@type': 'WebPage', name: en.h1, url, inLanguage: ['en', 'ar', 'fr'], publisher: { '@type': 'Organization', name: 'Auress Labs', url: ORIGIN + '/' }, ...(showDate ? { dateModified: C.lammah_updated } : {}) };
+  const ld = { '@context': 'https://schema.org', '@type': 'WebPage', name: en.h1, url, inLanguage: ['en', 'ar', 'fr'], publisher: { '@type': 'Organization', name: 'Auress Labs', url: ORIGIN + '/' }, ...(showDate ? { dateModified: C[dk] } : {}) };
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(en.title)}</title><meta name="description" content="${esc(en.desc)}">
 <link rel="canonical" href="${url}"><link rel="alternate" hreflang="en" href="${url}"><link rel="alternate" hreflang="ar" href="${url}?lang=ar"><link rel="alternate" hreflang="fr" href="${url}?lang=fr"><link rel="alternate" hreflang="x-default" href="${url}">
@@ -167,7 +226,7 @@ const N=${js(N)};
 const hasL=k=>Object.prototype.hasOwnProperty.call(D,k);let l=new URLSearchParams(location.search).get('lang');if(!hasL(l)&&l!=='en'){l=(navigator.language||'').slice(0,2);if(!hasL(l))l='en'}
 document.querySelectorAll('.langs a').forEach(a=>a.setAttribute('aria-current',a.dataset.l===l?'true':'false'));
 document.querySelectorAll('article.pv').forEach(a=>{a.hidden=a.dataset.l!==l});
-document.querySelectorAll('a[href^="/privacy/"],a[href^="/solutions/accessibility/"],a[href^="/solutions/family/"],a[href^="/solutions/communities/"]').forEach(a=>{if(a.closest('article.pv'))return;const u=new URL(a.href);if(l!=='en'){u.searchParams.set('lang',l);a.href=u.pathname+u.search+u.hash}});
+document.querySelectorAll('a[href^="/privacy/"],a[href^="/solutions/accessibility/"],a[href^="/solutions/family/"],a[href^="/solutions/communities/"],a[href^="/solutions/productivity/"]').forEach(a=>{if(a.closest('article.pv'))return;const u=new URL(a.href);if(l!=='en'){u.searchParams.set('lang',l);a.href=u.pathname+u.search+u.hash}});
 if(!hasL(l))return;const d=Object.assign({},N[l],D[l]);ML.o=d.xOpen;ML.c=d.xClose;bg.setAttribute('aria-label',d.xOpen);
 document.querySelectorAll('[data-ta]').forEach(e=>{const p=e.dataset.ta.split(':'),v=d[p[1]];if(v!=null)e.setAttribute(p[0],v)});document.documentElement.lang=l;if(l==='ar')document.documentElement.dir='rtl';document.title=d.title;
 const md=document.querySelector('meta[name=description]');if(md)md.setAttribute('content',d.desc);
@@ -178,5 +237,6 @@ document.querySelectorAll('[data-t]').forEach(e=>{const v=d[e.dataset.t];if(v!=n
 }
 
 const out = (rel, html) => { const f = path.join(ROOT, rel); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, html); console.log('wrote', rel, html.length, 'bytes'); };
-out('privacy/index.html', page('privacy/', '<span data-t="privacy">Privacy</span>', INDEX, false));
-out('privacy/lammah/index.html', page('privacy/lammah/', '<a href="/privacy/" data-t="privacy">Privacy</a> / <span data-t="xLam">Lammah</span>', LAMMAH, true));
+out('privacy/index.html', page('privacy/', '<span data-t="privacy">Privacy</span>', INDEX, ''));
+out('privacy/lammah/index.html', page('privacy/lammah/', '<a href="/privacy/" data-t="privacy">Privacy</a> / <span data-t="xLam">Lammah</span>', LAMMAH, 'lammah_updated'));
+out('privacy/nawbah/index.html', page('privacy/nawbah/', '<a href="/privacy/" data-t="privacy">Privacy</a> / <span data-t="xNaw">Nawbah</span>', NAWBAH, 'nawbah_updated'));

@@ -260,6 +260,7 @@ if(pre){pre.checked=true;show(2,false)}else show(1,false);
     waslah_check: { name: 'Waslah Check', nk: 'xWas', icon: '/solutions/accessibility/waslah/icon.svg', try: '/solutions/accessibility/waslah/app/', page: '/solutions/accessibility/waslah/', free: 1 },
     daftar_bayti: { name: 'Daftar Bayti', nk: 'xDb', icon: '/solutions/family/daftar-bayti/icon.svg', try: '/solutions/family/daftar-bayti/app/', page: '/solutions/family/daftar-bayti/', free: 1, isNew: 1 },
     lammah: { name: 'Lammah', nk: 'xLam', icon: '/solutions/communities/lammah/icon.svg', try: '/solutions/communities/lammah/app/', page: '/solutions/communities/lammah/', free: 1, isNew: 1 },
+    nawbah: { name: 'Nawbah', nk: 'xNaw', icon: '/solutions/productivity/nawbah/icon.svg', try: '/solutions/productivity/nawbah/app/', page: '/solutions/productivity/nawbah/', isNew: 1 },
   };
   const G = COPY.work._groups;
   for (const g of ['sports', 'business', 'access', 'everyday']) for (const id of G[g]) if (!APPS[id] || !(('apps.' + id) in t)) throw new Error('work: app ' + id);
