@@ -257,6 +257,7 @@ if(pre){pre.checked=true;show(2,false)}else show(1,false);
     sawti: { name: 'Sawti', nk: 'xSaw', icon: '/solutions/accessibility/sawti/icon.svg', try: '/solutions/accessibility/sawti/app/', page: '/solutions/accessibility/sawti/', free: 1 },
     jadwali: { name: 'Jadwali', nk: 'xJad', icon: '/solutions/accessibility/jadwali/icon.svg', try: '/solutions/accessibility/jadwali/app/', page: '/solutions/accessibility/jadwali/', free: 1 },
     qissati: { name: 'Qissati', nk: 'xQis', icon: '/solutions/accessibility/qissati/icon.svg', try: '/solutions/accessibility/qissati/app/', page: '/solutions/accessibility/qissati/', free: 1, isNew: 1 },
+    jawazi: { name: 'Jawazi', nk: 'xJaw', icon: '/solutions/accessibility/jawazi/icon.svg', try: '/solutions/accessibility/jawazi/app/', page: '/solutions/accessibility/jawazi/', free: 1, isNew: 1 },
     counter_talk: { name: 'Counter Talk', nk: 'xCt', icon: '/solutions/accessibility/counter-talk/icon.svg', try: '/solutions/accessibility/counter-talk/app/', page: '/solutions/accessibility/counter-talk/', free: 1 },
     waslah_check: { name: 'Waslah Check', nk: 'xWas', icon: '/solutions/accessibility/waslah/icon.svg', try: '/solutions/accessibility/waslah/app/', page: '/solutions/accessibility/waslah/', free: 1 },
     daftar_bayti: { name: 'Daftar Bayti', nk: 'xDb', icon: '/solutions/family/daftar-bayti/icon.svg', try: '/solutions/family/daftar-bayti/app/', page: '/solutions/family/daftar-bayti/', free: 1, isNew: 1 },

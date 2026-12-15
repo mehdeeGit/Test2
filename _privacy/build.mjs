@@ -1,4 +1,4 @@
-// Builds the privacy pages /privacy/, /privacy/lammah/, /privacy/nawbah/ and /privacy/qissati/ (EN, AR, FR).
+// Builds the privacy pages /privacy/, /privacy/lammah/, /privacy/nawbah/, /privacy/qissati/ and /privacy/jawazi/ (EN, AR, FR).
 //   _privacy/config.json  THE ONE PLACE for who runs the apps (the controller), the place and the notice date
 //   this file             the notice text (from AuressCFO's PDPPL review, 1.5), with the facts checked against the code
 // The header menu, its translations and the footer come from solutions/family/index.html, so the pages share one menu.
@@ -8,7 +8,7 @@ const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const rd = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8');
 const C = JSON.parse(rd('_privacy/config.json'));
 const LANGS = ['en', 'ar', 'fr'], ORIGIN = 'https://auresslabs.com';
-for (const k of ['lammah_updated', 'nawbah_updated', 'qissati_updated']) if (!/^\d{4}-\d{2}-\d{2}$/.test(C[k])) throw new Error('config.json ' + k + ' must be YYYY-MM-DD');
+for (const k of ['lammah_updated', 'nawbah_updated', 'qissati_updated', 'jawazi_updated']) if (!/^\d{4}-\d{2}-\d{2}$/.test(C[k])) throw new Error('config.json ' + k + ' must be YYYY-MM-DD');
 // the repository is public: refuse anything that looks like a personal email or phone number in the controller lines
 for (const l of LANGS) for (const k of ['controller', 'place']) { const v = C[k][l]; if (typeof v !== 'string' || !v) throw new Error('config.json ' + k + '.' + l + ' is missing'); if (/@|\+?\d[\d\s-]{6,}/.test(v)) throw new Error('config.json ' + k + '.' + l + ': no email or phone number here'); }
 
@@ -26,9 +26,9 @@ const contact = (l, label) => `<a href="/contact/?topic=privacy${l === 'en' ? ''
 
 // ---- interface words ----
 const UI = {
-  en: { skip: 'Skip to content', home: 'Home', privacy: 'Privacy', lang_group: 'Language', updated: 'Last updated', xQis: 'Qissati' },
-  ar: { skip: 'انتقل إلى المحتوى', home: 'الرئيسية', privacy: 'الخصوصية', lang_group: 'اللغة', updated: 'آخر تحديث', xQis: 'قصّتي' },
-  fr: { skip: 'Aller au contenu', home: 'Accueil', privacy: 'Confidentialité', lang_group: 'Langue', updated: 'Dernière mise à jour', xQis: 'Qissati' },
+  en: { skip: 'Skip to content', home: 'Home', privacy: 'Privacy', lang_group: 'Language', updated: 'Last updated', xQis: 'Qissati', xJaw: 'Jawazi' },
+  ar: { skip: 'انتقل إلى المحتوى', home: 'الرئيسية', privacy: 'الخصوصية', lang_group: 'اللغة', updated: 'آخر تحديث', xQis: 'قصّتي', xJaw: 'جوازي' },
+  fr: { skip: 'Aller au contenu', home: 'Accueil', privacy: 'Confidentialité', lang_group: 'Langue', updated: 'Dernière mise à jour', xQis: 'Qissati', xJaw: 'Jawazi' },
 };
 
 // ---- /privacy/lammah/ : the notice, one block per language ----
@@ -202,12 +202,70 @@ const QISSATI = {
   },
 };
 
+// ---- /privacy/jawazi/ : the notice, one block per language (facts checked against solutions/accessibility/jawazi/app/: no fetch, no accounts, localStorage + IndexedDB only; the QR carries the passport in the link after #) ----
+const JAWAZI = {
+  en: {
+    title: 'Jawazi privacy notice — Auress Labs', desc: 'Jawazi keeps your “about me” passport and photo on your own device. The QR code carries it after the # in the link, which phones never send to a website. Here is how it works and how to delete it.',
+    h1: 'Jawazi privacy notice', lead: 'Jawazi helps people who don’t know you understand how to communicate with you. Your passport stays on your own phone and on the cards you print. We never receive it.',
+    body: [
+      ['Who we are', `<p>Jawazi is made by ${WHO('en')}, ${WHERE('en')} (“we”). To ask us anything about privacy, use ${contact('en', 'our contact form')} and choose “Privacy request”.</p>`],
+      ['What stays on your device', `<ul><li><b>Your passports:</b> the name, how you like to be called, the languages, your choices and words in each section, contacts, notes and the check date, and your settings (language, text size, theme).</li><li><b>A photo</b> if you add one. Jawazi makes a smaller copy and removes hidden details such as the location before it saves it.</li></ul><p>They are saved only in your browser’s storage on this device (local storage and IndexedDB). There is no account and no sign-in. They are never uploaded to us or to anyone else.</p>`],
+      ['Health information is optional', `<p>No field is required except a name. If you write a condition or notes about health, you choose to. Jawazi reminds you to write only what you are happy for a stranger to read.</p>`],
+      ['What the QR code carries', `<p>The QR code holds the passport itself, compressed into the link after the # sign (or as plain text, if you choose). Phones and browsers never send the part after # to a website, so the passport does not reach us or our host when someone scans the card. The photo is never in the QR code. Contacts, notes and the condition are left out of the QR code unless you tick them when you print.</p>`],
+      ['Who can read a card', `<p>Like any card in a wallet, anyone who holds or scans it can read what is in the QR code. It is not locked or encrypted. A card cannot be switched off later: if something changes, or a card is lost, print a new one and throw the old one away.</p>`],
+      ['What we receive', `<p>Nothing that you put in a passport. Jawazi has no server of its own: after the first visit it works offline. When you or a reader open a page, the browser downloads its files from our website like any web page. Cloudflare, our host, handles the IP address to deliver and protect the pages. We do not use analytics, advertising or tracking in the app or on the reader page.</p>`],
+      ['The reader page', `<p>The page that opens from the QR code shows the passport and stores nothing on the reader’s phone: no cookies, no local storage, no history of who was scanned.</p>`],
+      ['How long, and how to delete', `<p>Your passports stay on the device until you delete them. You can delete one passport (“Delete passport”), or everything, in Settings (“Delete everything on this device”). Clearing this website’s data in your browser also deletes them. Cards you already printed keep working, so destroy any you no longer want.</p>`],
+      ['Children', `<p>A parent or carer can make a passport for a child. Children are never asked for any information. You do not need to write a child’s full name.</p>`],
+      ['Not a medical record', `<p>Jawazi is not a medical record, an ID card or a medical device. No hospital, school, police force or airport has approved it, and staff may follow their own procedures.</p>`],
+      ['Your rights', `<p>Because we hold no data from your passports, we cannot see, change or delete them for you: only you can, on your device. For any other question, or to complain, ${contact('en', 'send us a privacy request')}. We will reply within ${DAYS} days. You can also complain to Qatar’s personal data protection authority.</p>`],
+      ['Changes', `<p>If we change this notice, we update the date above. Important changes are shown in the app.</p>`],
+    ],
+  },
+  ar: {
+    title: 'إشعار الخصوصية في جوازي — Auress Labs', desc: 'يحفظ جوازي جواز «عنّي» وصورتك على جهازك فقط. ويحمله رمز QR بعد علامة # في الرابط، وهو جزء لا ترسله الهواتف إلى أي موقع. هكذا يعمل، وهكذا تحذفه.',
+    h1: 'إشعار الخصوصية في جوازي', lead: 'يساعد جوازي من لا يعرفك على فهم طريقة التواصل معك. يبقى جوازك على هاتفك وعلى البطاقات التي تطبعها، ولا يصل إلينا أبداً.',
+    body: [
+      ['من نحن', `<p>يصنع جوازي ${WHO('ar')}، ${WHERE('ar')} («نحن»). لأي سؤال عن الخصوصية، استخدم ${contact('ar', 'نموذج التواصل')} واختر «طلب خصوصية».</p>`],
+      ['ما يبقى على جهازك', `<ul><li><b>جوازاتك:</b> الاسم، وكيف تحب أن تُنادى، واللغات، واختياراتك وكلماتك في كل قسم، وأرقام التواصل والملاحظات وتاريخ المراجعة، وإعداداتك (اللغة وحجم النص والمظهر).</li><li><b>صورة</b> إذا أضفتها. يصنع جوازي نسخة أصغر ويحذف التفاصيل المخفية مثل الموقع قبل حفظها.</li></ul><p>تُحفظ فقط في تخزين المتصفح على هذا الجهاز (التخزين المحلي وIndexedDB). لا يوجد حساب ولا تسجيل دخول، ولا تُرفع أبداً إلينا أو إلى أي جهة أخرى.</p>`],
+      ['المعلومات الصحية اختيارية', `<p>لا يوجد حقل مطلوب غير الاسم. إذا كتبت حالة أو ملاحظات صحية فذلك باختيارك، ويذكّرك جوازي بأن تكتب فقط ما لا تمانع أن يقرأه شخص غريب.</p>`],
+      ['ما يحمله رمز QR', `<p>يحمل رمز QR الجواز نفسه، مضغوطاً داخل الرابط بعد علامة # (أو نصاً فقط إذا اخترت ذلك). الهواتف والمتصفحات لا ترسل الجزء الذي بعد # إلى أي موقع، فلا يصل الجواز إلينا ولا إلى مزوّد الاستضافة عندما يمسح أحد البطاقة. الصورة لا تكون أبداً في رمز QR. ولا تُضاف أرقام التواصل والملاحظات والحالة إلى الرمز إلا إذا اخترتها عند الطباعة.</p>`],
+      ['من يستطيع قراءة البطاقة', `<p>مثل أي بطاقة في المحفظة، كل من يحملها أو يمسحها يستطيع قراءة ما في رمز QR، فهو غير مقفل ولا مشفّر. ولا يمكن إيقاف البطاقة لاحقاً: إذا تغيّر شيء أو ضاعت البطاقة، اطبع بطاقة جديدة وتخلّص من القديمة.</p>`],
+      ['ما يصل إلينا', `<p>لا شيء مما تضعه في الجواز. ليس لجوازي خادم خاص به، وبعد الزيارة الأولى يعمل دون إنترنت. عندما تفتح أنت أو القارئ صفحة، يُنزّل المتصفح ملفاتها من موقعنا مثل أي صفحة ويب، وتتعامل Cloudflare، مزوّد الاستضافة لدينا، مع عنوان IP لتوصيل الصفحات وحمايتها. لا نستخدم أدوات تحليل أو إعلانات أو تتبّع في التطبيق ولا في صفحة القراءة.</p>`],
+      ['صفحة القراءة', `<p>الصفحة التي تُفتح من رمز QR تعرض الجواز ولا تحفظ شيئاً على هاتف القارئ: لا ملفات تعريف ارتباط، ولا تخزين محلي، ولا سجل بمن مُسحت بطاقته.</p>`],
+      ['مدة الاحتفاظ وطريقة الحذف', `<p>تبقى جوازاتك على الجهاز حتى تحذفها. يمكنك حذف جواز واحد («حذف الجواز»)، أو كل شيء من الإعدادات («حذف كل شيء من هذا الجهاز»). ومسح بيانات هذا الموقع من متصفحك يحذفها أيضاً. البطاقات التي طبعتها تبقى صالحة، فأتلف ما لم تعد تريده منها.</p>`],
+      ['الأطفال', `<p>يمكن لأحد الوالدين أو مقدّم الرعاية صنع جواز لطفل. لا يُطلب من الأطفال أي معلومات أبداً، ولا تحتاج إلى كتابة اسم الطفل الكامل.</p>`],
+      ['ليس سجلاً طبياً', `<p>جوازي ليس سجلاً طبياً ولا بطاقة هوية ولا جهازاً طبياً. لم يعتمده أي مستشفى أو مدرسة أو جهة شرطة أو مطار، وقد يتبع الموظفون إجراءاتهم الخاصة.</p>`],
+      ['حقوقك', `<p>لأننا لا نحتفظ بأي بيانات من جوازاتك، لا نستطيع الاطلاع عليها أو تعديلها أو حذفها نيابة عنك، فأنت وحدك تستطيع ذلك على جهازك. لأي سؤال آخر أو لتقديم شكوى، ${contact('ar', 'أرسل لنا طلب خصوصية')}، وسنرد خلال ${DAYS} يوماً. ويمكنك أيضاً تقديم شكوى إلى الجهة المختصة بحماية البيانات الشخصية في قطر.</p>`],
+      ['التغييرات', `<p>إذا غيّرنا هذا الإشعار، نحدّث التاريخ أعلاه، ونعرض التغييرات المهمة داخل التطبيق.</p>`],
+    ],
+  },
+  fr: {
+    title: 'Confidentialité de Jawazi — Auress Labs', desc: 'Jawazi garde votre passeport « à propos de moi » et votre photo sur votre appareil. Le QR code le transporte après le # du lien, une partie que les téléphones n’envoient jamais à un site. Voici comment ça marche et comment tout supprimer.',
+    h1: 'Politique de confidentialité de Jawazi', lead: 'Jawazi aide les personnes qui ne vous connaissent pas à comprendre comment communiquer avec vous. Votre passeport reste sur votre téléphone et sur les cartes que vous imprimez. Nous ne le recevons jamais.',
+    body: [
+      ['Qui sommes-nous', `<p>Jawazi est créé par ${WHO('fr')}, ${WHERE('fr')} (« nous »). Pour toute question de confidentialité, utilisez ${contact('fr', 'notre formulaire de contact')} et choisissez « Demande de confidentialité ».</p>`],
+      ['Ce qui reste sur votre appareil', `<ul><li><b>Vos passeports :</b> le nom, comment vous aimez être appelé, les langues, vos choix et vos mots dans chaque partie, les contacts, les notes et la date de vérification, et vos réglages (langue, taille du texte, thème).</li><li><b>Une photo</b> si vous en ajoutez une. Jawazi en fait une copie plus petite et retire les détails cachés comme la position avant de l’enregistrer.</li></ul><p>Ils sont enregistrés uniquement dans le stockage de votre navigateur sur cet appareil (stockage local et IndexedDB). Il n’y a ni compte ni connexion. Ils ne sont jamais envoyés, ni à nous ni à personne.</p>`],
+      ['Les informations de santé sont facultatives', `<p>Aucun champ n’est obligatoire à part le nom. Si vous écrivez une condition ou des notes de santé, c’est votre choix. Jawazi vous rappelle de n’écrire que ce qu’un inconnu peut lire.</p>`],
+      ['Ce que contient le QR code', `<p>Le QR code contient le passeport lui-même, compressé dans le lien après le signe # (ou en texte seul, si vous le choisissez). Les téléphones et les navigateurs n’envoient jamais la partie après # à un site : le passeport n’arrive donc ni chez nous ni chez notre hébergeur quand quelqu’un scanne la carte. La photo n’est jamais dans le QR code. Les contacts, les notes et la condition restent hors du QR code sauf si vous les cochez à l’impression.</p>`],
+      ['Qui peut lire une carte', `<p>Comme toute carte dans un portefeuille, quiconque la tient ou la scanne peut lire ce que contient le QR code. Il n’est ni verrouillé ni chiffré. Une carte ne peut pas être désactivée plus tard : si quelque chose change, ou si une carte est perdue, imprimez-en une nouvelle et jetez l’ancienne.</p>`],
+      ['Ce que nous recevons', `<p>Rien de ce que vous mettez dans un passeport. Jawazi n’a pas de serveur à lui : après la première visite, il fonctionne hors ligne. Quand vous ou un lecteur ouvrez une page, le navigateur télécharge ses fichiers depuis notre site comme pour toute page web. Cloudflare, notre hébergeur, traite l’adresse IP pour livrer et protéger les pages. Ni l’app ni la page de lecture n’utilisent d’outil d’analyse, de publicité ou de suivi.</p>`],
+      ['La page de lecture', `<p>La page qui s’ouvre depuis le QR code affiche le passeport et n’enregistre rien sur le téléphone du lecteur : ni cookie, ni stockage local, ni historique des cartes scannées.</p>`],
+      ['Combien de temps, et comment supprimer', `<p>Vos passeports restent sur l’appareil jusqu’à ce que vous les supprimiez. Vous pouvez supprimer un passeport (« Supprimer le passeport »), ou tout, dans les Réglages (« Tout effacer sur cet appareil »). Effacer les données de ce site dans votre navigateur les supprime aussi. Les cartes déjà imprimées continuent de fonctionner : détruisez celles dont vous ne voulez plus.</p>`],
+      ['Enfants', `<p>Un parent ou un aidant peut créer un passeport pour un enfant. On ne demande jamais rien aux enfants. Inutile d’écrire le nom complet d’un enfant.</p>`],
+      ['Pas un dossier médical', `<p>Jawazi n’est ni un dossier médical, ni une pièce d’identité, ni un dispositif médical. Aucun hôpital, aucune école, aucune police ni aucun aéroport ne l’a approuvé, et le personnel peut suivre ses propres procédures.</p>`],
+      ['Vos droits', `<p>Comme nous ne détenons aucune donnée de vos passeports, nous ne pouvons pas les consulter, les modifier ou les supprimer pour vous : vous seul le pouvez, sur votre appareil. Pour toute autre question, ou pour vous plaindre, ${contact('fr', 'envoyez-nous une demande de confidentialité')}. Nous répondons sous ${DAYS} jours. Vous pouvez aussi vous plaindre auprès de l’autorité qatarie de protection des données personnelles.</p>`],
+      ['Modifications', `<p>Si nous modifions cette politique, nous changeons la date ci-dessus. Les changements importants sont signalés dans l’app.</p>`],
+    ],
+  },
+};
+
 // ---- /privacy/ : the short index ----
 const INDEX = {
   en: {
     title: 'Privacy — Auress Labs', desc: 'How Auress Labs apps treat your data, and how to ask about it.', h1: 'Privacy', lead: 'Our apps collect as little as they can, never show ads and never sell data. Each app that keeps personal data has its own notice.',
     body: [
-      ['Notices', `<ul class="pl"><li><a href="/privacy/lammah/">Lammah privacy notice</a></li><li><a href="/privacy/nawbah/">Nawbah privacy notice</a></li><li><a href="/privacy/qissati/">Qissati privacy notice</a></li><li><a href="https://beenatna.pplx.app/privacy.html">Beenatna privacy policy</a></li></ul>`],
+      ['Notices', `<ul class="pl"><li><a href="/privacy/lammah/">Lammah privacy notice</a></li><li><a href="/privacy/nawbah/">Nawbah privacy notice</a></li><li><a href="/privacy/qissati/">Qissati privacy notice</a></li><li><a href="/privacy/jawazi/">Jawazi privacy notice</a></li><li><a href="https://beenatna.pplx.app/privacy.html">Beenatna privacy policy</a></li></ul>`],
       ['Who runs the apps', `<p>${WHO('en')}, ${WHERE('en')}.</p>`],
       ['Ask about your data', `<p>To see, correct or delete your data, or to complain, ${contact('en', 'send us a privacy request')}. We will reply within ${DAYS} days.</p>`],
     ],
@@ -215,7 +273,7 @@ const INDEX = {
   ar: {
     title: 'الخصوصية — Auress Labs', desc: 'كيف تتعامل تطبيقات Auress Labs مع بياناتك، وكيف تسأل عنها.', h1: 'الخصوصية', lead: 'تجمع تطبيقاتنا أقل ما يمكن، ولا تعرض إعلانات، ولا تبيع البيانات أبداً. ولكل تطبيق يحفظ بيانات شخصية إشعاره الخاص.',
     body: [
-      ['الإشعارات', `<ul class="pl"><li><a href="/privacy/lammah/?lang=ar">إشعار الخصوصية في لمّة</a></li><li><a href="/privacy/nawbah/?lang=ar">إشعار الخصوصية في نوبة</a></li><li><a href="/privacy/qissati/?lang=ar">إشعار الخصوصية في قصّتي</a></li><li><a href="https://beenatna.pplx.app/privacy.html">سياسة الخصوصية في Beenatna</a></li></ul>`],
+      ['الإشعارات', `<ul class="pl"><li><a href="/privacy/lammah/?lang=ar">إشعار الخصوصية في لمّة</a></li><li><a href="/privacy/nawbah/?lang=ar">إشعار الخصوصية في نوبة</a></li><li><a href="/privacy/qissati/?lang=ar">إشعار الخصوصية في قصّتي</a></li><li><a href="/privacy/jawazi/?lang=ar">إشعار الخصوصية في جوازي</a></li><li><a href="https://beenatna.pplx.app/privacy.html">سياسة الخصوصية في Beenatna</a></li></ul>`],
       ['من يدير التطبيقات', `<p>${WHO('ar')}، ${WHERE('ar')}.</p>`],
       ['اسأل عن بياناتك', `<p>للاطلاع على بياناتك أو تصحيحها أو حذفها، أو لتقديم شكوى، ${contact('ar', 'أرسل لنا طلب خصوصية')}. وسنرد خلال ${DAYS} يوماً.</p>`],
     ],
@@ -223,7 +281,7 @@ const INDEX = {
   fr: {
     title: 'Confidentialité — Auress Labs', desc: 'Comment les apps d’Auress Labs traitent vos données, et comment nous interroger.', h1: 'Confidentialité', lead: 'Nos apps collectent le moins possible, n’affichent pas de publicité et ne vendent jamais de données. Chaque app qui garde des données personnelles a sa propre politique.',
     body: [
-      ['Politiques', `<ul class="pl"><li><a href="/privacy/lammah/?lang=fr">Politique de confidentialité de Lammah</a></li><li><a href="/privacy/nawbah/?lang=fr">Politique de confidentialité de Nawbah</a></li><li><a href="/privacy/qissati/?lang=fr">Politique de confidentialité de Qissati</a></li><li><a href="https://beenatna.pplx.app/privacy.html">Politique de confidentialité de Beenatna</a></li></ul>`],
+      ['Politiques', `<ul class="pl"><li><a href="/privacy/lammah/?lang=fr">Politique de confidentialité de Lammah</a></li><li><a href="/privacy/nawbah/?lang=fr">Politique de confidentialité de Nawbah</a></li><li><a href="/privacy/qissati/?lang=fr">Politique de confidentialité de Qissati</a></li><li><a href="/privacy/jawazi/?lang=fr">Politique de confidentialité de Jawazi</a></li><li><a href="https://beenatna.pplx.app/privacy.html">Politique de confidentialité de Beenatna</a></li></ul>`],
       ['Qui gère les apps', `<p>${WHO('fr')}, ${WHERE('fr')}.</p>`],
       ['Vos données', `<p>Pour consulter, corriger ou supprimer vos données, ou pour vous plaindre, ${contact('fr', 'envoyez-nous une demande de confidentialité')}. Nous répondons sous ${DAYS} jours.</p>`],
     ],
@@ -299,3 +357,4 @@ out('privacy/index.html', page('privacy/', '<span data-t="privacy">Privacy</span
 out('privacy/lammah/index.html', page('privacy/lammah/', '<a href="/privacy/" data-t="privacy">Privacy</a> / <span data-t="xLam">Lammah</span>', LAMMAH, 'lammah_updated'));
 out('privacy/nawbah/index.html', page('privacy/nawbah/', '<a href="/privacy/" data-t="privacy">Privacy</a> / <span data-t="xNaw">Nawbah</span>', NAWBAH, 'nawbah_updated'));
 out('privacy/qissati/index.html', page('privacy/qissati/', '<a href="/privacy/" data-t="privacy">Privacy</a> / <span data-t="xQis">Qissati</span>', QISSATI, 'qissati_updated'));
+out('privacy/jawazi/index.html', page('privacy/jawazi/', '<a href="/privacy/" data-t="privacy">Privacy</a> / <span data-t="xJaw">Jawazi</span>', JAWAZI, 'jawazi_updated'));
