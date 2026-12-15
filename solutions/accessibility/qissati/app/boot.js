@@ -1,0 +1,2 @@
+/* Qissati: applies the saved language, direction, theme, text size and motion setting before the page paints (kept out of the HTML so the page can forbid inline scripts). */
+try{var s=JSON.parse(localStorage.getItem('qissati:v1'));if(s){var r=document.documentElement;var l=['ar','en','fr'].indexOf(s.lang)>=0?s.lang:'ar';r.lang=l;r.dir=l==='ar'?'rtl':'ltr';if(s.theme==='light'||s.theme==='dark')r.setAttribute('data-theme',s.theme);if(s.ts===1.5)r.classList.add('ts15');if(s.ts===2)r.classList.add('ts2');if(s.still)r.classList.add('still')}}catch(e){}

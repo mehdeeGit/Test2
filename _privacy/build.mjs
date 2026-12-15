@@ -1,4 +1,4 @@
-// Builds the privacy pages /privacy/, /privacy/lammah/, /privacy/nawbah/ and /privacy/wirdna/ (EN, AR, FR).
+// Builds the privacy pages /privacy/, /privacy/lammah/, /privacy/nawbah/, /privacy/wirdna/ and /privacy/qissati/ (EN, AR, FR).
 //   _privacy/config.json  THE ONE PLACE for who runs the apps (the controller), the place and the notice date
 //   this file             the notice text (from AuressCFO's PDPPL review, 1.5), with the facts checked against the code
 // The header menu, its translations and the footer come from solutions/family/index.html, so the pages share one menu.
@@ -8,7 +8,7 @@ const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const rd = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8');
 const C = JSON.parse(rd('_privacy/config.json'));
 const LANGS = ['en', 'ar', 'fr'], ORIGIN = 'https://auresslabs.com';
-for (const k of ['lammah_updated', 'nawbah_updated', 'wirdna_updated']) if (!/^\d{4}-\d{2}-\d{2}$/.test(C[k])) throw new Error('config.json ' + k + ' must be YYYY-MM-DD');
+for (const k of ['lammah_updated', 'nawbah_updated', 'wirdna_updated', 'qissati_updated']) if (!/^\d{4}-\d{2}-\d{2}$/.test(C[k])) throw new Error('config.json ' + k + ' must be YYYY-MM-DD');
 // the repository is public: refuse anything that looks like a personal email or phone number in the controller lines
 for (const l of LANGS) for (const k of ['controller', 'place']) { const v = C[k][l]; if (typeof v !== 'string' || !v) throw new Error('config.json ' + k + '.' + l + ' is missing'); if (/@|\+?\d[\d\s-]{6,}/.test(v)) throw new Error('config.json ' + k + '.' + l + ': no email or phone number here'); }
 
@@ -26,9 +26,9 @@ const contact = (l, label) => `<a href="/contact/?topic=privacy${l === 'en' ? ''
 
 // ---- interface words ----
 const UI = {
-  en: { skip: 'Skip to content', home: 'Home', privacy: 'Privacy', lang_group: 'Language', updated: 'Last updated' },
-  ar: { skip: 'انتقل إلى المحتوى', home: 'الرئيسية', privacy: 'الخصوصية', lang_group: 'اللغة', updated: 'آخر تحديث' },
-  fr: { skip: 'Aller au contenu', home: 'Accueil', privacy: 'Confidentialité', lang_group: 'Langue', updated: 'Dernière mise à jour' },
+  en: { skip: 'Skip to content', home: 'Home', privacy: 'Privacy', lang_group: 'Language', updated: 'Last updated', xQis: 'Qissati' },
+  ar: { skip: 'انتقل إلى المحتوى', home: 'الرئيسية', privacy: 'الخصوصية', lang_group: 'اللغة', updated: 'آخر تحديث', xQis: 'قصّتي' },
+  fr: { skip: 'Aller au contenu', home: 'Accueil', privacy: 'Confidentialité', lang_group: 'Langue', updated: 'Dernière mise à jour', xQis: 'Qissati' },
 };
 
 // ---- /privacy/lammah/ : the notice, one block per language ----
@@ -144,6 +144,64 @@ const NAWBAH = {
   },
 };
 
+// ---- /privacy/qissati/ : the notice, one block per language (facts checked against solutions/accessibility/qissati/app/: no fetch, no accounts, localStorage + IndexedDB only) ----
+const QISSATI = {
+  en: {
+    title: 'Qissati privacy notice — Auress Labs', desc: 'Qissati keeps your picture stories, photos and voice recordings on your own device. Nothing is sent to us. Here is how it works and how to delete it.',
+    h1: 'Qissati privacy notice', lead: 'Qissati helps you make picture stories for a child. Everything you make stays on your own phone or computer. We never receive it.',
+    body: [
+      ['Who we are', `<p>Qissati is made by ${WHO('en')}, ${WHERE('en')} (“we”). To ask us anything about privacy, use ${contact('en', 'our contact form')} and choose “Privacy request”.</p>`],
+      ['What stays on your device', `<ul><li><b>Your stories:</b> titles, the words on each page and your settings (language, text size, theme).</li><li><b>Photos</b> you add from your camera or gallery. Qissati makes a smaller copy and removes hidden details such as the location before it saves it.</li><li><b>Voice recordings</b> you make for each page.</li></ul><p>They are saved only in your browser’s storage on this device (local storage and IndexedDB). There is no account and no sign-in. They are never uploaded to us or to anyone else.</p>`],
+      ['What we receive', `<p>Nothing that you put in a story. Qissati has no server of its own: after the first visit it works offline. When you open the app, your browser downloads its files from our website like any web page. Cloudflare, our host, handles your IP address to deliver and protect the pages. We do not use analytics, advertising or tracking in the app.</p>`],
+      ['Camera and microphone', `<p>The camera opens only when you tap to take a photo, and the microphone only while you record a page. Your browser asks you first, and you can say no. Recordings stop after 20 seconds.</p>`],
+      ['Reading aloud with the phone voice', `<p>Your own recording always plays first. If a page has no recording and you turned on the phone voice, your browser reads the words with the voices on your device. Some browsers use an online voice service from the browser maker for this. You can turn it off in the Grown-ups section.</p>`],
+      ['Sharing a story', `<p>Qissati shares nothing by itself. If you print, save a PDF or save a story file, you choose who gets it and how you send it. A story file can contain your photos and recordings. Qissati shows you a reminder and lets you leave the photos and voice out. Please think before you share photos of a child.</p>`],
+      ['Opening a story file', `<p>When you open a story file, Qissati reads it on your device only. It checks the file, keeps only words, our pictures and valid photos and sounds, and ignores everything else.</p>`],
+      ['How long, and how to delete', `<p>Your stories stay on the device until you delete them. You can delete one story, or everything, in the Grown-ups section (“Delete everything on this device”). Clearing this website’s data in your browser also deletes it. If you lose or reset the device, the stories are gone, so save a story file if you want a copy.</p>`],
+      ['Children', `<p>Qissati is used by a parent, carer or teacher for a child. Children are never asked for any information. You do not need to write a child’s full name in a story.</p>`],
+      ['Not therapy', `<p>Qissati helps you prepare a child for what will happen. It is not a therapy or a medical device, and it does not replace advice from a therapist, doctor or teacher.</p>`],
+      ['Your rights', `<p>Because we hold no data from your stories, we cannot see, change or delete them for you: only you can, on your device. For any other question, or to complain, ${contact('en', 'send us a privacy request')}. We will reply within ${DAYS} days. You can also complain to Qatar’s personal data protection authority.</p>`],
+      ['Changes', `<p>If we change this notice, we update the date above. Important changes are shown in the app.</p>`],
+    ],
+  },
+  ar: {
+    title: 'إشعار الخصوصية في قصّتي — Auress Labs', desc: 'يحفظ قصّتي قصصك المصوّرة وصورك وتسجيلاتك الصوتية على جهازك فقط، ولا يُرسل إلينا شيئاً. هكذا يعمل، وهكذا تحذفها.',
+    h1: 'إشعار الخصوصية في قصّتي', lead: 'يساعدك قصّتي على صنع قصص مصوّرة لطفل. كل ما تصنعه يبقى على هاتفك أو حاسوبك، ولا يصل إلينا أبداً.',
+    body: [
+      ['من نحن', `<p>يصنع قصّتي ${WHO('ar')}، ${WHERE('ar')} («نحن»). لأي سؤال عن الخصوصية، استخدم ${contact('ar', 'نموذج التواصل')} واختر «طلب خصوصية».</p>`],
+      ['ما يبقى على جهازك', `<ul><li><b>قصصك:</b> العناوين، والكلمات في كل صفحة، وإعداداتك (اللغة وحجم النص والمظهر).</li><li><b>الصور</b> التي تضيفها من الكاميرا أو المعرض. يصنع قصّتي نسخة أصغر ويحذف التفاصيل المخفية مثل الموقع قبل حفظها.</li><li><b>التسجيلات الصوتية</b> التي تسجّلها لكل صفحة.</li></ul><p>تُحفظ فقط في تخزين المتصفح على هذا الجهاز (التخزين المحلي وIndexedDB). لا يوجد حساب ولا تسجيل دخول، ولا تُرفع أبداً إلينا أو إلى أي جهة أخرى.</p>`],
+      ['ما يصل إلينا', `<p>لا شيء مما تضعه في القصة. ليس لقصّتي خادم خاص به، وبعد الزيارة الأولى يعمل دون إنترنت. عند فتح التطبيق، يُنزّل متصفحك ملفاته من موقعنا مثل أي صفحة ويب، وتتعامل Cloudflare، مزوّد الاستضافة لدينا، مع عنوان IP الخاص بك لتوصيل الصفحات وحمايتها. لا نستخدم أدوات تحليل أو إعلانات أو تتبّع داخل التطبيق.</p>`],
+      ['الكاميرا والميكروفون', `<p>لا تُفتح الكاميرا إلا عندما تضغط لالتقاط صورة، ولا يعمل الميكروفون إلا أثناء تسجيل صفحة. يسألك متصفحك أولاً، ويمكنك الرفض. ويتوقف التسجيل بعد 20 ثانية.</p>`],
+      ['القراءة بصوت الهاتف', `<p>تسجيلك أنت يُشغَّل أولاً دائماً. إذا لم يكن للصفحة تسجيل وكان صوت الهاتف مفعّلاً، يقرأ متصفحك الكلمات بالأصوات الموجودة على جهازك. بعض المتصفحات تستخدم لذلك خدمة صوت عبر الإنترنت من الشركة المصنّعة للمتصفح. يمكنك إيقاف صوت الهاتف من قسم «للكبار».</p>`],
+      ['مشاركة قصة', `<p>لا يشارك قصّتي أي شيء من تلقاء نفسه. إذا طبعت أو حفظت PDF أو ملف قصة، فأنت من يختار من يستلمه وكيف ترسله. قد يحتوي ملف القصة على صورك وتسجيلاتك، ويعرض لك قصّتي تذكيراً ويتيح لك استبعاد الصور والصوت. فكّر جيداً قبل مشاركة صور طفل.</p>`],
+      ['فتح ملف قصة', `<p>عند فتح ملف قصة، يقرؤه قصّتي على جهازك فقط. يفحص الملف، ولا يحتفظ إلا بالكلمات ورسوماتنا والصور والأصوات السليمة، ويتجاهل كل ما عدا ذلك.</p>`],
+      ['مدة الاحتفاظ وطريقة الحذف', `<p>تبقى قصصك على الجهاز حتى تحذفها. يمكنك حذف قصة واحدة أو كل شيء من قسم «للكبار» («حذف كل شيء من هذا الجهاز»). ومسح بيانات هذا الموقع من متصفحك يحذفها أيضاً. إذا فقدت الجهاز أو أعدت ضبطه تضيع القصص، لذا احفظ ملف قصة إذا أردت نسخة.</p>`],
+      ['الأطفال', `<p>يستخدم قصّتي أحد الوالدين أو مقدّم الرعاية أو المعلم من أجل طفل. لا يُطلب من الأطفال أي معلومات أبداً، ولا تحتاج إلى كتابة اسم الطفل الكامل في القصة.</p>`],
+      ['ليس علاجاً', `<p>يساعدك قصّتي على تهيئة الطفل لما سيحدث. وهو ليس علاجاً ولا جهازاً طبياً، ولا يغني عن نصيحة المعالج أو الطبيب أو المعلم.</p>`],
+      ['حقوقك', `<p>لأننا لا نحتفظ بأي بيانات من قصصك، لا نستطيع الاطلاع عليها أو تعديلها أو حذفها نيابة عنك، فأنت وحدك تستطيع ذلك على جهازك. لأي سؤال آخر أو لتقديم شكوى، ${contact('ar', 'أرسل لنا طلب خصوصية')}، وسنرد خلال ${DAYS} يوماً. ويمكنك أيضاً تقديم شكوى إلى الجهة المختصة بحماية البيانات الشخصية في قطر.</p>`],
+      ['التغييرات', `<p>إذا غيّرنا هذا الإشعار، نحدّث التاريخ أعلاه، ونعرض التغييرات المهمة داخل التطبيق.</p>`],
+    ],
+  },
+  fr: {
+    title: 'Confidentialité de Qissati — Auress Labs', desc: 'Qissati garde vos histoires en images, vos photos et vos enregistrements sur votre appareil. Rien ne nous est envoyé. Voici comment ça marche et comment tout supprimer.',
+    h1: 'Politique de confidentialité de Qissati', lead: 'Qissati vous aide à créer des histoires en images pour un enfant. Tout ce que vous créez reste sur votre téléphone ou votre ordinateur. Nous ne le recevons jamais.',
+    body: [
+      ['Qui sommes-nous', `<p>Qissati est créé par ${WHO('fr')}, ${WHERE('fr')} (« nous »). Pour toute question de confidentialité, utilisez ${contact('fr', 'notre formulaire de contact')} et choisissez « Demande de confidentialité ».</p>`],
+      ['Ce qui reste sur votre appareil', `<ul><li><b>Vos histoires :</b> les titres, les mots de chaque page et vos réglages (langue, taille du texte, thème).</li><li><b>Les photos</b> que vous ajoutez depuis l’appareil photo ou la galerie. Qissati en fait une copie plus petite et retire les détails cachés comme la position avant de l’enregistrer.</li><li><b>Les enregistrements</b> de votre voix pour chaque page.</li></ul><p>Ils sont enregistrés uniquement dans le stockage de votre navigateur sur cet appareil (stockage local et IndexedDB). Il n’y a ni compte ni connexion. Ils ne sont jamais envoyés, ni à nous ni à personne.</p>`],
+      ['Ce que nous recevons', `<p>Rien de ce que vous mettez dans une histoire. Qissati n’a pas de serveur à lui : après la première visite, il fonctionne hors ligne. Quand vous ouvrez l’app, votre navigateur télécharge ses fichiers depuis notre site comme pour toute page web. Cloudflare, notre hébergeur, traite votre adresse IP pour livrer et protéger les pages. L’app n’utilise ni outil d’analyse, ni publicité, ni suivi.</p>`],
+      ['Appareil photo et micro', `<p>L’appareil photo s’ouvre seulement quand vous touchez pour prendre une photo, et le micro seulement pendant que vous enregistrez une page. Votre navigateur vous le demande d’abord, et vous pouvez refuser. Les enregistrements s’arrêtent après 20 secondes.</p>`],
+      ['Lecture avec la voix du téléphone', `<p>Votre propre enregistrement passe toujours en premier. Si une page n’a pas d’enregistrement et que la voix du téléphone est activée, votre navigateur lit les mots avec les voix de votre appareil. Certains navigateurs utilisent pour cela un service vocal en ligne de leur éditeur. Vous pouvez désactiver la voix du téléphone dans la partie Adultes.</p>`],
+      ['Partager une histoire', `<p>Qissati ne partage rien tout seul. Si vous imprimez, enregistrez un PDF ou un fichier histoire, c’est vous qui choisissez à qui l’envoyer et comment. Un fichier histoire peut contenir vos photos et vos enregistrements. Qissati vous le rappelle et vous permet de les laisser de côté. Réfléchissez avant de partager des photos d’un enfant.</p>`],
+      ['Ouvrir un fichier histoire', `<p>Quand vous ouvrez un fichier histoire, Qissati le lit uniquement sur votre appareil. Il vérifie le fichier, ne garde que les mots, nos dessins et les photos et sons valides, et ignore tout le reste.</p>`],
+      ['Combien de temps, et comment supprimer', `<p>Vos histoires restent sur l’appareil jusqu’à ce que vous les supprimiez. Vous pouvez supprimer une histoire, ou tout, dans la partie Adultes (« Tout effacer sur cet appareil »). Effacer les données de ce site dans votre navigateur les supprime aussi. Si vous perdez ou réinitialisez l’appareil, les histoires sont perdues : enregistrez un fichier histoire si vous voulez une copie.</p>`],
+      ['Enfants', `<p>Qissati est utilisé par un parent, un aidant ou un enseignant pour un enfant. On ne demande jamais rien aux enfants. Inutile d’écrire le nom complet d’un enfant dans une histoire.</p>`],
+      ['Pas une thérapie', `<p>Qissati vous aide à préparer un enfant à ce qui va se passer. Ce n’est ni une thérapie ni un dispositif médical, et il ne remplace pas les conseils d’un thérapeute, d’un médecin ou d’un enseignant.</p>`],
+      ['Vos droits', `<p>Comme nous ne détenons aucune donnée de vos histoires, nous ne pouvons pas les consulter, les modifier ou les supprimer pour vous : vous seul le pouvez, sur votre appareil. Pour toute autre question, ou pour vous plaindre, ${contact('fr', 'envoyez-nous une demande de confidentialité')}. Nous répondons sous ${DAYS} jours. Vous pouvez aussi vous plaindre auprès de l’autorité qatarie de protection des données personnelles.</p>`],
+      ['Modifications', `<p>Si nous modifions cette politique, nous changeons la date ci-dessus. Les changements importants sont signalés dans l’app.</p>`],
+    ],
+  },
+};
+
 // ---- /privacy/ : the short index ----
 // ---- /privacy/wirdna/ : the notice, one block per language (facts checked against solutions/faith/wirdna/core.js: WD.snapshot, and app/app.js: 'wirdna.v1') ----
 // Wirdna has no server. Joining a khatma can say something about a person's faith (sensitive data), so the notice says plainly what the link carries.
@@ -199,7 +257,7 @@ const INDEX = {
   en: {
     title: 'Privacy — Auress Labs', desc: 'How Auress Labs apps treat your data, and how to ask about it.', h1: 'Privacy', lead: 'Our apps collect as little as they can, never show ads and never sell data. Each app that keeps personal data has its own notice.',
     body: [
-      ['Notices', `<ul class="pl"><li><a href="/privacy/lammah/">Lammah privacy notice</a></li><li><a href="/privacy/nawbah/">Nawbah privacy notice</a></li><li><a href="/privacy/wirdna/">Wirdna privacy notice</a></li><li><a href="https://beenatna.pplx.app/privacy.html">Beenatna privacy policy</a></li></ul>`],
+      ['Notices', `<ul class="pl"><li><a href="/privacy/lammah/">Lammah privacy notice</a></li><li><a href="/privacy/nawbah/">Nawbah privacy notice</a></li><li><a href="/privacy/wirdna/">Wirdna privacy notice</a></li><li><a href="https://beenatna.pplx.app/privacy.html">Beenatna privacy policy</a></li><li><a href="/privacy/qissati/">Qissati privacy notice</a></li></ul>`],
       ['Who runs the apps', `<p>${WHO('en')}, ${WHERE('en')}.</p>`],
       ['Ask about your data', `<p>To see, correct or delete your data, or to complain, ${contact('en', 'send us a privacy request')}. We will reply within ${DAYS} days.</p>`],
     ],
@@ -207,7 +265,7 @@ const INDEX = {
   ar: {
     title: 'الخصوصية — Auress Labs', desc: 'كيف تتعامل تطبيقات Auress Labs مع بياناتك، وكيف تسأل عنها.', h1: 'الخصوصية', lead: 'تجمع تطبيقاتنا أقل ما يمكن، ولا تعرض إعلانات، ولا تبيع البيانات أبداً. ولكل تطبيق يحفظ بيانات شخصية إشعاره الخاص.',
     body: [
-      ['الإشعارات', `<ul class="pl"><li><a href="/privacy/lammah/?lang=ar">إشعار الخصوصية في لمّة</a></li><li><a href="/privacy/nawbah/?lang=ar">إشعار الخصوصية في نوبة</a></li><li><a href="/privacy/wirdna/?lang=ar">إشعار الخصوصية في وِردنا</a></li><li><a href="https://beenatna.pplx.app/privacy.html">سياسة الخصوصية في Beenatna</a></li></ul>`],
+      ['الإشعارات', `<ul class="pl"><li><a href="/privacy/lammah/?lang=ar">إشعار الخصوصية في لمّة</a></li><li><a href="/privacy/nawbah/?lang=ar">إشعار الخصوصية في نوبة</a></li><li><a href="/privacy/wirdna/?lang=ar">إشعار الخصوصية في وِردنا</a></li><li><a href="https://beenatna.pplx.app/privacy.html">سياسة الخصوصية في Beenatna</a></li><li><a href="/privacy/qissati/?lang=ar">إشعار الخصوصية في قصّتي</a></li></ul>`],
       ['من يدير التطبيقات', `<p>${WHO('ar')}، ${WHERE('ar')}.</p>`],
       ['اسأل عن بياناتك', `<p>للاطلاع على بياناتك أو تصحيحها أو حذفها، أو لتقديم شكوى، ${contact('ar', 'أرسل لنا طلب خصوصية')}. وسنرد خلال ${DAYS} يوماً.</p>`],
     ],
@@ -215,7 +273,7 @@ const INDEX = {
   fr: {
     title: 'Confidentialité — Auress Labs', desc: 'Comment les apps d’Auress Labs traitent vos données, et comment nous interroger.', h1: 'Confidentialité', lead: 'Nos apps collectent le moins possible, n’affichent pas de publicité et ne vendent jamais de données. Chaque app qui garde des données personnelles a sa propre politique.',
     body: [
-      ['Politiques', `<ul class="pl"><li><a href="/privacy/lammah/?lang=fr">Politique de confidentialité de Lammah</a></li><li><a href="/privacy/nawbah/?lang=fr">Politique de confidentialité de Nawbah</a></li><li><a href="/privacy/wirdna/?lang=fr">Politique de confidentialité de Wirdna</a></li><li><a href="https://beenatna.pplx.app/privacy.html">Politique de confidentialité de Beenatna</a></li></ul>`],
+      ['Politiques', `<ul class="pl"><li><a href="/privacy/lammah/?lang=fr">Politique de confidentialité de Lammah</a></li><li><a href="/privacy/nawbah/?lang=fr">Politique de confidentialité de Nawbah</a></li><li><a href="/privacy/wirdna/?lang=fr">Politique de confidentialité de Wirdna</a></li><li><a href="https://beenatna.pplx.app/privacy.html">Politique de confidentialité de Beenatna</a></li><li><a href="/privacy/qissati/?lang=fr">Politique de confidentialité de Qissati</a></li></ul>`],
       ['Qui gère les apps', `<p>${WHO('fr')}, ${WHERE('fr')}.</p>`],
       ['Vos données', `<p>Pour consulter, corriger ou supprimer vos données, ou pour vous plaindre, ${contact('fr', 'envoyez-nous une demande de confidentialité')}. Nous répondons sous ${DAYS} jours.</p>`],
     ],
@@ -291,3 +349,4 @@ out('privacy/index.html', page('privacy/', '<span data-t="privacy">Privacy</span
 out('privacy/lammah/index.html', page('privacy/lammah/', '<a href="/privacy/" data-t="privacy">Privacy</a> / <span data-t="xLam">Lammah</span>', LAMMAH, 'lammah_updated'));
 out('privacy/nawbah/index.html', page('privacy/nawbah/', '<a href="/privacy/" data-t="privacy">Privacy</a> / <span data-t="xNaw">Nawbah</span>', NAWBAH, 'nawbah_updated'));
 out('privacy/wirdna/index.html', page('privacy/wirdna/', '<a href="/privacy/" data-t="privacy">Privacy</a> / <span data-t="xWird">Wirdna</span>', WIRDNA, 'wirdna_updated'));
+out('privacy/qissati/index.html', page('privacy/qissati/', '<a href="/privacy/" data-t="privacy">Privacy</a> / <span data-t="xQis">Qissati</span>', QISSATI, 'qissati_updated'));

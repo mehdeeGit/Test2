@@ -1,6 +1,7 @@
 {
   "_read_me": "Small interface words the pages need that are not in AuressGrowth's copy.json (breadcrumbs, buttons, demo labels). AuressGrowth: please review.",
   "en": {
+    "xQis": "Qissati",
     "skip": "Skip to content", "home": "Home", "lang_group": "Language · اللغة · Langue",
     "crumb_services": "Services", "crumb_process": "How a project works", "crumb_start": "Start a project", "crumb_work": "Our work",
     "k_services": "Services", "k_process": "How we work", "k_start": "Start a project", "k_work": "Our work",
@@ -20,6 +21,7 @@
     "start_pick": "Please choose one to continue."
   },
   "ar": {
+    "xQis": "قصّتي",
     "skip": "انتقل إلى المحتوى", "home": "الرئيسية", "lang_group": "Language · اللغة · Langue",
     "crumb_services": "الخدمات", "crumb_process": "كيف يسير المشروع", "crumb_start": "ابدأ مشروعك", "crumb_work": "أعمالنا",
     "k_services": "الخدمات", "k_process": "طريقة عملنا", "k_start": "ابدأ مشروعك", "k_work": "أعمالنا",
@@ -39,6 +41,7 @@
     "start_pick": "اختر إجابة واحدة للمتابعة."
   },
   "fr": {
+    "xQis": "Qissati",
     "skip": "Aller au contenu", "home": "Accueil", "lang_group": "Language · اللغة · Langue",
     "crumb_services": "Services", "crumb_process": "Déroulement d'un projet", "crumb_start": "Démarrer un projet", "crumb_work": "Nos réalisations",
     "k_services": "Services", "k_process": "Notre méthode", "k_start": "Démarrer un projet", "k_work": "Nos réalisations",
