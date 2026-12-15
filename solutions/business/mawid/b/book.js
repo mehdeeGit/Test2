@@ -63,6 +63,7 @@ Ref|المرجع|Réf.
   const group = (ms) => { const h = B.zparts(ms, p.tz).hh; return h < 12 ? 'Morning' : h < 17 ? 'Afternoon' : 'Evening'; };
 
   function render() {
+    if (p.demo && B.demo) B.demo(p); // demo business: banner, no WhatsApp
     if (done) return renderDone();
     const ty = M.typeOf(p.type); const open = M.openNow(p);
     const imgs = (id) => B.imgUrl(slug, id);

@@ -89,6 +89,7 @@ No results|لا نتائج|Aucun résultat
   const emo = () => S.typeOf(p.type)[1];
 
   function render() {
+    if (p.demo && B.demo) B.demo(p); // demo business: banner, no WhatsApp
     if (done) return renderDone();
     const ty = S.typeOf(p.type); const food = p.mode === 'food';
     document.body.classList.toggle('food', food);
