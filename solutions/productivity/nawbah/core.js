@@ -309,7 +309,8 @@ Most hours in a week|أقصى ساعات في الأسبوع|Heures maximum par 
 Rest days each week, at least|أيام الراحة في الأسبوع، على الأقل|Jours de repos par semaine, au moins
 Save|حفظ|Enregistrer
 Backup and another phone|نسخة احتياطية وهاتف آخر|Sauvegarde et autre téléphone
-Your roster lives in this browser. Save a backup file to keep it safe or to open it on another phone. The file includes phone numbers and your team link key: keep it private.|جدولك محفوظ في هذا المتصفح. احفظ ملفاً احتياطياً لحمايته أو لفتحه على هاتف آخر. يحتوي الملف على أرقام الهواتف ومفتاح رابط الفريق: احتفظ به لنفسك.|Votre planning est dans ce navigateur. Enregistrez une sauvegarde pour le garder ou l’ouvrir sur un autre téléphone. Le fichier contient les numéros et la clé du lien d’équipe : gardez-le privé.
+Your roster lives in this browser. Save a backup file to keep it safe or to open it on another phone.|جدولك محفوظ في هذا المتصفح. احفظ ملفاً احتياطياً لحمايته أو لفتحه على هاتف آخر.|Votre planning est dans ce navigateur. Enregistrez une sauvegarde pour le garder ou l’ouvrir sur un autre téléphone.
+Backup files contain your team’s phone numbers and your manager key; keep them private.|تحتوي ملفات النسخ الاحتياطي على أرقام هواتف فريقك ومفتاح المدير؛ احتفظ بها لنفسك.|Les fichiers de sauvegarde contiennent les numéros de votre équipe et votre clé de responsable ; gardez-les privés.
 Save a backup file|احفظ ملفاً احتياطياً|Enregistrer une sauvegarde
 Open a backup file|افتح ملفاً احتياطياً|Ouvrir une sauvegarde
 Privacy|الخصوصية|Confidentialité
