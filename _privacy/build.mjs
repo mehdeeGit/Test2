@@ -1,4 +1,4 @@
-// Builds the privacy pages /privacy/, /privacy/lammah/, /privacy/nawbah/, /privacy/qissati/ and /privacy/jawazi/ (EN, AR, FR).
+// Builds the privacy pages /privacy/, /privacy/lammah/, /privacy/nawbah/, /privacy/qissati/, /privacy/jawazi/ and /privacy/waqti/ (EN, AR, FR).
 //   _privacy/config.json  THE ONE PLACE for who runs the apps (the controller), the place and the notice date
 //   this file             the notice text (from AuressCFO's PDPPL review, 1.5), with the facts checked against the code
 // The header menu, its translations and the footer come from solutions/family/index.html, so the pages share one menu.
@@ -8,7 +8,7 @@ const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const rd = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8');
 const C = JSON.parse(rd('_privacy/config.json'));
 const LANGS = ['en', 'ar', 'fr'], ORIGIN = 'https://auresslabs.com';
-for (const k of ['lammah_updated', 'nawbah_updated', 'qissati_updated', 'jawazi_updated']) if (!/^\d{4}-\d{2}-\d{2}$/.test(C[k])) throw new Error('config.json ' + k + ' must be YYYY-MM-DD');
+for (const k of ['lammah_updated', 'nawbah_updated', 'qissati_updated', 'jawazi_updated', 'waqti_updated']) if (!/^\d{4}-\d{2}-\d{2}$/.test(C[k])) throw new Error('config.json ' + k + ' must be YYYY-MM-DD');
 // the repository is public: refuse anything that looks like a personal email or phone number in the controller lines
 for (const l of LANGS) for (const k of ['controller', 'place']) { const v = C[k][l]; if (typeof v !== 'string' || !v) throw new Error('config.json ' + k + '.' + l + ' is missing'); if (/@|\+?\d[\d\s-]{6,}/.test(v)) throw new Error('config.json ' + k + '.' + l + ': no email or phone number here'); }
 
@@ -26,9 +26,9 @@ const contact = (l, label) => `<a href="/contact/?topic=privacy${l === 'en' ? ''
 
 // ---- interface words ----
 const UI = {
-  en: { skip: 'Skip to content', home: 'Home', privacy: 'Privacy', lang_group: 'Language', updated: 'Last updated', xQis: 'Qissati', xJaw: 'Jawazi' },
-  ar: { skip: 'انتقل إلى المحتوى', home: 'الرئيسية', privacy: 'الخصوصية', lang_group: 'اللغة', updated: 'آخر تحديث', xQis: 'قصّتي', xJaw: 'جوازي' },
-  fr: { skip: 'Aller au contenu', home: 'Accueil', privacy: 'Confidentialité', lang_group: 'Langue', updated: 'Dernière mise à jour', xQis: 'Qissati', xJaw: 'Jawazi' },
+  en: { skip: 'Skip to content', home: 'Home', privacy: 'Privacy', lang_group: 'Language', updated: 'Last updated', xQis: 'Qissati', xJaw: 'Jawazi', xWaq: 'Waqti' },
+  ar: { skip: 'انتقل إلى المحتوى', home: 'الرئيسية', privacy: 'الخصوصية', lang_group: 'اللغة', updated: 'آخر تحديث', xQis: 'قصّتي', xJaw: 'جوازي', xWaq: 'وقتي' },
+  fr: { skip: 'Aller au contenu', home: 'Accueil', privacy: 'Confidentialité', lang_group: 'Langue', updated: 'Dernière mise à jour', xQis: 'Qissati', xJaw: 'Jawazi', xWaq: 'Waqti' },
 };
 
 // ---- /privacy/lammah/ : the notice, one block per language ----
@@ -260,12 +260,67 @@ const JAWAZI = {
   },
 };
 
+// ---- /privacy/waqti/ : the notice, one block per language (facts checked against solutions/accessibility/waqti/app/: no fetch, no accounts, no location request, localStorage + IndexedDB only; prayer times and the Hijri date are calculated on the device) ----
+const WAQTI = {
+  en: {
+    title: 'Waqti privacy notice — Auress Labs', desc: 'Waqti keeps the family’s plan, photos and voice messages on the tablet only. Prayer times are calculated on the tablet. Here is what it keeps and how to delete it.',
+    h1: 'Waqti privacy notice', lead: 'Waqti is a day clock that helps a person living with memory loss know the day and what is happening. Everything the family puts in it stays on the tablet. We never receive it.',
+    body: [
+      ['Who we are', `<p>Waqti is made by ${WHO('en')}, ${WHERE('en')} (“we”). To ask us anything about privacy, use ${contact('en', 'our contact form')} and choose “Privacy request”.</p>`],
+      ['What stays on the tablet', `<ul><li><b>The plan:</b> what is happening today and on other days, when, and the words for a helper if you add them.</li><li><b>Photos</b> you add to the plan. Waqti makes a smaller copy and removes hidden details such as the location before it saves it.</li><li><b>Voice messages</b> the family records, and when they play.</li><li><b>Settings:</b> the language, the city and method for prayer times, the greeting name, the display choices, the “Did I pray?” ticks of the day, and the family PIN, saved only as a scrambled code (a hash).</li></ul><p>They are saved in this browser’s storage on the tablet (local storage and IndexedDB). They are not sent anywhere.</p>`],
+      ['Prayer times and location', `<p>Waqti calculates the prayer times and the Hijri date on the tablet, from the city you choose (or the position you type in). It never asks for the tablet’s location and does not use the internet to do it.</p>`],
+      ['Health information', `<p>Waqti does not ask about anyone’s health or diagnosis. Write only what helps the person through the day. Please do not use it for medicines and doses.</p>`],
+      ['What we receive', `<p>Nothing that you put in Waqti. Waqti has no server of its own: after the first visit it works offline. When the tablet opens the app, the browser downloads its files from our website like any web page. Cloudflare, our host, handles the IP address to deliver and protect the pages. We do not use analytics, advertising or tracking in the app.</p>`],
+      ['The microphone', `<p>The tablet asks for permission only when someone in the family taps “Record”. The recording stays on the tablet. Waqti never listens in the background.</p>`],
+      ['How long, and how to delete', `<p>Everything stays on the tablet until you delete it. You can delete one item or one voice message in the family settings, or everything in “More” (“Delete everything on this tablet”). Clearing this website’s data in the browser also deletes it.</p>`],
+      ['The person using the clock', `<p>The family sets up Waqti for a relative, with their best interests in mind. Please tell your relative, in a way they understand, that photos and voices of the family are on the tablet.</p>`],
+      ['Not a medical device', `<p>Waqti helps a person know the day and what is happening. It is not a medical device, and it does not treat, slow or diagnose anything. No hospital, clinic or religious authority has endorsed it. Check prayer times with your local mosque.</p>`],
+      ['Your rights', `<p>Because we hold no data from Waqti, we cannot see, change or delete it for you: only you can, on the tablet. For any other question, or to complain, ${contact('en', 'send us a privacy request')}. We will reply within ${DAYS} days. You can also complain to Qatar’s personal data protection authority.</p>`],
+      ['Changes', `<p>If we change this notice, we update the date above. Important changes are shown in the app.</p>`],
+    ],
+  },
+  ar: {
+    title: 'إشعار الخصوصية في وقتي — Auress Labs', desc: 'يحفظ وقتي خطة العائلة وصورها ورسائلها الصوتية على الجهاز فقط، وتُحسب مواقيت الصلاة على الجهاز. هذا ما يحفظه، وهكذا تحذفه.',
+    h1: 'إشعار الخصوصية في وقتي', lead: 'وقتي ساعة يوم تساعد من يعيش مع ضعف الذاكرة على معرفة اليوم وما يحدث فيه. كل ما تضعه العائلة فيه يبقى على الجهاز، ولا يصل إلينا أبداً.',
+    body: [
+      ['من نحن', `<p>يصنع وقتي ${WHO('ar')}، ${WHERE('ar')} («نحن»). لأي سؤال عن الخصوصية، استخدم ${contact('ar', 'نموذج التواصل')} واختر «طلب خصوصية».</p>`],
+      ['ما يبقى على الجهاز', `<ul><li><b>الخطة:</b> ما يحدث اليوم وفي أيام أخرى، ومتى، والكلمات المكتوبة للعاملة إذا أضفتها.</li><li><b>الصور</b> التي تضيفها إلى الخطة. يصنع وقتي نسخة أصغر ويحذف التفاصيل المخفية مثل الموقع قبل حفظها.</li><li><b>الرسائل الصوتية</b> التي تسجّلها العائلة، ومواعيد تشغيلها.</li><li><b>الإعدادات:</b> اللغة، والمدينة وطريقة حساب مواقيت الصلاة، واسم التحية، وخيارات العرض، وعلامات «هل صلّيت؟» لليوم، ورمز العائلة محفوظاً فقط كرمز مشفّر لا يُقرأ (hash).</li></ul><p>تُحفظ في تخزين هذا المتصفح على الجهاز (التخزين المحلي وIndexedDB)، ولا تُرسل إلى أي مكان.</p>`],
+      ['مواقيت الصلاة والموقع', `<p>يحسب وقتي مواقيت الصلاة والتاريخ الهجري على الجهاز من المدينة التي تختارها (أو الموقع الذي تكتبه). ولا يطلب موقع الجهاز أبداً، ولا يستخدم الإنترنت لذلك.</p>`],
+      ['المعلومات الصحية', `<p>لا يسأل وقتي عن صحة أحد أو تشخيصه. اكتب فقط ما يساعد الشخص خلال يومه، ولا تستخدمه للأدوية والجرعات من فضلك.</p>`],
+      ['ما يصل إلينا', `<p>لا شيء مما تضعه في وقتي. ليس لوقتي خادم خاص به، وبعد الزيارة الأولى يعمل دون إنترنت. عندما يفتح الجهاز التطبيق، يُنزّل المتصفح ملفاته من موقعنا مثل أي صفحة ويب، وتتعامل Cloudflare، مزوّد الاستضافة، مع عنوان IP لتوصيل الصفحات وحمايتها. لا نستخدم في التطبيق أي تحليلات أو إعلانات أو تتبّع.</p>`],
+      ['الميكروفون', `<p>يطلب الجهاز الإذن فقط عندما يضغط أحد أفراد العائلة «سجّل». يبقى التسجيل على الجهاز، ولا يستمع وقتي في الخلفية أبداً.</p>`],
+      ['مدة الاحتفاظ وطريقة الحذف', `<p>يبقى كل شيء على الجهاز حتى تحذفه. يمكنك حذف أمر واحد أو رسالة صوتية واحدة من إعدادات العائلة، أو كل شيء من «المزيد» («احذف كل شيء من هذا الجهاز»). ومسح بيانات هذا الموقع من المتصفح يحذفها أيضاً.</p>`],
+      ['الشخص الذي يستخدم الساعة', `<p>تُعدّ العائلة وقتي لقريبها، مع مراعاة مصلحته. أخبروا قريبكم، بطريقة يفهمها، أن صور العائلة وأصواتها موجودة على الجهاز.</p>`],
+      ['ليس جهازاً طبياً', `<p>يساعد وقتي الشخص على معرفة اليوم وما يحدث فيه. ليس جهازاً طبياً، ولا يعالج ولا يبطئ ولا يشخّص أي شيء. لم يعتمده أي مستشفى أو عيادة أو جهة دينية. تأكد من مواقيت الصلاة مع مسجدك.</p>`],
+      ['حقوقك', `<p>لأننا لا نحتفظ بأي بيانات من وقتي، لا نستطيع الاطلاع عليها أو تعديلها أو حذفها نيابة عنك، فأنت وحدك تستطيع ذلك على الجهاز. لأي سؤال آخر أو لتقديم شكوى، ${contact('ar', 'أرسل لنا طلب خصوصية')}، وسنرد خلال ${DAYS} يوماً. ويمكنك أيضاً تقديم شكوى إلى الجهة المختصة بحماية البيانات الشخصية في قطر.</p>`],
+      ['التغييرات', `<p>إذا غيّرنا هذا الإشعار، نحدّث التاريخ أعلاه، ونعرض التغييرات المهمة داخل التطبيق.</p>`],
+    ],
+  },
+  fr: {
+    title: 'Confidentialité de Waqti — Auress Labs', desc: 'Waqti garde le programme, les photos et les messages vocaux de la famille sur la tablette seulement. Les horaires de prière sont calculés sur la tablette. Voici ce qu’il garde et comment tout supprimer.',
+    h1: 'Politique de confidentialité de Waqti', lead: 'Waqti est une horloge du jour qui aide une personne vivant avec des troubles de la mémoire à savoir quel jour on est et ce qui se passe. Tout ce que la famille y met reste sur la tablette. Nous ne le recevons jamais.',
+    body: [
+      ['Qui sommes-nous', `<p>Waqti est créé par ${WHO('fr')}, ${WHERE('fr')} (« nous »). Pour toute question de confidentialité, utilisez ${contact('fr', 'notre formulaire de contact')} et choisissez « Demande de confidentialité ».</p>`],
+      ['Ce qui reste sur la tablette', `<ul><li><b>Le programme :</b> ce qui se passe aujourd’hui et les autres jours, quand, et les mots pour l’aide à domicile si vous les ajoutez.</li><li><b>Les photos</b> ajoutées au programme. Waqti en fait une copie plus petite et retire les détails cachés comme le lieu avant de l’enregistrer.</li><li><b>Les messages vocaux</b> enregistrés par la famille, et quand ils sont joués.</li><li><b>Les réglages :</b> la langue, la ville et la méthode des horaires de prière, le nom pour le bonjour, l’affichage, les coches « Ai-je prié ? » du jour, et le code de la famille, gardé seulement sous forme brouillée (un hachage).</li></ul><p>Ils sont enregistrés dans le stockage de ce navigateur sur la tablette (stockage local et IndexedDB). Ils ne sont envoyés nulle part.</p>`],
+      ['Horaires de prière et position', `<p>Waqti calcule les horaires de prière et la date de l’hégire sur la tablette, à partir de la ville choisie (ou de la position saisie). Il ne demande jamais la position de la tablette et n’utilise pas internet pour cela.</p>`],
+      ['Informations de santé', `<p>Waqti ne demande rien sur la santé ou le diagnostic de quiconque. N’écrivez que ce qui aide la personne dans sa journée. Merci de ne pas l’utiliser pour les médicaments et les doses.</p>`],
+      ['Ce que nous recevons', `<p>Rien de ce que vous mettez dans Waqti. Waqti n’a pas de serveur à lui : après la première visite, il fonctionne hors ligne. Quand la tablette ouvre l’app, le navigateur télécharge ses fichiers depuis notre site comme pour toute page web. Cloudflare, notre hébergeur, traite l’adresse IP pour livrer et protéger les pages. L’app n’utilise ni statistiques, ni publicité, ni pistage.</p>`],
+      ['Le micro', `<p>La tablette demande l’autorisation seulement quand un proche touche « Enregistrer ». L’enregistrement reste sur la tablette. Waqti n’écoute jamais en arrière-plan.</p>`],
+      ['Combien de temps, et comment supprimer', `<p>Tout reste sur la tablette jusqu’à ce que vous le supprimiez. Vous pouvez supprimer un élément ou un message vocal dans les réglages de la famille, ou tout dans « Plus » (« Tout effacer sur cette tablette »). Effacer les données de ce site dans le navigateur les supprime aussi.</p>`],
+      ['La personne qui utilise l’horloge', `<p>La famille configure Waqti pour un proche, dans son intérêt. Dites à votre proche, d’une façon qu’il comprend, que des photos et des voix de la famille sont sur la tablette.</p>`],
+      ['Pas un dispositif médical', `<p>Waqti aide une personne à savoir quel jour on est et ce qui se passe. Ce n’est pas un dispositif médical : il ne soigne, ne ralentit ni ne diagnostique rien. Aucun hôpital, aucune clinique ni aucune autorité religieuse ne l’a approuvé. Vérifiez les horaires de prière auprès de votre mosquée.</p>`],
+      ['Vos droits', `<p>Comme nous ne détenons aucune donnée de Waqti, nous ne pouvons pas la consulter, la modifier ou la supprimer pour vous : vous seul le pouvez, sur la tablette. Pour toute autre question, ou pour vous plaindre, ${contact('fr', 'envoyez-nous une demande de confidentialité')}. Nous répondons sous ${DAYS} jours. Vous pouvez aussi vous plaindre auprès de l’autorité qatarie de protection des données personnelles.</p>`],
+      ['Modifications', `<p>Si nous modifions cette politique, nous changeons la date ci-dessus. Les changements importants sont signalés dans l’app.</p>`],
+    ],
+  },
+};
+
 // ---- /privacy/ : the short index ----
 const INDEX = {
   en: {
     title: 'Privacy — Auress Labs', desc: 'How Auress Labs apps treat your data, and how to ask about it.', h1: 'Privacy', lead: 'Our apps collect as little as they can, never show ads and never sell data. Each app that keeps personal data has its own notice.',
     body: [
-      ['Notices', `<ul class="pl"><li><a href="/privacy/lammah/">Lammah privacy notice</a></li><li><a href="/privacy/nawbah/">Nawbah privacy notice</a></li><li><a href="/privacy/qissati/">Qissati privacy notice</a></li><li><a href="/privacy/jawazi/">Jawazi privacy notice</a></li><li><a href="https://beenatna.pplx.app/privacy.html">Beenatna privacy policy</a></li></ul>`],
+      ['Notices', `<ul class="pl"><li><a href="/privacy/lammah/">Lammah privacy notice</a></li><li><a href="/privacy/nawbah/">Nawbah privacy notice</a></li><li><a href="/privacy/qissati/">Qissati privacy notice</a></li><li><a href="/privacy/jawazi/">Jawazi privacy notice</a></li><li><a href="/privacy/waqti/">Waqti privacy notice</a></li><li><a href="https://beenatna.pplx.app/privacy.html">Beenatna privacy policy</a></li></ul>`],
       ['Who runs the apps', `<p>${WHO('en')}, ${WHERE('en')}.</p>`],
       ['Ask about your data', `<p>To see, correct or delete your data, or to complain, ${contact('en', 'send us a privacy request')}. We will reply within ${DAYS} days.</p>`],
     ],
@@ -273,7 +328,7 @@ const INDEX = {
   ar: {
     title: 'الخصوصية — Auress Labs', desc: 'كيف تتعامل تطبيقات Auress Labs مع بياناتك، وكيف تسأل عنها.', h1: 'الخصوصية', lead: 'تجمع تطبيقاتنا أقل ما يمكن، ولا تعرض إعلانات، ولا تبيع البيانات أبداً. ولكل تطبيق يحفظ بيانات شخصية إشعاره الخاص.',
     body: [
-      ['الإشعارات', `<ul class="pl"><li><a href="/privacy/lammah/?lang=ar">إشعار الخصوصية في لمّة</a></li><li><a href="/privacy/nawbah/?lang=ar">إشعار الخصوصية في نوبة</a></li><li><a href="/privacy/qissati/?lang=ar">إشعار الخصوصية في قصّتي</a></li><li><a href="/privacy/jawazi/?lang=ar">إشعار الخصوصية في جوازي</a></li><li><a href="https://beenatna.pplx.app/privacy.html">سياسة الخصوصية في Beenatna</a></li></ul>`],
+      ['الإشعارات', `<ul class="pl"><li><a href="/privacy/lammah/?lang=ar">إشعار الخصوصية في لمّة</a></li><li><a href="/privacy/nawbah/?lang=ar">إشعار الخصوصية في نوبة</a></li><li><a href="/privacy/qissati/?lang=ar">إشعار الخصوصية في قصّتي</a></li><li><a href="/privacy/jawazi/?lang=ar">إشعار الخصوصية في جوازي</a></li><li><a href="/privacy/waqti/?lang=ar">إشعار الخصوصية في وقتي</a></li><li><a href="https://beenatna.pplx.app/privacy.html">سياسة الخصوصية في Beenatna</a></li></ul>`],
       ['من يدير التطبيقات', `<p>${WHO('ar')}، ${WHERE('ar')}.</p>`],
       ['اسأل عن بياناتك', `<p>للاطلاع على بياناتك أو تصحيحها أو حذفها، أو لتقديم شكوى، ${contact('ar', 'أرسل لنا طلب خصوصية')}. وسنرد خلال ${DAYS} يوماً.</p>`],
     ],
@@ -281,7 +336,7 @@ const INDEX = {
   fr: {
     title: 'Confidentialité — Auress Labs', desc: 'Comment les apps d’Auress Labs traitent vos données, et comment nous interroger.', h1: 'Confidentialité', lead: 'Nos apps collectent le moins possible, n’affichent pas de publicité et ne vendent jamais de données. Chaque app qui garde des données personnelles a sa propre politique.',
     body: [
-      ['Politiques', `<ul class="pl"><li><a href="/privacy/lammah/?lang=fr">Politique de confidentialité de Lammah</a></li><li><a href="/privacy/nawbah/?lang=fr">Politique de confidentialité de Nawbah</a></li><li><a href="/privacy/qissati/?lang=fr">Politique de confidentialité de Qissati</a></li><li><a href="/privacy/jawazi/?lang=fr">Politique de confidentialité de Jawazi</a></li><li><a href="https://beenatna.pplx.app/privacy.html">Politique de confidentialité de Beenatna</a></li></ul>`],
+      ['Politiques', `<ul class="pl"><li><a href="/privacy/lammah/?lang=fr">Politique de confidentialité de Lammah</a></li><li><a href="/privacy/nawbah/?lang=fr">Politique de confidentialité de Nawbah</a></li><li><a href="/privacy/qissati/?lang=fr">Politique de confidentialité de Qissati</a></li><li><a href="/privacy/jawazi/?lang=fr">Politique de confidentialité de Jawazi</a></li><li><a href="/privacy/waqti/?lang=fr">Politique de confidentialité de Waqti</a></li><li><a href="https://beenatna.pplx.app/privacy.html">Politique de confidentialité de Beenatna</a></li></ul>`],
       ['Qui gère les apps', `<p>${WHO('fr')}, ${WHERE('fr')}.</p>`],
       ['Vos données', `<p>Pour consulter, corriger ou supprimer vos données, ou pour vous plaindre, ${contact('fr', 'envoyez-nous une demande de confidentialité')}. Nous répondons sous ${DAYS} jours.</p>`],
     ],
@@ -358,3 +413,4 @@ out('privacy/lammah/index.html', page('privacy/lammah/', '<a href="/privacy/" da
 out('privacy/nawbah/index.html', page('privacy/nawbah/', '<a href="/privacy/" data-t="privacy">Privacy</a> / <span data-t="xNaw">Nawbah</span>', NAWBAH, 'nawbah_updated'));
 out('privacy/qissati/index.html', page('privacy/qissati/', '<a href="/privacy/" data-t="privacy">Privacy</a> / <span data-t="xQis">Qissati</span>', QISSATI, 'qissati_updated'));
 out('privacy/jawazi/index.html', page('privacy/jawazi/', '<a href="/privacy/" data-t="privacy">Privacy</a> / <span data-t="xJaw">Jawazi</span>', JAWAZI, 'jawazi_updated'));
+out('privacy/waqti/index.html', page('privacy/waqti/', '<a href="/privacy/" data-t="privacy">Privacy</a> / <span data-t="xWaq">Waqti</span>', WAQTI, 'waqti_updated'));
