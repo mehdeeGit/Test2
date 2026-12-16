@@ -5,8 +5,10 @@
   'use strict';
   var KEY = 'jawazi:v1', JZ = window.JZ, own = JZ.own, esc = JZ.esc, LIM = JZ.LIM, SEC = JZ.SEC, CH = JZ.CH;
   var MAXP = 10, root = document.documentElement;
-  // QR limits: a wallet card prints the QR 32 mm wide, the A4 page 80 mm. Above version 18 the dots get too small for a card.
-  var Q = { easy: 14, card: 18, max: 25 };
+  // QR limits. The wallet card prints the QR 40 mm wide, the A4 page about 55 mm (inside its 62 mm box), both with the 4-module quiet zone (app.css #print .fqr, .a4qr).
+  // Card: version 16 is 81 modules + 8 = 89, so each dot is 0.45 mm; at version 18 on the old 33 mm QR (0.34 mm) most low-resolution
+  // phones failed to decode it (AuressQA). A4: version 25 (125 modules) at 55 mm is 0.44 mm a dot.
+  var Q = { easy: 14, card: 16, max: 25 };
 
   // ---------------- words ----------------
   var T = {
@@ -29,6 +31,7 @@
       seeAs: 'Language for staff', showHint: 'Turn the screen towards the person helping you.',
       prLang: 'Language of the printed card', qrShows: 'What the QR code shows', qrAlways: 'Always: the name and everything you chose or wrote in the 7 sections. Never the photo.',
       incC: 'Contacts', incN: 'Things staff should know', incD: 'My condition', readable: 'Anyone who scans the card can read everything in the QR code. It is not locked.',
+      qrAlwaysText: 'Text only: the name, what to call you, the languages and your first choices in each section. Never the photo, and never what you wrote yourself.', textNoExtra: 'Contacts, things staff should know and the condition are never in a text-only QR code. These switches still decide what is printed on the card and the A4 page.',
       qrType: 'Kind of QR code', qLink: 'Link: opens the passport in Arabic, English or French (recommended)', qText: 'Text only: the key facts in one language, readable without internet',
       qEasy: 'Easy to scan.', qDense: 'Dense: after printing, test it with two different phones before you rely on it.', qBig: 'Too dense for a wallet card. It still fits on the A4 page, or shorten what you wrote.',
       qTooBig: 'Too long for a QR code. Shorten what you wrote, or choose “Text only”.', qTrim: 'To fit, the text QR code shows only the first {k} choices of each section.', qSize: 'QR size: {b} bytes, version {v} of 40.',
@@ -58,6 +61,7 @@
       seeAs: 'لغة الموظف', showHint: 'أدر الشاشة نحو الشخص الذي يساعدك.',
       prLang: 'لغة البطاقة المطبوعة', qrShows: 'ما يعرضه رمز QR', qrAlways: 'دائمًا: الاسم وكل ما اخترته أو كتبته في الأقسام السبعة. والصورة أبدًا لا.',
       incC: 'أرقام التواصل', incN: 'معلومات مهمة لمن يساعدني', incD: 'حالتي', readable: 'كل من يمسح البطاقة يستطيع قراءة كل ما في رمز QR، فهو غير مقفل.',
+      qrAlwaysText: 'نص فقط: الاسم، وبماذا يناديك الناس، واللغات، وأول اختياراتك في كل قسم. والصورة أبدًا لا، ولا ما كتبته بنفسك.', textNoExtra: 'لا تكون أرقام التواصل والمعلومات المهمة والحالة أبدًا في رمز النص فقط. وما زالت هذه الخيارات تحدد ما يُطبع على البطاقة وصفحة A4.',
       qrType: 'نوع رمز QR', qLink: 'رابط: يفتح الجواز بالعربية أو الإنجليزية أو الفرنسية (مستحسن)', qText: 'نص فقط: أهم المعلومات بلغة واحدة، ويُقرأ بدون إنترنت',
       qEasy: 'سهل المسح.', qDense: 'كثيف: بعد الطباعة جرّبه بهاتفين مختلفين قبل أن تعتمد عليه.', qBig: 'كثيف جدًا لبطاقة المحفظة. ما زال يناسب صفحة A4، أو اختصر ما كتبته.',
       qTooBig: 'طويل جدًا على رمز QR. اختصر ما كتبته، أو اختر «نص فقط».', qTrim: 'ليتّسع، يعرض رمز النص أول {k} اختيارات فقط من كل قسم.', qSize: 'حجم الرمز: {b} بايت، الإصدار {v} من 40.',
@@ -87,6 +91,7 @@
       seeAs: 'Langue pour le personnel', showHint: 'Tournez l’écran vers la personne qui vous aide.',
       prLang: 'Langue de la carte imprimée', qrShows: 'Ce que montre le QR code', qrAlways: 'Toujours : le nom et tout ce que vous avez choisi ou écrit dans les 7 parties. Jamais la photo.',
       incC: 'Contacts', incN: 'À savoir pour le personnel', incD: 'Ma situation', readable: 'Toute personne qui scanne la carte peut lire tout ce qui est dans le QR code. Il n’est pas verrouillé.',
+      qrAlwaysText: 'Texte seul : le nom, comment vous appeler, les langues et vos premiers choix dans chaque partie. Jamais la photo, ni ce que vous avez écrit vous-même.', textNoExtra: 'Les contacts, les choses à savoir et la situation ne sont jamais dans un QR code texte seul. Ces boutons décident toujours de ce qui est imprimé sur la carte et la page A4.',
       qrType: 'Type de QR code', qLink: 'Lien : ouvre le passeport en arabe, anglais ou français (recommandé)', qText: 'Texte seul : l’essentiel dans une langue, lisible sans internet',
       qEasy: 'Facile à scanner.', qDense: 'Dense : après l’impression, testez-le avec deux téléphones différents avant de compter dessus.', qBig: 'Trop dense pour une carte de portefeuille. Il tient encore sur la page A4, ou raccourcissez le texte.',
       qTooBig: 'Trop long pour un QR code. Raccourcissez le texte, ou choisissez « Texte seul ».', qTrim: 'Pour tenir, le QR code texte ne montre que les {k} premiers choix de chaque partie.', qSize: 'Taille du QR code : {b} octets, version {v} sur 40.',
@@ -307,7 +312,7 @@
     document.getElementById('dlgT').textContent = title; document.getElementById('dlgX').setAttribute('aria-label', t('close'));
     document.getElementById('dlgB').innerHTML = body;
     if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
-    var f = dlg.querySelector('.body input, .body button'); f && f.focus();
+    var f = dlg.querySelector('.body input[type=radio]:checked') || dlg.querySelector('.body input, .body button'); f && f.focus();
   }
   function closeDlg() { if (!dlg.open) return; if (dlg.close) dlg.close(); else { dlg.removeAttribute('open'); onDlgClose(); } }
   function onDlgClose() { qrState = null; if (dlgBack && document.contains(dlgBack)) dlgBack.focus(); else focusH(); }
@@ -328,7 +333,9 @@
     var b = buildQR(p), lv = qrLevel(b), pl = p.q.pl || S.lang; qrState = { id: p.id, b: b, lv: lv };
     var cb = function (k, label) { return '<label class="switch"><span>' + esc(label) + '</span><input type="checkbox" data-q="' + k + '"' + (p.q[k] ? ' checked' : '') + '></label>'; };
     var h = '<fieldset class="radios"><legend>' + esc(t('prLang')) + '</legend>' + JZ.LANGS.map(function (l) { return '<label><input type="radio" name="pl" value="' + l + '" data-q="pl"' + (pl === l ? ' checked' : '') + '><span lang="' + l + '">' + { ar: 'العربية', en: 'English', fr: 'Français' }[l] + '</span></label>'; }).join('') + '</fieldset>';
-    h += '<h3 class="h3">' + esc(t('qrShows')) + '</h3><p class="small">' + esc(t('qrAlways')) + '</p>' + (p.contacts.length ? cb('c', t('incC')) : '') + (p.notes ? cb('n', t('incN')) : '') + (p.diag ? cb('d', t('incD')) : '');
+    var extra = (p.contacts.length ? cb('c', t('incC')) : '') + (p.notes ? cb('n', t('incN')) : '') + (p.diag ? cb('d', t('incD')) : '');
+    // a text-only QR never carries contacts, notes or the condition (JZ.plain); the switches still choose what is printed
+    h += '<h3 class="h3">' + esc(t('qrShows')) + '</h3><p class="small">' + esc(t(p.q.text ? 'qrAlwaysText' : 'qrAlways')) + '</p>' + extra + (p.q.text && extra ? '<p class="small" id="qnx">' + esc(t('textNoExtra')) + '</p>' : '');
     h += '<p class="note warnbox">' + esc(t('readable')) + '</p>';
     h += '<fieldset class="radios"><legend>' + esc(t('qrType')) + '</legend><label><input type="radio" name="qt" value="0" data-q="text"' + (!p.q.text ? ' checked' : '') + '><span>' + esc(t('qLink')) + '</span></label><label><input type="radio" name="qt" value="1" data-q="text"' + (p.q.text ? ' checked' : '') + '><span>' + esc(t('qText')) + '</span></label></fieldset>';
     h += '<div class="qrbox lv-' + lv + '">' + (b.r && lv !== 'too' ? '<div class="qrimg" role="img" aria-label="QR">' + b.r.svg.replace('role="img"', 'aria-hidden="true"') + '</div>' : '') + '<div><p class="qlv"><b>' + esc(t({ easy: 'qEasy', dense: 'qDense', big: 'qBig', too: 'qTooBig' }[lv])) + '</b></p>' + (b.r ? '<p class="small">' + esc(t('qSize', { b: b.r.bytes, v: b.r.ver })) + '</p>' : '') + (b.trimmed ? '<p class="small warn">' + esc(t('qTrim', { k: b.keep })) + '</p>' : '') + '</div></div>';
@@ -428,7 +435,9 @@
     else if (f === 'diag') { p.diag = JZ.text(el.value, LIM.diag); upd('diag', LIM.diag, el.value); }
     else if (c) { var q = p.contacts[+el.dataset.i]; if (!q) return; if (c === 'n') q.n = JZ.str(el.value, LIM.cname); else if (c === 'p') q.p = JZ.phone(el.value); }
     else return;
-    p.w = S.lang; touch(p);
+    // p.w is the language the free text was written in (the reader's "Written in …" line): only those fields set it
+    if (f === 'tx' || f === 'notes' || f === 'diag') p.w = S.lang;
+    touch(p);
   });
   function upd(k, n, v) { var c = document.getElementById('cn-' + k); if (c) c.textContent = t('left', { n: n - v.length }); }
   document.addEventListener('change', function (e) {

@@ -106,16 +106,19 @@
   // words the reader sees (the app has its own, larger list)
   var W = {
     en: { about: 'About me', callMe: 'Please call me {a}', first: 'Please read first', avoid: 'Please avoid', iUnderstand: 'I understand', contacts: 'Contact', call: 'Call {n}', notes: 'Things to know', diag: 'My condition, in our words', typed: 'Written in {l} by me or my family', checked: 'Updated {u}. Check again by {e}.', old: 'This passport may be out of date (check date {e}).', foot: 'Written by me or my family with Jawazi. It is not a medical record and it is not checked by anyone else.', lname: { ar: 'Arabic', en: 'English', fr: 'French' } },
-    ar: { about: 'عنّي', callMe: 'من فضلك ناديني {a}', first: 'اقرأ هذا أولًا', avoid: 'تجنّب من فضلك', iUnderstand: 'أفهم', contacts: 'للتواصل', call: 'اتصل بـ{n}', notes: 'معلومات مهمة', diag: 'حالتي، بكلماتنا', typed: 'كتبتُه أنا أو عائلتي بـ{l}', checked: 'آخر تحديث {u}. يُراجَع قبل {e}.', old: 'قد تكون معلومات هذا الجواز قديمة (تاريخ المراجعة {e}).', foot: 'كتبتُه أنا أو عائلتي باستخدام جوازي. ليس سجلًا طبيًا، ولم تراجعه أي جهة أخرى.', lname: { ar: 'العربية', en: 'الإنجليزية', fr: 'الفرنسية' } },
+    ar: { about: 'عنّي', callMe: 'من فضلك ناديني {a}', first: 'اقرأ هذا أولًا', avoid: 'تجنّب من فضلك', iUnderstand: 'أفهم', contacts: 'للتواصل', call: 'اتصل بـ{n}', notes: 'معلومات مهمة', diag: 'حالتي، بكلماتنا', typed: 'كتبتُه أنا أو عائلتي باللغة {l}', checked: 'آخر تحديث {u}. يُراجَع قبل {e}.', old: 'قد تكون معلومات هذا الجواز قديمة (تاريخ المراجعة {e}).', foot: 'كتبتُه أنا أو عائلتي باستخدام جوازي. ليس سجلًا طبيًا، ولم تراجعه أي جهة أخرى.', lname: { ar: 'العربية', en: 'الإنجليزية', fr: 'الفرنسية' } },
     fr: { about: 'À propos de moi', callMe: 'Appelez-moi {a}, s’il vous plaît', first: 'À lire d’abord', avoid: 'À éviter', iUnderstand: 'Je comprends', contacts: 'Contact', call: 'Appeler {n}', notes: 'À savoir', diag: 'Ma situation, avec nos mots', typed: 'Écrit en {l} par moi ou ma famille', checked: 'Mis à jour le {u}. À vérifier avant le {e}.', old: 'Ce passeport n’est peut-être plus à jour (date de vérification : {e}).', foot: 'Écrit par moi ou ma famille avec Jawazi. Ce n’est pas un dossier médical, et personne d’autre ne l’a vérifié.', lname: { ar: 'arabe', en: 'anglais', fr: 'français' } }
   };
   var own = function (o, k) { return typeof k === 'string' && Object.prototype.hasOwnProperty.call(o, k); };
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (x) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[x]; }); };
   // plain text only: no control characters and no direction overrides (they can make text look different from what it is)
-  var str = function (v, n) { return typeof v === 'string' ? v.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F‪-‮⁦-⁩]/g, '').replace(/\s+/g, ' ').trim().slice(0, n) : ''; };
-  var text = function (v, n) { return typeof v === 'string' ? v.replace(/\r\n?/g, '\n').replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F‪-‮⁦-⁩]/g, '').replace(/\n{3,}/g, '\n\n').trim().slice(0, n) : ''; };
-  var phone = function (v) { return typeof v === 'string' ? v.replace(/[^\d+ ]/g, '').replace(/(?!^)\+/g, '').replace(/\s+/g, ' ').trim().slice(0, LIM.phone) : ''; };
-  var DATE = /^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/;
+  var str = function (v, n) { return typeof v === 'string' ? v.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F\u200B\u200E\u200F\u061C‪-‮⁦-⁩]/g, '').replace(/\s+/g, ' ').trim().slice(0, n) : ''; };
+  var text = function (v, n) { return typeof v === 'string' ? v.replace(/\r\n?/g, '\n').replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F\u200B\u200E\u200F\u061C‪-‮⁦-⁩]/g, '').replace(/\n{3,}/g, '\n\n').trim().slice(0, n) : ''; };
+  // Arabic-Indic (٠-٩) and Persian (۰-۹) digits become 0-9 first, so a number typed on an Arabic keyboard is kept
+  var digits = function (v) { return v.replace(/[\u0660-\u0669\u06F0-\u06F9]/g, function (d) { var c = d.charCodeAt(0); return String(c - (c >= 0x06F0 ? 0x06F0 : 0x0660)); }); };
+  var phone = function (v) { return typeof v === 'string' ? digits(v).replace(/[^0-9+ ]/g, '').replace(/(?!^)\+/g, '').replace(/\s+/g, ' ').trim().slice(0, LIM.phone) : ''; };
+  var DATE_RE = /^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/;
+  var DATE = { test: function (v) { return typeof v === 'string' && DATE_RE.test(v); } };
   var secOf = {}; Object.keys(CH).forEach(function (s) { Object.keys(CH[s]).forEach(function (k) { secOf[k] = s; }); });
   function codes(v, want) {
     var out = [], s = typeof v === 'string' ? v.slice(0, LIM.codes * 2) : '';

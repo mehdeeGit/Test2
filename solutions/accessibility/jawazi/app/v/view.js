@@ -1,5 +1,6 @@
 /* Jawazi reader page: opened from a QR card. The passport is in the address after the #, which the phone never sends
-   to any server. This page only reads it, checks it (jz.js unpack) and shows it. It stores nothing and sends nothing. */
+   to any server. This page only reads it, checks it (jz.js unpack) and shows it. It stores nothing and sends nothing, and it registers no service worker,
+   so a staff member's phone keeps no copy of it (the browser history may still keep the link, like any page). */
 (function () {
   'use strict';
   var JZ = window.JZ, esc = JZ.esc, root = document.documentElement;
@@ -28,5 +29,4 @@
   document.getElementById('langs').addEventListener('click', function (e) { var b = e.target.closest('button[data-v]'); if (!b) return; lang = b.dataset.v; render(); var f = document.querySelector('#langs button[data-v="' + lang + '"]'); f && f.focus(); });
   window.addEventListener('hashchange', render);
   render();
-  if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) navigator.serviceWorker.register('../sw.js').catch(function () {});
 })();
