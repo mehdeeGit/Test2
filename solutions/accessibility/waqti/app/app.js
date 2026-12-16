@@ -68,13 +68,13 @@
     d.events = (Array.isArray(o.events) ? o.events : []).slice(0, LIM.events).map(cleanEvent).filter(function (e) { if (!e || seen[e.id]) return false; seen[e.id] = 1; return true; });
     d.voices = (Array.isArray(o.voices) ? o.voices : []).slice(0, LIM.voices).map(cleanVoice).filter(function (v) { if (!v || seen[v.id]) return false; seen[v.id] = 1; return true; });
     if (o.ticks && YMD.test(o.ticks.d)) { d.ticks.d = o.ticks.d; PR.forEach(function (k) { if (o.ticks.on && o.ticks.on[k] === true) d.ticks.on[k] = true; }); }
-    if (o.played && YMD.test(o.played.d) && Array.isArray(o.played.ids)) d.played = { d: o.played.d, ids: o.played.ids.filter(okId).slice(0, 50) };
+    if (o.played && YMD.test(o.played.d) && Array.isArray(o.played.ids)) { d.played = { d: o.played.d, ids: o.played.ids.filter(okId).slice(0, 50) }; if (okId(o.played.pend)) d.played.pend = o.played.pend; }
     return d;
   }
   var S;
   try { S = clean(JSON.parse(localStorage.getItem(KEY))); } catch (e) { S = defaults(); }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); return true; } catch (e) { toast(t('storeFull')); return false; } }
-  var ui = { view: '', step: 1, tab: 'today', unlocked: false, edit: null, draft: null, audioOk: false, last: '', pend: null, playing: null };
+  var ui = { view: '', step: 1, tab: 'today', unlocked: false, edit: null, draft: null, audioOk: false, last: '', pend: null, playing: null, trying: null };
 
   // ---------------- photos and voices (IndexedDB) ----------------
   var dbp = null, urls = {}, busy = {};
@@ -202,7 +202,7 @@
     return URL.createObjectURL(new Blob([b], { type: 'audio/wav' }));
   })();
   var curUrl = null;
-  function unlockAudio() { if (ui.audioOk) return; try { AU.src = SILENT; var p = AU.play(); if (p && p.then) p.then(function () { ui.audioOk = true; if (ui.pend) { var v = ui.pend; ui.pend = null; playClip(v); } else if (ui.view === 'clock') drawClock(true); }).catch(function () {}); else ui.audioOk = true; } catch (e) {} }
+  function unlockAudio() { if (ui.audioOk) return; try { AU.src = SILENT; var p = AU.play(); if (p && p.then) p.then(function () { ui.audioOk = true; if (ui.pend) { var v = ui.pend; ui.pend = null; playClip(v).then(function () { markPlayed(v.id); }).catch(function () {}); } else if (ui.view === 'clock') drawClock(true); }).catch(function () {}); else ui.audioOk = true; } catch (e) {} }
   function stopSound() { try { AU.pause(); } catch (e) {} if (curUrl) { URL.revokeObjectURL(curUrl); curUrl = null; } ui.playing = null; if (canSpeak) { try { speechSynthesis.cancel(); } catch (e) {} } }
   function playClip(v, fromFamily) {
     stopSound();
@@ -238,16 +238,23 @@
     if (v.when.k === 'time') { var p = v.when.t.split(':'); return new Date(M.now.getFullYear(), M.now.getMonth(), M.now.getDate(), +p[0], +p[1]).getTime(); }
     return M.times[v.when.p] ? M.times[v.when.p].getTime() + v.when.off * 60000 : null;
   }
+  // a voice counts as played only once the browser has really started it; until then it waits (and survives a reload)
+  function markPlayed(id) { if (S.played.ids.indexOf(id) < 0) S.played.ids.push(id); if (S.played.pend === id) delete S.played.pend; save(); }
+  function setPend(v) { ui.pend = v; if (S.played.pend !== v.id) { S.played.pend = v.id; save(); } drawClock(true); }
   function schedule(M) {
-    var d = ymd(M.now); if (S.played.d !== d) { S.played = { d: d, ids: [] }; save(); }
-    if (ui.playing) return;
+    var d = ymd(M.now); if (S.played.d !== d) { S.played = { d: d, ids: [] }; ui.pend = null; save(); }
+    if (ui.playing || ui.trying || ui.pend) return;
     var n = M.now.getTime();
     for (var i = 0; i < S.voices.length; i++) {
       var v = S.voices[i], due = voiceDue(v, M);
       if (due == null || n < due || n - due > 10 * 60000 || S.played.ids.indexOf(v.id) >= 0) continue;
-      S.played.ids.push(v.id); save();
-      if (!ui.audioOk) { ui.pend = v; drawClock(true); return; }
-      playClip(v).catch(function () {});
+      if (!ui.audioOk) { setPend(v); return; }
+      ui.trying = v.id;
+      playClip(v).then(function () { ui.trying = null; markPlayed(v.id); }, function (e) {
+        ui.trying = null;
+        if (e && e.message === 'none') markPlayed(v.id); // the recording is gone: nothing to wait for
+        else if (ui.pend === v) { S.played.pend = v.id; save(); }
+      });
       return;
     }
   }
@@ -319,7 +326,7 @@
     if (pv) h += '<div class="msg" role="status">' + I.sound + '<b>' + esc(t('msgFrom', { x: pv.label || '…' }, l)) + '</b><button type="button" class="btn" data-a="stopMsg" data-k="stopMsg">' + esc(t('stopMsg', null, l)) + '</button></div>';
     else if (ui.pend) h += '<button type="button" class="msg tap" data-a="unlock" data-k="unlock">' + I.sound + '<b>' + esc(t('tapSound', null, l)) + '</b></button>';
     h += '<div class="ctl">' + (S.speak && voiceFor(l) ? '<button type="button" class="btn hear" data-a="say" data-k="say">' + I.sound + '<span>' + esc(t('hear', null, l)) + '</span></button>' : '') +
-      '<button type="button" class="btn fam" id="fam" data-k="fam" aria-describedby="famh">' + I.gear + '<span>' + esc(t('family', null, l)) + '</span><i class="ring" aria-hidden="true"></i></button><span class="sr" id="famh">' + esc(t('familyHint', null, l)) + '</span></div>';
+      '<button type="button" class="btn fam" id="fam" data-k="fam" aria-describedby="famh">' + I.gear + '<span>' + esc(t('family', null, l)) + '</span><i class="ring" aria-hidden="true"></i></button><span class="sr" id="famh">' + esc(t(S.pin ? 'familyHint' : 'familyHintHold', null, l)) + '</span></div>';
     h += '<p class="meth">' + esc(t('methodLine', { c: placeName(l), m: W.METHOD_NAMES[l][S.method] }, l)) + '</p>';
     return h;
   }
@@ -346,9 +353,12 @@
     b.addEventListener('pointerdown', function () { cancel(); b.classList.add('hold'); holdT = setTimeout(function () { cancel(); famN = 0; held = true; openFamily(); }, 2000); });
     ['pointerup', 'pointerleave', 'pointercancel'].forEach(function (ev) { b.addEventListener(ev, cancel); });
     b.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+    b.addEventListener('keydown', function (e) { if ((e.key === 'Enter' || e.key === ' ') && !e.repeat) { cancel(); b.classList.add('hold'); holdT = setTimeout(function () { cancel(); famN = 0; held = true; openFamily(); }, 2000); } });
+    b.addEventListener('keyup', function (e) { if (e.key === 'Enter' || e.key === ' ') cancel(); });
     b.addEventListener('click', function () {
       if (held) { held = false; return; }
       famN++; clearTimeout(famT); famT = setTimeout(function () { famN = 0; }, 3000);
+      if (!S.pin) { famN = 0; toast(t('holdOnly', null, S.lang)); return; }
       if (famN >= 3) { famN = 0; openFamily(); return; }
       toast(t('holdMore', null, S.lang));
     });
@@ -375,7 +385,7 @@
     }
     h += '<div class="field"><label for="f-method">' + esc(t('methodL')) + '</label><select id="f-method" data-f="method" data-k="method">' + Object.keys(PT.METHODS).map(function (k) { return '<option value="' + k + '"' + (S.method === k ? ' selected' : '') + '>' + esc(W.METHOD_NAMES[l][k]) + '</option>'; }).join('') + '</select></div>';
     h += '<fieldset><legend>' + esc(t('asrL')) + '</legend>' + radio('asr', 1, S.asr, t('asr1'), 'asr1') + radio('asr', 2, S.asr, t('asr2'), 'asr2') + '</fieldset>';
-    h += '<div class="field"><label for="f-hs">' + esc(t('hijriL')) + '</label><select id="f-hs" data-f="hshift" data-k="hshift">' + [-2, -1, 0, 1, 2].map(function (n) { return '<option value="' + n + '"' + (S.hshift === n ? ' selected' : '') + '>' + esc(tt('hijriShift')[n]) + ' · ' + esc(hijriWith(n, l)) + '</option>'; }).join('') + '</select></div>';
+    h += '<div class="field"><label for="f-hs">' + esc(t('hijriL')) + '</label><select id="f-hs" data-f="hshift" data-k="hshift">' + [-2, -1, 0, 1, 2].map(function (n) { return '<option value="' + n + '"' + (S.hshift === n ? ' selected' : '') + '>' + esc(n === 0 && !PT.hasUmmAlQura ? t('hijri0Tab') : tt('hijriShift')[n]) + ' · ' + esc(hijriWith(n, l)) + '</option>'; }).join('') + '</select></div>';
     // today's times, so the family can compare them with the mosque
     var M = dayModel(new Date());
     h += '<div class="times card"><h3>' + esc(t('todayTimes')) + ' · ' + esc(placeName(l)) + '</h3><table><tbody>' + ['fajr', 'sunrise', 'dhuhr', 'asr', 'maghrib', 'isha'].map(function (k) { return '<tr><th scope="row">' + esc(pName(k)) + '</th><td>' + esc(fTime(M.times[k])) + '</td></tr>'; }).join('') + '</tbody></table><p class="note">' + esc(t('checkMosque')) + '</p></div>';
@@ -391,7 +401,7 @@
     } else {
       h += '<h2 id="sh" tabindex="-1">' + esc(t('s3h')) + '</h2><p class="hint">' + esc(t('s3p')) + '</p>' +
         '<div class="field"><label for="f-name">' + esc(t('nameL')) + '</label><input id="f-name" data-f="name" maxlength="' + LIM.name + '" value="' + esc(S.name) + '" aria-describedby="f-name-h" autocomplete="off"><p class="hint" id="f-name-h">' + esc(t('nameHint')) + '</p></div>' +
-        '<div class="field"><label for="f-pin">' + esc(t('pinSetL')) + '</label><input id="f-pin" type="password" inputmode="numeric" autocomplete="new-password" maxlength="6" dir="ltr" aria-describedby="f-pin-h"><p class="hint" id="f-pin-h">' + esc(t('pinSetHint')) + '</p></div>' +
+        '<div class="field"><label for="f-pin">' + esc(t('pinSetL')) + '</label><input id="f-pin" type="password" inputmode="numeric" autocomplete="new-password" maxlength="6" dir="ltr" aria-describedby="f-pin-h"><p class="hint" id="f-pin-h">' + esc(t('pinSetHint')) + ' ' + esc(t('pinRec')) + '</p></div>' +
         '<p class="note">' + esc(t('kiosk')) + '</p><p class="note">' + esc(t('notMed')) + '</p>';
     }
     h += '<div class="nav2">' + (n > 1 ? '<button type="button" class="btn" data-a="stepBack" data-k="stepBack">' + I.back + '<span>' + esc(t('back')) + '</span></button>' : '<span></span>') +
@@ -643,7 +653,7 @@
       ask(t('delAllQ'), t('yes'), function () {
         stopSound(); try { localStorage.removeItem(KEY); } catch (e) {}
         var done = function () { S = defaults(); S.lang = S.clang = VL; ui.unlocked = false; toast(t('deleted')); location.hash = '#setup/1'; render(true); };
-        try { db().then(function (d) { d.close(); }).catch(function () {}).then(function () { dbp = null; var r = indexedDB.deleteDatabase('waqti'); r.onsuccess = r.onerror = r.onblocked = done; }); } catch (e) { done(); }
+        try { db().then(function (d) { d.close(); }).catch(function () {}).then(function () { dbp = null; var r = indexedDB.deleteDatabase('waqti'); r.onsuccess = done; r.onblocked = function () { toast(t('delBlocked')); }; r.onerror = function () { toast(t('delFail')); }; }); } catch (e) { done(); }
       });
     }
   };
