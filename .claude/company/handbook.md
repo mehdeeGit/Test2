@@ -13,7 +13,8 @@ A virtual company: one human owner (the **Founder**), plus AI employees who each
 | **Chief of Staff** | Runs the company day to day, plans the week, sends work to the right person, writes the Founder's briefing | `@auresslabs` |
 | **Auress** | CTO: builds and runs the website, apps and servers | `@auress` |
 | **AuressAM** | Head of Sales and Accounts: wins clients, renews them, sells the apps | `@auressam` |
-| **AuressGrowth** | Head of Marketing: brand, content, SEO, social, launches | `@auressgrowth` |
+| **AuressMarketing** | Chief Marketing Officer: owns all marketing and go-to-market for every product line; sets the plan | `@auress_marketing` |
+| **AuressGrowth** | Head of Growth: brand, content, SEO, social, launches; executes the marketing plan | `@auressgrowth` |
 | **AuressCare** | Customer Success: onboarding, support, help guides, happiness | `@auresscare` |
 | **AuressQA** | Quality and Security: tests, reviews and security checks before anything ships | `@auressqa` |
 | **AuressCFO** | Finance and Admin: money in, forecasts, pricing, invoices, contracts, compliance | `@auresscfo` |

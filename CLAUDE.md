@@ -7,8 +7,9 @@ When the Founder's message mentions an employee, hand the whole task to that sub
 
 | Mention | Subagent | Department |
 |---|---|---|
+| `@auress_marketing` or `@auress-marketing` | `auress-marketing` | All marketing and go-to-market (CMO) |
 | `@auressam` | `auressam` | Sales and accounts |
-| `@auressgrowth` | `auressgrowth` | Marketing |
+| `@auressgrowth` | `auressgrowth` | Growth: content, SEO, social (under AuressMarketing) |
 | `@auresscare` | `auresscare` | Customer success |
 | `@auressqa` | `auressqa` | Quality and security |
 | `@auresscfo` | `auresscfo` | Finance and admin |
