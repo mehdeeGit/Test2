@@ -1,8 +1,9 @@
 /* Waslah Check bookmark: runs in the page the person is looking at, after its scripts and styles have loaded.
    Loads axe-core (MPL-2.0, served from our own site) and Waslah's own language and right-to-left checks, runs them, shows a
    small panel, and on "Open the report" opens the Waslah app and hands it the results by postMessage, only to that window
-   and only after it says it is ready. Nothing is sent to any server. The page's address is passed without its query string
-   or #fragment, which can hold private tokens. The panel lives in a shadow root and is left out of the checks. */
+   and only after it says it is ready. Its files come from our site with referrerPolicy no-referrer (the page's address is not
+   sent with them); the page's content and the results are never sent to any server. The page's address is passed to the
+   report without its query string or #fragment, which can hold private tokens. The panel lives in a shadow root and is left out of the checks. */
 (function () {
   'use strict';
   if (window.__waslahPanel) { try { window.__waslahPanel.focus(); } catch (e) { /* gone */ } return; }
@@ -41,7 +42,7 @@
   open.addEventListener('click', () => { win = window.open(app + '?lang=' + L + '#from=bm&o=' + encodeURIComponent(location.origin), '_blank'); if (!win) msg.textContent = W.popup; });
 
   // ---- load the checkers from our site, then run them ----
-  const load = (file) => new Promise((ok, no) => { const s = document.createElement('script'); s.charset = 'utf-8'; s.src = new URL(file, base).href; s.onload = () => { s.remove(); ok(); }; s.onerror = no; (document.head || document.documentElement).append(s); });
+  const load = (file) => new Promise((ok, no) => { const s = document.createElement('script'); s.charset = 'utf-8'; s.referrerPolicy = 'no-referrer'; s.src = new URL(file, base).href; s.onload = () => { s.remove(); ok(); }; s.onerror = no; (document.head || document.documentElement).append(s); });
   const cut = (v, n) => String(v == null ? '' : v).slice(0, n);
   (async () => {
     // Always our own copies, never an axe or WaslahChecks the page already has; the page's own ones are put back after.

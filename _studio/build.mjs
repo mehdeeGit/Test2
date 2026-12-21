@@ -54,7 +54,7 @@ function page({ slug, t, jsonld, main, css = '', script = '' }) {
 .honest{border-inline-start:4px solid var(--acc);background:var(--bg2);border-radius:16px;padding:22px 24px;max-width:820px}.honest h2{font-size:22px;letter-spacing:-.01em}.honest p{margin:8px 0 0;color:var(--ink2)}
 .btn.sec{border-color:var(--ink);color:var(--ink);background:transparent}
 .tag{display:inline-block;font-size:12.5px;font-weight:700;border:1px solid var(--line);border-radius:999px;padding:2px 10px;color:var(--ink2);background:var(--bg)}
-.tag.acc{border-color:var(--acc);color:var(--acc)}
+.tag.acc{border-color:var(--acc);color:#A3461A}@media(prefers-color-scheme:dark){.tag.acc{color:var(--acc)}}
 section{padding:64px 0}.hero{padding:64px 0 40px}
 h1{font-size:clamp(34px,5.6vw,64px)}h2{font-size:clamp(26px,3.4vw,38px)}
 .lead2{color:var(--ink2);font-size:18px;max-width:720px;margin:12px 0 0}
@@ -191,6 +191,9 @@ ${fs1}
 const WHATSAPP=${js(WA)};
 const f=document.getElementById('sf'),steps=[...f.querySelectorAll('.step')],prog=document.getElementById('prog'),barI=document.getElementById('barI'),back=document.getElementById('back'),edit=document.getElementById('edit');
 const Q=${js(Q)};let cur=1;
+// the label of the shared link that opened this page (?src=, letters, digits and hyphens only) ends the message as "(ref: <label>)";
+// in Arabic it goes on its own line inside a left-to-right isolate (U+2066 ... U+2069), so the right-to-left text does not jumble it
+const SRC=new URLSearchParams(location.search).get('src'),REF=SRC&&/^[a-z0-9-]{1,40}$/.test(SRC)?SRC:'';
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function show(n,focus){cur=n;steps.forEach(s=>s.hidden=+s.dataset.step!==n);back.hidden=n===1||n===7;edit.hidden=n!==7;
  prog.textContent=n<=6?TX.progress.replace('{n}',n):'';barI.style.width=(Math.min(n,6)/6*100)+'%';
@@ -208,10 +211,10 @@ function message(){const b=bz.value.trim().replace(/\\s+/g,' ');const name=nm.va
  const v={name,business_part:b?TX.business_part.replace('{business}',b):'',service:val('q1'),business_type:val('q2'),languages:val('q3'),timeline:val('q4'),budget:val('q5')};
  return TX.message_template.replace(/\\{(\\w+)\\}/g,(m,k)=>Object.prototype.hasOwnProperty.call(v,k)?v[k]:m)}
 function el(tag,cls,txt,attrs){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;for(const k in attrs||{})e.setAttribute(k,attrs[k]);return e}
-function build(){const m=message();document.getElementById('msg').textContent=m;const box=document.getElementById('send');box.textContent='';
+function build(){const m=message()+(REF?(l==='ar'?'\\n\\u2066(ref: '+REF+')\\u2069':' (ref: '+REF+')'):''),sq=REF?'&src='+REF:'';document.getElementById('msg').textContent=m;const box=document.getElementById('send');box.textContent='';
  if(/^\\d{8,15}$/.test(WHATSAPP)){box.append(el('a','btn bp big',TX.send,{href:'https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent(m),target:'_blank',rel:'noopener'}));
-  const p=el('p','hint');p.append(el('a','more',TX.fallback,{href:'/contact/?topic=project'+(l!=='en'?'&lang='+l:'')+'&m='+encodeURIComponent(m.slice(0,800))}));box.append(p);return}
- box.append(el('a','btn bp big',TX.start_form,{href:'/contact/?topic=project'+(l!=='en'?'&lang='+l:'')+'&m='+encodeURIComponent(m.slice(0,800))}));
+  const p=el('p','hint');p.append(el('a','more',TX.fallback,{href:'/contact/?topic=project'+(l!=='en'?'&lang='+l:'')+sq+'&m='+encodeURIComponent(m.slice(0,800))}));box.append(p);return}
+ box.append(el('a','btn bp big',TX.start_form,{href:'/contact/?topic=project'+(l!=='en'?'&lang='+l:'')+sq+'&m='+encodeURIComponent(m.slice(0,800))}));
  const c=el('button','btn sec',TX.start_copy,{type:'button'});c.onclick=async()=>{try{await navigator.clipboard.writeText(m)}catch(e){const r=document.createRange();r.selectNodeContents(document.getElementById('msg'));const s=getSelection();s.removeAllRanges();s.addRange(r);document.execCommand('copy')}c.textContent=TX.start_copied;setTimeout(()=>c.textContent=TX.start_copy,2500)};
  box.append(c,el('p','hint',TX.start_form_hint))}
 // ?need=<option> (from the Services page) answers the first question
