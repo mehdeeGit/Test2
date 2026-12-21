@@ -515,6 +515,6 @@
     try { await loadRules(); } catch (e) { $('#app').innerHTML = '<main class="setup" id="main"><p>' + esc(t('loadFail')) + '</p></main>'; return; }
     route();
     if (S.done && ageDays() > 0.5) fetchPrices(false);
-    if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+    if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) navigator.serviceWorker.register('sw.js').catch(() => {});
   })();
 })();
