@@ -1,0 +1,69 @@
+{
+  "_note": "Zakat on livestock (an'am): camels, cattle (with buffalo), sheep and goats (counted together). Bands are inclusive. Above the last band, the due is the largest count that the 'per' units fill exactly without going over the herd; where two mixes fill it, both are shown. Horses, mules and donkeys owe nothing unless kept for trade.",
+  "version": 1,
+  "sources": ["bukhari_1454", "bukhari_1405", "abudawud_1572", "tirmidhi_623", "fiqh_sunnah", "qaradawi_1"],
+  "animals": {
+    "sheep": { "species": "sheep_goats", "ageYears": 1, "sex": "any" },
+    "bint_makhad": { "species": "camel", "ageYears": 1, "sex": "f", "orElse": "ibn_labun" },
+    "ibn_labun": { "species": "camel", "ageYears": 2, "sex": "m" },
+    "bint_labun": { "species": "camel", "ageYears": 2, "sex": "f" },
+    "hiqqah": { "species": "camel", "ageYears": 3, "sex": "f" },
+    "jadhaah": { "species": "camel", "ageYears": 4, "sex": "f" },
+    "tabi": { "species": "cattle", "ageYears": 1, "sex": "any" },
+    "musinnah": { "species": "cattle", "ageYears": 2, "sex": "f" }
+  },
+  "kinds": {
+    "camels": {
+      "min": 5,
+      "bands": [
+        { "from": 5, "to": 9, "due": [["sheep", 1]] },
+        { "from": 10, "to": 14, "due": [["sheep", 2]] },
+        { "from": 15, "to": 19, "due": [["sheep", 3]] },
+        { "from": 20, "to": 24, "due": [["sheep", 4]] },
+        { "from": 25, "to": 35, "due": [["bint_makhad", 1]] },
+        { "from": 36, "to": 45, "due": [["bint_labun", 1]] },
+        { "from": 46, "to": 60, "due": [["hiqqah", 1]] },
+        { "from": 61, "to": 75, "due": [["jadhaah", 1]] },
+        { "from": 76, "to": 90, "due": [["bint_labun", 2]] },
+        { "from": 91, "to": 120, "due": [["hiqqah", 2]] }
+      ],
+      "above": { "from": 121, "per": [{ "every": 50, "animal": "hiqqah" }, { "every": 40, "animal": "bint_labun" }] },
+      "notes": ["camels_hanafi_120", "camels_ali_25"],
+      "sources": ["bukhari_1454", "bukhari_1405", "fiqh_sunnah"]
+    },
+    "cattle": {
+      "min": 30,
+      "bands": [
+        { "from": 30, "to": 39, "due": [["tabi", 1]] },
+        { "from": 40, "to": 59, "due": [["musinnah", 1]] }
+      ],
+      "above": { "from": 60, "per": [{ "every": 40, "animal": "musinnah" }, { "every": 30, "animal": "tabi" }] },
+      "notes": ["cattle_buffalo"],
+      "sources": ["tirmidhi_623", "fiqh_sunnah", "qaradawi_1"]
+    },
+    "sheep_goats": {
+      "min": 40,
+      "bands": [
+        { "from": 40, "to": 120, "due": [["sheep", 1]] },
+        { "from": 121, "to": 200, "due": [["sheep", 2]] },
+        { "from": 201, "to": 399, "due": [["sheep", 3]] }
+      ],
+      "above": { "from": 400, "per": [{ "every": 100, "animal": "sheep" }] },
+      "notes": ["sheep_together"],
+      "sources": ["bukhari_1454", "abudawud_1572", "fiqh_sunnah"]
+    }
+  },
+  "conditions": {
+    "_note": "true = the condition must hold for zakat by head to be due. The Maliki school counts fed and working animals too (Malik and al-Layth, in Fiqh us-Sunnah).",
+    "grazing": { "hanafi": true, "maliki": false, "shafii": true, "hanbali": true, "common": true },
+    "notWorking": { "hanafi": true, "maliki": false, "shafii": true, "hanbali": true, "common": true },
+    "hawl": { "hanafi": true, "maliki": true, "shafii": true, "hanbali": true, "common": true },
+    "sources": ["fiqh_sunnah", "qaradawi_1"]
+  },
+  "value": {
+    "_note": "Paying the value instead of the animal.",
+    "allowed": { "hanafi": "yes", "maliki": "need", "shafii": "no", "hanbali": "need", "common": "need" },
+    "sources": ["qaradawi_1"]
+  },
+  "trade": { "_note": "Kept for trade: counted with your wealth at market value (wealth.json items.livestock_trade).", "sources": ["fiqh_sunnah", "qaradawi_1"] }
+}

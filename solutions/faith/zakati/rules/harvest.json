@@ -1,0 +1,34 @@
+{
+  "_note": "Zakat on crops and fruits ('ushr). Due on the day of harvest, with no lunar year (hawl). Rates in per-mille so the maths stays in whole numbers.",
+  "version": 1,
+  "sources": ["q6_141", "bukhari_1405", "bukhari_1483", "qaradawi_1", "fiqh_sunnah"],
+  "nisab": {
+    "awsuq": 5, "saPerWasq": 60,
+    "kg": { "default": 653, "min": 612, "max": 653, "editable": true },
+    "_kg_note": "5 awsuq = 300 sa'. Converted to weight, the literature gives about 612 kg to 653 kg (al-Qaradawi gives 653 kg of wheat). The person can set any value in that range.",
+    "required": { "hanafi": false, "maliki": true, "shafii": true, "hanbali": true, "common": true },
+    "_hanafi_note": "Abu Hanifa: no nisab, a share is due on any amount. His students Abu Yusuf and Muhammad required the 5 awsuq.",
+    "sources": ["bukhari_1405", "qaradawi_1"]
+  },
+  "rates": {
+    "rain": { "perMille": 100, "label": "10%" },
+    "irrigated": { "perMille": 50, "label": "5%" },
+    "mixed": { "perMille": 75, "label": "7.5%" },
+    "_note": "Rain, rivers and springs: a tenth. Watered at a cost (pumps, bought water, carried water): half a tenth. Both about equally: three quarters of a tenth; if one clearly dominates, its rate applies.",
+    "sources": ["bukhari_1483", "qaradawi_1"]
+  },
+  "categories": {
+    "_note": "Which harvests each school counts. 'common' follows al-Qaradawi: all produce grown for use or sale, with the nisab.",
+    "staple": { "hanafi": true, "maliki": true, "shafii": true, "hanbali": true, "common": true },
+    "dates_raisins": { "hanafi": true, "maliki": true, "shafii": true, "hanbali": true, "common": true },
+    "dried_stored": { "hanafi": true, "maliki": false, "shafii": false, "hanbali": true, "common": true },
+    "fresh": { "hanafi": true, "maliki": false, "shafii": false, "hanbali": false, "common": true },
+    "sources": ["qaradawi_1", "fiqh_sunnah"]
+  },
+  "costs": {
+    "_note": "How cultivation costs and debts are treated. 'none': nothing is deducted, the lower rate already reflects the cost of watering (the four schools in their main view). 'debts': debts taken on for this crop are deducted first (reported from Ibn Abbas and Ibn Umar; a view in the Hanbali school). 'costs': costs other than watering are deducted first (al-Qaradawi). The nisab is checked after any deduction.",
+    "options": ["none", "debts", "costs"],
+    "default": { "hanafi": "none", "maliki": "none", "shafii": "none", "hanbali": "debts", "common": "none" },
+    "sources": ["qaradawi_1"]
+  }
+}
