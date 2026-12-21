@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; font-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#F6F3EC" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0C1210" media="(prefers-color-scheme: dark)">
+<meta name="description" content="Zakati: a private zakat calculator for wealth, gold and silver, livestock and harvests, with the Hijri calendar. Everything stays on your phone.">
+<title>Zakati</title>
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="app.css?v=1">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content · تخطَّ إلى المحتوى</a>
+<div id="app"><main class="setup" id="main" tabindex="-1"><p>Zakati · زكاتي</p></main></div>
+<dialog id="dlg"></dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="vh" id="live" aria-live="polite"></div>
+<div id="print" aria-hidden="true"></div>
+<noscript><p style="padding:16px">Zakati needs JavaScript. · يحتاج زكاتي إلى JavaScript.</p></noscript>
+<script src="../engine.js?v=1"></script>
+<script src="words/en.js?v=1"></script>
+<script src="app.js?v=1"></script>
+</body>
+</html>
