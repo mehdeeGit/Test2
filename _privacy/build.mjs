@@ -1,5 +1,5 @@
 // Builds the privacy pages /privacy/, /privacy/lammah/, /privacy/nawbah/, /privacy/wirdna/, /privacy/qissati/, /privacy/jawazi/, /privacy/waqti/,
-// /privacy/sawti/, /privacy/jadwali/, /privacy/counter-talk/ and /privacy/waslah/ (EN, AR, FR).
+// /privacy/sawti/, /privacy/jadwali/, /privacy/counter-talk/, /privacy/waslah/ and /privacy/zakati/ (EN, AR, FR).
 //   _privacy/config.json  THE ONE PLACE for who runs the apps (the controller), the place and the notice date
 //   this file             the notice text (from AuressCFO's PDPPL review, 1.5), with the facts checked against the code
 // The header menu, its translations and the footer come from solutions/family/index.html, so the pages share one menu.
@@ -9,7 +9,7 @@ const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const rd = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8');
 const C = JSON.parse(rd('_privacy/config.json'));
 const LANGS = ['en', 'ar', 'fr'], ORIGIN = 'https://auresslabs.com';
-for (const k of ['lammah_updated', 'nawbah_updated', 'wirdna_updated', 'qissati_updated', 'jawazi_updated', 'waqti_updated', 'sawti_updated', 'jadwali_updated', 'counter_talk_updated', 'waslah_updated']) if (!/^\d{4}-\d{2}-\d{2}$/.test(C[k])) throw new Error('config.json ' + k + ' must be YYYY-MM-DD');
+for (const k of ['lammah_updated', 'nawbah_updated', 'wirdna_updated', 'qissati_updated', 'jawazi_updated', 'waqti_updated', 'sawti_updated', 'jadwali_updated', 'counter_talk_updated', 'waslah_updated', 'zakati_updated']) if (!/^\d{4}-\d{2}-\d{2}$/.test(C[k])) throw new Error('config.json ' + k + ' must be YYYY-MM-DD');
 // the repository is public: refuse anything that looks like a personal email or phone number in the controller lines
 for (const l of LANGS) for (const k of ['controller', 'place']) { const v = C[k][l]; if (typeof v !== 'string' || !v) throw new Error('config.json ' + k + '.' + l + ' is missing'); if (/@|\+?\d[\d\s-]{6,}/.test(v)) throw new Error('config.json ' + k + '.' + l + ': no email or phone number here'); }
 
@@ -27,9 +27,9 @@ const contact = (l, label) => `<a href="/contact/?topic=privacy${l === 'en' ? ''
 
 // ---- interface words ----
 const UI = {
-  en: { skip: 'Skip to content', home: 'Home', privacy: 'Privacy', lang_group: 'Language', updated: 'Last updated', xQis: 'Qissati', xJaw: 'Jawazi', xWaq: 'Waqti', xSaw: 'Sawti', xJad: 'Jadwali', xCt: 'Counter Talk', xWas: 'Waslah Check' },
-  ar: { skip: 'انتقل إلى المحتوى', home: 'الرئيسية', privacy: 'الخصوصية', lang_group: 'اللغة', updated: 'آخر تحديث', xQis: 'قصّتي', xJaw: 'جوازي', xWaq: 'وقتي', xSaw: 'صوتي', xJad: 'جدولي', xCt: 'Counter Talk', xWas: 'وصلة' },
-  fr: { skip: 'Aller au contenu', home: 'Accueil', privacy: 'Confidentialité', lang_group: 'Langue', updated: 'Dernière mise à jour', xQis: 'Qissati', xJaw: 'Jawazi', xWaq: 'Waqti', xSaw: 'Sawti', xJad: 'Jadwali', xCt: 'Counter Talk', xWas: 'Waslah Check' },
+  en: { skip: 'Skip to content', home: 'Home', privacy: 'Privacy', lang_group: 'Language', updated: 'Last updated', xQis: 'Qissati', xJaw: 'Jawazi', xWaq: 'Waqti', xSaw: 'Sawti', xJad: 'Jadwali', xCt: 'Counter Talk', xWas: 'Waslah Check', xZak: 'Zakati' },
+  ar: { skip: 'انتقل إلى المحتوى', home: 'الرئيسية', privacy: 'الخصوصية', lang_group: 'اللغة', updated: 'آخر تحديث', xQis: 'قصّتي', xJaw: 'جوازي', xWaq: 'وقتي', xSaw: 'صوتي', xJad: 'جدولي', xCt: 'Counter Talk', xWas: 'وصلة', xZak: 'زكاتي' },
+  fr: { skip: 'Aller au contenu', home: 'Accueil', privacy: 'Confidentialité', lang_group: 'Langue', updated: 'Dernière mise à jour', xQis: 'Qissati', xJaw: 'Jawazi', xWaq: 'Waqti', xSaw: 'Sawti', xJad: 'Jadwali', xCt: 'Counter Talk', xWas: 'Waslah Check', xZak: 'Zakati' },
 };
 
 // ---- /privacy/lammah/ : the notice, one block per language ----
@@ -205,9 +205,6 @@ const QISSATI = {
 
 // ---- /privacy/zakati/ : the notice, one block per language (facts checked against solutions/faith/zakati/app/app.js: localStorage 'zakati.v1' only,
 // one GET to /api/biz/zakati/prices with credentials 'omit' and no figures, backups and calendar files made on the device; and against zakatiPrices() in biz-worker.js).
-// Self-contained so it merges cleanly with other notice work: it writes its own page and adds its link to /privacy/ after the main run.
-// After the open privacy branches merge, fold it into the main lists (config check, INDEX lists, out() calls) and delete the queueMicrotask part.
-if (!/^\d{4}-\d{2}-\d{2}$/.test(C.zakati_updated || '')) throw new Error('config.json: zakati_updated must be YYYY-MM-DD');
 const ZAKATI = {
   en: {
     title: 'Zakati privacy notice — Auress Labs', desc: 'Zakati keeps everything you type about your wealth on your phone. The only thing it asks our server for is today’s gold, silver and currency prices. Here is what it keeps and how to delete it.',
@@ -255,17 +252,6 @@ const ZAKATI = {
     ],
   },
 };
-queueMicrotask(() => { // runs once the main list above has been written (out is defined at the end of this file)
-  const ZN = { en: 'Zakati', ar: 'زكاتي', fr: 'Zakati' }; for (const l of LANGS) UI[l].xZak = ZN[l]; // crumb word, for this page only
-  out('privacy/zakati/index.html', page('privacy/zakati/', '<a href="/privacy/" data-t="privacy">Privacy</a> / <span data-t="xZak">Zakati</span>', ZAKATI, 'zakati_updated'));
-  for (const l of LANGS) delete UI[l].xZak;
-  const f = path.join(ROOT, 'privacy/index.html'); let h = fs.readFileSync(f, 'utf8');
-  const links = [['/privacy/waqti/">Waqti privacy notice</a></li>', '<li><a href="/privacy/zakati/">Zakati privacy notice</a></li>'],
-    ['/privacy/waqti/?lang=ar">إشعار الخصوصية في وقتي</a></li>', '<li><a href="/privacy/zakati/?lang=ar">إشعار الخصوصية في زكاتي</a></li>'],
-    ['/privacy/waqti/?lang=fr">Politique de confidentialité de Waqti</a></li>', '<li><a href="/privacy/zakati/?lang=fr">Politique de confidentialité de Zakati</a></li>']];
-  for (const [after, li] of links) { if (h.includes(li)) continue; if (!h.includes(after)) throw new Error('privacy index: cannot place the Zakati link after ' + after); h = h.replace(after, after + li); }
-  fs.writeFileSync(f, h); console.log('linked Zakati in privacy/index.html');
-});
 
 // ---- /privacy/jawazi/ : the notice, one block per language (facts checked against solutions/accessibility/jawazi/app/: no fetch, no accounts, localStorage + IndexedDB only; the QR carries the passport in the link after #) ----
 const JAWAZI = {
@@ -643,7 +629,7 @@ const INDEX = {
   en: {
     title: 'Privacy — Auress Labs', desc: 'How Auress Labs apps treat your data, and how to ask about it.', h1: 'Privacy', lead: 'Our apps collect as little as they can, never show ads and never sell data. Each app that keeps personal data has its own notice.',
     body: [
-      ['Notices', `<ul class="pl"><li><a href="/privacy/lammah/">Lammah privacy notice</a></li><li><a href="/privacy/nawbah/">Nawbah privacy notice</a></li><li><a href="/privacy/wirdna/">Wirdna privacy notice</a></li><li><a href="https://beenatna.pplx.app/privacy.html">Beenatna privacy policy</a></li><li><a href="/privacy/qissati/">Qissati privacy notice</a></li><li><a href="/privacy/jawazi/">Jawazi privacy notice</a></li><li><a href="/privacy/waqti/">Waqti privacy notice</a></li><li><a href="/privacy/sawti/">Sawti privacy notice</a></li><li><a href="/privacy/jadwali/">Jadwali privacy notice</a></li><li><a href="/privacy/counter-talk/">Counter Talk privacy notice</a></li><li><a href="/privacy/waslah/">Waslah Check privacy notice</a></li></ul>`],
+      ['Notices', `<ul class="pl"><li><a href="/privacy/lammah/">Lammah privacy notice</a></li><li><a href="/privacy/nawbah/">Nawbah privacy notice</a></li><li><a href="/privacy/wirdna/">Wirdna privacy notice</a></li><li><a href="https://beenatna.pplx.app/privacy.html">Beenatna privacy policy</a></li><li><a href="/privacy/qissati/">Qissati privacy notice</a></li><li><a href="/privacy/jawazi/">Jawazi privacy notice</a></li><li><a href="/privacy/waqti/">Waqti privacy notice</a></li><li><a href="/privacy/sawti/">Sawti privacy notice</a></li><li><a href="/privacy/jadwali/">Jadwali privacy notice</a></li><li><a href="/privacy/counter-talk/">Counter Talk privacy notice</a></li><li><a href="/privacy/waslah/">Waslah Check privacy notice</a></li><li><a href="/privacy/zakati/">Zakati privacy notice</a></li></ul>`],
       ['Links we share', `<p>When you open a link we shared, we count the visit by the link’s label. We keep only the label, the page, the language, the date and a count of visits, nothing about who you are. We don’t use cookies. If you then message us, your message includes the link’s label.</p>`],
       ['Who runs the apps', `<p>${WHO('en')}, ${WHERE('en')}.</p>`],
       ['Ask about your data', `<p>To see, correct or delete your data, or to complain, ${contact('en', 'send us a privacy request')}. We will reply within ${DAYS} days.</p>`],
@@ -652,7 +638,7 @@ const INDEX = {
   ar: {
     title: 'الخصوصية — Auress Labs', desc: 'كيف تتعامل تطبيقات Auress Labs مع بياناتك، وكيف تسأل عنها.', h1: 'الخصوصية', lead: 'تجمع تطبيقاتنا أقل ما يمكن، ولا تعرض إعلانات، ولا تبيع البيانات أبداً. ولكل تطبيق يحفظ بيانات شخصية إشعاره الخاص.',
     body: [
-      ['الإشعارات', `<ul class="pl"><li><a href="/privacy/lammah/?lang=ar">إشعار الخصوصية في لمّة</a></li><li><a href="/privacy/nawbah/?lang=ar">إشعار الخصوصية في نوبة</a></li><li><a href="/privacy/wirdna/?lang=ar">إشعار الخصوصية في وِردنا</a></li><li><a href="https://beenatna.pplx.app/privacy.html">سياسة الخصوصية في Beenatna</a></li><li><a href="/privacy/qissati/?lang=ar">إشعار الخصوصية في قصّتي</a></li><li><a href="/privacy/jawazi/?lang=ar">إشعار الخصوصية في جوازي</a></li><li><a href="/privacy/waqti/?lang=ar">إشعار الخصوصية في وقتي</a></li><li><a href="/privacy/sawti/?lang=ar">إشعار الخصوصية في صوتي</a></li><li><a href="/privacy/jadwali/?lang=ar">إشعار الخصوصية في جدولي</a></li><li><a href="/privacy/counter-talk/?lang=ar">إشعار الخصوصية في Counter Talk</a></li><li><a href="/privacy/waslah/?lang=ar">إشعار الخصوصية في وصلة</a></li></ul>`],
+      ['الإشعارات', `<ul class="pl"><li><a href="/privacy/lammah/?lang=ar">إشعار الخصوصية في لمّة</a></li><li><a href="/privacy/nawbah/?lang=ar">إشعار الخصوصية في نوبة</a></li><li><a href="/privacy/wirdna/?lang=ar">إشعار الخصوصية في وِردنا</a></li><li><a href="https://beenatna.pplx.app/privacy.html">سياسة الخصوصية في Beenatna</a></li><li><a href="/privacy/qissati/?lang=ar">إشعار الخصوصية في قصّتي</a></li><li><a href="/privacy/jawazi/?lang=ar">إشعار الخصوصية في جوازي</a></li><li><a href="/privacy/waqti/?lang=ar">إشعار الخصوصية في وقتي</a></li><li><a href="/privacy/sawti/?lang=ar">إشعار الخصوصية في صوتي</a></li><li><a href="/privacy/jadwali/?lang=ar">إشعار الخصوصية في جدولي</a></li><li><a href="/privacy/counter-talk/?lang=ar">إشعار الخصوصية في Counter Talk</a></li><li><a href="/privacy/waslah/?lang=ar">إشعار الخصوصية في وصلة</a></li><li><a href="/privacy/zakati/?lang=ar">إشعار الخصوصية في زكاتي</a></li></ul>`],
       ['الروابط التي نشاركها', `<p>عندما تفتح رابطاً شاركناه، نعدّ الزيارة بحسب تسمية الرابط. نحتفظ فقط بالتسمية والصفحة واللغة والتاريخ وعدد الزيارات، ولا شيء عن هويتك. لا نستخدم ملفات تعريف الارتباط. وإذا راسلتنا بعد ذلك، تتضمّن رسالتك تسمية الرابط.</p>`],
       ['من يدير التطبيقات', `<p>${WHO('ar')}، ${WHERE('ar')}.</p>`],
       ['اسأل عن بياناتك', `<p>للاطلاع على بياناتك أو تصحيحها أو حذفها، أو لتقديم شكوى، ${contact('ar', 'أرسل لنا طلب خصوصية')}. وسنرد خلال ${DAYS} يوماً.</p>`],
@@ -661,7 +647,7 @@ const INDEX = {
   fr: {
     title: 'Confidentialité — Auress Labs', desc: 'Comment les apps d’Auress Labs traitent vos données, et comment nous interroger.', h1: 'Confidentialité', lead: 'Nos apps collectent le moins possible, n’affichent pas de publicité et ne vendent jamais de données. Chaque app qui garde des données personnelles a sa propre politique.',
     body: [
-      ['Politiques', `<ul class="pl"><li><a href="/privacy/lammah/?lang=fr">Politique de confidentialité de Lammah</a></li><li><a href="/privacy/nawbah/?lang=fr">Politique de confidentialité de Nawbah</a></li><li><a href="/privacy/wirdna/?lang=fr">Politique de confidentialité de Wirdna</a></li><li><a href="https://beenatna.pplx.app/privacy.html">Politique de confidentialité de Beenatna</a></li><li><a href="/privacy/qissati/?lang=fr">Politique de confidentialité de Qissati</a></li><li><a href="/privacy/jawazi/?lang=fr">Politique de confidentialité de Jawazi</a></li><li><a href="/privacy/waqti/?lang=fr">Politique de confidentialité de Waqti</a></li><li><a href="/privacy/sawti/?lang=fr">Politique de confidentialité de Sawti</a></li><li><a href="/privacy/jadwali/?lang=fr">Politique de confidentialité de Jadwali</a></li><li><a href="/privacy/counter-talk/?lang=fr">Politique de confidentialité de Counter Talk</a></li><li><a href="/privacy/waslah/?lang=fr">Politique de confidentialité de Waslah Check</a></li></ul>`],
+      ['Politiques', `<ul class="pl"><li><a href="/privacy/lammah/?lang=fr">Politique de confidentialité de Lammah</a></li><li><a href="/privacy/nawbah/?lang=fr">Politique de confidentialité de Nawbah</a></li><li><a href="/privacy/wirdna/?lang=fr">Politique de confidentialité de Wirdna</a></li><li><a href="https://beenatna.pplx.app/privacy.html">Politique de confidentialité de Beenatna</a></li><li><a href="/privacy/qissati/?lang=fr">Politique de confidentialité de Qissati</a></li><li><a href="/privacy/jawazi/?lang=fr">Politique de confidentialité de Jawazi</a></li><li><a href="/privacy/waqti/?lang=fr">Politique de confidentialité de Waqti</a></li><li><a href="/privacy/sawti/?lang=fr">Politique de confidentialité de Sawti</a></li><li><a href="/privacy/jadwali/?lang=fr">Politique de confidentialité de Jadwali</a></li><li><a href="/privacy/counter-talk/?lang=fr">Politique de confidentialité de Counter Talk</a></li><li><a href="/privacy/waslah/?lang=fr">Politique de confidentialité de Waslah Check</a></li><li><a href="/privacy/zakati/?lang=fr">Politique de confidentialité de Zakati</a></li></ul>`],
       ['Les liens que nous partageons', `<p>Quand vous ouvrez un lien que nous avons partagé, nous comptons la visite selon l’étiquette du lien. Nous gardons seulement l’étiquette, la page, la langue, la date et un nombre de visites, rien sur qui vous êtes. Nous n’utilisons pas de cookies. Si vous nous écrivez ensuite, votre message contient l’étiquette du lien.</p>`],
       ['Qui gère les apps', `<p>${WHO('fr')}, ${WHERE('fr')}.</p>`],
       ['Vos données', `<p>Pour consulter, corriger ou supprimer vos données, ou pour vous plaindre, ${contact('fr', 'envoyez-nous une demande de confidentialité')}. Nous répondons sous ${DAYS} jours.</p>`],
@@ -745,3 +731,4 @@ out('privacy/sawti/index.html', page('privacy/sawti/', '<a href="/privacy/" data
 out('privacy/jadwali/index.html', page('privacy/jadwali/', '<a href="/privacy/" data-t="privacy">Privacy</a> / <span data-t="xJad">Jadwali</span>', JADWALI, 'jadwali_updated'));
 out('privacy/counter-talk/index.html', page('privacy/counter-talk/', '<a href="/privacy/" data-t="privacy">Privacy</a> / <span data-t="xCt">Counter Talk</span>', COUNTER, 'counter_talk_updated'));
 out('privacy/waslah/index.html', page('privacy/waslah/', '<a href="/privacy/" data-t="privacy">Privacy</a> / <span data-t="xWas">Waslah Check</span>', WASLAH, 'waslah_updated'));
+out('privacy/zakati/index.html', page('privacy/zakati/', '<a href="/privacy/" data-t="privacy">Privacy</a> / <span data-t="xZak">Zakati</span>', ZAKATI, 'zakati_updated'));
