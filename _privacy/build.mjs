@@ -406,7 +406,7 @@ ${P[l].body.map(([h, b]) => `<h2>${esc(h)}</h2>${b}`).join('\n')}
 <title>${esc(en.title)}</title><meta name="description" content="${esc(en.desc)}">
 <link rel="canonical" href="${url}"><link rel="alternate" hreflang="en" href="${url}"><link rel="alternate" hreflang="ar" href="${url}?lang=ar"><link rel="alternate" hreflang="fr" href="${url}?lang=fr"><link rel="alternate" hreflang="x-default" href="${url}">
 <meta property="og:type" content="website"><meta property="og:url" content="${url}"><meta property="og:title" content="${esc(en.title)}"><meta property="og:description" content="${esc(en.desc)}"><meta property="og:site_name" content="Auress Labs">
-<link rel="icon" href="/auress-mark.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="/s.css">
 <style>
 [hidden]{display:none!important}
