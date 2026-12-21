@@ -268,13 +268,14 @@ if(pre){pre.checked=true;show(2,false)}else show(1,false);
     lammah: { name: 'Lammah', nk: 'xLam', icon: '/solutions/communities/lammah/icon.svg', try: '/solutions/communities/lammah/app/', page: '/solutions/communities/lammah/', free: 1, isNew: 1 },
     nawbah: { name: 'Nawbah', nk: 'xNaw', icon: '/solutions/productivity/nawbah/icon.svg', try: '/solutions/productivity/nawbah/app/', page: '/solutions/productivity/nawbah/', isNew: 1 },
     wirdna: { name: 'Wirdna', nk: 'xWird', icon: '/solutions/faith/wirdna/icon.svg', try: '/solutions/faith/wirdna/app/', page: '/solutions/faith/wirdna/', free: 1, isNew: 1 },
+    zakati: { name: 'Zakati', nk: 'xZak', icon: '/solutions/faith/zakati/icon.svg', try: '/solutions/faith/zakati/app/', page: '/solutions/faith/zakati/', free: 1, isNew: 1, lgk: 'work_langs_zakati' },
   };
   const G = COPY.work._groups;
   for (const g of ['sports', 'business', 'access', 'everyday']) for (const id of G[g]) if (!APPS[id] || !(('apps.' + id) in t)) throw new Error('work: app ' + id);
   const card = (id) => { const a = APPS[id]; const ext = /^https:/.test(a.try);
     return `<article class="c app" aria-labelledby="w-${id}"><div class="top">${a.icon ? `<img src="${a.icon}" alt="" width="52" height="52" loading="lazy">` : `<span class="ini" aria-hidden="true">${esc(a.name[0])}</span>`}
 <div><h3 id="w-${id}"${a.nk ? ` data-t="${a.nk}"` : ''}>${esc(a.name)}</h3><p class="badges"><span class="tag" data-t="badge_live">${esc(t.badge_live)}</span>${a.isNew ? ` <span class="tag acc" data-t="badge_new">${esc(t.badge_new)}</span>` : ''}${a.free ? ` <span class="tag" data-t="badge_free">${esc(t.badge_free)}</span>` : ''}${a.demo ? ` <span class="tag acc" data-t="demo_badge">${esc(t.demo_badge)}</span>` : ''}</p></div></div>
-${s('apps.' + id, 'p')}<p class="lg"><span data-t="langs">${esc(t.langs)}</span>: <span lang="mul">${esc(t.work_langs)}</span></p>
+${s('apps.' + id, 'p')}<p class="lg"><span data-t="langs">${esc(t.langs)}</span>: <span lang="mul"${a.lgk ? ` data-t="${a.lgk}"` : ''}>${esc(a.lgk ? t[a.lgk] : t.work_langs)}</span></p>
 <div class="acts">${a.try ? `<a class="btn bp" href="${a.try}"${ext ? ' target="_blank" rel="noopener"' : ''} data-app data-t="${a.demo ? 'work_try_demo' : 'try'}">${esc(a.demo ? t.work_try_demo : t.try)}</a>` : ''}<a class="btn sec" href="${a.page}" data-t="details">${esc(t.details)}</a></div></article>`; };
   const group = (g, key) => `<section style="padding-top:0"><div class="w"><div class="sh">${s(key, 'h2')}</div><div class="g3">${G[g].map(card).join('\n')}</div></div></section>`;
   const main = `<span class="k" data-t="k_work">${esc(t.k_work)}</span>${s('h1', 'h1')}${s('lead', 'p', 'class="l1"')}${s('body', 'p', 'class="lead2"')}
