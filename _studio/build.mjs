@@ -257,6 +257,8 @@ if(pre){pre.checked=true;show(2,false)}else show(1,false);
     mawid_care: { name: 'Mawid Care', icon: '/solutions/business/mawid/icon.svg', try: '', page: '/solutions/business/mawid/#care' },
     souq_link: { name: 'Souq Link', icon: '/solutions/business/souq-link/icon.svg', try: '/s/demo-shop', demo: 1, page: '/solutions/business/souq-link/' },
     fatoora_lite: { name: 'Fatoora Lite', icon: '/solutions/business/fatoora/icon.svg', try: '/solutions/business/fatoora/app/', page: '/solutions/business/fatoora/' },
+    // ea: Early access (shown instead of Live). No try link: a new restaurant needs a setup code from us, so the card goes to the product page.
+    sandouq: { name: 'Sandouq', icon: '/solutions/business/sandouq/icon.svg', try: '', page: '/solutions/business/sandouq/', ea: 1 },
     sawti: { name: 'Sawti', nk: 'xSaw', icon: '/solutions/accessibility/sawti/icon.svg', try: '/solutions/accessibility/sawti/app/', page: '/solutions/accessibility/sawti/', free: 1 },
     jadwali: { name: 'Jadwali', nk: 'xJad', icon: '/solutions/accessibility/jadwali/icon.svg', try: '/solutions/accessibility/jadwali/app/', page: '/solutions/accessibility/jadwali/', free: 1 },
     qissati: { name: 'Qissati', nk: 'xQis', icon: '/solutions/accessibility/qissati/icon.svg', try: '/solutions/accessibility/qissati/app/', page: '/solutions/accessibility/qissati/', free: 1, isNew: 1 },
@@ -273,7 +275,7 @@ if(pre){pre.checked=true;show(2,false)}else show(1,false);
   for (const g of ['sports', 'business', 'access', 'everyday']) for (const id of G[g]) if (!APPS[id] || !(('apps.' + id) in t)) throw new Error('work: app ' + id);
   const card = (id) => { const a = APPS[id]; const ext = /^https:/.test(a.try);
     return `<article class="c app" aria-labelledby="w-${id}"><div class="top">${a.icon ? `<img src="${a.icon}" alt="" width="52" height="52" loading="lazy">` : `<span class="ini" aria-hidden="true">${esc(a.name[0])}</span>`}
-<div><h3 id="w-${id}"${a.nk ? ` data-t="${a.nk}"` : ''}>${esc(a.name)}</h3><p class="badges"><span class="tag" data-t="badge_live">${esc(t.badge_live)}</span>${a.isNew ? ` <span class="tag acc" data-t="badge_new">${esc(t.badge_new)}</span>` : ''}${a.free ? ` <span class="tag" data-t="badge_free">${esc(t.badge_free)}</span>` : ''}${a.demo ? ` <span class="tag acc" data-t="demo_badge">${esc(t.demo_badge)}</span>` : ''}</p></div></div>
+<div><h3 id="w-${id}"${a.nk ? ` data-t="${a.nk}"` : ''}>${esc(a.name)}</h3><p class="badges">${a.ea ? `<span class="tag acc" data-t="badge_ea">${esc(t.badge_ea)}</span>` : `<span class="tag" data-t="badge_live">${esc(t.badge_live)}</span>`}${a.isNew ? ` <span class="tag acc" data-t="badge_new">${esc(t.badge_new)}</span>` : ''}${a.free ? ` <span class="tag" data-t="badge_free">${esc(t.badge_free)}</span>` : ''}${a.demo ? ` <span class="tag acc" data-t="demo_badge">${esc(t.demo_badge)}</span>` : ''}</p></div></div>
 ${s('apps.' + id, 'p')}<p class="lg"><span data-t="langs">${esc(t.langs)}</span>: <span lang="mul">${esc(t.work_langs)}</span></p>
 <div class="acts">${a.try ? `<a class="btn bp" href="${a.try}"${ext ? ' target="_blank" rel="noopener"' : ''} data-app data-t="${a.demo ? 'work_try_demo' : 'try'}">${esc(a.demo ? t.work_try_demo : t.try)}</a>` : ''}<a class="btn sec" href="${a.page}" data-t="details">${esc(t.details)}</a></div></article>`; };
   const group = (g, key) => `<section style="padding-top:0"><div class="w"><div class="sh">${s(key, 'h2')}</div><div class="g3">${G[g].map(card).join('\n')}</div></div></section>`;
