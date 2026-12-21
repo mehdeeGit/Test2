@@ -150,7 +150,7 @@ rec_text:['Your data has not been deleted. Download it first, then send the file
 rec_download:['Download raw data','Télécharger les données brutes','تنزيل البيانات الخام'],
 rec_reset:['Reset the app','Réinitialiser l’application','إعادة ضبط التطبيق'],
 rec_confirm:['Start again with an empty book? A copy of the current data is kept on this device.','Recommencer avec un livre vide ? Une copie des données actuelles est gardée sur cet appareil.','البدء بدفتر فارغ؟ تُحفظ نسخة من البيانات الحالية على هذا الجهاز.'],
-pilot:['Sandouq is in a private pilot. Accounts are by invitation only.','Sandouq est en pilote privé. Les comptes sont sur invitation.','صندوق في مرحلة تجريبية خاصة. الحسابات بالدعوة فقط.'],
+pilot:['Sandouq is in early access, free while we test it with the first restaurants. To set up your restaurant, ask us for a setup code.','Sandouq est en accès anticipé, gratuit pendant nos essais avec les premiers restaurants. Pour créer votre restaurant, demandez-nous un code d’installation.','صندوق في مرحلة الوصول المبكر، مجاناً خلال تجربته مع أول المطاعم. لإعداد مطعمك، اطلب منا رمز الإعداد.'],pilot_ask:['Ask to join','Demander à rejoindre','اطلب الانضمام'],
 c_food:['Food','Alimentation','مواد غذائية'],
 c_bread:['Bread','Pain','خبز'],
 c_meat:['Meat','Viande','لحوم'],
@@ -378,7 +378,8 @@ ${setup?`<label>${esc(t('email'))}<input name='email' type='email' maxlength='12
 <p class='err' id='aerr' role='alert'>${esc(msg)}</p>
 <button class='btn' type='submit'>${esc(setup?t('create_owner'):t('login'))}</button></form>
 <button type='button' class='lnk' id='swap'>${esc(setup?t('back_login'):t('first_time'))}</button></main>`}
-function pilotNote(){return `<p class='pilot'>${esc(t('pilot'))}</p>`}
+// early access: a new restaurant needs a setup code from us; the link opens the contact form with the request filled in
+function pilotNote(){return `<p class='pilot'>${esc(t('pilot'))} <a href='/contact/?topic=project${lang!=='en'?'&amp;lang='+lang:''}&amp;m=${encodeURIComponent('I would like to join Sandouq early access for my restaurant.')}'>${esc(t('pilot_ask'))}</a></p>`}
 function bindAuth(){
  $('#swap').onclick=()=>{authMode=authMode==='login'?'setup':'login';msg='';render();const f=$('#af input');if(f)f.focus()};
  $('#af').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);const btn=e.target.querySelector('button[type=submit]');
