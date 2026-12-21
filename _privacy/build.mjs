@@ -202,6 +202,70 @@ const QISSATI = {
   },
 };
 
+// ---- /privacy/zakati/ : the notice, one block per language (facts checked against solutions/faith/zakati/app/app.js: localStorage 'zakati.v1' only,
+// one GET to /api/biz/zakati/prices with credentials 'omit' and no figures, backups and calendar files made on the device; and against zakatiPrices() in biz-worker.js).
+// Self-contained so it merges cleanly with other notice work: it writes its own page and adds its link to /privacy/ after the main run.
+// After the open privacy branches merge, fold it into the main lists (config check, INDEX lists, out() calls) and delete the queueMicrotask part.
+if (!/^\d{4}-\d{2}-\d{2}$/.test(C.zakati_updated || '')) throw new Error('config.json: zakati_updated must be YYYY-MM-DD');
+const ZAKATI = {
+  en: {
+    title: 'Zakati privacy notice — Auress Labs', desc: 'Zakati keeps everything you type about your wealth on your phone. The only thing it asks our server for is today’s gold, silver and currency prices. Here is what it keeps and how to delete it.',
+    h1: 'Zakati privacy notice', lead: 'Zakati is a zakat calculator. What you own, what you owe, your livestock and your harvests stay on your phone. We never receive them.',
+    body: [
+      ['Who we are', `<p>Zakati is made by ${WHO('en')}, ${WHERE('en')} (“we”). To ask us anything about privacy, use ${contact('en', 'our contact form')} and choose “Privacy request”.</p>`],
+      ['What stays on your phone', `<ul><li><b>Your figures:</b> the cash, gold, silver, shares, business, pension, crypto and other items you add, the money owed to you, your debts, your livestock and your harvests, with any names you give them.</li><li><b>Your choices:</b> the language, the currency, your school of law, gold or silver for the nisab, the zakat day, the Hijri adjustment, the display choices and any prices or exchange rates you type yourself.</li><li><b>The last prices</b> Zakati received, so it can work offline.</li></ul><p>They are saved in this browser’s storage on your phone. They are not sent to us or to anyone else.</p>`],
+      ['Sensitive information', `<p>Your wealth is personal, and using a zakat calculator can say something about your faith. That is why Zakati keeps everything on your phone, asks for no account, name, email or phone number, and never puts your figures in a link or a request.</p>`],
+      ['What we receive', `<p>Nothing that you type in Zakati. About once a day, and when you tap “Update prices”, the app asks our server for today’s gold, silver and currency prices. The request carries no figures, no account and no cookies. Our server gets these prices from a free public source and sends them back; your phone does not contact that source. When your phone opens the app, the browser downloads its files from our website like any web page. Cloudflare, our host, handles the IP address to deliver and protect the pages and the price request. We do not keep a record of who asked for prices, and we use no analytics, advertising or tracking in the app.</p>`],
+      ['Backups, calendar and printing', `<p>“Save a backup” makes a file on your phone. If you add a passphrase, the file is encrypted on your phone (AES-256) and we cannot open it or recover a lost passphrase. “Add to calendar” makes a calendar file on your phone, with the zakat day only and no figures. “Print summary” uses your browser’s print window. None of these send anything to us.</p>`],
+      ['How long, and how to delete', `<p>Everything stays on your phone until you delete it. You can delete one item at a time, or everything in Settings (“Delete everything”). Clearing this website’s data in your browser also deletes it.</p>`],
+      ['A calculator, not a fatwa', `<p>Zakati follows published sources, which it names. No scholar or institution has endorsed it. Ask a scholar you trust about your own situation.</p>`],
+      ['Your rights', `<p>Because we hold no data from Zakati, we cannot see, change or delete it for you: only you can, on your phone. For any other question, or to complain, ${contact('en', 'send us a privacy request')}. We will reply within ${DAYS} days. You can also complain to Qatar’s personal data protection authority.</p>`],
+      ['Changes', `<p>If we change this notice, we update the date above. Important changes are shown in the app.</p>`],
+    ],
+  },
+  ar: {
+    title: 'إشعار الخصوصية في زكاتي — Auress Labs', desc: 'يحفظ زكاتي كل ما تكتبه عن مالك على هاتفك. والشيء الوحيد الذي يطلبه من خادمنا هو أسعار الذهب والفضة والعملات لليوم. هذا ما يحفظه، وهكذا تحذفه.',
+    h1: 'إشعار الخصوصية في زكاتي', lead: 'زكاتي حاسبة زكاة. ما تملكه وما عليك وأنعامك وزروعك تبقى على هاتفك، ولا تصل إلينا أبداً.',
+    body: [
+      ['من نحن', `<p>يصنع زكاتي ${WHO('ar')}، ${WHERE('ar')} («نحن»). لأي سؤال عن الخصوصية، استخدم ${contact('ar', 'نموذج التواصل')} واختر «طلب خصوصية».</p>`],
+      ['ما يبقى على هاتفك', `<ul><li><b>أرقامك:</b> النقد والذهب والفضة والأسهم والتجارة والتقاعد والعملات الرقمية وغيرها مما تضيفه، والديون التي لك، والديون التي عليك، وأنعامك وزروعك، مع أي أسماء تعطيها لها.</li><li><b>اختياراتك:</b> اللغة والعملة ومذهبك، والذهب أو الفضة للنصاب، ويوم الزكاة، وتعديل التاريخ الهجري، وخيارات العرض، وأي أسعار أو أسعار صرف تكتبها بنفسك.</li><li><b>آخر الأسعار</b> التي وصلت إلى زكاتي، ليعمل دون اتصال.</li></ul><p>تُحفظ في مساحة تخزين هذا المتصفح على هاتفك، ولا تُرسل إلينا ولا إلى أي أحد.</p>`],
+      ['المعلومات الحساسة', `<p>مالك أمر شخصي، واستخدام حاسبة زكاة قد يدل على دينك. لذلك يحفظ زكاتي كل شيء على هاتفك، ولا يطلب حساباً ولا اسماً ولا بريداً ولا رقم هاتف، ولا يضع أرقامك أبداً في رابط أو طلب.</p>`],
+      ['ما يصل إلينا', `<p>لا شيء مما تكتبه في زكاتي. مرة في اليوم تقريباً، وعندما تضغط «حدّث الأسعار»، يطلب التطبيق من خادمنا أسعار الذهب والفضة والعملات لليوم. لا يحمل الطلب أي أرقام ولا حساب ولا ملفات تعريف ارتباط. يأخذ خادمنا هذه الأسعار من مصدر عام مجاني ويعيدها إليك، ولا يتصل هاتفك بذلك المصدر. وعندما يفتح هاتفك التطبيق، يُنزّل المتصفح ملفاته من موقعنا مثل أي صفحة ويب، وتتعامل Cloudflare، مزوّد الاستضافة، مع عنوان IP لتوصيل الصفحات وطلب الأسعار وحمايتها. لا نحتفظ بسجل لمن طلب الأسعار، ولا نستخدم في التطبيق أي تحليلات أو إعلانات أو تتبّع.</p>`],
+      ['النسخ الاحتياطية والتقويم والطباعة', `<p>«احفظ نسخة احتياطية» يصنع ملفاً على هاتفك. إذا أضفت عبارة مرور، يُشفَّر الملف على هاتفك (AES-256)، ولا نستطيع فتحه ولا استعادة عبارة مرور ضائعة. و«أضف إلى التقويم» يصنع ملف تقويم على هاتفك فيه يوم الزكاة فقط دون أي أرقام. و«اطبع الملخص» يستخدم نافذة الطباعة في متصفحك. ولا يرسل أي منها شيئاً إلينا.</p>`],
+      ['مدة الاحتفاظ وطريقة الحذف', `<p>يبقى كل شيء على هاتفك حتى تحذفه. يمكنك حذف عنصر واحد كل مرة، أو كل شيء من الإعدادات («احذف كل شيء»). ومسح بيانات هذا الموقع من المتصفح يحذفها أيضاً.</p>`],
+      ['حاسبة وليست فتوى', `<p>يتبع زكاتي مصادر منشورة يذكرها بأسمائها. لم يعتمده أي عالم أو مؤسسة. اسأل عالماً تثق به عن حالتك.</p>`],
+      ['حقوقك', `<p>لأننا لا نحتفظ بأي بيانات من زكاتي، لا نستطيع الاطلاع عليها أو تعديلها أو حذفها نيابة عنك، فأنت وحدك تستطيع ذلك على هاتفك. لأي سؤال آخر أو لتقديم شكوى، ${contact('ar', 'أرسل لنا طلب خصوصية')}، وسنرد خلال ${DAYS} يوماً. ويمكنك أيضاً تقديم شكوى إلى الجهة المختصة بحماية البيانات الشخصية في قطر.</p>`],
+      ['التغييرات', `<p>إذا غيّرنا هذا الإشعار، نحدّث التاريخ أعلاه، ونعرض التغييرات المهمة داخل التطبيق.</p>`],
+    ],
+  },
+  fr: {
+    title: 'Confidentialité de Zakati — Auress Labs', desc: 'Zakati garde tout ce que vous saisissez sur vos biens dans votre téléphone. La seule chose qu’il demande à notre serveur, ce sont les prix du jour de l’or, de l’argent et des devises. Voici ce qu’il garde et comment tout supprimer.',
+    h1: 'Politique de confidentialité de Zakati', lead: 'Zakati est un calculateur de zakat. Ce que vous possédez, ce que vous devez, votre bétail et vos récoltes restent sur votre téléphone. Nous ne les recevons jamais.',
+    body: [
+      ['Qui sommes-nous', `<p>Zakati est créé par ${WHO('fr')}, ${WHERE('fr')} (« nous »). Pour toute question de confidentialité, utilisez ${contact('fr', 'notre formulaire de contact')} et choisissez « Demande de confidentialité ».</p>`],
+      ['Ce qui reste sur votre téléphone', `<ul><li><b>Vos chiffres :</b> l’argent, l’or, l’argent métal, les actions, le commerce, la retraite, les cryptos et autres biens que vous ajoutez, l’argent qu’on vous doit, vos dettes, votre bétail et vos récoltes, avec les noms que vous leur donnez.</li><li><b>Vos choix :</b> la langue, la devise, votre école juridique, l’or ou l’argent pour le nisab, le jour de zakat, l’ajustement hégirien, l’affichage et les prix ou taux de change que vous saisissez vous-même.</li><li><b>Les derniers prix</b> reçus par Zakati, pour fonctionner hors ligne.</li></ul><p>Ils sont enregistrés dans le stockage de ce navigateur, sur votre téléphone. Ils ne sont envoyés ni à nous ni à personne.</p>`],
+      ['Informations sensibles', `<p>Vos biens sont personnels, et utiliser un calculateur de zakat peut révéler votre religion. C’est pourquoi Zakati garde tout sur votre téléphone, ne demande ni compte, ni nom, ni e-mail, ni téléphone, et ne met jamais vos chiffres dans un lien ou une requête.</p>`],
+      ['Ce que nous recevons', `<p>Rien de ce que vous saisissez dans Zakati. Environ une fois par jour, et quand vous touchez « Actualiser les prix », l’app demande à notre serveur les prix du jour de l’or, de l’argent et des devises. La requête ne contient aucun chiffre, aucun compte et aucun cookie. Notre serveur obtient ces prix d’une source publique gratuite et vous les renvoie ; votre téléphone ne contacte pas cette source. Quand votre téléphone ouvre l’app, le navigateur télécharge ses fichiers depuis notre site comme pour toute page web. Cloudflare, notre hébergeur, traite l’adresse IP pour livrer et protéger les pages et la demande de prix. Nous ne gardons pas de trace de qui demande les prix, et l’app n’utilise ni statistiques, ni publicité, ni pistage.</p>`],
+      ['Sauvegardes, agenda et impression', `<p>« Enregistrer une sauvegarde » crée un fichier sur votre téléphone. Si vous ajoutez une phrase secrète, le fichier est chiffré sur votre téléphone (AES-256) et nous ne pouvons ni l’ouvrir ni retrouver une phrase perdue. « Ajouter à l’agenda » crée un fichier d’agenda sur votre téléphone, avec seulement le jour de zakat et aucun chiffre. « Imprimer le résumé » utilise la fenêtre d’impression de votre navigateur. Rien de cela ne nous envoie quoi que ce soit.</p>`],
+      ['Combien de temps, et comment supprimer', `<p>Tout reste sur votre téléphone jusqu’à ce que vous le supprimiez. Vous pouvez supprimer un élément à la fois, ou tout dans les Réglages (« Tout effacer »). Effacer les données de ce site dans le navigateur les supprime aussi.</p>`],
+      ['Un calculateur, pas une fatwa', `<p>Zakati suit des sources publiées, qu’il cite. Aucun savant ni aucune institution ne l’a approuvé. Demandez à un savant de confiance pour votre situation.</p>`],
+      ['Vos droits', `<p>Comme nous ne détenons aucune donnée de Zakati, nous ne pouvons pas la consulter, la modifier ou la supprimer pour vous : vous seul le pouvez, sur votre téléphone. Pour toute autre question, ou pour vous plaindre, ${contact('fr', 'envoyez-nous une demande de confidentialité')}. Nous répondons sous ${DAYS} jours. Vous pouvez aussi vous plaindre auprès de l’autorité qatarie de protection des données personnelles.</p>`],
+      ['Modifications', `<p>Si nous modifions cette politique, nous changeons la date ci-dessus. Les changements importants sont signalés dans l’app.</p>`],
+    ],
+  },
+};
+queueMicrotask(() => { // runs once the main list above has been written (out is defined at the end of this file)
+  const ZN = { en: 'Zakati', ar: 'زكاتي', fr: 'Zakati' }; for (const l of LANGS) UI[l].xZak = ZN[l]; // crumb word, for this page only
+  out('privacy/zakati/index.html', page('privacy/zakati/', '<a href="/privacy/" data-t="privacy">Privacy</a> / <span data-t="xZak">Zakati</span>', ZAKATI, 'zakati_updated'));
+  for (const l of LANGS) delete UI[l].xZak;
+  const f = path.join(ROOT, 'privacy/index.html'); let h = fs.readFileSync(f, 'utf8');
+  const links = [['/privacy/waqti/">Waqti privacy notice</a></li>', '<li><a href="/privacy/zakati/">Zakati privacy notice</a></li>'],
+    ['/privacy/waqti/?lang=ar">إشعار الخصوصية في وقتي</a></li>', '<li><a href="/privacy/zakati/?lang=ar">إشعار الخصوصية في زكاتي</a></li>'],
+    ['/privacy/waqti/?lang=fr">Politique de confidentialité de Waqti</a></li>', '<li><a href="/privacy/zakati/?lang=fr">Politique de confidentialité de Zakati</a></li>']];
+  for (const [after, li] of links) { if (h.includes(li)) continue; if (!h.includes(after)) throw new Error('privacy index: cannot place the Zakati link after ' + after); h = h.replace(after, after + li); }
+  fs.writeFileSync(f, h); console.log('linked Zakati in privacy/index.html');
+});
+
 // ---- /privacy/jawazi/ : the notice, one block per language (facts checked against solutions/accessibility/jawazi/app/: no fetch, no accounts, localStorage + IndexedDB only; the QR carries the passport in the link after #) ----
 const JAWAZI = {
   en: {
