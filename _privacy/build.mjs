@@ -1,4 +1,5 @@
-// Builds the privacy pages /privacy/, /privacy/lammah/, /privacy/nawbah/, /privacy/wirdna/, /privacy/qissati/, /privacy/jawazi/ and /privacy/waqti/ (EN, AR, FR).
+// Builds the privacy pages /privacy/, /privacy/lammah/, /privacy/nawbah/, /privacy/wirdna/, /privacy/qissati/, /privacy/jawazi/, /privacy/waqti/,
+// /privacy/sawti/, /privacy/jadwali/, /privacy/counter-talk/ and /privacy/waslah/ (EN, AR, FR).
 //   _privacy/config.json  THE ONE PLACE for who runs the apps (the controller), the place and the notice date
 //   this file             the notice text (from AuressCFO's PDPPL review, 1.5), with the facts checked against the code
 // The header menu, its translations and the footer come from solutions/family/index.html, so the pages share one menu.
@@ -8,7 +9,7 @@ const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const rd = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8');
 const C = JSON.parse(rd('_privacy/config.json'));
 const LANGS = ['en', 'ar', 'fr'], ORIGIN = 'https://auresslabs.com';
-for (const k of ['lammah_updated', 'nawbah_updated', 'wirdna_updated', 'qissati_updated', 'jawazi_updated', 'waqti_updated']) if (!/^\d{4}-\d{2}-\d{2}$/.test(C[k])) throw new Error('config.json ' + k + ' must be YYYY-MM-DD');
+for (const k of ['lammah_updated', 'nawbah_updated', 'wirdna_updated', 'qissati_updated', 'jawazi_updated', 'waqti_updated', 'sawti_updated', 'jadwali_updated', 'counter_talk_updated', 'waslah_updated']) if (!/^\d{4}-\d{2}-\d{2}$/.test(C[k])) throw new Error('config.json ' + k + ' must be YYYY-MM-DD');
 // the repository is public: refuse anything that looks like a personal email or phone number in the controller lines
 for (const l of LANGS) for (const k of ['controller', 'place']) { const v = C[k][l]; if (typeof v !== 'string' || !v) throw new Error('config.json ' + k + '.' + l + ' is missing'); if (/@|\+?\d[\d\s-]{6,}/.test(v)) throw new Error('config.json ' + k + '.' + l + ': no email or phone number here'); }
 
@@ -26,9 +27,9 @@ const contact = (l, label) => `<a href="/contact/?topic=privacy${l === 'en' ? ''
 
 // ---- interface words ----
 const UI = {
-  en: { skip: 'Skip to content', home: 'Home', privacy: 'Privacy', lang_group: 'Language', updated: 'Last updated', xQis: 'Qissati', xJaw: 'Jawazi', xWaq: 'Waqti' },
-  ar: { skip: 'انتقل إلى المحتوى', home: 'الرئيسية', privacy: 'الخصوصية', lang_group: 'اللغة', updated: 'آخر تحديث', xQis: 'قصّتي', xJaw: 'جوازي', xWaq: 'وقتي' },
-  fr: { skip: 'Aller au contenu', home: 'Accueil', privacy: 'Confidentialité', lang_group: 'Langue', updated: 'Dernière mise à jour', xQis: 'Qissati', xJaw: 'Jawazi', xWaq: 'Waqti' },
+  en: { skip: 'Skip to content', home: 'Home', privacy: 'Privacy', lang_group: 'Language', updated: 'Last updated', xQis: 'Qissati', xJaw: 'Jawazi', xWaq: 'Waqti', xSaw: 'Sawti', xJad: 'Jadwali', xCt: 'Counter Talk', xWas: 'Waslah Check' },
+  ar: { skip: 'انتقل إلى المحتوى', home: 'الرئيسية', privacy: 'الخصوصية', lang_group: 'اللغة', updated: 'آخر تحديث', xQis: 'قصّتي', xJaw: 'جوازي', xWaq: 'وقتي', xSaw: 'صوتي', xJad: 'جدولي', xCt: 'Counter Talk', xWas: 'وصلة' },
+  fr: { skip: 'Aller au contenu', home: 'Accueil', privacy: 'Confidentialité', lang_group: 'Langue', updated: 'Dernière mise à jour', xQis: 'Qissati', xJaw: 'Jawazi', xWaq: 'Waqti', xSaw: 'Sawti', xJad: 'Jadwali', xCt: 'Counter Talk', xWas: 'Waslah Check' },
 };
 
 // ---- /privacy/lammah/ : the notice, one block per language ----
@@ -315,6 +316,214 @@ const WAQTI = {
   },
 };
 
+// ---- /privacy/sawti/ : the notice, one block per language (facts checked against solutions/accessibility/sawti/app/: no fetch, no account, localStorage + IndexedDB only; photos redrawn with a canvas; recordings 6 s; speechSynthesis prefers a voice with localService) ----
+const SAWTI = {
+  en: {
+    title: 'Sawti privacy notice — Auress Labs', desc: 'Sawti keeps boards, photos and recorded voices on your device only. Here is what it keeps, what the phone’s voice may send, and how to delete everything.',
+    h1: 'Sawti privacy notice', lead: 'Sawti is a talking picture board for people who communicate with pictures. Everything you put in it stays on your device. We never receive it.',
+    body: [
+      ['Who we are', `<p>Sawti is made by ${WHO('en')}, ${WHERE('en')} (“we”). To ask us anything about privacy, use ${contact('en', 'our contact form')} and choose “Privacy request”.</p>`],
+      ['What stays on your device', `<ul><li><b>Boards:</b> the words, pictures, colours and order of the buttons, and which ones are hidden.</li><li><b>Photos</b> you add to a button. Sawti redraws each one as a small picture, so hidden details such as the location are not kept.</li><li><b>Voices</b> a family member records for a button (up to 6 seconds each).</li><li><b>Settings:</b> the language, the Arabic words (Gulf or Modern Standard), the voice, the display and switch scanning.</li></ul><p>They are saved in this browser’s storage on this device (local storage and IndexedDB). They are not sent anywhere. The sentence being built on screen is never saved.</p>`],
+      ['What we receive', `<p>Nothing that you put in Sawti. Sawti has no server of its own: after the first visit it works offline. When the device opens the app, the browser downloads its files from our website like any web page. Cloudflare, our host, handles the IP address to deliver and protect the pages. We do not use analytics, advertising or tracking in the app.</p>`],
+      ['The phone’s voice', `<p>Sawti speaks with the voice built into your phone or browser, and picks one that works on the device when there is one. On some devices the only voice for a language is an online service of the phone or browser maker, which then receives the words to say them, under its own privacy policy. Recorded voices are played from the device and never sent.</p>`],
+      ['The microphone and the camera', `<p>The device asks for permission only when someone taps “Record”, or chooses to take a photo. A recording stops by itself after 6 seconds and stays on the device. Sawti never listens in the background.</p>`],
+      ['Sharing boards', `<p>Only when you choose to. Sawti saves a board file on your device, and you decide who to send it to. The file holds words and pictures and, if you leave the option on, your photos and recorded voices, which can show who your family is. When you open a board file from someone else, Sawti keeps only words, pictures and sounds, and checks them before it stores anything.</p>`],
+      ['How long, and how to delete', `<p>Everything stays on the device until you delete it. You can delete a button or a recording while editing a board, or everything in “Grown-ups” (“Delete everything on this device”). Clearing this website’s data in the browser also deletes it, so save your boards as a file first.</p>`],
+      ['Children', `<p>Children often use Sawti. A parent, teacher or therapist sets it up. Sawti never asks for anyone’s name, age or diagnosis. Please don’t write medical details on buttons.</p>`],
+      ['Not therapy or a medical device', `<p>Sawti is a communication tool. It is not therapy and not a medical device, and it does not diagnose or treat anything. Use it alongside the advice of your speech therapist, doctor or teacher.</p>`],
+      ['Your rights', `<p>Because we hold no data from Sawti, we cannot see, change or delete it for you: only you can, on the device. For any other question, or to complain, ${contact('en', 'send us a privacy request')}. We will reply within ${DAYS} days. You can also complain to Qatar’s personal data protection authority.</p>`],
+      ['Changes', `<p>If we change this notice, we update the date above. Important changes are shown in the app.</p>`],
+    ],
+  },
+  ar: {
+    title: 'إشعار الخصوصية في صوتي — Auress Labs', desc: 'يحفظ صوتي اللوحات والصور والأصوات المسجّلة على جهازك فقط. هذا ما يحفظه، وما قد يرسله صوت الهاتف، وكيف تحذف كل شيء.',
+    h1: 'إشعار الخصوصية في صوتي', lead: 'صوتي لوحة صور ناطقة لمن يتواصلون بالصور. كل ما تضعه فيه يبقى على جهازك، ولا يصل إلينا أبداً.',
+    body: [
+      ['من نحن', `<p>يصنع صوتي ${WHO('ar')}، ${WHERE('ar')} («نحن»). لأي سؤال عن الخصوصية، استخدم ${contact('ar', 'نموذج التواصل')} واختر «طلب خصوصية».</p>`],
+      ['ما يبقى على جهازك', `<ul><li><b>اللوحات:</b> كلمات الأزرار وصورها وألوانها وترتيبها، والأزرار المخفية.</li><li><b>الصور</b> التي تضيفها إلى زر. يعيد صوتي رسم كل صورة بحجم صغير، فلا تُحفظ التفاصيل المخفية مثل الموقع.</li><li><b>الأصوات</b> التي يسجّلها أحد أفراد العائلة لزر (حتى 6 ثوانٍ لكل تسجيل).</li><li><b>الإعدادات:</b> اللغة، والكلمات العربية (خليجية أو فصحى)، والصوت، وخيارات العرض، والمسح بالمفتاح.</li></ul><p>تُحفظ في تخزين هذا المتصفح على هذا الجهاز (التخزين المحلي وIndexedDB)، ولا تُرسل إلى أي مكان. ولا تُحفظ الجملة التي تُبنى على الشاشة أبداً.</p>`],
+      ['ما يصل إلينا', `<p>لا شيء مما تضعه في صوتي. ليس لصوتي خادم خاص به، وبعد الزيارة الأولى يعمل دون إنترنت. عندما يفتح الجهاز التطبيق، يُنزّل المتصفح ملفاته من موقعنا مثل أي صفحة ويب، وتتعامل Cloudflare، مزوّد الاستضافة، مع عنوان IP لتوصيل الصفحات وحمايتها. لا نستخدم في التطبيق أي تحليلات أو إعلانات أو تتبّع.</p>`],
+      ['صوت الهاتف', `<p>ينطق صوتي بالصوت المدمج في هاتفك أو متصفحك، ويختار صوتاً يعمل على الجهاز نفسه إن وُجد. في بعض الأجهزة يكون الصوت الوحيد المتاح للغة ما خدمة عبر الإنترنت تابعة لصانع الهاتف أو المتصفح، فتصلها الكلمات لتنطقها، وفق سياسة الخصوصية الخاصة بها. أما الأصوات المسجّلة فتُشغَّل من الجهاز ولا تُرسل أبداً.</p>`],
+      ['الميكروفون والكاميرا', `<p>يطلب الجهاز الإذن فقط عندما يضغط أحدهم «تسجيل» أو يختار التقاط صورة. يتوقف التسجيل تلقائياً بعد 6 ثوانٍ ويبقى على الجهاز. ولا يستمع صوتي في الخلفية أبداً.</p>`],
+      ['مشاركة اللوحات', `<p>فقط عندما تختار ذلك. يحفظ صوتي ملف لوحة على جهازك، وأنت تقرر لمن ترسله. يحتوي الملف على الكلمات والصور، وإذا أبقيت الخيار مفعّلاً، على صورك وأصواتك المسجّلة التي قد تُظهر من هي عائلتك. وعندما تفتح ملف لوحة من شخص آخر، يحتفظ صوتي بالكلمات والصور والأصوات فقط، ويفحصها قبل حفظ أي شيء.</p>`],
+      ['مدة الاحتفاظ وطريقة الحذف', `<p>يبقى كل شيء على الجهاز حتى تحذفه. يمكنك حذف زر أو تسجيل أثناء تعديل اللوحة، أو كل شيء من «للكبار» («حذف كل شيء من هذا الجهاز»). ومسح بيانات هذا الموقع من المتصفح يحذفها أيضاً، فاحفظ لوحاتك في ملف أولاً.</p>`],
+      ['الأطفال', `<p>كثيراً ما يستخدم الأطفال صوتي، ويُعدّه أحد الوالدين أو المعلم أو المعالج. لا يسأل صوتي أبداً عن اسم أحد أو عمره أو تشخيصه. ونرجو عدم كتابة تفاصيل طبية على الأزرار.</p>`],
+      ['ليس علاجاً ولا جهازاً طبياً', `<p>صوتي أداة تواصل. ليس علاجاً ولا جهازاً طبياً، ولا يشخّص ولا يعالج أي شيء. استخدمه إلى جانب نصيحة أخصائي النطق أو الطبيب أو المعلم.</p>`],
+      ['حقوقك', `<p>لأننا لا نحتفظ بأي بيانات من صوتي، لا نستطيع الاطلاع عليها أو تعديلها أو حذفها نيابة عنك، فأنت وحدك تستطيع ذلك على الجهاز. لأي سؤال آخر أو لتقديم شكوى، ${contact('ar', 'أرسل لنا طلب خصوصية')}، وسنرد خلال ${DAYS} يوماً. ويمكنك أيضاً تقديم شكوى إلى الجهة المختصة بحماية البيانات الشخصية في قطر.</p>`],
+      ['التغييرات', `<p>إذا غيّرنا هذا الإشعار، نحدّث التاريخ أعلاه، ونعرض التغييرات المهمة داخل التطبيق.</p>`],
+    ],
+  },
+  fr: {
+    title: 'Confidentialité de Sawti — Auress Labs', desc: 'Sawti garde les tableaux, les photos et les voix enregistrées sur votre appareil seulement. Voici ce qu’il garde, ce que la voix du téléphone peut envoyer, et comment tout supprimer.',
+    h1: 'Politique de confidentialité de Sawti', lead: 'Sawti est un tableau d’images parlant pour les personnes qui communiquent avec des images. Tout ce que vous y mettez reste sur votre appareil. Nous ne le recevons jamais.',
+    body: [
+      ['Qui sommes-nous', `<p>Sawti est créé par ${WHO('fr')}, ${WHERE('fr')} (« nous »). Pour toute question de confidentialité, utilisez ${contact('fr', 'notre formulaire de contact')} et choisissez « Demande de confidentialité ».</p>`],
+      ['Ce qui reste sur votre appareil', `<ul><li><b>Les tableaux :</b> les mots, images, couleurs et l’ordre des boutons, et ceux qui sont masqués.</li><li><b>Les photos</b> ajoutées à un bouton. Sawti redessine chacune en petite image : les détails cachés comme le lieu ne sont pas gardés.</li><li><b>Les voix</b> enregistrées par un proche pour un bouton (6 secondes au plus chacune).</li><li><b>Les réglages :</b> la langue, les mots en arabe (du Golfe ou standard), la voix, l’affichage et le défilement par contacteur.</li></ul><p>Ils sont enregistrés dans le stockage de ce navigateur sur cet appareil (stockage local et IndexedDB). Ils ne sont envoyés nulle part. La phrase construite à l’écran n’est jamais enregistrée.</p>`],
+      ['Ce que nous recevons', `<p>Rien de ce que vous mettez dans Sawti. Sawti n’a pas de serveur à lui : après la première visite, il fonctionne hors ligne. Quand l’appareil ouvre l’app, le navigateur télécharge ses fichiers depuis notre site comme pour toute page web. Cloudflare, notre hébergeur, traite l’adresse IP pour livrer et protéger les pages. L’app n’utilise ni statistiques, ni publicité, ni pistage.</p>`],
+      ['La voix du téléphone', `<p>Sawti parle avec la voix intégrée à votre téléphone ou à votre navigateur, et choisit une voix qui fonctionne sur l’appareil quand il y en a une. Sur certains appareils, la seule voix d’une langue est un service en ligne du fabricant du téléphone ou du navigateur, qui reçoit alors les mots pour les dire, selon sa propre politique de confidentialité. Les voix enregistrées sont jouées depuis l’appareil et ne sont jamais envoyées.</p>`],
+      ['Le micro et l’appareil photo', `<p>L’appareil demande l’autorisation seulement quand quelqu’un touche « Enregistrer » ou choisit de prendre une photo. Un enregistrement s’arrête seul après 6 secondes et reste sur l’appareil. Sawti n’écoute jamais en arrière-plan.</p>`],
+      ['Partager des tableaux', `<p>Seulement si vous le choisissez. Sawti enregistre un fichier de tableau sur votre appareil, et vous décidez à qui l’envoyer. Le fichier contient les mots et les images et, si vous laissez l’option activée, vos photos et voix enregistrées, qui peuvent montrer qui est votre famille. Quand vous ouvrez le fichier de quelqu’un d’autre, Sawti ne garde que des mots, des images et des sons, et les vérifie avant de les enregistrer.</p>`],
+      ['Combien de temps, et comment supprimer', `<p>Tout reste sur l’appareil jusqu’à ce que vous le supprimiez. Vous pouvez supprimer un bouton ou un enregistrement en modifiant un tableau, ou tout dans « Adultes » (« Tout effacer sur cet appareil »). Effacer les données de ce site dans le navigateur les supprime aussi : enregistrez d’abord vos tableaux dans un fichier.</p>`],
+      ['Enfants', `<p>Des enfants utilisent souvent Sawti. Un parent, un enseignant ou un orthophoniste le configure. Sawti ne demande jamais le nom, l’âge ou le diagnostic de quiconque. Merci de ne pas écrire de détails médicaux sur les boutons.</p>`],
+      ['Ni thérapie ni dispositif médical', `<p>Sawti est un outil de communication. Ce n’est ni une thérapie ni un dispositif médical, et il ne diagnostique ni ne soigne rien. Utilisez-le avec les conseils de votre orthophoniste, médecin ou enseignant.</p>`],
+      ['Vos droits', `<p>Comme nous ne détenons aucune donnée de Sawti, nous ne pouvons pas la consulter, la modifier ou la supprimer pour vous : vous seul le pouvez, sur l’appareil. Pour toute autre question, ou pour vous plaindre, ${contact('fr', 'envoyez-nous une demande de confidentialité')}. Nous répondons sous ${DAYS} jours. Vous pouvez aussi vous plaindre auprès de l’autorité qatarie de protection des données personnelles.</p>`],
+      ['Modifications', `<p>Si nous modifions cette politique, nous changeons la date ci-dessus. Les changements importants sont signalés dans l’app.</p>`],
+    ],
+  },
+};
+
+// ---- /privacy/jadwali/ : the notice, one block per language (facts checked against solutions/accessibility/jadwali/app/: no fetch, no account, localStorage + IndexedDB only; photos redrawn with a canvas; the feelings board is never saved; vibrate and wake lock for the timer) ----
+const JADWALI = {
+  en: {
+    title: 'Jadwali privacy notice — Auress Labs', desc: 'Jadwali keeps schedules, cards and photos on your device only. Here is what it keeps, what the phone’s voice may send, and how to delete everything.',
+    h1: 'Jadwali privacy notice', lead: 'Jadwali helps a child follow the day with picture schedules, a first-then board, a timer and a feelings board. Everything you put in it stays on your device. We never receive it.',
+    body: [
+      ['Who we are', `<p>Jadwali is made by ${WHO('en')}, ${WHERE('en')} (“we”). To ask us anything about privacy, use ${contact('en', 'our contact form')} and choose “Privacy request”.</p>`],
+      ['What stays on your device', `<ul><li><b>Schedules:</b> the routines, their steps and which are done, the first-then board and the timer.</li><li><b>Your own cards:</b> the word you type and, if you add one, a photo. Jadwali redraws each photo as a small picture, so hidden details such as the location are not kept.</li><li><b>Settings:</b> the language, the voice, sounds and the display.</li></ul><p>They are saved in this browser’s storage on this device (local storage and IndexedDB). They are not sent anywhere. What a child taps on the feelings board is shown and, if the voice is on, said, but it is never saved.</p>`],
+      ['What we receive', `<p>Nothing that you put in Jadwali. Jadwali has no server of its own: after the first visit it works offline. When the device opens the app, the browser downloads its files from our website like any web page. Cloudflare, our host, handles the IP address to deliver and protect the pages. We do not use analytics, advertising or tracking in the app.</p>`],
+      ['The phone’s voice', `<p>Jadwali reads cards aloud with the voice built into your phone or browser, and picks one that works on the device when there is one. On some devices the only voice for a language is an online service of the phone or browser maker, which then receives the words to say them, under its own privacy policy. You can turn the voice off in “Grown-ups”.</p>`],
+      ['The camera, vibration and screen', `<p>The device asks for the camera only when you choose to take a photo for a card. While the timer runs, Jadwali can keep the screen on and make the phone vibrate when time is up. None of this records or sends anything.</p>`],
+      ['Backup files', `<p>Only when you choose to. “Save backup file” saves your schedules, cards and photos as a file on your device, and you decide who to send it to, for example a teacher. When you open a backup file, Jadwali keeps only what it knows and checks it before it stores anything.</p>`],
+      ['How long, and how to delete', `<p>Everything stays on the device until you delete it. You can delete a card or a step while editing, or everything in “Grown-ups” (“Delete everything on this device”). Clearing this website’s data in the browser also deletes it, so keep a backup file first.</p>`],
+      ['Children', `<p>Jadwali is made for children, and a parent or teacher sets it up. It never asks for a child’s name, age or diagnosis. Please don’t write medical details on cards.</p>`],
+      ['Not therapy or a medical device', `<p>Jadwali is an organising tool that supports routines at home and at school. It is not therapy, a treatment or a medical device, and it does not replace advice from your child’s therapist, doctor or teacher.</p>`],
+      ['Your rights', `<p>Because we hold no data from Jadwali, we cannot see, change or delete it for you: only you can, on the device. For any other question, or to complain, ${contact('en', 'send us a privacy request')}. We will reply within ${DAYS} days. You can also complain to Qatar’s personal data protection authority.</p>`],
+      ['Changes', `<p>If we change this notice, we update the date above. Important changes are shown in the app.</p>`],
+    ],
+  },
+  ar: {
+    title: 'إشعار الخصوصية في جدولي — Auress Labs', desc: 'يحفظ جدولي الجداول والبطاقات والصور على جهازك فقط. هذا ما يحفظه، وما قد يرسله صوت الهاتف، وكيف تحذف كل شيء.',
+    h1: 'إشعار الخصوصية في جدولي', lead: 'يساعد جدولي الطفل على متابعة يومه بجداول مصوّرة ولوحة «أولاً ثم» ومؤقّت ولوحة مشاعر. كل ما تضعه فيه يبقى على جهازك، ولا يصل إلينا أبداً.',
+    body: [
+      ['من نحن', `<p>يصنع جدولي ${WHO('ar')}، ${WHERE('ar')} («نحن»). لأي سؤال عن الخصوصية، استخدم ${contact('ar', 'نموذج التواصل')} واختر «طلب خصوصية».</p>`],
+      ['ما يبقى على جهازك', `<ul><li><b>الجداول:</b> الروتين وخطواته وما أُنجز منها، ولوحة «أولاً ثم»، والمؤقّت.</li><li><b>بطاقاتك الخاصة:</b> الكلمة التي تكتبها، وصورة إذا أضفتها. يعيد جدولي رسم كل صورة بحجم صغير، فلا تُحفظ التفاصيل المخفية مثل الموقع.</li><li><b>الإعدادات:</b> اللغة، والصوت، والأصوات، وخيارات العرض.</li></ul><p>تُحفظ في تخزين هذا المتصفح على هذا الجهاز (التخزين المحلي وIndexedDB)، ولا تُرسل إلى أي مكان. وما يضغطه الطفل في لوحة المشاعر يُعرض، ويُنطق إذا كان الصوت مفعّلاً، لكنه لا يُحفظ أبداً.</p>`],
+      ['ما يصل إلينا', `<p>لا شيء مما تضعه في جدولي. ليس لجدولي خادم خاص به، وبعد الزيارة الأولى يعمل دون إنترنت. عندما يفتح الجهاز التطبيق، يُنزّل المتصفح ملفاته من موقعنا مثل أي صفحة ويب، وتتعامل Cloudflare، مزوّد الاستضافة، مع عنوان IP لتوصيل الصفحات وحمايتها. لا نستخدم في التطبيق أي تحليلات أو إعلانات أو تتبّع.</p>`],
+      ['صوت الهاتف', `<p>يقرأ جدولي البطاقات بالصوت المدمج في هاتفك أو متصفحك، ويختار صوتاً يعمل على الجهاز نفسه إن وُجد. في بعض الأجهزة يكون الصوت الوحيد المتاح للغة ما خدمة عبر الإنترنت تابعة لصانع الهاتف أو المتصفح، فتصلها الكلمات لتنطقها، وفق سياسة الخصوصية الخاصة بها. ويمكنك إيقاف الصوت من «للكبار».</p>`],
+      ['الكاميرا والاهتزاز والشاشة', `<p>يطلب الجهاز الكاميرا فقط عندما تختار التقاط صورة لبطاقة. وأثناء عمل المؤقّت، يمكن لجدولي إبقاء الشاشة مضاءة وجعل الهاتف يهتز عند انتهاء الوقت. لا شيء من ذلك يسجّل أو يرسل أي شيء.</p>`],
+      ['ملفات النسخ الاحتياطي', `<p>فقط عندما تختار ذلك. «حفظ ملف النسخة» يحفظ جداولك وبطاقاتك وصورك في ملف على جهازك، وأنت تقرر لمن ترسله، مثل المعلمة. وعندما تفتح ملف نسخة احتياطية، يحتفظ جدولي بما يعرفه فقط ويفحصه قبل حفظ أي شيء.</p>`],
+      ['مدة الاحتفاظ وطريقة الحذف', `<p>يبقى كل شيء على الجهاز حتى تحذفه. يمكنك حذف بطاقة أو خطوة أثناء التعديل، أو كل شيء من «للكبار» («حذف كل شيء من هذا الجهاز»). ومسح بيانات هذا الموقع من المتصفح يحذفها أيضاً، فاحفظ ملف نسخة احتياطية أولاً.</p>`],
+      ['الأطفال', `<p>جدولي مصنوع للأطفال، ويُعدّه أحد الوالدين أو المعلم. لا يسأل أبداً عن اسم الطفل أو عمره أو تشخيصه. ونرجو عدم كتابة تفاصيل طبية على البطاقات.</p>`],
+      ['ليس علاجاً ولا جهازاً طبياً', `<p>جدولي أداة تنظيم تدعم الروتين في البيت والمدرسة. وهو ليس علاجاً ولا جهازاً طبياً، ولا يغني عن نصيحة المعالج أو الطبيب أو المعلم.</p>`],
+      ['حقوقك', `<p>لأننا لا نحتفظ بأي بيانات من جدولي، لا نستطيع الاطلاع عليها أو تعديلها أو حذفها نيابة عنك، فأنت وحدك تستطيع ذلك على الجهاز. لأي سؤال آخر أو لتقديم شكوى، ${contact('ar', 'أرسل لنا طلب خصوصية')}، وسنرد خلال ${DAYS} يوماً. ويمكنك أيضاً تقديم شكوى إلى الجهة المختصة بحماية البيانات الشخصية في قطر.</p>`],
+      ['التغييرات', `<p>إذا غيّرنا هذا الإشعار، نحدّث التاريخ أعلاه، ونعرض التغييرات المهمة داخل التطبيق.</p>`],
+    ],
+  },
+  fr: {
+    title: 'Confidentialité de Jadwali — Auress Labs', desc: 'Jadwali garde les plannings, les cartes et les photos sur votre appareil seulement. Voici ce qu’il garde, ce que la voix du téléphone peut envoyer, et comment tout supprimer.',
+    h1: 'Politique de confidentialité de Jadwali', lead: 'Jadwali aide un enfant à suivre sa journée avec des plannings en images, un tableau « d’abord, après », un minuteur et un tableau des émotions. Tout ce que vous y mettez reste sur votre appareil. Nous ne le recevons jamais.',
+    body: [
+      ['Qui sommes-nous', `<p>Jadwali est créé par ${WHO('fr')}, ${WHERE('fr')} (« nous »). Pour toute question de confidentialité, utilisez ${contact('fr', 'notre formulaire de contact')} et choisissez « Demande de confidentialité ».</p>`],
+      ['Ce qui reste sur votre appareil', `<ul><li><b>Les plannings :</b> les routines, leurs étapes et celles qui sont faites, le tableau « d’abord, après » et le minuteur.</li><li><b>Vos propres cartes :</b> le mot saisi et, si vous en ajoutez une, une photo. Jadwali redessine chaque photo en petite image : les détails cachés comme le lieu ne sont pas gardés.</li><li><b>Les réglages :</b> la langue, la voix, les sons et l’affichage.</li></ul><p>Ils sont enregistrés dans le stockage de ce navigateur sur cet appareil (stockage local et IndexedDB). Ils ne sont envoyés nulle part. Ce qu’un enfant touche sur le tableau des émotions est affiché et, si la voix est activée, dit, mais n’est jamais enregistré.</p>`],
+      ['Ce que nous recevons', `<p>Rien de ce que vous mettez dans Jadwali. Jadwali n’a pas de serveur à lui : après la première visite, il fonctionne hors ligne. Quand l’appareil ouvre l’app, le navigateur télécharge ses fichiers depuis notre site comme pour toute page web. Cloudflare, notre hébergeur, traite l’adresse IP pour livrer et protéger les pages. L’app n’utilise ni statistiques, ni publicité, ni pistage.</p>`],
+      ['La voix du téléphone', `<p>Jadwali lit les cartes avec la voix intégrée à votre téléphone ou à votre navigateur, et choisit une voix qui fonctionne sur l’appareil quand il y en a une. Sur certains appareils, la seule voix d’une langue est un service en ligne du fabricant du téléphone ou du navigateur, qui reçoit alors les mots pour les dire, selon sa propre politique de confidentialité. Vous pouvez couper la voix dans « Adultes ».</p>`],
+      ['L’appareil photo, la vibration et l’écran', `<p>L’appareil demande l’appareil photo seulement quand vous choisissez de prendre une photo pour une carte. Pendant le minuteur, Jadwali peut garder l’écran allumé et faire vibrer le téléphone à la fin. Rien de cela n’enregistre ni n’envoie quoi que ce soit.</p>`],
+      ['Fichiers de sauvegarde', `<p>Seulement si vous le choisissez. « Enregistrer la sauvegarde » enregistre vos plannings, cartes et photos dans un fichier sur votre appareil, et vous décidez à qui l’envoyer, par exemple à l’enseignant. Quand vous ouvrez un fichier de sauvegarde, Jadwali ne garde que ce qu’il connaît et le vérifie avant de l’enregistrer.</p>`],
+      ['Combien de temps, et comment supprimer', `<p>Tout reste sur l’appareil jusqu’à ce que vous le supprimiez. Vous pouvez supprimer une carte ou une étape en modifiant, ou tout dans « Adultes » (« Tout effacer sur cet appareil »). Effacer les données de ce site dans le navigateur les supprime aussi : gardez d’abord un fichier de sauvegarde.</p>`],
+      ['Enfants', `<p>Jadwali est fait pour les enfants, et un parent ou un enseignant le configure. Il ne demande jamais le nom, l’âge ou le diagnostic de l’enfant. Merci de ne pas écrire de détails médicaux sur les cartes.</p>`],
+      ['Ni thérapie ni dispositif médical', `<p>Jadwali est un outil d’organisation qui soutient les routines à la maison et à l’école. Ce n’est ni une thérapie, ni un traitement, ni un dispositif médical, et il ne remplace pas les conseils du thérapeute, du médecin ou de l’enseignant de votre enfant.</p>`],
+      ['Vos droits', `<p>Comme nous ne détenons aucune donnée de Jadwali, nous ne pouvons pas la consulter, la modifier ou la supprimer pour vous : vous seul le pouvez, sur l’appareil. Pour toute autre question, ou pour vous plaindre, ${contact('fr', 'envoyez-nous une demande de confidentialité')}. Nous répondons sous ${DAYS} jours. Vous pouvez aussi vous plaindre auprès de l’autorité qatarie de protection des données personnelles.</p>`],
+      ['Modifications', `<p>Si nous modifions cette politique, nous changeons la date ci-dessus. Les changements importants sont signalés dans l’app.</p>`],
+    ],
+  },
+};
+
+// ---- /privacy/counter-talk/ : the notice, one block per language (facts checked against solutions/accessibility/counter-talk/app/: no fetch, no storage at all, everything in memory; business phrases in the #p= fragment; optional speechSynthesis; wake lock) ----
+const COUNTER = {
+  en: {
+    title: 'Counter Talk privacy notice — Auress Labs', desc: 'Counter Talk saves nothing and sends nothing: what you type stays on the screen until you clear it or close the page. Here are the details.',
+    h1: 'Counter Talk privacy notice', lead: 'Counter Talk is a big two-way typing screen for a counter, so a deaf or hard-of-hearing person and staff can talk. It saves nothing and sends nothing.',
+    body: [
+      ['Who we are', `<p>Counter Talk is made by ${WHO('en')}, ${WHERE('en')} (“we”). To ask us anything about privacy, use ${contact('en', 'our contact form')} and choose “Privacy request”.</p>`],
+      ['What it keeps', `<p>Nothing. What each person types is held in the page’s memory only, so the words can appear on the other half of the screen. Counter Talk uses no cookies and no browser storage. “New conversation” clears both halves, and closing the page wipes everything.</p>`],
+      ['A business’s own phrases', `<p>A business can add its name and its own quick phrases to the Counter Talk link. They travel in the part of the address after “#”, which the browser never sends to a server, so we never receive them. Please don’t put personal details in those phrases: anyone with the link can see them.</p>`],
+      ['What we receive', `<p>Nothing that you type. Counter Talk has no server of its own: after the first visit it works offline. When the device opens the app, the browser downloads its files from our website like any web page. Cloudflare, our host, handles the IP address to deliver and protect the pages. We do not use analytics, advertising or tracking in the app.</p>`],
+      ['Reading aloud', `<p>“Read aloud” is optional and uses the voice built into the phone or browser. On some devices that voice is an online service of the phone or browser maker, which then receives the words to say them, under its own privacy policy. Counter Talk never uses the microphone and never listens.</p>`],
+      ['The screen', `<p>While Counter Talk is open, it can keep the screen on so it does not go dark during a conversation. This needs no data.</p>`],
+      ['Sensitive details', `<p>The words are big on purpose, so people nearby may read them. For health, money or other private matters, find a quieter spot, and tap “New conversation” when you finish.</p>`],
+      ['Your rights', `<p>Because Counter Talk keeps nothing and we receive nothing, there is no data of yours for us to see, change or delete. For any question, or to complain, ${contact('en', 'send us a privacy request')}. We will reply within ${DAYS} days. You can also complain to Qatar’s personal data protection authority.</p>`],
+      ['Changes', `<p>If we change this notice, we update the date above. Important changes are shown in the app.</p>`],
+    ],
+  },
+  ar: {
+    title: 'إشعار الخصوصية في Counter Talk — Auress Labs', desc: 'لا يحفظ Counter Talk شيئاً ولا يرسل شيئاً: ما تكتبه يبقى على الشاشة حتى تمسحه أو تغلق الصفحة. هذه التفاصيل.',
+    h1: 'إشعار الخصوصية في Counter Talk', lead: 'Counter Talk شاشة كتابة كبيرة باتجاهين تُوضع على المكتب، ليتحدث الشخص الأصم أو ضعيف السمع مع الموظف. لا يحفظ شيئاً ولا يرسل شيئاً.',
+    body: [
+      ['من نحن', `<p>يصنع Counter Talk ${WHO('ar')}، ${WHERE('ar')} («نحن»). لأي سؤال عن الخصوصية، استخدم ${contact('ar', 'نموذج التواصل')} واختر «طلب خصوصية».</p>`],
+      ['ما يحفظه', `<p>لا شيء. ما يكتبه كل شخص يبقى في ذاكرة الصفحة فقط، لتظهر الكلمات على النصف الآخر من الشاشة. لا يستخدم Counter Talk ملفات تعريف الارتباط ولا تخزين المتصفح. «محادثة جديدة» تمسح النصفين، وإغلاق الصفحة يمحو كل شيء.</p>`],
+      ['عبارات النشاط التجاري', `<p>يمكن للنشاط التجاري إضافة اسمه وعباراته السريعة إلى رابط Counter Talk. تنتقل هذه العبارات في جزء العنوان بعد «#»، ولا يرسله المتصفح إلى أي خادم، فلا تصل إلينا أبداً. نرجو عدم وضع تفاصيل شخصية في هذه العبارات، فكل من لديه الرابط يستطيع رؤيتها.</p>`],
+      ['ما يصل إلينا', `<p>لا شيء مما تكتبه. ليس لـ Counter Talk خادم خاص به، وبعد الزيارة الأولى يعمل دون إنترنت. عندما يفتح الجهاز التطبيق، يُنزّل المتصفح ملفاته من موقعنا مثل أي صفحة ويب، وتتعامل Cloudflare، مزوّد الاستضافة، مع عنوان IP لتوصيل الصفحات وحمايتها. لا نستخدم في التطبيق أي تحليلات أو إعلانات أو تتبّع.</p>`],
+      ['القراءة بصوت عالٍ', `<p>«اقرأ بصوت» اختيارية وتستخدم الصوت المدمج في الهاتف أو المتصفح. في بعض الأجهزة يكون هذا الصوت خدمة عبر الإنترنت تابعة لصانع الهاتف أو المتصفح، فتصلها الكلمات لتنطقها، وفق سياسة الخصوصية الخاصة بها. ولا يستخدم Counter Talk الميكروفون أبداً ولا يستمع.</p>`],
+      ['الشاشة', `<p>أثناء فتح Counter Talk، يمكنه إبقاء الشاشة مضاءة حتى لا تنطفئ خلال المحادثة. ولا يحتاج ذلك إلى أي بيانات.</p>`],
+      ['التفاصيل الحساسة', `<p>الكلمات كبيرة عن قصد، فقد يقرؤها من حولكم. للأمور الصحية أو المالية أو الخاصة، اختاروا مكاناً أهدأ، واضغطوا «محادثة جديدة» عند الانتهاء.</p>`],
+      ['حقوقك', `<p>لأن Counter Talk لا يحفظ شيئاً ولا يصلنا شيء، لا توجد لدينا بيانات لك لنطّلع عليها أو نعدّلها أو نحذفها. لأي سؤال أو لتقديم شكوى، ${contact('ar', 'أرسل لنا طلب خصوصية')}، وسنرد خلال ${DAYS} يوماً. ويمكنك أيضاً تقديم شكوى إلى الجهة المختصة بحماية البيانات الشخصية في قطر.</p>`],
+      ['التغييرات', `<p>إذا غيّرنا هذا الإشعار، نحدّث التاريخ أعلاه، ونعرض التغييرات المهمة داخل التطبيق.</p>`],
+    ],
+  },
+  fr: {
+    title: 'Confidentialité de Counter Talk — Auress Labs', desc: 'Counter Talk n’enregistre rien et n’envoie rien : ce que vous tapez reste à l’écran jusqu’à ce que vous l’effaciez ou fermiez la page. Voici les détails.',
+    h1: 'Politique de confidentialité de Counter Talk', lead: 'Counter Talk est un grand écran de saisie à deux sens pour un comptoir, pour qu’une personne sourde ou malentendante et le personnel puissent se parler. Il n’enregistre rien et n’envoie rien.',
+    body: [
+      ['Qui sommes-nous', `<p>Counter Talk est créé par ${WHO('fr')}, ${WHERE('fr')} (« nous »). Pour toute question de confidentialité, utilisez ${contact('fr', 'notre formulaire de contact')} et choisissez « Demande de confidentialité ».</p>`],
+      ['Ce qu’il garde', `<p>Rien. Ce que chaque personne tape reste seulement dans la mémoire de la page, pour que les mots s’affichent sur l’autre moitié de l’écran. Counter Talk n’utilise ni cookies ni stockage du navigateur. « Nouvelle conversation » efface les deux moitiés, et fermer la page efface tout.</p>`],
+      ['Les phrases d’un commerce', `<p>Un commerce peut ajouter son nom et ses propres phrases rapides au lien de Counter Talk. Elles voyagent dans la partie de l’adresse après « # », que le navigateur n’envoie jamais à un serveur : nous ne les recevons donc jamais. Merci de ne pas y mettre de détails personnels : toute personne qui a le lien peut les voir.</p>`],
+      ['Ce que nous recevons', `<p>Rien de ce que vous tapez. Counter Talk n’a pas de serveur à lui : après la première visite, il fonctionne hors ligne. Quand l’appareil ouvre l’app, le navigateur télécharge ses fichiers depuis notre site comme pour toute page web. Cloudflare, notre hébergeur, traite l’adresse IP pour livrer et protéger les pages. L’app n’utilise ni statistiques, ni publicité, ni pistage.</p>`],
+      ['Lecture à voix haute', `<p>« Lire à voix haute » est facultatif et utilise la voix intégrée au téléphone ou au navigateur. Sur certains appareils, cette voix est un service en ligne du fabricant du téléphone ou du navigateur, qui reçoit alors les mots pour les dire, selon sa propre politique de confidentialité. Counter Talk n’utilise jamais le micro et n’écoute jamais.</p>`],
+      ['L’écran', `<p>Tant que Counter Talk est ouvert, il peut garder l’écran allumé pour qu’il ne s’éteigne pas pendant une conversation. Cela ne demande aucune donnée.</p>`],
+      ['Détails sensibles', `<p>Les mots sont grands exprès : les personnes à côté peuvent les lire. Pour la santé, l’argent ou d’autres sujets privés, trouvez un endroit plus calme, et touchez « Nouvelle conversation » à la fin.</p>`],
+      ['Vos droits', `<p>Comme Counter Talk ne garde rien et que nous ne recevons rien, nous n’avons aucune donnée vous concernant à consulter, modifier ou supprimer. Pour toute question, ou pour vous plaindre, ${contact('fr', 'envoyez-nous une demande de confidentialité')}. Nous répondons sous ${DAYS} jours. Vous pouvez aussi vous plaindre auprès de l’autorité qatarie de protection des données personnelles.</p>`],
+      ['Modifications', `<p>Si nous modifions cette politique, nous changeons la date ci-dessus. Les changements importants sont signalés dans l’app.</p>`],
+    ],
+  },
+};
+
+// ---- /privacy/waslah/ : the notice, one block per language (facts checked against solutions/accessibility/waslah/app/ and waslah() in biz-worker.js: one page fetched on request, nothing stored, rate limit on a hashed address kept in memory for at most two hours, DNS check through cloudflare-dns.com; pasted HTML and the bookmark never reach a server) ----
+const WASLAH = {
+  en: {
+    title: 'Waslah Check privacy notice — Auress Labs', desc: 'Waslah Check fetches one public page when you ask, checks it in your browser and keeps nothing. Here is exactly what passes through our server and for how long.',
+    h1: 'Waslah Check privacy notice', lead: 'Waslah Check is a free accessibility check for a web page. You can type an address, paste the page’s HTML, or use the bookmark. We keep no address, no page and no result.',
+    body: [
+      ['Who we are', `<p>Waslah Check is made by ${WHO('en')}, ${WHERE('en')} (“we”). We decide how the check works. To ask us anything about privacy, use ${contact('en', 'our contact form')} and choose “Privacy request”.</p>`],
+      ['When you type an address', `<p>Our server fetches that one public page’s HTML and hands it straight back to your browser, where the checks run. It first looks up the site’s name with Cloudflare’s DNS service, to make sure the address is public. It does not store the address, the page or the result. The request to the website comes from our server, with a label that says Waslah Check. It does not pass on your IP address or cookies.</p>`],
+      ['Stopping misuse', `<p>To keep the free check working for everyone, we limit how many checks one connection can run. For that, our server turns your IP address (or, for IPv6, the first part of it) and the date into a scrambled code (a hash) and counts checks against that code in memory. The IP address itself is not kept, the code is never written to storage, and it is forgotten within two hours.</p>`],
+      ['Pasted HTML and the bookmark', `<p>When you paste HTML, the checks run in your browser and nothing is sent. The bookmark runs the checks inside the page you are looking at and passes the results to the Waslah Check page in your browser. Nothing is sent to any server, and the page’s address is passed without the part after “?” or “#”, which can hold private codes.</p>`],
+      ['What stays in your browser', `<p>Nothing. Waslah Check uses no cookies and no browser storage. The report disappears when you close or reload the page. If you print the report or save it as a PDF, that copy is yours. We do not use analytics, advertising or tracking in the app.</p>`],
+      ['Personal data on the checked page', `<p>The checks look at how the page is built: headings, labels, colours and language. If the page shows personal details, they pass through our server for a moment and are not kept. Please check only public pages you are allowed to check.</p>`],
+      ['Where it runs', `<p>On Cloudflare, our hosting provider. Its servers may be outside Qatar. Cloudflare processes the data only on our instructions, to run and protect the service.</p>`],
+      ['Your rights', `<p>Because we keep no address, page or result, there is nothing of yours for us to see, change or delete. For any question, or to complain, ${contact('en', 'send us a privacy request')}. We will reply within ${DAYS} days. You can also complain to Qatar’s personal data protection authority.</p>`],
+      ['Changes', `<p>If we change this notice, we update the date above. Important changes are shown on Waslah Check’s page.</p>`],
+    ],
+  },
+  ar: {
+    title: 'إشعار الخصوصية في وصلة — Auress Labs', desc: 'يجلب وصلة صفحة عامة واحدة عندما تطلب، ويفحصها في متصفحك، ولا يحتفظ بشيء. هذا بالضبط ما يمر عبر خادمنا وكم يبقى.',
+    h1: 'إشعار الخصوصية في وصلة', lead: 'وصلة فحص مجاني لإمكانية الوصول في صفحة ويب. يمكنك كتابة عنوان، أو لصق شيفرة HTML للصفحة، أو استخدام الإشارة المرجعية. لا نحتفظ بأي عنوان أو صفحة أو نتيجة.',
+    body: [
+      ['من نحن', `<p>يصنع وصلة ${WHO('ar')}، ${WHERE('ar')} («نحن»). نحن من نحدد كيف يعمل الفحص. لأي سؤال عن الخصوصية، استخدم ${contact('ar', 'نموذج التواصل')} واختر «طلب خصوصية».</p>`],
+      ['عندما تكتب عنواناً', `<p>يجلب خادمنا شيفرة HTML لتلك الصفحة العامة الواحدة ويعيدها مباشرة إلى متصفحك، حيث يجري الفحص. ويبحث أولاً عن اسم الموقع عبر خدمة DNS من Cloudflare، للتأكد من أن العنوان عام. لا يحفظ العنوان ولا الصفحة ولا النتيجة. ويصل الطلب إلى الموقع من خادمنا، مع تسمية تقول Waslah Check، ولا يمرّر عنوان IP الخاص بك ولا ملفات تعريف الارتباط.</p>`],
+      ['منع إساءة الاستخدام', `<p>ليبقى الفحص المجاني متاحاً للجميع، نحدّ من عدد الفحوصات لكل اتصال. لذلك يحوّل خادمنا عنوان IP الخاص بك (أو الجزء الأول منه في IPv6) مع التاريخ إلى رمز مشفّر لا يُقرأ (hash)، ويعدّ الفحوصات مقابل هذا الرمز في الذاكرة. لا يُحفظ عنوان IP نفسه، ولا يُكتب الرمز في أي تخزين، ويُنسى خلال ساعتين.</p>`],
+      ['شيفرة HTML الملصقة والإشارة المرجعية', `<p>عندما تلصق شيفرة HTML، يجري الفحص في متصفحك ولا يُرسل شيء. أما الإشارة المرجعية فتجري الفحص داخل الصفحة التي تشاهدها وتمرّر النتائج إلى صفحة وصلة في متصفحك. لا يُرسل شيء إلى أي خادم، ويُمرَّر عنوان الصفحة دون الجزء الذي بعد «?» أو «#»، لأنه قد يحتوي على رموز خاصة.</p>`],
+      ['ما يبقى في متصفحك', `<p>لا شيء. لا يستخدم وصلة ملفات تعريف الارتباط ولا تخزين المتصفح. يختفي التقرير عندما تغلق الصفحة أو تعيد تحميلها. وإذا طبعت التقرير أو حفظته بصيغة PDF، فتلك النسخة ملكك. لا نستخدم في التطبيق أي تحليلات أو إعلانات أو تتبّع.</p>`],
+      ['البيانات الشخصية في الصفحة المفحوصة', `<p>ينظر الفحص في طريقة بناء الصفحة: العناوين والتسميات والألوان واللغة. وإذا عرضت الصفحة تفاصيل شخصية، فإنها تمر عبر خادمنا للحظة ولا تُحفظ. نرجو فحص الصفحات العامة التي يحق لك فحصها فقط.</p>`],
+      ['أين يعمل', `<p>لدى Cloudflare، مزوّد الاستضافة لدينا، وقد تكون خوادمها خارج قطر. وتعالج Cloudflare البيانات بناءً على تعليماتنا فقط، لتشغيل الخدمة وحمايتها.</p>`],
+      ['حقوقك', `<p>لأننا لا نحتفظ بأي عنوان أو صفحة أو نتيجة، لا يوجد لدينا ما يخصك لنطّلع عليه أو نعدّله أو نحذفه. لأي سؤال أو لتقديم شكوى، ${contact('ar', 'أرسل لنا طلب خصوصية')}، وسنرد خلال ${DAYS} يوماً. ويمكنك أيضاً تقديم شكوى إلى الجهة المختصة بحماية البيانات الشخصية في قطر.</p>`],
+      ['التغييرات', `<p>إذا غيّرنا هذا الإشعار، نحدّث التاريخ أعلاه، ونعرض التغييرات المهمة على صفحة وصلة.</p>`],
+    ],
+  },
+  fr: {
+    title: 'Confidentialité de Waslah Check — Auress Labs', desc: 'Waslah Check récupère une page publique quand vous le demandez, la vérifie dans votre navigateur et ne garde rien. Voici exactement ce qui passe par notre serveur, et combien de temps.',
+    h1: 'Politique de confidentialité de Waslah Check', lead: 'Waslah Check est une vérification gratuite de l’accessibilité d’une page web. Vous pouvez saisir une adresse, coller le HTML de la page ou utiliser le favori. Nous ne gardons ni adresse, ni page, ni résultat.',
+    body: [
+      ['Qui sommes-nous', `<p>Waslah Check est créé par ${WHO('fr')}, ${WHERE('fr')} (« nous »). Nous décidons du fonctionnement de la vérification. Pour toute question de confidentialité, utilisez ${contact('fr', 'notre formulaire de contact')} et choisissez « Demande de confidentialité ».</p>`],
+      ['Quand vous saisissez une adresse', `<p>Notre serveur récupère le HTML de cette seule page publique et le renvoie directement à votre navigateur, où la vérification a lieu. Il cherche d’abord le nom du site avec le service DNS de Cloudflare, pour s’assurer que l’adresse est publique. Il n’enregistre ni l’adresse, ni la page, ni le résultat. La demande au site vient de notre serveur, avec une mention Waslah Check. Elle ne transmet ni votre adresse IP ni vos cookies.</p>`],
+      ['Éviter les abus', `<p>Pour que la vérification gratuite reste disponible pour tous, nous limitons le nombre de vérifications par connexion. Pour cela, notre serveur transforme votre adresse IP (ou, en IPv6, sa première partie) et la date en un code brouillé (un hachage) et compte les vérifications avec ce code, en mémoire. L’adresse IP elle-même n’est pas gardée, le code n’est jamais enregistré, et il est oublié dans les deux heures.</p>`],
+      ['Le HTML collé et le favori', `<p>Quand vous collez du HTML, la vérification a lieu dans votre navigateur et rien n’est envoyé. Le favori lance la vérification dans la page que vous regardez et transmet les résultats à la page Waslah Check dans votre navigateur. Rien n’est envoyé à un serveur, et l’adresse de la page est transmise sans la partie après « ? » ou « # », qui peut contenir des codes privés.</p>`],
+      ['Ce qui reste dans votre navigateur', `<p>Rien. Waslah Check n’utilise ni cookies ni stockage du navigateur. Le rapport disparaît quand vous fermez ou rechargez la page. Si vous imprimez le rapport ou l’enregistrez en PDF, cette copie vous appartient. L’app n’utilise ni statistiques, ni publicité, ni pistage.</p>`],
+      ['Données personnelles sur la page vérifiée', `<p>La vérification regarde comment la page est construite : titres, étiquettes, couleurs et langue. Si la page affiche des données personnelles, elles passent un instant par notre serveur et ne sont pas gardées. Ne vérifiez que des pages publiques que vous avez le droit de vérifier.</p>`],
+      ['Où cela fonctionne', `<p>Chez Cloudflare, notre hébergeur, dont les serveurs peuvent être hors du Qatar. Cloudflare ne traite les données que sur nos instructions, pour faire fonctionner et protéger le service.</p>`],
+      ['Vos droits', `<p>Comme nous ne gardons ni adresse, ni page, ni résultat, nous n’avons rien vous concernant à consulter, modifier ou supprimer. Pour toute question, ou pour vous plaindre, ${contact('fr', 'envoyez-nous une demande de confidentialité')}. Nous répondons sous ${DAYS} jours. Vous pouvez aussi vous plaindre auprès de l’autorité qatarie de protection des données personnelles.</p>`],
+      ['Modifications', `<p>Si nous modifions cette politique, nous changeons la date ci-dessus. Les changements importants sont signalés sur la page de Waslah Check.</p>`],
+    ],
+  },
+};
+
 // ---- /privacy/ : the short index ----
 // ---- /privacy/wirdna/ : the notice, one block per language (facts checked against solutions/faith/wirdna/core.js: WD.snapshot, and app/app.js: 'wirdna.v1') ----
 // Wirdna has no server. Joining a khatma can say something about a person's faith (sensitive data), so the notice says plainly what the link carries.
@@ -370,7 +579,8 @@ const INDEX = {
   en: {
     title: 'Privacy — Auress Labs', desc: 'How Auress Labs apps treat your data, and how to ask about it.', h1: 'Privacy', lead: 'Our apps collect as little as they can, never show ads and never sell data. Each app that keeps personal data has its own notice.',
     body: [
-      ['Notices', `<ul class="pl"><li><a href="/privacy/lammah/">Lammah privacy notice</a></li><li><a href="/privacy/nawbah/">Nawbah privacy notice</a></li><li><a href="/privacy/wirdna/">Wirdna privacy notice</a></li><li><a href="https://beenatna.pplx.app/privacy.html">Beenatna privacy policy</a></li><li><a href="/privacy/qissati/">Qissati privacy notice</a></li><li><a href="/privacy/jawazi/">Jawazi privacy notice</a></li><li><a href="/privacy/waqti/">Waqti privacy notice</a></li></ul>`],
+      ['Notices', `<ul class="pl"><li><a href="/privacy/lammah/">Lammah privacy notice</a></li><li><a href="/privacy/nawbah/">Nawbah privacy notice</a></li><li><a href="/privacy/wirdna/">Wirdna privacy notice</a></li><li><a href="https://beenatna.pplx.app/privacy.html">Beenatna privacy policy</a></li><li><a href="/privacy/qissati/">Qissati privacy notice</a></li><li><a href="/privacy/jawazi/">Jawazi privacy notice</a></li><li><a href="/privacy/waqti/">Waqti privacy notice</a></li><li><a href="/privacy/sawti/">Sawti privacy notice</a></li><li><a href="/privacy/jadwali/">Jadwali privacy notice</a></li><li><a href="/privacy/counter-talk/">Counter Talk privacy notice</a></li><li><a href="/privacy/waslah/">Waslah Check privacy notice</a></li></ul>`],
+      ['Links we share', `<p>When you open a link we shared, we count the visit by the link’s label only. We don’t use cookies and don’t record who you are.</p>`],
       ['Who runs the apps', `<p>${WHO('en')}, ${WHERE('en')}.</p>`],
       ['Ask about your data', `<p>To see, correct or delete your data, or to complain, ${contact('en', 'send us a privacy request')}. We will reply within ${DAYS} days.</p>`],
     ],
@@ -378,7 +588,8 @@ const INDEX = {
   ar: {
     title: 'الخصوصية — Auress Labs', desc: 'كيف تتعامل تطبيقات Auress Labs مع بياناتك، وكيف تسأل عنها.', h1: 'الخصوصية', lead: 'تجمع تطبيقاتنا أقل ما يمكن، ولا تعرض إعلانات، ولا تبيع البيانات أبداً. ولكل تطبيق يحفظ بيانات شخصية إشعاره الخاص.',
     body: [
-      ['الإشعارات', `<ul class="pl"><li><a href="/privacy/lammah/?lang=ar">إشعار الخصوصية في لمّة</a></li><li><a href="/privacy/nawbah/?lang=ar">إشعار الخصوصية في نوبة</a></li><li><a href="/privacy/wirdna/?lang=ar">إشعار الخصوصية في وِردنا</a></li><li><a href="https://beenatna.pplx.app/privacy.html">سياسة الخصوصية في Beenatna</a></li><li><a href="/privacy/qissati/?lang=ar">إشعار الخصوصية في قصّتي</a></li><li><a href="/privacy/jawazi/?lang=ar">إشعار الخصوصية في جوازي</a></li><li><a href="/privacy/waqti/?lang=ar">إشعار الخصوصية في وقتي</a></li></ul>`],
+      ['الإشعارات', `<ul class="pl"><li><a href="/privacy/lammah/?lang=ar">إشعار الخصوصية في لمّة</a></li><li><a href="/privacy/nawbah/?lang=ar">إشعار الخصوصية في نوبة</a></li><li><a href="/privacy/wirdna/?lang=ar">إشعار الخصوصية في وِردنا</a></li><li><a href="https://beenatna.pplx.app/privacy.html">سياسة الخصوصية في Beenatna</a></li><li><a href="/privacy/qissati/?lang=ar">إشعار الخصوصية في قصّتي</a></li><li><a href="/privacy/jawazi/?lang=ar">إشعار الخصوصية في جوازي</a></li><li><a href="/privacy/waqti/?lang=ar">إشعار الخصوصية في وقتي</a></li><li><a href="/privacy/sawti/?lang=ar">إشعار الخصوصية في صوتي</a></li><li><a href="/privacy/jadwali/?lang=ar">إشعار الخصوصية في جدولي</a></li><li><a href="/privacy/counter-talk/?lang=ar">إشعار الخصوصية في Counter Talk</a></li><li><a href="/privacy/waslah/?lang=ar">إشعار الخصوصية في وصلة</a></li></ul>`],
+      ['الروابط التي نشاركها', `<p>عندما تفتح رابطاً شاركناه، نعدّ الزيارة بحسب تسمية الرابط فقط. لا نستخدم ملفات تعريف الارتباط، ولا نسجّل من أنت.</p>`],
       ['من يدير التطبيقات', `<p>${WHO('ar')}، ${WHERE('ar')}.</p>`],
       ['اسأل عن بياناتك', `<p>للاطلاع على بياناتك أو تصحيحها أو حذفها، أو لتقديم شكوى، ${contact('ar', 'أرسل لنا طلب خصوصية')}. وسنرد خلال ${DAYS} يوماً.</p>`],
     ],
@@ -386,7 +597,8 @@ const INDEX = {
   fr: {
     title: 'Confidentialité — Auress Labs', desc: 'Comment les apps d’Auress Labs traitent vos données, et comment nous interroger.', h1: 'Confidentialité', lead: 'Nos apps collectent le moins possible, n’affichent pas de publicité et ne vendent jamais de données. Chaque app qui garde des données personnelles a sa propre politique.',
     body: [
-      ['Politiques', `<ul class="pl"><li><a href="/privacy/lammah/?lang=fr">Politique de confidentialité de Lammah</a></li><li><a href="/privacy/nawbah/?lang=fr">Politique de confidentialité de Nawbah</a></li><li><a href="/privacy/wirdna/?lang=fr">Politique de confidentialité de Wirdna</a></li><li><a href="https://beenatna.pplx.app/privacy.html">Politique de confidentialité de Beenatna</a></li><li><a href="/privacy/qissati/?lang=fr">Politique de confidentialité de Qissati</a></li><li><a href="/privacy/jawazi/?lang=fr">Politique de confidentialité de Jawazi</a></li><li><a href="/privacy/waqti/?lang=fr">Politique de confidentialité de Waqti</a></li></ul>`],
+      ['Politiques', `<ul class="pl"><li><a href="/privacy/lammah/?lang=fr">Politique de confidentialité de Lammah</a></li><li><a href="/privacy/nawbah/?lang=fr">Politique de confidentialité de Nawbah</a></li><li><a href="/privacy/wirdna/?lang=fr">Politique de confidentialité de Wirdna</a></li><li><a href="https://beenatna.pplx.app/privacy.html">Politique de confidentialité de Beenatna</a></li><li><a href="/privacy/qissati/?lang=fr">Politique de confidentialité de Qissati</a></li><li><a href="/privacy/jawazi/?lang=fr">Politique de confidentialité de Jawazi</a></li><li><a href="/privacy/waqti/?lang=fr">Politique de confidentialité de Waqti</a></li><li><a href="/privacy/sawti/?lang=fr">Politique de confidentialité de Sawti</a></li><li><a href="/privacy/jadwali/?lang=fr">Politique de confidentialité de Jadwali</a></li><li><a href="/privacy/counter-talk/?lang=fr">Politique de confidentialité de Counter Talk</a></li><li><a href="/privacy/waslah/?lang=fr">Politique de confidentialité de Waslah Check</a></li></ul>`],
+      ['Les liens que nous partageons', `<p>Quand vous ouvrez un lien que nous avons partagé, nous comptons la visite uniquement par l’étiquette du lien. Nous n’utilisons pas de cookies et n’enregistrons pas qui vous êtes.</p>`],
       ['Qui gère les apps', `<p>${WHO('fr')}, ${WHERE('fr')}.</p>`],
       ['Vos données', `<p>Pour consulter, corriger ou supprimer vos données, ou pour vous plaindre, ${contact('fr', 'envoyez-nous une demande de confidentialité')}. Nous répondons sous ${DAYS} jours.</p>`],
     ],
@@ -465,3 +677,7 @@ out('privacy/wirdna/index.html', page('privacy/wirdna/', '<a href="/privacy/" da
 out('privacy/qissati/index.html', page('privacy/qissati/', '<a href="/privacy/" data-t="privacy">Privacy</a> / <span data-t="xQis">Qissati</span>', QISSATI, 'qissati_updated'));
 out('privacy/jawazi/index.html', page('privacy/jawazi/', '<a href="/privacy/" data-t="privacy">Privacy</a> / <span data-t="xJaw">Jawazi</span>', JAWAZI, 'jawazi_updated'));
 out('privacy/waqti/index.html', page('privacy/waqti/', '<a href="/privacy/" data-t="privacy">Privacy</a> / <span data-t="xWaq">Waqti</span>', WAQTI, 'waqti_updated'));
+out('privacy/sawti/index.html', page('privacy/sawti/', '<a href="/privacy/" data-t="privacy">Privacy</a> / <span data-t="xSaw">Sawti</span>', SAWTI, 'sawti_updated'));
+out('privacy/jadwali/index.html', page('privacy/jadwali/', '<a href="/privacy/" data-t="privacy">Privacy</a> / <span data-t="xJad">Jadwali</span>', JADWALI, 'jadwali_updated'));
+out('privacy/counter-talk/index.html', page('privacy/counter-talk/', '<a href="/privacy/" data-t="privacy">Privacy</a> / <span data-t="xCt">Counter Talk</span>', COUNTER, 'counter_talk_updated'));
+out('privacy/waslah/index.html', page('privacy/waslah/', '<a href="/privacy/" data-t="privacy">Privacy</a> / <span data-t="xWas">Waslah Check</span>', WASLAH, 'waslah_updated'));
