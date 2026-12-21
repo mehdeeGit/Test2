@@ -36,8 +36,8 @@
     if (last) render(last, false);
   }
   function bookmarklet() {
-    const src = location.origin + '/solutions/accessibility/waslah/app/wb.js?v=2&l=' + L;
-    return 'javascript:(function(d){var s=d.createElement("script");s.charset="utf-8";s.src=' + JSON.stringify(src) + ';s.onerror=function(){alert(' + JSON.stringify(t('bmNote')) + ')};(d.body||d.documentElement).appendChild(s)})(document)';
+    const src = location.origin + '/solutions/accessibility/waslah/app/wb.js?v=3&l=' + L;
+    return 'javascript:(function(d){var s=d.createElement("script");s.charset="utf-8";s.referrerPolicy="no-referrer";s.src=' + JSON.stringify(src) + ';s.onerror=function(){alert(' + JSON.stringify(t('bmNote')) + ')};(d.body||d.documentElement).appendChild(s)})(document)';
   }
 
   // ---- status, errors ----
