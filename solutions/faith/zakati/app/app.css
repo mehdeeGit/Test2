@@ -185,3 +185,5 @@ body.hide .money{filter:blur(9px);user-select:none}
 /* print: one clean page */
 #print{display:none}
 @media print{body>*:not(#print){display:none!important}#print{display:block;color:#000;font:12pt/1.45 var(--f)}#print h1{font-size:20pt}#print table{font-size:11pt}#print th,#print td{border-top:1px solid #999}}
+.lnk{display:inline-flex;align-items:center;min-height:48px;font-weight:700}
+#main:focus:not(:focus-visible),main[tabindex="-1"]:focus{outline:none}
