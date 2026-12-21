@@ -32,7 +32,7 @@
   function julian(y, m, d) { if (m <= 2) { y -= 1; m += 12; } var A = Math.floor(y / 100), B = 2 - A + Math.floor(A / 4); return Math.floor(365.25 * (y + 4716)) + Math.floor(30.6001 * (m + 1)) + d + B - 1524.5; }
 
   // times(y, m, d, lat, lng, opt): Date objects (absolute instants) for fajr, sunrise, dhuhr, asr, maghrib, isha
-  // opt: { method: 'qatar', asr: 1|2, ramadan: bool }
+  // opt: { method: 'qatar', asr: 1|2, ramadan: bool } (ramadan: this evening is a night of Ramadan, see ramadanNight)
   function times(y, m, d, lat, lng, opt) {
     opt = opt || {};
     var M = METHODS[opt.method] || METHODS.qatar, asrF = opt.asr === 2 ? 2 : 1;
@@ -100,5 +100,12 @@
     return tabular(julian(u.getUTCFullYear(), u.getUTCMonth() + 1, u.getUTCDate()));
   }
 
-  G.WaqtiPT = { times: times, hijri: hijri, METHODS: METHODS, hasUmmAlQura: !!IFMT, _tabular: tabular, _julian: julian };
+  // ramadanNight(date, shift): true when the night that starts at Maghrib on this civil day is a night of Ramadan.
+  // The Hijri day begins at Maghrib, so this night belongs to the next day's Hijri date: the eve of 1 Ramadan is the
+  // first night of Ramadan (Taraweeh starts), and the eve of 1 Shawwal (Eid) is not.
+  function ramadanNight(date, shift) {
+    return hijri(new Date(date.getFullYear(), date.getMonth(), date.getDate() + 1, 12), shift).m === 9;
+  }
+
+  G.WaqtiPT = { times: times, hijri: hijri, ramadanNight: ramadanNight, METHODS: METHODS, hasUmmAlQura: !!IFMT, _tabular: tabular, _julian: julian };
 })(typeof self !== 'undefined' ? self : globalThis);

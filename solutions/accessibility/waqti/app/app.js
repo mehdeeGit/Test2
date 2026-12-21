@@ -164,8 +164,9 @@
 
   // ---------------- the day, anchored to the prayers ----------------
   function timesOn(d) {
-    var c = coords(), h = PT.hijri(d, S.hshift);
-    return PT.times(d.getFullYear(), d.getMonth() + 1, d.getDate(), c[0], c[1], { method: S.method, asr: S.asr, ramadan: h.m === 9 });
+    // Umm al-Qura's 120-minute Isha follows the night: from the first night of Ramadan to the last, not on the eve of Eid
+    var c = coords();
+    return PT.times(d.getFullYear(), d.getMonth() + 1, d.getDate(), c[0], c[1], { method: S.method, asr: S.asr, ramadan: PT.ramadanNight(d, S.hshift) });
   }
   function dayModel(now) {
     var y = now.getFullYear(), m = now.getMonth(), d = now.getDate();
@@ -243,8 +244,17 @@
   function setPend(v) { ui.pend = v; if (S.played.pend !== v.id) { S.played.pend = v.id; save(); } drawClock(true); }
   function schedule(M) {
     var d = ymd(M.now); if (S.played.d !== d) { S.played = { d: d, ids: [] }; ui.pend = null; save(); }
-    if (ui.playing || ui.trying || ui.pend) return;
     var n = M.now.getTime();
+    // a message waiting for a touch expires 10 minutes after it was due: it never plays hours late, and it never holds back the next one
+    var pid = ui.pend ? ui.pend.id : S.played.pend;
+    if (pid && !ui.playing && !ui.trying) {
+      var pv = voById(pid), pd = pv ? voiceDue(pv, M) : null; if (pv && ui.pend) ui.pend = pv;
+      if (pd == null || n - pd > 10 * 60000) {
+        var shown = !!ui.pend; ui.pend = null; if (S.played.pend) { delete S.played.pend; save(); }
+        if (shown) { drawClock(true); return; }
+      }
+    }
+    if (ui.playing || ui.trying || ui.pend) return;
     for (var i = 0; i < S.voices.length; i++) {
       var v = S.voices[i], due = voiceDue(v, M);
       if (due == null || n < due || n - due > 10 * 60000 || S.played.ids.indexOf(v.id) >= 0) continue;
