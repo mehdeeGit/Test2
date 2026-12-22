@@ -566,6 +566,7 @@
         "souq_link": "A shop link for WhatsApp sellers: customers choose products and the order arrives in your chat.",
         "fatoora_lite": "Clear quotes and invoices in Arabic, English and French, made from your phone.",
         "sandouq": "A daily cash book for small restaurants: revenue, purchases and the cash count, closed day by day. Free while we test it with the first restaurants; ask us to join.",
+        "tanbih": "Algerian tax and CNAS deadlines worked out from the law, in Google or Outlook calendar, updated when the DGI extends a date. Pro, for accountants, is in early access.",
         "sawti": "A talking board: tap pictures to build a sentence and hear it in Gulf Arabic, Arabic, English or French.",
         "jadwali": "Picture schedules for autistic children, so the day can be seen step by step. Private, on the phone.",
         "counter_talk": "A big two-way typing screen for talking with a deaf or hard-of-hearing customer at the counter.",
@@ -613,6 +614,7 @@
         "souq_link": "رابط متجر لمن يبيع على واتساب: يختار العميل المنتجات ويوصلك الطلب في المحادثة.",
         "fatoora_lite": "عروض أسعار وفواتير واضحة بالعربي والإنجليزي والفرنسي، تجهّزها من جوالك.",
         "sandouq": "دفتر صندوق يومي للمطاعم الصغيرة: الإيرادات والمشتريات وعدّ النقد، يُقفل يوماً بيوم. مجاني خلال تجربته مع أول المطاعم؛ اطلب منا الانضمام.",
+        "tanbih": "آجال الضرائب والضمان الاجتماعي في الجزائر محسوبة وفق القانون، في رزنامة Google أو Outlook، ومحدَّثة حين تمدّد المديرية العامة للضرائب أجلاً. نسخة برو للمحاسبين في مرحلة الوصول المبكر.",
         "sawti": "لوحة ناطقة: اضغط على الصور لتكوين جملة واسمعها باللهجة الخليجية أو العربية أو الإنجليزية أو الفرنسية.",
         "jadwali": "جداول مصوّرة للأطفال من ذوي التوحد، حتى يُرى اليوم خطوة بخطوة. خاصة وعلى الجوال.",
         "counter_talk": "شاشة كتابة كبيرة في الاتجاهين للتحدث مع عميل أصم أو ضعيف السمع عند الكاونتر.",
@@ -660,6 +662,7 @@
         "souq_link": "Un lien boutique pour vendre sur WhatsApp : le client choisit ses produits et la commande arrive dans votre discussion.",
         "fatoora_lite": "Des devis et factures clairs en arabe, anglais et français, faits depuis votre téléphone.",
         "sandouq": "Le livre de caisse quotidien des petits restaurants : recettes, achats et comptage de la caisse, clôturés jour par jour. Gratuit pendant nos essais avec les premiers restaurants ; demandez-nous à rejoindre.",
+        "tanbih": "Les échéances fiscales et CNAS en Algérie, calculées selon la loi, dans Google Agenda ou Outlook, mises à jour quand la DGI proroge une date. Pro, pour les comptables, est en accès anticipé.",
         "sawti": "Un tableau parlant : touchez des images pour former une phrase et l'entendre en arabe du Golfe, arabe, anglais ou français.",
         "jadwali": "Des emplois du temps en images pour les enfants autistes, pour voir la journée étape par étape. Privé, sur le téléphone.",
         "counter_talk": "Un grand écran de saisie à deux sens pour parler avec un client sourd ou malentendant au comptoir.",
@@ -689,6 +692,7 @@
         "souq_link",
         "fatoora_lite",
         "sandouq",
+        "tanbih",
         "nawbah"
       ],
       "access": [

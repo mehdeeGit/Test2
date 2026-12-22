@@ -259,6 +259,7 @@ if(pre){pre.checked=true;show(2,false)}else show(1,false);
     fatoora_lite: { name: 'Fatoora Lite', icon: '/solutions/business/fatoora/icon.svg', try: '/solutions/business/fatoora/app/', page: '/solutions/business/fatoora/' },
     // ea: Early access (shown instead of Live). No try link: a new restaurant needs a setup code from us, so the card goes to the product page.
     sandouq: { name: 'Sandouq', icon: '/solutions/business/sandouq/icon.svg', try: '', page: '/solutions/business/sandouq/', ea: 1 },
+    tanbih: { name: 'Tanbih', icon: '/solutions/business/tanbih/icon.svg', try: '/solutions/business/tanbih/app/', page: '/solutions/business/tanbih/', free: 1, isNew: 1 },
     sawti: { name: 'Sawti', nk: 'xSaw', icon: '/solutions/accessibility/sawti/icon.svg', try: '/solutions/accessibility/sawti/app/', page: '/solutions/accessibility/sawti/', free: 1 },
     jadwali: { name: 'Jadwali', nk: 'xJad', icon: '/solutions/accessibility/jadwali/icon.svg', try: '/solutions/accessibility/jadwali/app/', page: '/solutions/accessibility/jadwali/', free: 1 },
     qissati: { name: 'Qissati', nk: 'xQis', icon: '/solutions/accessibility/qissati/icon.svg', try: '/solutions/accessibility/qissati/app/', page: '/solutions/accessibility/qissati/', free: 1, isNew: 1 },
