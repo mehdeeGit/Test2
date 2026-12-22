@@ -1,0 +1,196 @@
+// Site-wide search and "Your dock": builds search-index.json from the real pages and adds the search button, stylesheet
+// and script to every page that carries the site header, here (Test2) and in auress-apps site/.
+// Idempotent: run it as often as you like; a page that already has the current version is left alone.
+//   node _studio/search-build.mjs --site ../auress-apps/site        (Test2 and the site/ pages)
+//   node _studio/search-build.mjs                                    (Test2 only)
+//   node _studio/search-build.mjs --check [--site ...]               (changes nothing; exits 1 if anything is out of date)
+// Run it last, after menu-add.mjs, family-menu-add.mjs, _studio/build.mjs and _privacy/build.mjs (they rewrite headers).
+// What it reads from each page: that the page exists, its icon (<link rel="icon">), whether it has the EN/AR/FR switch,
+// and the menu's one-line description in three languages (from solutions/family/index.html, the menu every page shares).
+// Tags come from the pages too: "New" and "Early access" from the "New this month" strip on the home page.
+// The task words people type (keywords, in EN|AR|FR) are written here, in APPS. A new product page with no entry fails the run.
+import fs from 'node:fs'; import path from 'node:path'; import crypto from 'node:crypto'; import { fileURLToPath } from 'node:url';
+const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
+const argv = process.argv.slice(2), CHECK = argv.includes('--check');
+const SITE = argv.includes('--site') ? path.resolve(argv[argv.indexOf('--site') + 1]) : null;
+if (SITE && !fs.existsSync(path.join(SITE, '_worker.js'))) throw new Error('--site must be the auress-apps site/ folder');
+
+const CATS = {
+  sports: { en: 'Sports', ar: 'الرياضة', fr: 'Sport', c: '#7DD3FC' },
+  business: { en: 'Business', ar: 'الأعمال', fr: 'Commerce', c: '#A5B4FC' },
+  family: { en: 'Family and home', ar: 'العائلة والبيت', fr: 'Famille et maison', c: '#FDBA74' },
+  faith: { en: 'Faith and culture', ar: 'الإيمان والثقافة', fr: 'Foi et culture', c: '#F2C14E' },
+  access: { en: 'Accessibility', ar: 'إمكانية الوصول', fr: 'Accessibilité', c: '#86EFAC' },
+  community: { en: 'Communities', ar: 'المجتمعات', fr: 'Communautés', c: '#F9A8D4' },
+  productivity: { en: 'Productivity', ar: 'الإنتاجية', fr: 'Productivité', c: '#C4B5FD' },
+  page: { en: 'Auress Labs', ar: 'Auress Labs', fr: 'Auress Labs', c: '#CBD5E1' },
+};
+// id, url, category, Arabic and French names (used when the menu has none), the app's own address (for "Continue where you
+// left off"), and keywords: each "en|ar|fr" group is one idea in three languages, so a word in one finds the other two.
+const APPS = [
+  { id: 'beenatna', u: '/solutions/sports/beenatna/', c: 'sports', ar: 'بيناتنا', i: '/img/beenatna-96.webp', a: 'https://beenatna.pplx.app/app/', free: 1,
+    k: ['football|كرة القدم|football', 'soccer|كرة قدم|foot', 'match|مباراة|match', 'team|فريق|équipe', 'sports group|مجموعة رياضية|groupe sportif', 'line-up|تشكيلة|composition', 'waiting list|قائمة انتظار|liste d’attente', 'cost split|تقسيم التكاليف|partage des frais', 'who paid|من دفع|qui a payé', 'volleyball|كرة الطائرة|volley', 'basketball|كرة السلة|basket', 'padel|بادل|padel', 'man of the match|رجل المباراة|homme du match', 'tournament|بطولة|tournoi', 'points|نقاط|points', 'chat|دردشة|discussion', 'strava|سترافا|strava', 'health connect|هيلث كونكت|health connect', 'whatsapp group|قروب واتساب|groupe whatsapp', 'play|العب|jouer', 'plan a match|نظم مباراة|organiser un match', 'para sports|رياضات ذوي الإعاقة|handisport'] },
+  { id: 'clubs', u: '/solutions/sports/clubs/', c: 'sports', i: '/img/beenatna-96.webp', free: 1,
+    k: ['club|نادي|club', 'academy|أكاديمية|académie', 'league|دوري|ligue', 'tournament|بطولة|tournoi', 'live score|نتيجة مباشرة|score en direct', 'tv overlay|شاشة البث|incrustation tv', 'player stats|إحصائيات اللاعبين|statistiques joueurs', 'website widget|ودجت للموقع|widget de site', 'fixtures|جدول المباريات|calendrier des matchs', 'demo|عرض تجريبي|démo'] },
+  { id: 'digisports', u: '/solutions/sports/digisports/', c: 'sports', ar: 'ديجي سبورتس', i: '', a: '/digisports/', free: 1,
+    k: ['scoreboard|لوحة النتائج|tableau de score', 'score|نتيجة|score', 'timer|مؤقت|minuteur', 'interval|تمارين متقطعة|fractionné', 'training log|سجل التدريب|carnet d’entraînement', 'workout|تمرين|séance', 'stopwatch|ساعة إيقاف|chronomètre', 'hiit|هيت|hiit', 'offline|بدون إنترنت|hors ligne'] },
+  { id: 'omnisports', u: '/solutions/sports/omnisports/', c: 'sports', ar: 'أومني سبورتس', a: '/solutions/sports/omnisports/app/', free: 1,
+    k: ['every sport|كل الرياضات|tous les sports', 'match|مباراة|match', 'event|فعالية|événement', 'waiting list|قائمة انتظار|liste d’attente', 'cost split|تقسيم التكاليف|partage des frais', 'balanced teams|فرق متوازنة|équipes équilibrées', 'season table|ترتيب الموسم|classement de la saison', 'league|دوري|ligue', 'adaptive sport|رياضة مهيأة|sport adapté'] },
+  { id: 'cuatropadel', u: '/solutions/sports/cuatropadel/', c: 'sports', ar: 'كواترو بادل', a: '/solutions/sports/cuatropadel/app/', free: 1,
+    k: ['padel|بادل|padel', 'americano|أمريكانو|americano', 'mexicano|مكسيكانو|mexicano', 'court|ملعب|terrain', 'leaderboard|ترتيب|classement', 'racket|مضرب|raquette', 'social night|أمسية|soirée', 'rounds|جولات|tours'] },
+  { id: 'kickabout', u: '/solutions/sports/kickabout/', c: 'sports', ar: 'كيك أباوت', a: '/solutions/sports/kickabout/app/', free: 1,
+    k: ['football|كرة القدم|football', 'five a side|خماسي|foot à 5', 'seven a side|سباعي|foot à 7', 'goalkeeper|حارس مرمى|gardien', 'golden boot|الحذاء الذهبي|soulier d’or', 'pitch|ملعب|terrain', 'winner stays on|الفائز يبقى|le gagnant reste', 'match timer|مؤقت المباراة|chrono du match', 'scorers|الهدافون|buteurs'] },
+  { id: 'over-by-over', u: '/solutions/sports/over-by-over/', c: 'sports', ar: 'أوفر باي أوفر', a: '/solutions/sports/over-by-over/app/', free: 1,
+    k: ['cricket|كريكيت|cricket', 'scorecard|بطاقة النتائج|feuille de match', 'run rate|معدل الركض|taux de points', 'overs|أوفرات|overs', 'wicket|ويكيت|guichet', 'league table|جدول الدوري|classement', 'ball by ball|كرة بكرة|balle par balle'] },
+  { id: 'tools', u: '/tools/', c: 'sports', i: '', free: 1,
+    k: ['team generator|مولد الفرق|générateur d’équipes', 'random teams|فرق عشوائية|équipes au hasard', 'pick teams|اختيار الفرق|faire les équipes', 'americano|أمريكانو|americano', 'widget|ودجت|widget', 'free tools|أدوات مجانية|outils gratuits'] },
+  { id: 'mawid', u: '/solutions/business/mawid/', c: 'business', ar: 'موعد', fr: 'Mawid', a: '/solutions/business/mawid/app/',
+    k: ['booking|حجز|réservation', 'appointment|موعد|rendez-vous', 'take bookings|استقبال الحجوزات|prendre des réservations', 'salon|صالون|salon', 'clinic|عيادة|clinique', 'barber|حلاق|coiffeur', 'beauty|تجميل|beauté', 'coach|مدرب|coach', 'calendar|تقويم|agenda', 'whatsapp|واتساب|whatsapp', 'therapy centre|مركز علاج|centre de thérapie', 'reminder|تذكير|rappel'] },
+  { id: 'souq-link', u: '/solutions/business/souq-link/', c: 'business', ar: 'سوق لينك', fr: 'Souq Link', a: '/solutions/business/souq-link/app/',
+    k: ['shop|متجر|boutique', 'online store|متجر إلكتروني|boutique en ligne', 'menu|قائمة الطعام|menu', 'order|طلب|commande', 'take orders|استقبال الطلبات|prendre des commandes', 'restaurant|مطعم|restaurant', 'cafe|مقهى|café', 'sell|بيع|vendre', 'catalogue|كتالوج|catalogue', 'delivery|توصيل|livraison', 'whatsapp|واتساب|whatsapp'] },
+  { id: 'fatoora', u: '/solutions/business/fatoora/', c: 'business', ar: 'فاتورة لايت', fr: 'Fatoora Lite', a: '/solutions/business/fatoora/app/',
+    k: ['invoice|فاتورة|facture', 'quote|عرض سعر|devis', 'bill|فاتورة|note', 'receipt|إيصال|reçu', 'payment|دفع|paiement', 'vat|ضريبة القيمة المضافة|tva', 'freelancer|مستقل|indépendant', 'pdf|pdf|pdf'] },
+  { id: 'sandouq', u: '/solutions/business/sandouq/', c: 'business', ar: 'صندوق', fr: 'Sandouq', a: '/solutions/business/sandouq/app/',
+    k: ['cash book|دفتر الصندوق|livre de caisse', 'cash|نقد|espèces', 'daily sales|المبيعات اليومية|ventes du jour', 'restaurant|مطعم|restaurant', 'expenses|مصاريف|dépenses', 'till|درج النقود|tiroir-caisse', 'closing|إقفال الصندوق|clôture de caisse', 'cashier|كاشير|caissier'] },
+  { id: 'tanbih', u: '/solutions/business/tanbih/', c: 'business', ar: 'تنبيه', fr: 'Tanbih', a: '/solutions/business/tanbih/app/',
+    k: ['tax|ضريبة|impôt', 'taxes|ضرائب|impôts', 'deadline|آجال|échéance', 'tax deadline|آجال الضرائب|échéance fiscale', 'algeria|الجزائر|algérie', 'cnas|cnas|cnas', 'casnos|casnos|casnos', 'g50|g50|g50', 'dgi|dgi|dgi', 'declaration|تصريح|déclaration', 'social security|الضمان الاجتماعي|sécurité sociale', 'tax calendar|رزنامة جبائية|calendrier fiscal', 'accountant|محاسب|comptable', 'ifu|ifu|ifu', 'company|شركة|entreprise', 'reminder|تذكير|rappel'] },
+  { id: 'jadwali', u: '/solutions/accessibility/jadwali/', c: 'access', a: '/solutions/accessibility/jadwali/app/', free: 1,
+    k: ['visual schedule|جدول مصور|planning visuel', 'schedule|جدول|planning', 'pictures|صور|images', 'autism|توحد|autisme', 'routine|روتين|routine', 'child|طفل|enfant', 'school|مدرسة|école', 'first then|أولا ثم|d’abord puis'] },
+  { id: 'sawti', u: '/solutions/accessibility/sawti/', c: 'access', a: '/solutions/accessibility/sawti/app/', free: 1,
+    k: ['speak|كلام|parler', 'talk|تكلم|parler', 'help someone speak|ساعد شخصا على الكلام|aider quelqu’un à parler', 'speech|نطق|parole', 'aac|تواصل بديل|caa', 'autism|توحد|autisme', 'communication board|لوحة تواصل|tableau de communication', 'nonverbal|غير ناطق|non verbal', 'gulf arabic|اللهجة الخليجية|arabe du golfe', 'voice|صوت|voix'] },
+  { id: 'qissati', u: '/solutions/accessibility/qissati/', c: 'access', a: '/solutions/accessibility/qissati/app/', free: 1,
+    k: ['social story|قصة اجتماعية|scénario social', 'story|قصة|histoire', 'pictures|صور|images', 'child|طفل|enfant', 'autism|توحد|autisme', 'new situation|موقف جديد|situation nouvelle', 'gulf arabic|اللهجة الخليجية|arabe du golfe'] },
+  { id: 'jawazi', u: '/solutions/accessibility/jawazi/', c: 'access', a: '/solutions/accessibility/jawazi/app/', free: 1,
+    k: ['about me|عني|à propos de moi', 'communication passport|جواز تواصل|passeport de communication', 'emergency card|بطاقة طوارئ|carte d’urgence', 'qr code|رمز qr|code qr', 'medical|طبي|médical', 'needs|احتياجات|besoins', 'carer|مرافق|aidant'] },
+  { id: 'waqti', u: '/solutions/accessibility/waqti/', c: 'access', a: '/solutions/accessibility/waqti/app/', free: 1,
+    k: ['clock|ساعة|horloge', 'day clock|ساعة اليوم|horloge du jour', 'dementia|خرف|démence', 'alzheimer|الزهايمر|alzheimer', 'memory loss|فقدان الذاكرة|perte de mémoire', 'prayer times|أوقات الصلاة|heures de prière', 'elderly parent|والد مسن|parent âgé', 'grandmother|جدة|grand-mère', 'calm|هادئ|calme'] },
+  { id: 'counter-talk', u: '/solutions/accessibility/counter-talk/', c: 'access', a: '/solutions/accessibility/counter-talk/app/', free: 1,
+    k: ['deaf|أصم|sourd', 'hard of hearing|ضعيف السمع|malentendant', 'type to talk|اكتب لتتحدث|écrire pour parler', 'counter|كاونتر|comptoir', 'reception|استقبال|accueil', 'pharmacy|صيدلية|pharmacie', 'conversation|محادثة|conversation'] },
+  { id: 'waslah', u: '/solutions/accessibility/waslah/', c: 'access', a: '/solutions/accessibility/waslah/app/', free: 1,
+    k: ['accessibility check|فحص إمكانية الوصول|vérifier l’accessibilité', 'website|موقع|site web', 'wcag|wcag|wcag', 'audit|تدقيق|audit', 'contrast|تباين|contraste', 'screen reader|قارئ الشاشة|lecteur d’écran'] },
+  { id: 'daftar-bayti', u: '/solutions/family/daftar-bayti/', c: 'family', a: '/solutions/family/daftar-bayti/app/', free: 1,
+    k: ['renewal|تجديد|renouvellement', 'istimara|استمارة|istimara', 'qid|البطاقة الشخصية|qid', 'fahes|فحص|fahes', 'car|سيارة|voiture', 'home|بيت|maison', 'reminder|تذكير|rappel', 'passport|جواز|passeport', 'ac service|صيانة المكيف|entretien clim', 'water tank|خزان الماء|réservoir d’eau', 'expiry|انتهاء|expiration', 'family|عائلة|famille'] },
+  { id: 'awraqi', u: '/solutions/family/awraqi/', c: 'family', a: '/solutions/family/awraqi/app/', free: 1,
+    k: ['passport|جواز|passeport', 'renew a passport|تجديد جواز السفر|renouveler un passeport', 'id card|بطاقة التعريف|carte d’identité', 'cnibe|cnibe|cnibe', 'consulate|قنصلية|consulat', 'apostille|تصديق|apostille', 'power of attorney|وكالة|procuration', 'birth certificate|شهادة الميلاد|acte de naissance', 'algeria|الجزائر|algérie', 'papers|أوراق|papiers', 'documents|وثائق|documents', 'abroad|في الخارج|à l’étranger', 'expiry reminder|تذكير بالانتهاء|rappel d’expiration'] },
+  { id: 'lammah', u: '/solutions/communities/lammah/', c: 'community', a: '/solutions/communities/lammah/app/', free: 1,
+    k: ['gathering|تجمع|réunion', 'invitation|دعوة|invitation', 'invite|ادعو|inviter', 'party|حفلة|fête', 'eid|عيد|aïd', 'rsvp|تأكيد الحضور|réponse', 'headcount|عدد الحضور|nombre d’invités', 'who brings what|من يجلب ماذا|qui apporte quoi', 'family|عائلة|famille', 'wedding|عرس|mariage', 'share costs|تقسيم المصاريف|partager les frais'] },
+  { id: 'nawbah', u: '/solutions/productivity/nawbah/', c: 'productivity', a: '/solutions/productivity/nawbah/app/', free: 1,
+    k: ['rota|جدول المناوبات|planning', 'shift|نوبة|service', 'staff|موظفين|personnel', 'schedule|جدول|horaire', 'team|فريق|équipe', 'roster|قائمة المناوبات|tableau de service', 'swap shifts|تبديل النوبات|échanger des services'] },
+  { id: 'wirdna', u: '/solutions/faith/wirdna/', c: 'faith', a: '/solutions/faith/wirdna/app/', free: 1, forever: 1,
+    k: ['quran|القرآن|coran', 'khatma|ختمة|khatma', 'juz|جزء|juz', 'hizb|حزب|hizb', 'read together|نقرأ معا|lire ensemble', 'family|عائلة|famille', 'ramadan|رمضان|ramadan', 'wird|ورد|wird', 'group reading|قراءة جماعية|lecture en groupe'] },
+  { id: 'zakati', u: '/solutions/faith/zakati/', c: 'faith', en: 'Zakati', ar: 'زكاتي', fr: 'Zakati', a: '/solutions/faith/zakati/app/', free: 1, forever: 1,
+    k: ['zakat|زكاة|zakat', 'pay my zakat|إخراج الزكاة|payer ma zakat', 'nisab|نصاب|nisab', 'gold|ذهب|or', 'silver|فضة|argent', 'cash|نقود|liquidités', 'savings|مدخرات|épargne', 'shares|أسهم|actions', 'livestock|أنعام|bétail', 'harvest|زروع|récolte', 'charity|صدقة|aumône', 'hawl|حول|hawl', 'calculator|حاسبة|calculatrice', 'zakat al fitr|زكاة الفطر|zakat al-fitr'] },
+  // pages (shown after the apps, no heart)
+  { id: 'start', u: '/start/', c: 'page', y: 'page', n: { en: 'Start a project', ar: 'ابدأ مشروعًا', fr: 'Démarrer un projet' }, l: { en: 'Ask us to build an app or a website for you', ar: 'اطلب منا بناء تطبيق أو موقع لك', fr: 'Demandez-nous de créer une app ou un site' },
+    k: ['build an app|بناء تطبيق|créer une app', 'project|مشروع|projet', 'custom software|برمجيات مخصصة|logiciel sur mesure', 'website|موقع|site web', 'quote|عرض سعر|devis', 'hire|توظيف|embaucher'] },
+  { id: 'services', u: '/services/', c: 'page', y: 'page', n: { en: 'Services', ar: 'الخدمات', fr: 'Services' }, l: { en: 'What we build for businesses and groups', ar: 'ما نبنيه للأعمال والمجموعات', fr: 'Ce que nous créons pour les entreprises et les groupes' },
+    k: ['services|خدمات|services', 'development|تطوير|développement', 'design|تصميم|design', 'website|موقع|site web'] },
+  { id: 'contact', u: '/contact/', c: 'page', y: 'page', n: { en: 'Contact us', ar: 'تواصل معنا', fr: 'Nous contacter' }, l: { en: 'Send a message or ask for help', ar: 'أرسل رسالة أو اطلب المساعدة', fr: 'Envoyez un message ou demandez de l’aide' },
+    k: ['contact|تواصل|contact', 'help|مساعدة|aide', 'support|دعم|assistance', 'message|رسالة|message', 'email|بريد|e-mail', 'whatsapp|واتساب|whatsapp', 'question|سؤال|question'] },
+  { id: 'guides', u: '/guides/', c: 'page', y: 'page', n: { en: 'Guides', ar: 'الأدلة', fr: 'Guides' }, l: { en: 'Step-by-step guides for groups and clubs', ar: 'أدلة خطوة بخطوة للمجموعات والأندية', fr: 'Guides pas à pas pour groupes et clubs' },
+    k: ['guide|دليل|guide', 'how to|كيف|comment', 'tutorial|شرح|tutoriel', 'help|مساعدة|aide'] },
+  { id: 'privacy', u: '/privacy/', c: 'page', y: 'page', n: { en: 'Privacy', ar: 'الخصوصية', fr: 'Confidentialité' }, l: { en: 'How our apps treat your data', ar: 'كيف تتعامل تطبيقاتنا مع بياناتك', fr: 'Comment nos apps traitent vos données' },
+    k: ['privacy|خصوصية|confidentialité', 'data|بيانات|données', 'delete my data|حذف بياناتي|supprimer mes données', 'gdpr|حماية البيانات|rgpd'] },
+];
+// category hubs, as results after the apps
+const HUBS = [['sports', '/solutions/sports/'], ['business', '/solutions/business/'], ['access', '/solutions/accessibility/'], ['family', '/solutions/family/'], ['community', '/solutions/communities/'], ['productivity', '/solutions/productivity/'], ['faith', '/solutions/faith/']];
+const INTENTS = {
+  en: [['Pay my zakat', 'zakat'], ['Renew a passport', 'passport'], ['Plan a match', 'match'], ['Take bookings', 'booking'], ['Meet my tax deadline', 'tax deadline'], ['Help someone speak', 'speak']],
+  ar: [['أخرج زكاتي', 'زكاة'], ['جدّد جواز السفر', 'جواز'], ['نظّم مباراة', 'مباراة'], ['استقبل الحجوزات', 'حجز'], ['لا تفوّت آجال الضرائب', 'آجال الضرائب'], ['ساعد شخصًا على الكلام', 'كلام']],
+  fr: [['Payer ma zakat', 'zakat'], ['Renouveler un passeport', 'passeport'], ['Organiser un match', 'match'], ['Prendre des réservations', 'réservation'], ['Tenir mes échéances fiscales', 'échéance fiscale'], ['Aider quelqu’un à parler', 'parler']],
+};
+
+// ---------- read the pages ----------
+const rd = (f) => fs.readFileSync(f, 'utf8');
+function pageFile(u) { // where a URL's HTML lives: Test2 for its own folders, site/ for the rest
+  const t2 = u.replace(/^\/solutions\/sports\/(omnisports|cuatropadel|kickabout|over-by-over)\//, '/solutions/$1/');
+  const a = path.join(ROOT, t2, 'index.html'); if (fs.existsSync(a)) return a;
+  if (SITE) { const b = path.join(SITE, u, 'index.html'); if (fs.existsSync(b)) return b; }
+  return null;
+}
+const FAM = rd(path.join(ROOT, 'solutions/family/index.html'));
+const N = JSON.parse(/const N=(\{.*?\});\n/.exec(FAM)[1]);
+const HEAD = FAM.slice(FAM.indexOf('<header'), FAM.indexOf('</header>'));
+const MENU = {}; // url -> {en,ar,fr name, en,ar,fr line}
+for (const m of HEAD.matchAll(/<a href="([^"]+)"[^>]*><b(?: data-t="(\w+)")?>([^<]+)<\/b><small(?: data-t="(\w+)")?>([^<]+)<\/small>/g)) {
+  MENU[m[1]] = { n: { en: m[3], ar: m[2] && N.ar[m[2]], fr: m[2] && N.fr[m[2]] }, l: { en: m[5], ar: m[4] && N.ar[m[4]], fr: m[4] && N.fr[m[4]] } };
+}
+// "New this month" on the home page: New and Early access tags
+const HOME = SITE ? rd(path.join(SITE, 'index.html')) : '';
+const NEWS = {}, NA = (/<div class="na">(.*?)<\/section>/s.exec(HOME) || [])[1] || '';
+for (const m of NA.matchAll(/<a href="([^"]+)"[^>]*>(.*?)<\/a>/gs)) { const k = /class="(new|soon)"/.exec(m[2]); if (k) NEWS[m[1]] = k[1] === 'new' ? 'new' : 'early'; }
+if (SITE && !Object.keys(NEWS).length) throw new Error('home page: the "New this month" strip was not found');
+const FALLBACK_LINES = { // only for entries the shared menu does not carry yet
+  zakati: { en: 'Private zakat calculator', ar: 'حاسبة زكاة خاصة', fr: 'Calculateur de zakat privé' },
+};
+const fail = []; const apps = [];
+for (const e of APPS) {
+  const f = pageFile(e.u); if (!f && !(e.u.startsWith('/solutions/sports/') || ['/tools/', '/contact/', '/guides/'].includes(e.u)) ) fail.push('no page for ' + e.u);
+  const html = f ? rd(f) : '', menu = MENU[e.u] || {};
+  const icon = e.i != null ? e.i : ((/<link rel=["']icon["'][^>]*href=["']([^"']+\.svg)["']/.exec(html) || [])[1] || '');
+  const n = e.n || { en: (menu.n && menu.n.en) || e.en, ar: (menu.n && menu.n.ar) || e.ar || (menu.n && menu.n.en), fr: (menu.n && menu.n.fr) || e.fr || (menu.n && menu.n.en) };
+  const l = e.l || (menu.l && menu.l.en ? menu.l : FALLBACK_LINES[e.id]);
+  if (!l || !l.en || !l.ar || !l.fr) fail.push('no one-line description in three languages for ' + e.id);
+  if (!n.en) fail.push('no name for ' + e.id);
+  const tags = []; if (e.free) tags.push('free'); if (e.forever) tags.push('forever'); if (NEWS[e.u]) tags.push(NEWS[e.u]);
+  const o = { id: e.id, y: e.y || 'app', u: e.u, c: e.c, n, l: l && { en: l.en.replace(/ · Early access$/, ''), ar: l.ar.replace(/ · وصول مبكر$/, ''), fr: l.fr.replace(/ · Accès anticipé$/, '') } };
+  if (icon) o.i = icon; if (tags.length) o.t = tags; if (e.a) o.a = e.a; if (/data-l=["']ar["']/.test(html)) o.ml = 1; o.k = e.k;
+  apps.push(o);
+}
+for (const [c, u] of HUBS) {
+  const m = MENU[u], f = pageFile(u); if (!f) fail.push('no hub page ' + u);
+  const n = c === 'sports' ? { en: 'Sports', ar: 'الرياضة', fr: 'Sport' } : { en: CATS[c].en, ar: CATS[c].ar, fr: CATS[c].fr };
+  const l = m ? m.l : { en: 'All ' + CATS[c].en.toLowerCase() + ' apps', ar: 'كل تطبيقات ' + CATS[c].ar, fr: 'Toutes les apps ' + CATS[c].fr.toLowerCase() };
+  apps.push({ id: 'hub-' + c, y: 'hub', u, c, n, l: { en: l.en, ar: l.ar || l.en, fr: l.fr || l.en }, ...(f && /data-l=["']ar["']/.test(rd(f)) ? { ml: 1 } : {}), k: [CATS[c].en.toLowerCase() + '|' + CATS[c].ar + '|' + CATS[c].fr.toLowerCase()] });
+}
+// every product page must be in the index (keeps search in sync with the site)
+const known = new Set(APPS.map(e => e.u.replace(/^\/solutions\/sports\/(omnisports|cuatropadel|kickabout|over-by-over)\//, '/solutions/$1/')));
+for (const cat of fs.readdirSync(path.join(ROOT, 'solutions'))) {
+  const d = path.join(ROOT, 'solutions', cat); if (!fs.statSync(d).isDirectory()) continue;
+  if (['omnisports', 'cuatropadel', 'kickabout', 'over-by-over'].includes(cat)) continue;
+  for (const p of fs.readdirSync(d)) { if (p === 'admin' || p === 'shared' || p === 'app') continue; if (fs.existsSync(path.join(d, p, 'index.html')) && !known.has('/solutions/' + cat + '/' + p + '/')) fail.push('product page /solutions/' + cat + '/' + p + '/ has no entry in APPS (_studio/search-build.mjs)'); }
+}
+if (fail.length) { console.error('search-build: ' + fail.join('\n  ')); process.exit(1); }
+
+const index = { cats: CATS, intents: INTENTS, apps };
+const JSON_TXT = JSON.stringify(index);
+const JS = rd(path.join(ROOT, 'search/search.js')), CSS = rd(path.join(ROOT, 'search/search.css'));
+const V = crypto.createHash('sha256').update(JS).update(CSS).update(JSON_TXT).digest('hex').slice(0, 10);
+
+// ---------- write the files and the page includes ----------
+let changed = 0, out = [];
+function write(f, s) { if (fs.existsSync(f) && rd(f) === s) return; changed++; out.push(path.relative(path.join(ROOT, '..'), f)); if (!CHECK) { fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, s); } }
+write(path.join(ROOT, 'search-index.json'), JSON_TXT + '\n');
+if (SITE) { write(path.join(SITE, 'search-index.json'), JSON_TXT + '\n'); write(path.join(SITE, 'search/search.js'), JS); write(path.join(SITE, 'search/search.css'), CSS); }
+
+const SKIP_DIR = new Set(['node_modules', '.git', '_studio', '_privacy', '_tanbih', 'search', 'app', 'b', 's', 'c', 'e', 't', 'v', 'admin', 'business-admin', 'hq', 'family', 'digisports', 'assets', 'img', 'vendor', 'handover']);
+const KEEP_FAMILY = (p) => /\/solutions\/family$/.test(p); // the Family hub folder is a real page folder (not Mawid's private family/)
+function pages(root) {
+  const res = [];
+  (function walk(d) { for (const e of fs.readdirSync(d, { withFileTypes: true })) { const p = path.join(d, e.name);
+    if (e.isDirectory()) { if (SKIP_DIR.has(e.name) && !(e.name === 'family' && KEEP_FAMILY(p)) && !(e.name === 'digisports' && p.includes(path.join('solutions', 'sports')))) continue; walk(p); }
+    else if (/^(index|404)\.html$/.test(e.name)) res.push(p); } })(root);
+  return res;
+}
+const BTN = (q) => `<button class=${q}srch-b${q} type=${q}button${q} data-srch-open aria-label=${q}Search apps${q} aria-keyshortcuts=${q}/ Control+K Meta+K${q}><svg viewBox=${q}0 0 24 24${q} width=${q}22${q} height=${q}22${q} aria-hidden=${q}true${q} focusable=${q}false${q}><path d=${q}M10.5 4a6.5 6.5 0 1 1 0 13 6.5 6.5 0 0 1 0-13zM15.5 15.5 20 20${q} fill=${q}none${q} stroke=${q}currentColor${q} stroke-width=${q}2${q} stroke-linecap=${q}round${q}/></svg><span class=${q}srch-bl${q} data-srch-t=${q}search${q}>Search</span><kbd aria-hidden=${q}true${q}>/</kbd></button>`;
+const CSS_TAG = `<link rel="stylesheet" href="/search/search.css?v=${V}">`, JS_TAG = `<script src="/search/search.js?v=${V}" defer></script>`;
+let pagesDone = 0;
+for (const f of pages(ROOT).concat(SITE ? pages(SITE) : [])) {
+  let s = rd(f); const before = s;
+  const hr = /<div class=(["'])hr\1>/.exec(s); if (!hr) continue;
+  if (/<meta http-equiv=["']refresh/i.test(s)) continue;
+  const q = hr[1];
+  // button: first thing in the header's right-hand group (before "Talk to us" and the menu button)
+  s = s.replace(/<button class=(["'])srch-b\1[^>]*>.*?<\/button>/s, '');
+  s = s.replace(hr[0], hr[0] + BTN(q));
+  // stylesheet in the head, script at the end of the body (replacing any older version)
+  s = s.replace(/<link rel="stylesheet" href="\/search\/search\.css\?v=[^"]*">/g, '').replace(/<script src="\/search\/search\.js\?v=[^"]*" defer><\/script>/g, '');
+  // in the head; pages that leave out </head> get it just before the skip link or the header, where the body starts
+  if (/<\/head>/i.test(s)) s = s.replace(/<\/head>/i, CSS_TAG + '</head>');
+  else { const at = [s.indexOf('<a class="skip"'), s.indexOf("<a class='skip'"), s.indexOf('<header')].filter(i => i >= 0).sort((a, b) => a - b)[0]; s = s.slice(0, at) + CSS_TAG + s.slice(at); }
+  const end = s.lastIndexOf('</body>'); s = end >= 0 ? s.slice(0, end) + JS_TAG + s.slice(end) : s + JS_TAG;
+  pagesDone++;
+  if (s !== before) write(f, s);
+}
+console.log(`search-build: version ${V}, ${apps.length} entries, ${pagesDone} pages with the header, ${changed} files ${CHECK ? 'out of date' : 'written'}`);
+if (CHECK && changed) { console.log('  ' + out.join('\n  ')); process.exit(1); }
