@@ -1,0 +1,15 @@
+/* Tanbih service worker: after the first visit the app works offline (network first for the page, cache for its files).
+   It caches only the app's own files. Map tiles from tile.openstreetmap.org are never stored (OSM tile policy: no bulk caching),
+   and the calendar feeds are not cached here so that a subscription always gets the latest dates. */
+const CACHE = 'tanbih-1';
+const SHELL = ['./', 'app.css?v=1', 'leaflet/leaflet.css?v=1', '../engine.js?v=1', 'rules.js?v=1', 'data/dz.js?v=1', 'words.js?v=1', 'art.js?v=1', 'keys.js?v=1', 'sheet.js?v=1',
+  'leaflet/leaflet.js?v=1', 'map.js?v=1', 'pro.js?v=1', 'app.js?v=1', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', '../icon.svg'];
+self.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting())); });
+self.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k.startsWith('tanbih-') && k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim())); });
+const save = (req, r) => { if (r && r.ok && r.type === 'basic') { const copy = r.clone(); caches.open(CACHE).then((c) => c.put(req, copy)); } return r; };
+self.addEventListener('fetch', (e) => {
+  const req = e.request; const u = new URL(req.url);
+  if (req.method !== 'GET' || u.origin !== location.origin || u.pathname.startsWith('/api/') || u.pathname.endsWith('.ics')) return;
+  if (req.mode === 'navigate') { e.respondWith(fetch(req, { cache: 'no-cache' }).then((r) => { if (r.ok) { const c = r.clone(); caches.open(CACHE).then((x) => x.put('./', c)); } return r; }).catch(() => caches.match('./'))); return; }
+  e.respondWith(caches.match(req).then((hit) => hit || fetch(req).then((r) => save(req, r))));
+});

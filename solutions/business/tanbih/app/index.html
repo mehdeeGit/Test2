@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="fr-DZ" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://tile.openstreetmap.org; connect-src 'self'; font-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#F4F5FA" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0B0F1C" media="(prefers-color-scheme: dark)">
+<meta name="description" content="Tanbih : toutes vos échéances fiscales et sociales en Algérie (G50, G12, CNAS, CASNOS, CNRC), avec la base légale, dans votre agenda.">
+<title>Tanbih · Échéances fiscales et sociales</title>
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="leaflet/leaflet.css?v=1">
+<link rel="stylesheet" href="app.css?v=1">
+</head>
+<body>
+<div id="app"><main id="main" tabindex="-1" style="padding:24px"><p>Tanbih · تنبيه</p></main></div>
+<dialog id="dlg"></dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="vh" id="live" aria-live="polite"></div>
+<div id="print" aria-hidden="true"></div>
+<noscript><p style="padding:16px">Tanbih a besoin de JavaScript. · يحتاج تنبيه إلى JavaScript. · Tanbih needs JavaScript.</p></noscript>
+<script src="../engine.js?v=1"></script>
+<script src="rules.js?v=1"></script>
+<script src="data/dz.js?v=1"></script>
+<script src="words.js?v=1"></script>
+<script src="art.js?v=1"></script>
+<script src="keys.js?v=1"></script>
+<script src="sheet.js?v=1"></script>
+<script src="leaflet/leaflet.js?v=1"></script>
+<script src="map.js?v=1"></script>
+<script src="pro.js?v=1"></script>
+<script src="app.js?v=1"></script>
+</body>
+</html>
