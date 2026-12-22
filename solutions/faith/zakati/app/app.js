@@ -29,7 +29,7 @@
   function clean(s) { // also used for a backup file: never trust it
     const o = blank(); if (!s || typeof s !== 'object') return o;
     o.done = !!s.done; const t = s.set || {};
-    o.notice = o.done && (s.notice === 'rules2' || t.school === 'common') ? 'rules2' : ''; // v1 'common' rules changed under it: tell the person once
+    const wasV1 = o.done && (s.notice === 'rules2' || t.school === 'common'); // v1 'common' rules changed under it: tell the person once, if a change applies to them
     o.set.lang = LCODES.includes(t.lang) ? t.lang : ''; o.set.cur = cur3(t.cur, ''); o.set.school = SCHOOLS.includes(t.school) ? t.school : 'texts'; // an older 'common' (v1) becomes the texts
     o.set.nisab = ['gold', 'silver'].includes(t.nisab) ? t.nisab : ''; o.set.weights = t.weights === 'alt' ? 'alt' : 'common'; o.set.year = t.year === 'solar' ? 'solar' : 'lunar';
     o.set.debts = ['auto', 'deduct', 'none'].includes(t.debts) ? t.debts : 'auto'; o.set.jewel = ['count', 'exempt'].includes(t.jewel) ? t.jewel : 'auto'; o.set.cropKg = decs(t.cropKg) || '653'; o.set.costs = ['auto', 'none', 'debts', 'costs'].includes(t.costs) ? t.costs : 'auto';
@@ -43,8 +43,12 @@
     const pf = (s.prices || {}).fetched; if (pf && typeof pf === 'object' && decs(pf.xau) && decs(pf.xag)) { const u = {}; for (const [k, v] of Object.entries(pf.usd || {})) if (/^[A-Z]{3}$/.test(k) && decs(v)) u[k] = decs(v); o.prices.fetched = { at: +pf.at || 0, date: str(pf.date, 10), source: str(pf.source, 80), xau: pf.xau, xag: pf.xag, usd: u }; }
     const pm = (s.prices || {}).manual || {}; const r = {}; for (const [k, v] of Object.entries(pm.rates || {})) if (/^[A-Z]{3}$/.test(k) && decs(v)) r[k] = decs(v);
     o.prices.manual = { base: cur3(pm.base, ''), xau: decs(pm.xau), xag: decs(pm.xag), rates: r };
+    o.notice = wasV1 && rulesChanges(o).length ? 'rules2' : '';
     return o;
   }
+  // which v1 -> v2 changes apply to this person: debts only if they left debts on the default, shares only if a long-term line has no %
+  const sharesNoPct = (st) => st.items.filter((i) => i.type === 'shares' && i.mode !== 'trade' && !i.pct);
+  const rulesChanges = (st) => [st.set.debts === 'auto' ? 'debts' : '', sharesNoPct(st).length ? 'shares' : ''].filter(Boolean);
   let S; let mem = null;
   function load() { try { const raw = localStorage.getItem(SK); S = clean(raw ? JSON.parse(raw) : null); } catch (e) { S = clean(mem); } }
   function save() { mem = JSON.parse(JSON.stringify(S)); try { localStorage.setItem(SK, JSON.stringify(S)); } catch (e) { /* private mode: this visit only */ } }
@@ -221,8 +225,8 @@
   const NAV = [['home', 'home', 'navHome'], ['wealth', 'wealth', 'navWealth'], ['farm', 'farm', 'navFarm', 'navFarmShort'], ['learn', 'learn', 'navLearn']];
   // shown once after v1 data loads under the v2 rules: what changed, and a one-tap way back to the previous choices
   function rulesNotice() {
-    if (S.notice !== 'rules2') return '';
-    return '<section class="notice" aria-labelledby="rn-h"><h2 id="rn-h" tabindex="-1">' + esc(t('rulesNewH')) + '</h2><p>' + esc(t('rulesNewP')) + '</p><ul><li>' + esc(t('rulesNewDebts')) + '</li><li>' + esc(t('rulesNewShares')) + '</li></ul>' +
+    if (S.notice !== 'rules2' || !rulesChanges(S).length) return '';
+    return '<section class="notice" aria-labelledby="rn-h"><h2 id="rn-h" tabindex="-1">' + esc(t('rulesNewH')) + '</h2><p>' + esc(t('rulesNewP')) + '</p><ul>' + rulesChanges(S).map((k) => '<li>' + esc(t(k === 'debts' ? 'rulesNewDebts' : 'rulesNewShares')) + '</li>').join('') + '</ul>' +
       '<div class="row"><button class="btn p" type="button" data-act="rulesKeep">' + esc(t('rulesKeep')) + '</button><button class="btn" type="button" data-act="rulesOk">' + esc(t('rulesOk')) + '</button><a class="btn q" href="#/settings">' + esc(t('rulesSettings')) + '</a></div></section>';
   }
   function shell(inner, aside) {
@@ -497,7 +501,7 @@
     catch (e) { toast(t('restoreFail')); }
   }
   async function doDecrypt() { try { const e = pending; const pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: unb64(e.iv) }, await keyFrom($('#b-pass').value, unb64(e.salt)), unb64(e.ct)); restore(JSON.parse(new TextDecoder().decode(pt))); } catch (x) { $('#e-err').textContent = t('errPassWrong'); } }
-  function restore(d) { if (!confirm(t('restoreQ'))) return; S = clean(d); S.done = !!(S.set.nisab && S.set.cur); save(); closeDlg(); applyLang(S.set.lang || L).then(render); toast(t('restoreDone')); }
+  function restore(d) { if (!confirm(t('restoreQ'))) return; S = clean(d); S.done = !!(S.set.nisab && S.set.cur); save(); closeDlg(); applyLang(S.set.lang || L).then(() => { render(); const h = $('#rn-h'); if (h) h.focus(); }); toast(t('restoreDone')); }
 
   /* ---------- language, theme ---------- */
   async function applyLang(l) { l = LCODES.includes(l) ? l : 'en'; await loadLang(l); L = l; const h = document.documentElement; h.lang = l; h.dir = l === 'ar' ? 'rtl' : 'ltr'; document.title = t('app') + ' · ' + t('tagline'); nfC.x = 0; Object.keys(nfC).forEach((k) => delete nfC[k]); Object.keys(nfP).forEach((k) => delete nfP[k]); }
@@ -531,7 +535,7 @@
     if (a === 'next') { if (step === 2) { S.set.cur = $('#u-cur').value; if (!S.set.school) S.set.school = 'texts'; save(); } if (step === 1 && !S.set.lang) { S.set.lang = L; save(); } step++; render(); $('#main').focus(); return; }
     if (a === 'back') { step = Math.max(1, step - 1); render(); $('#main').focus(); return; }
     if (a === 'rulesKeep' || a === 'rulesOk') {
-      if (a === 'rulesKeep') { S.set.debts = 'deduct'; for (const it of S.items) if (it.type === 'shares' && it.mode !== 'trade' && !it.pct) it.pct = '25'; }
+      if (a === 'rulesKeep') { if (S.set.debts === 'auto') S.set.debts = 'deduct'; for (const it of sharesNoPct(S)) it.pct = '25'; } /* only what v1 decided for them: an explicit choice stays */
       S.notice = ''; save(); render(); const h1 = $('#main h1'); if (h1) { h1.setAttribute('tabindex', '-1'); h1.focus(); }
       toast(t(a === 'rulesKeep' ? 'rulesKept' : 'rulesAccepted')); return;
     }
