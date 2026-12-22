@@ -3,7 +3,7 @@
   "en": {
     "xQis": "Qissati",
     "xJaw": "Jawazi",
-    "xWaq": "Waqti", "xZak": "Zakati", "work_langs_zakati": "11, including العربية, English and Français",
+    "xWaq": "Waqti", "xZak": "Zakati", "work_langs_zakati": "11, including العربية, English and Français", "xAwr": "Awraqi", "work_langs_awraqi": "العربية, Français, English",
     "skip": "Skip to content", "home": "Home", "lang_group": "Language · اللغة · Langue",
     "crumb_services": "Services", "crumb_process": "How a project works", "crumb_start": "Start a project", "crumb_work": "Our work",
     "k_services": "Services", "k_process": "How we work", "k_start": "Start a project", "k_work": "Our work",
@@ -25,7 +25,7 @@
   "ar": {
     "xQis": "قصّتي",
     "xJaw": "جوازي",
-    "xWaq": "وقتي", "xZak": "زكاتي", "work_langs_zakati": "11، منها العربية والإنجليزية والفرنسية",
+    "xWaq": "وقتي", "xZak": "زكاتي", "work_langs_zakati": "11، منها العربية والإنجليزية والفرنسية", "xAwr": "أوراقي", "work_langs_awraqi": "العربية والفرنسية والإنجليزية",
     "skip": "انتقل إلى المحتوى", "home": "الرئيسية", "lang_group": "Language · اللغة · Langue",
     "crumb_services": "الخدمات", "crumb_process": "كيف يسير المشروع", "crumb_start": "ابدأ مشروعك", "crumb_work": "أعمالنا",
     "k_services": "الخدمات", "k_process": "طريقة عملنا", "k_start": "ابدأ مشروعك", "k_work": "أعمالنا",
@@ -47,7 +47,7 @@
   "fr": {
     "xQis": "Qissati",
     "xJaw": "Jawazi",
-    "xWaq": "Waqti", "xZak": "Zakati", "work_langs_zakati": "11, dont العربية, English et Français",
+    "xWaq": "Waqti", "xZak": "Zakati", "work_langs_zakati": "11, dont العربية, English et Français", "xAwr": "Awraqi", "work_langs_awraqi": "العربية, Français, English",
     "skip": "Aller au contenu", "home": "Accueil", "lang_group": "Language · اللغة · Langue",
     "crumb_services": "Services", "crumb_process": "Déroulement d'un projet", "crumb_start": "Démarrer un projet", "crumb_work": "Nos réalisations",
     "k_services": "Services", "k_process": "Notre méthode", "k_start": "Démarrer un projet", "k_work": "Nos réalisations",

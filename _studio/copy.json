@@ -575,6 +575,7 @@
         "nawbah": "A staff rota for small teams: plan the week, then share one link, a code to scan in the staff room and a picture for WhatsApp.",
         "wirdna": "A group khatma: share the 30 juz among family or friends, send each person their part on WhatsApp and see the whole board fill up. Free, private, on your phone.",
         "zakati": "A private zakat calculator: cash, gold and silver, shares, business, livestock and harvests, with the Hijri calendar and every rule explained. Nothing leaves your phone.",
+        "awraqi": "A private safe for Algerians abroad: the camera reads your passport, reminders come before anything expires, a scanner makes clean PDFs and every consular procedure links to its official source. Encrypted on your phone.",
         "qissati": "Picture stories that help a child know what will happen: wudu, Taraweeh, the first fasting day, Eid, the clinic and the airport, with your own photos and voice.",
         "jawazi": "An “about me” passport that helps people who don’t know you understand how to communicate with you, printed as a wallet card with a code to scan in Arabic, English or French.",
         "waqti": "A calm day clock for a parent or grandparent living with memory loss: the day by the prayers, the next prayer and who is visiting, with family photos and voices. Stays on the tablet."
@@ -622,6 +623,7 @@
         "nawbah": "جدول مناوبات للفرق الصغيرة: خطّط الأسبوع، ثم شارك رابطاً واحداً ورمزاً يُمسح في غرفة الموظفين وصورة لواتساب.",
         "wirdna": "ختمة جماعية: وزّع الأجزاء الثلاثين على العائلة أو الأصدقاء، وأرسل لكل شخص نصيبه على واتساب، وشاهد اللوحة تكتمل. مجاني وخاص وعلى هاتفك.",
         "zakati": "حاسبة زكاة خاصة: النقد والذهب والفضة والأسهم والتجارة والأنعام والزروع، مع التقويم الهجري وشرح كل حكم. لا يغادر شيء هاتفك.",
+        "awraqi": "خزنة خاصة للجزائريين في الخارج: تقرأ الكاميرا جواز سفرك، وتصلك التذكيرات قبل انتهاء أي وثيقة، ويصنع الماسح ملفات PDF نظيفة، وكل إجراء قنصلي مرتبط بمصدره الرسمي. مشفّر على هاتفك.",
         "qissati": "قصص مصوّرة تساعد الطفل على معرفة ما سيحدث: الوضوء والتراويح وأول يوم صيام والعيد والعيادة والمطار، بصورك وصوتك.",
         "jawazi": "جواز «عنّي» يساعد من لا يعرفك على فهم طريقة التواصل معك، يُطبع بطاقة للمحفظة فيها رمز للمسح بالعربية أو الإنجليزية أو الفرنسية.",
         "waqti": "ساعة يوم هادئة لأحد الوالدين أو الأجداد ممن يعيشون مع ضعف الذاكرة: اليوم بالصلوات، والصلاة القادمة، ومن سيزور، مع صور العائلة وأصواتها. تبقى على الجهاز."
@@ -669,6 +671,7 @@
         "nawbah": "Un planning pour les petites équipes : planifiez la semaine, puis partagez un lien, un code à scanner dans la salle du personnel et une image pour WhatsApp.",
         "wirdna": "Une khatma de groupe : partagez les 30 juz entre la famille ou les amis, envoyez à chacun sa part sur WhatsApp et regardez le tableau se remplir. Gratuit, privé, sur votre téléphone.",
         "zakati": "Un calculateur de zakat privé : argent, or et argent métal, actions, commerce, bétail et récoltes, avec le calendrier hégirien et chaque règle expliquée. Rien ne quitte votre téléphone.",
+        "awraqi": "Un coffre privé pour les Algériens de l’étranger : l’appareil photo lit votre passeport, les rappels arrivent avant chaque expiration, le scanner fait des PDF nets et chaque démarche consulaire renvoie à sa source officielle. Chiffré sur votre téléphone.",
         "qissati": "Des histoires en images qui aident un enfant à savoir ce qui va se passer : le wudu, Tarawih, le premier jeûne, l'Aïd, la clinique et l'aéroport, avec vos photos et votre voix.",
         "jawazi": "Un passeport « à propos de moi » qui aide les personnes qui ne vous connaissent pas à comprendre comment communiquer avec vous, imprimé en carte avec un code à scanner en arabe, anglais ou français.",
         "waqti": "Une horloge du jour apaisante pour un parent ou un grand-parent qui vit avec des troubles de la mémoire : le jour par les prières, la prochaine prière et qui vient, avec les photos et les voix de la famille. Reste sur la tablette."
@@ -704,7 +707,8 @@
         "daftar_bayti",
         "lammah",
         "wirdna",
-        "zakati"
+        "zakati",
+        "awraqi"
       ],
       "badge_new_until_live_checked": [
         "daftar_bayti",
