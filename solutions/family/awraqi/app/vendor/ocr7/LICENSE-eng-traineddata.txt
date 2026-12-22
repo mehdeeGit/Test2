@@ -1,0 +1,2 @@
+eng.traineddata.gz: the English LSTM model "best_int" from Tesseract tessdata (https://github.com/tesseract-ocr/tessdata_best),
+Apache License 2.0, packaged by @tesseract.js-data/eng 4.0.0 (MIT). Self-hosted so the OCR runs with no outside server.
