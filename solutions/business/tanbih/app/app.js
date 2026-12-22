@@ -41,7 +41,7 @@
   // ---------- toasts, live region, dialog ----------
   let toastT = 0;
   function toast(msg, act) {
-    const el = $('#toast'); el.innerHTML = esc(msg) + (act ? ' <button class="btn sm g" style="color:inherit;min-height:44px" id="toastAct">' + esc(act.label) + '</button>' : '');
+    const el = $('#toast'); el.innerHTML = esc(msg) + (act ? ' <button class="btn sm g" style="color:inherit;min-height:48px" id="toastAct">' + esc(act.label) + '</button>' : '');
     el.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('on'), act ? 6000 : 3200);
     if (act) $('#toastAct').onclick = () => { el.classList.remove('on'); act.fn(); };
   }
@@ -360,7 +360,7 @@
   function viewMap(m) {
     const p = P(); if (S.mapW == null) S.mapW = p.w || 16;
     const w = wil(S.mapW);
-    m.innerHTML = '<h1>' + esc(t('map_title')) + '</h1><p class="muted">' + esc(t('map_lead')) + '</p><div class="grid g21"><div><div id="map" dir="ltr" role="region" aria-label="' + esc(t('map_title')) + '"></div><div class="row" style="margin-top:10px"><label class="check" style="min-height:44px"><input type="checkbox" id="tl"' + (S.tiles ? ' checked' : '') + '> ' + esc(t('tiles')) + '</label><button class="btn sm" data-act="near">' + I('locate', 's') + esc(t('near')) + '</button><span class="tiny">' + esc(t('near_hint')) + '</span></div><p class="tiny" id="mapOff" hidden>' + esc(t('map_off')) + '</p></div>' +
+    m.innerHTML = '<h1>' + esc(t('map_title')) + '</h1><p class="muted">' + esc(t('map_lead')) + '</p><div class="grid g21"><div><div id="map" dir="ltr" role="region" aria-label="' + esc(t('map_title')) + '"></div><div class="row" style="margin-top:10px"><label class="check" style="min-height:48px"><input type="checkbox" id="tl"' + (S.tiles ? ' checked' : '') + '> ' + esc(t('tiles')) + '</label><button class="btn sm" data-act="near">' + I('locate', 's') + esc(t('near')) + '</button><span class="tiny">' + esc(t('near_hint')) + '</span></div><p class="tiny" id="mapOff" hidden>' + esc(t('map_off')) + '</p></div>' +
       '<section class="card" aria-labelledby="wsel"><label class="f" id="wsel" for="mW" style="margin-top:0">' + esc(t('wilaya')) + '</label><select class="in" id="mW">' + DZ.wilayas.map((x) => '<option value="' + x[0] + '"' + (x[0] === +S.mapW ? ' selected' : '') + '>' + pad2(x[0]) + ' · ' + esc(wName(x)) + '</option>').join('') + '</select>' +
       (w && w[0] >= 59 ? '<p class="note">' + esc(t('new_w')) + '</p>' : '') + (w && w.length < 5 ? '<p class="tiny">' + esc(t('no_point')) + '</p>' : '') +
       '<div class="offices" style="margin-top:12px">' + Object.entries(R.offices).map(([k, o]) => { const q = (o.q[lang === 'ar' ? 'ar' : 'fr'] || o.q.fr) + ' ' + (lang === 'ar' ? w[2] : w[1]); return '<div class="office"><span class="oi">' + I(k === 'dgi' ? 'doc' : k === 'cnrc' ? 'building' : k === 'anae' ? 'laptop' : 'shield') + '</span><div><b>' + esc(pick(o)) + '</b><div class="btns"><a class="btn sm" href="' + esc(TB.links.osm(q)) + '" target="_blank" rel="noopener">' + I('search', 's') + esc(t('osm')) + '</a><a class="btn sm" href="' + esc(TB.links.gmaps(q)) + '" target="_blank" rel="noopener">' + I('pin', 's') + esc(t('gmaps')) + '</a><a class="btn sm g" href="' + esc(o.url) + '" target="_blank" rel="noopener">' + I('ext', 's') + esc(t('site')) + '</a></div></div></div>'; }).join('') + '</div>' +

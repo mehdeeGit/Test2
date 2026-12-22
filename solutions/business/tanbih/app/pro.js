@@ -134,7 +134,7 @@
     const legend = '<div class="lg-row">' + lgd.map(([k, w]) => '<span class="c-' + k + '"><i style="' + (k === 'na' ? 'border:1px solid var(--line2)' : '') + '" class="' + (k === 'done' ? '' : '') + '">' + (SYM[k] || '') + '</i>' + esc(t(w)) + '</span>').join('') + '</div>';
     const shortD = (s) => fmt(s, { day: 'numeric', month: 'short' });
     const thead = '<thead><tr><th class="cl" scope="col">' + esc(t('c_count', { n: rows.length })) + '</th>' + cols.map((i) => '<th scope="col" title="' + esc(A().pick(i.ob.title) + ' · ' + A().TB.periodText(i, A().lang)) + '"><span class="form">' + esc(i.ob.form) + '</span><small>' + esc(shortD(i.date)) + '</small></th>').join('') + '</tr></thead>';
-    const tbody = '<tbody>' + rows.map((c) => '<tr><th class="cl" scope="row"><button class="btn g sm" style="padding:0;min-height:44px;justify-content:flex-start;color:var(--ink);font-weight:700;max-width:200px;overflow:hidden;text-overflow:ellipsis" data-pro="client" data-id="' + esc(c.id) + '">' + esc(c.name) + '</button><small>' + esc(A().pick(R.profiles[c.p]).split(' (')[0]) + (c.w ? ' · ' + esc(wName(wil(c.w))) : '') + '</small></th>' +
+    const tbody = '<tbody>' + rows.map((c) => '<tr><th class="cl" scope="row"><button class="btn g sm" style="padding:0;min-height:48px;justify-content:flex-start;color:var(--ink);font-weight:700;max-width:100%;display:block;width:100%;text-align:start;white-space:nowrap;overflow:hidden;text-overflow:ellipsis" data-pro="client" data-id="' + esc(c.id) + '">' + esc(c.name) + '</button><small>' + esc(A().pick(R.profiles[c.p]).split(' (')[0]) + (c.w ? ' · ' + esc(wName(wil(c.w))) : '') + '</small></th>' +
       cols.map((i) => { const s = cellState(c, i); if (s === 'na') return '<td class="c-na" aria-label="' + esc(t('lg_na')) + '">–</td>'; const lab = t('b_mark', { c: c.name, f: i.ob.form, d: fmt(i.date), s: s === 'done' ? t('lg_done') : A().urg(i.days).l }); return '<td><button class="cell c-' + s + '" data-pro="cell" data-id="' + esc(c.id) + '" data-k="' + esc(i.key) + '" aria-label="' + esc(lab) + '" aria-pressed="' + (s === 'done') + '"><i>' + (SYM[s] || (i.days >= 0 ? i.days : '')) + '</i></button></td>'; }).join('') + '</tr>').join('') + '</tbody>';
     return filters + '<p class="tiny" style="margin:12px 0 0">' + esc(t('b_window', { n: winDays() })) + '</p>' + legend + (cols.length ? '<div class="board-wrap"><table class="board">' + thead + tbody + '</table></div>' : '<div class="card empty">' + TA.empty.done + '</div>');
   }
@@ -183,7 +183,7 @@
           (wa ? '<a class="btn sm p" href="' + esc(wa) + '" target="_blank" rel="noopener" data-pro="sent" data-id="' + esc(c.id) + '">' + I('chat', 's') + esc(t('r_wa')) + '</a>' : '<span class="tiny">' + esc(t('r_no_phone')) + '</span>') +
           (c.email ? '<a class="btn sm" href="' + esc(TB.links.gmail(c.email, m.subj, m.body)) + '" target="_blank" rel="noopener" data-pro="sent" data-id="' + esc(c.id) + '">' + esc(t('r_gmail')) + '</a><a class="btn sm" href="' + esc(TB.links.outlookMail(c.email, m.subj, m.body)) + '" target="_blank" rel="noopener" data-pro="sent" data-id="' + esc(c.id) + '">' + esc(t('r_outlook')) + '</a><a class="btn sm g" href="' + esc(TB.links.mailto(c.email, m.subj, m.body)) + '" data-pro="sent" data-id="' + esc(c.id) + '">' + I('mail', 's') + '<span class="vh">' + esc(t('r_mail')) + '</span></a>' : '') +
           '<button class="btn sm g" data-pro="cell" data-id="' + esc(c.id) + '" data-k="' + esc(i.key) + '">' + I('check', 's') + esc(t('r_mark_done')) + '</button></li>';
-      }).join('') + '</ul><details style="margin-top:12px"><summary class="small" style="min-height:44px;display:flex;align-items:center;cursor:pointer">' + esc(t('r_tpl')) + '</summary><pre style="white-space:pre-wrap;font:inherit;font-size:14px" class="note">' + esc(pend[0] ? msgFor(pend[0], i).body : '') + '</pre></details></div>';
+      }).join('') + '</ul><details style="margin-top:12px"><summary class="small" style="min-height:48px;display:flex;align-items:center;cursor:pointer">' + esc(t('r_tpl')) + '</summary><pre style="white-space:pre-wrap;font:inherit;font-size:14px" class="note">' + esc(pend[0] ? msgFor(pend[0], i).body : '') + '</pre></details></div>';
   }
   function dataPane() {
     const { t, esc, TA } = A(); const I = TA.icon;
@@ -316,9 +316,9 @@
     const fp = $('#fp', m); if (fp) fp.addEventListener('change', (e) => { F.prof = e.target.value; rerender(); $('#fp').focus(); });
     const fw = $('#fw', m); if (fw) fw.addEventListener('change', (e) => { F.w = e.target.value; rerender(); $('#fw').focus(); });
     const rk = $('#rk', m); if (rk) rk.addEventListener('change', (e) => { F.key = e.target.value; rerender(); $('#rk').focus(); });
-    const imp = $('#imp', m); if (imp) imp.addEventListener('change', (e) => { const f = e.target.files[0]; if (f) importFile(f); });
+    const imp = $('#imp', m); if (imp) imp.addEventListener('change', (e) => { const f = e.target.files[0]; e.target.value = ''; if (f) importFile(f); });
     const rst = $('#rst', m); if (rst) rst.addEventListener('change', async (e) => {
-      const f = e.target.files[0]; if (!f) return; const pass = $('#bp').value; const { t, toast } = A();
+      const f = e.target.files[0]; e.target.value = ''; if (!f) return; const pass = $('#bp').value; const { t, toast } = A();
       try { const n = await restore(await f.text(), pass); demo = false; toast(t('d_restored', { n })); rerender(); } catch (er) { toast(t('d_bad_pass')); }
     });
     const sf = $('#setF', m); if (sf) sf.addEventListener('submit', async (e) => {
