@@ -14,6 +14,8 @@ const files = [];
 (function walk(d) { for (const e of fs.readdirSync(d, { withFileTypes: true })) { if (skip.has(e.name)) continue; const p = path.join(d, e.name); if (e.isDirectory()) walk(p); else if (e.name === 'index.html') files.push(p); } })(ROOT);
 const MENU = '<small data-t="xDbS">Home and car renewals</small></a>';
 const FOOT = '<a href="/solutions/family/daftar-bayti/" data-t="xDb">Daftar Bayti</a>';
+// the business and sports pages carry a static English menu with no data-t: add the same entry there, in English
+const PLAIN = '<a href="/solutions/family/daftar-bayti/"><b>Daftar Bayti</b><small>Home and car renewals</small></a>';
 let changed = 0;
 for (const f of files) {
   let s = fs.readFileSync(f, 'utf8'); const before = s;
@@ -22,6 +24,7 @@ for (const f of files) {
     if (s.includes(MENU) && !s.includes(`<a href="${href}"><b data-t="${a.key}">`) && !s.includes(`<a href="${href}" aria-current="page"><b data-t="${a.key}">`)) {
       s = s.split(MENU).join(MENU + `<a href="${href}"><b data-t="${a.key}">${a.name}</b><small data-t="${a.keyS}">${a.en}</small></a>`);
     }
+    if (s.includes(PLAIN) && !s.includes(`<a href="${href}"><b>${a.name}</b>`)) s = s.split(PLAIN).join(PLAIN + `<a href="${href}"><b>${a.name}</b><small>${a.en}</small></a>`);
     if (s.includes(FOOT) && !s.includes(`<a href="${href}" data-t="${a.key}">`)) s = s.split(FOOT).join(FOOT + `<a href="${href}" data-t="${a.key}">${a.name}</a>`);
     if (s.includes(`data-t="${a.key}"`) && !s.includes(`"${a.keyS}":`)) {
       s = s.replace(/"xDbS":"([^"]*)"/g, (m, v) => { const w = /[\u0600-\u06FF]/.test(v) ? a.ar : a.fr; return m + `,"${a.key}":"${w[0]}","${a.keyS}":"${w[1]}"`; });

@@ -5,7 +5,10 @@
 import json, re, sys, os, html
 R = sys.argv[1]; SH = sys.argv[2] if len(sys.argv) > 2 else None; HERE = os.path.dirname(os.path.abspath(__file__))
 IC = json.load(open(os.path.join(HERE, 'icons.json')))
-src = open(R + '/solutions/family/daftar-bayti/index.html', encoding='utf-8').read()
+DB = R + '/solutions/family/daftar-bayti/index.html'; src = open(DB, encoding='utf-8').read()
+# the phone pictures in the hero must never be wider than the screen (Daftar Bayti and Awraqi share this page shell)
+PHFIX = '.ph{max-width:100%}.ph img{max-width:100%;height:auto}'
+if PHFIX not in src: src = src.replace('</style>', PHFIX + '\n</style>', 1); open(DB, 'w', encoding='utf-8').write(src)
 assert ':root{--acc:#9A3412;--acc2:#FDBA74}' in src and 'xAwrS' in src, 'run _studio/family-menu-add.mjs first'
 head_end = src.index('<section class="hero">'); main_end = src.index('</main>')
 foot = src[main_end:]; D_start = foot.index('const D='); D_end = foot.index('};\n// header menu') + 2

@@ -3,8 +3,11 @@
 import sys, os, json, re
 R = sys.argv[1]; HERE = os.path.dirname(os.path.abspath(__file__))
 p = os.path.join(R, '_privacy/build.mjs'); s = open(p, encoding='utf-8').read()
+block = open(os.path.join(HERE, 'privacy-block.mjs'), encoding='utf-8').read()
+if 'const AWRAQI' in s:  # already there: refresh the notice text from privacy-block.mjs
+    i = s.index('// ---- /privacy/awraqi/'); j = s.index('\nconst out = (rel, html)', i)
+    s = s[:i] + block + s[j:]; open(p, 'w', encoding='utf-8').write(s)
 if 'const AWRAQI' not in s:
-    block = open(os.path.join(HERE, 'privacy-block.mjs'), encoding='utf-8').read()
     s = s.replace("\nconst out = (rel, html)", "\n" + block + "\nconst out = (rel, html)", 1)
     # anchors that survive other apps being added beside Awraqi (e.g. Tanbih): the end of the date-key list and the xZak word
     s = re.sub(r"('zakati_updated'[^\]]*)\]\) if \(!/", lambda m: m.group(1) + ", 'awraqi_updated']) if (!/", s, count=1)

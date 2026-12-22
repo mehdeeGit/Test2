@@ -133,7 +133,7 @@
 
   /* ================= procuration ================= */
   const AR = /[\u0600-\u06FF]/, LAT = /[A-Za-zÀ-ÿ]/;
-  const FORBID = /(passe?port|جواز|carte\s+(nationale\s+)?d.?identit|بطاقة\s+التعريف|\bCNI\b|\bCCR\b|changement\s+de\s+r[ée]sidence|تغيير\s+الإقامة|certificat\s+de\s+r[ée]sidence|شهادة\s+الإقامة|c[ée]libat|العزوبة)/i;
+  const FORBID = /(passe?port|جواز|carte\s+(nationale\s+)?d.?identit|بطاقة\s+التعريف|\bCNIB?E?\b|\bCCR\b|بطاقة\s+التعريف\s+الوطنية|non[\s-]+mariage|عدم\s+الزواج|changement\s+de\s+r[ée]sidence|تغيير\s+الإقامة|certificat\s+de\s+r[ée]sidence|شهادة\s+الإقامة|c[ée]libat|العزوبة)/i;
   const W = {
     ar: { title: 'وكالة', i: 'أنا الموقّع(ة) أدناه', born: 'المولود(ة) بتاريخ', at: 'بـ', holder: 'الحامل(ة) لـ', num: 'رقم', live: 'الساكن(ة) بـ', give: 'أوكّل بموجب هذه الوكالة السيد(ة)', for: 'وذلك من أجل', made: 'حُرّر بـ', on: 'في', sig: 'إمضاء الموكِّل (أمام العون القنصلي)', fp: 'بصمة السبابة اليسرى', adm: 'إطار خاص بالإدارة',
       doc: { passport: 'جواز السفر', cni: 'بطاقة التعريف الوطنية' }, veh: (v) => 'المركبة: العلامة ' + v.make + '، رقم التسجيل ' + v.plate + '، الرقم التسلسلي ' + v.serial, bank: (v) => 'الحساب رقم ' + v.account + ' لدى ' + v.bank + '، وكالة ' + v.branch + '، بمبلغ ' + v.amount + ' دج بالضبط', com: (v) => 'السجل التجاري: ' + v.trade + '، رقم ' + v.rc },
@@ -174,7 +174,7 @@
       const words = req.filter((k) => !/birth|date|num|plate|serial|account|amount|rc/.test(k)).map((k) => v[k] || '').join(' ');
       if (v.lang === 'fr' && AR.test(words)) out.push(['bad', t('There is Arabic text in a French procuration: one language only.')]);
       if (v.lang === 'ar' && LAT.test(words)) out.push(['warn', t('There are Latin letters in an Arabic procuration. Names may stay as on the passport; write the rest in Arabic.')]);
-      if (FORBID.test(v.act || '')) out.push(['bad', t('A procuration cannot be used to collect a passport, an ID card, a CCR, a residence certificate or a single-status certificate.')]);
+      if (req.filter((k) => !/^[mp](name|birth|bplace|num|addr|doc)$|^(place|date)$/.test(k)).some((k) => FORBID.test(String(v[k] || '')))) out.push(['bad', t('A procuration cannot be used to collect a passport, an ID card, a CCR, a residence certificate or a single-status certificate.')]);
       if (v.purpose === 'vehicle' && !v.noccr) out.push(['bad', t('Confirm the vehicle was not imported under the CCR scheme: those cannot be handled by procuration.')]);
       if (v.purpose === 'bank' && v.amount && !/^\d[\d\s.,]*$/.test(v.amount)) out.push(['bad', t('Write the amount in figures.')]);
       if (fits === false) out.push(['bad', t('Too long for one page: shorten the purpose.')]);
@@ -196,7 +196,7 @@
       if (rtl) { box(Wd - M - 500, 500, w.sig); box(M + 230, 240, w.fp); } else { box(M, 500, w.sig); box(Wd - M - 470, 240, w.fp); }
       g.setLineDash([8, 8]); g.strokeStyle = '#999'; const ax = rtl ? M : Wd - M - 200; g.strokeRect(ax, by, 200, 230); g.setLineDash([]); g.font = '20px ' + fam; g.fillStyle = '#666'; g.fillText(w.adm, ax + 100, by + 270); g.fillStyle = '#111';
       const iss = issues(); $('#piss').innerHTML = iss.map(([k, m]) => '<li><span class="chip ' + k + '">' + ic(k === 'ok' ? 'check' : 'alert') + '</span><span>' + esc(m) + '</span></li>').join('');
-      $('#ppdf').disabled = iss.some((i) => i[0] === 'bad'); };
+      const blocked = iss.some((i) => i[0] === 'bad'); $('#ppdf').disabled = blocked; $('#pprint').disabled = blocked; };
     const out = async () => { const c = $('#pcv'); const b = await jpeg(c, 0.92); return new Blob([AwPDF.make([{ jpeg: b, w: c.width, h: c.height }], { title: W[v.lang].title, margin: 0 })], { type: 'application/pdf' }); };
     $('#ppdf').onclick = async () => Aw.download(await out(), AwPDF.fileName('Procuration', (v.mname || '').split(' ')[0], (v.mname || '').split(' ').slice(1).join(' ')));
     $('#pprint').onclick = () => { const d = document.createElement('div'); d.className = 'printme'; const im = new Image(); im.alt = ''; im.src = $('#pcv').toDataURL('image/png'); d.appendChild(im); document.body.appendChild(d); im.onload = () => { window.print(); setTimeout(() => d.remove(), 500); }; };

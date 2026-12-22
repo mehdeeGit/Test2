@@ -51,6 +51,13 @@ const rejects = async (p, msg) => { try { await p; return false; } catch (e) { r
   ok(await rejects(V.importFile('{"format":"x"}', 'x'), 'bad_file') && await rejects(V.importFile('not json', 'x'), 'bad_file'), 'a file that is not an Awraqi vault is refused');
   const bad = JSON.parse(file); bad.recs[0].ct = V.b64(new Uint8Array(40)); ok(await rejects(V.importFile(JSON.stringify(bad), 'a brand new passphrase'), 'bad_record'), 'a damaged record stops the import before anything is written');
 
+  // a hostile or broken backup can never change the vault's id, add fields, or slip past with a weak or huge KDF
+  const evil = JSON.parse(file); evil.meta.id = 'not-vault'; evil.meta.extra = '<script>'; let r2 = await V.importFile(JSON.stringify(evil), 'a brand new passphrase');
+  ok(r2.meta.id === 'vault' && !('extra' in r2.meta) && r2.meta.passkeys.length === 0, 'import keeps only the vault fields and forces id "vault"');
+  for (const it of [1000, 99999, 5000001, 1e9, '600000']) { const w = JSON.parse(file); w.meta.kdf.iter = it; ok(await rejects(V.importFile(JSON.stringify(w), 'x'), 'bad_file'), 'KDF rounds out of range are refused: ' + it); }
+  const badBin = JSON.parse(file); badBin.bins[0].ct = V.b64(new Uint8Array(60)); ok(await rejects(V.importFile(JSON.stringify(badBin), 'a brand new passphrase'), 'bad_record'), 'a damaged scanned page also stops the import');
+  const badId = JSON.parse(file); badId.recs[0].id = '../x y'; ok(await rejects(V.importFile(JSON.stringify(badId), 'a brand new passphrase'), 'bad_file'), 'a record id with odd characters is refused');
+
   ok(V.strength('aaaaaaaaaaaa') <= 1 && V.strength('Tamanrasset-2026 dunes!') >= 3, 'strength hint');
   console.log('vault: ' + pass + ' passed, ' + fail + ' failed'); process.exit(fail ? 1 : 0);
 })().catch((e) => { console.error(e); process.exit(1); });

@@ -56,6 +56,14 @@ ok(r.ok && !r.valid, 'two different deletions both satisfy the check digits here
 r = M.parse('P<UTOERIKSSON<<ANNA<MARIA<<<<<<<<<<<<<<<<<<<\nL898902C36UTO74081822F1204159ZE184226B<<<<<10\n', { now });
 ok(r.ok && r.valid && r.birth === '1974-08-12' && r.repairedFields.includes('line'), 'a stray character with only one fix is removed, and flagged', r.checks);
 
+// normalisation is never silent: a date with a letter or an odd sex letter is listed for the person to confirm
+r = M.parse(['P<UTOERIKSSON<<ANNA<MARIA<<<<<<<<<<<<<<<<<<<', 'L898902C36UTO74O8122F1204159ZE184226B<<<<<10'], { now });
+ok(r.ok && r.birth === '1974-08-12' && r.repairedFields.includes('birth'), 'a letter O read in the birth date is fixed and flagged', r.repairedFields);
+r = M.parse(['P<UTOERIKSSON<<ANNA<MARIA<<<<<<<<<<<<<<<<<<<', 'L898902C36UTO7408122H1204159ZE184226B<<<<<10'], { now });
+ok(r.ok && r.sex === '' && r.repairedFields.includes('sex'), 'an H in the sex field is not turned into M: left empty and flagged', [r.sex, r.repairedFields]);
+r = M.parse(['P<UTOERIKSSON<<ANNA<MARIA<<<<<<<<<<<<<<<<<<<', 'L898902C36UTO7413324F1204159ZE184226B<<<<<10'], { now });
+ok(r.ok && r.birth === null && !r.valid, 'an impossible date (month 13) gives no date and the result is not valid', [r.birth, r.valid, r.checks]);
+
 // what must NOT pass
 r = M.parse(['P<UTOERIKSSON<<ANNA<MARIA<<<<<<<<<<<<<<<<<<<', 'L898902C36UTO7408122F1204158ZE184226B<<<<<10'].join('\n'), { now });
 ok(r.ok && !r.valid && r.checks.expiryCd === false && r.expiry === '2012-04-15', 'a changed expiry check digit is flagged, never silently rewritten', r.checks);

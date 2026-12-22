@@ -80,13 +80,24 @@
       recs: recs.map((r) => ({ id: r.id, iv: r.iv, ct: typeof r.ct === 'string' ? r.ct : b64(r.ct) })), bins: (bins || []).map((r) => ({ id: r.id, iv: r.iv, ct: typeof r.ct === 'string' ? r.ct : b64(r.ct) })) });
   }
   /** Import: checks the passphrase and every record before anything is written; returns { meta, dek, recs, bins }. */
+  const MAX_FILE = 200 * 1024 * 1024, ITER_MIN = 100000, ITER_MAX = 5000000;
+  const isB64 = (x, max) => typeof x === 'string' && x.length > 0 && x.length <= max && /^[A-Za-z0-9+/=_-]+$/.test(x);
+  const isId = (x) => typeof x === 'string' && x.length > 0 && x.length <= 80 && /^[A-Za-z0-9_:.-]+$/.test(x);
   async function importFile(text, pass) {
+    if (typeof text !== 'string' || text.length > MAX_FILE) throw new Error('bad_file');
     let f; try { f = JSON.parse(text); } catch (e) { throw new Error('bad_file'); }
-    if (!f || f.format !== 'awraqi-vault' || f.v !== 1 || !f.meta || !Array.isArray(f.recs)) throw new Error('bad_file');
-    const dek = await unlock(f.meta, pass);
-    const recs = f.recs.map((r) => ({ id: String(r.id), iv: r.iv, ct: unb64(r.ct) })), bins = (f.bins || []).map((r) => ({ id: String(r.id), iv: r.iv, ct: unb64(r.ct) }));
+    if (!f || f.format !== 'awraqi-vault' || f.v !== 1 || !f.meta || typeof f.meta !== 'object' || !Array.isArray(f.recs) || (f.bins != null && !Array.isArray(f.bins))) throw new Error('bad_file');
+    // Only the fields a vault needs, with their types checked: anything else in the file is dropped, and the id is always 'vault'.
+    const m = f.meta, k = m.kdf || {};
+    if (k.name !== 'PBKDF2' || k.hash !== 'SHA-256' || !Number.isInteger(k.iter) || k.iter < ITER_MIN || k.iter > ITER_MAX || !isB64(k.salt, 64) || !isB64(m.wrapPass, 128) || !m.check || typeof m.check !== 'object') throw new Error('bad_file');
+    const meta = { id: 'vault', v: 1, kdf: { name: 'PBKDF2', hash: 'SHA-256', iter: k.iter, salt: k.salt }, wrapPass: m.wrapPass, check: { iv: String(m.check.iv || ''), ct: String(m.check.ct || '') }, created: Number.isFinite(m.created) ? m.created : Date.now(), passkeys: [] };
+    const row = (r) => { if (!r || !isId(r.id) || !isB64(r.iv, 32) || !isB64(r.ct, MAX_FILE)) throw new Error('bad_file'); return { id: r.id, iv: r.iv, ct: unb64(r.ct) }; };
+    const recs = f.recs.map(row), bins = (f.bins || []).map(row);
+    const dek = await unlock(meta, pass);
+    // every record and every scanned page must decrypt under this key before the caller replaces anything
     for (const r of recs) { try { await open(dek, r); } catch (e) { throw new Error('bad_record'); } }
-    return { meta: Object.assign({}, f.meta, { passkeys: [] }), dek, recs, bins };
+    for (const r of bins) { try { await openBytes(dek, r); } catch (e) { throw new Error('bad_record'); } }
+    return { meta, dek, recs, bins };
   }
   /** A rough strength hint for the passphrase screen (length and variety; no dictionary, nothing leaves the phone). */
   function strength(p) { p = String(p || ''); let s = 0; if (p.length >= 8) s++; if (p.length >= 12) s++; if (p.length >= 16) s++; if (/[a-z\u0600-\u06ff]/.test(p) && /[A-Z0-9]/.test(p)) s++; if (/[^A-Za-z0-9\u0600-\u06ff]/.test(p)) s++; if (/^(.)\1+$/.test(p) || /^(?:1234|abcd|azerty|qwerty|password)/i.test(p)) s = Math.min(s, 1); return Math.min(4, s); }

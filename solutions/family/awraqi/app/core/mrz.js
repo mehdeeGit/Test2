@@ -72,7 +72,9 @@
   function split(fmt, lines) { const f = {}; for (const [k, li, s, n] of LAYOUT[fmt]) f[k] = lines[li].substr(s, n); return f; }
   function normalise(fmt, f) {
     const o = {}; for (const [k, , , , kind] of LAYOUT[fmt]) { const v = f[k];
-      o[k] = kind === 'a' ? alpha(v) : kind === 'n' || kind === 'c' ? digits(v) : kind === 's' ? (/[MF<X]/.test(v) ? v : v === 'H' ? 'M' : '<') : v; }
+      o[k] = kind === 'a' ? alpha(v) : kind === 'n' || kind === 'c' ? digits(v) : kind === 's' ? (/^[MF<X]$/.test(v) ? v : '<') : v;
+      // a date, check digit or sex the reader had to change is shown to the person to confirm
+      if ((kind === 'n' || kind === 'c' || kind === 's') && o[k] !== v) (o._norm = o._norm || []).push(k); }
     return o;
   }
   function verify(fmt, f) {
@@ -119,13 +121,14 @@
     const d = detect(lines); if (!d) return { ok: false, error: 'no_mrz', lines };
     let f = normalise(d.fmt, split(d.fmt, d.lines)); let checks = verify(d.fmt, f); let repaired = [];
     if (!Object.values(checks).every(Boolean)) { repaired = repair(d.fmt, f, checks); if (repaired.length) checks = verify(d.fmt, f); }
-    const nm = names(f.name), now = opts && opts.now;
+    const nm = names(f.name), now = opts && opts.now; const normd = (f._norm || []);
+    if (normd.length) repaired = [...new Set(repaired.concat(normd))];
     const kind = f.code[0] === 'P' ? 'passport' : f.code[0] === 'V' ? 'visa' : /^[ACI]/.test(f.code) ? 'id' : 'other';
     const out = {
       ok: true, format: d.fmt, kind, code: f.code.replace(/<+$/, ''), issuer: f.issuer.replace(/</g, ''), nationality: f.nationality.replace(/</g, ''),
       surname: nm.surname, given: nm.given, number: f.number.replace(/<+$/, ''), birth: date(f.birth, 'birth', now), expiry: date(f.expiry, 'expiry', now),
       sex: f.sex === '<' ? '' : f.sex, optional: ((f.optional1 || '') + (f.optional || '')).replace(/<+/g, ' ').trim(),
-      checks, valid: Object.values(checks).every(Boolean), repaired: repaired.length, repairedFields: repaired,
+      checks, valid: Object.values(checks).every(Boolean) && !!date(f.birth, 'birth', now) && !!date(f.expiry, 'expiry', now), repaired: repaired.length, repairedFields: repaired,
       lines: rebuild(d.fmt, f),
     };
     return out;

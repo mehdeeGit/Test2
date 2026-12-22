@@ -13,7 +13,7 @@
   const esc = (Aw.esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])));
   const own = (o, k) => o != null && typeof k === 'string' && Object.prototype.hasOwnProperty.call(o, k);
   Aw.own = own;
-  Aw.VERSION = '1.0';
+  Aw.VERSION = '1.1';
 
   /* ---------- language ---------- */
   const LANGS = ['ar', 'fr', 'en'];
@@ -48,14 +48,16 @@
   Aw.shareFile = async (blob, name, title) => { try { const f = new File([blob], name, { type: blob.type }); if (navigator.canShare && navigator.canShare({ files: [f] })) { await navigator.share({ files: [f], title }); return true; } } catch (e) { if (e && e.name === 'AbortError') return true; } return false; };
   Aw.open = (url) => { const w = window.open(url, '_blank', 'noopener,noreferrer'); if (w) w.opener = null; };
   // A modal sheet with a focus trap; returns { el, close }
+  // every open sheet, so leaving the screen or locking the safe closes them (their onClose stops any camera)
+  const sheets = new Set(); Aw.closeSheets = () => { [...sheets].forEach((c) => c()); };
   Aw.sheet = (title, html, opts) => {
     opts = opts || {}; const back = document.activeElement; const wrap = document.createElement('div'); wrap.className = 'sheet';
     wrap.innerHTML = '<div class="in-sheet" role="dialog" aria-modal="true" aria-labelledby="sh-t"><div class="sheet-h"><h2 id="sh-t">' + esc(title) + '</h2><button class="ibtn" type="button" data-close aria-label="' + esc(t('Close')) + '">' + ic('x') + '</button></div><div class="sh-b">' + html + '</div></div>';
     document.body.appendChild(wrap); document.body.style.overflow = 'hidden';
     const box = wrap.firstChild; let closed = false;
-    const close = () => { if (closed) return; closed = true; if (opts.onClose) try { opts.onClose(); } catch (e) { /* keep closing */ } wrap.remove(); document.body.style.overflow = ''; document.removeEventListener('keydown', key, true); if (back && back.focus) back.focus(); };
+    const close = () => { if (closed) return; closed = true; sheets.delete(close); if (opts.onClose) try { opts.onClose(); } catch (e) { /* keep closing */ } wrap.remove(); document.body.style.overflow = ''; document.removeEventListener('keydown', key, true); if (back && back.focus) back.focus(); };
     const key = (e) => { if (e.key === 'Escape') { e.preventDefault(); close(); } if (e.key === 'Tab') { const f = $$('button,a[href],input,select,textarea,[tabindex]:not([tabindex="-1"])', box).filter((x) => !x.disabled && x.offsetParent !== null); if (!f.length) return; const a = f[0], z = f[f.length - 1]; if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); } } };
-    document.addEventListener('keydown', key, true);
+    document.addEventListener('keydown', key, true); sheets.add(close);
     wrap.addEventListener('click', (e) => { if (e.target === wrap && !opts.sticky) close(); if (e.target.closest('[data-close]')) close(); });
     setTimeout(() => { const f = $('[autofocus]', box) || $('h2', box); if (f) { if (f.tagName === 'H2') f.tabIndex = -1; f.focus(); } }, 30);
     return { el: box, body: $('.sh-b', box), close };
@@ -66,7 +68,7 @@
 
   /* ---------- data: guides and consulates (static files, cached for offline) ---------- */
   let dataP = null;
-  Aw.data = () => dataP || (dataP = Promise.all(['../data/rules.json?v=1', '../data/missions.json?v=1'].map((u) => fetch(u).then((r) => { if (!r.ok) throw new Error(u); return r.json(); }))).then(([rules, missions]) => ({ rules, missions })).catch((e) => { dataP = null; throw e; }));
+  Aw.data = () => dataP || (dataP = Promise.all(['../data/rules.json?v=2', '../data/missions.json?v=2'].map((u) => fetch(u).then((r) => { if (!r.ok) throw new Error(u); return r.json(); }))).then(([rules, missions]) => ({ rules, missions })).catch((e) => { dataP = null; throw e; }));
   Aw.src = (rules, id) => (own(rules.sources, id) ? rules.sources[id] : null);
   Aw.srcChips = (rules, ids) => '<div class="srcs">' + (ids || []).map((id) => { const s = Aw.src(rules, id); return s ? '<a class="chip" href="' + esc(s.url) + '" target="_blank" rel="noopener noreferrer" title="' + esc(t('Checked on {0}', Aw.fdate(s.checked))) + '">' + ic('link') + '<span>' + esc(Aw.L(s.t)) + '</span></a>' : ''; }).join('') + '</div>';
 
@@ -79,7 +81,7 @@
   Aw.createVault = async (pass) => { const { meta, dek } = await V.create(pass); await S.put('meta', Object.assign({ id: 'vault' }, meta)); VS.meta = meta; VS.dek = dek; VS.docs = []; VS.last = Date.now(); };
   Aw.unlock = async (pass) => { VS.dek = await V.unlock(VS.meta, pass); await loadDocs(); VS.last = Date.now(); };
   Aw.unlockWith = async (dek) => { VS.dek = dek; await loadDocs(); VS.last = Date.now(); };
-  Aw.lock = () => { VS.dek = null; VS.docs = []; revokeAll(); shell(); route(); };
+  Aw.lock = () => { Aw.closeSheets(); VS.dek = null; VS.docs = []; revokeAll(); shell(); route(); };
   Aw.saveMeta = async (meta) => { await S.put('meta', Object.assign({ id: 'vault' }, meta)); VS.meta = meta; };
   Aw.saveDoc = async (doc) => { doc.updated = Date.now(); if (!doc.created) doc.created = doc.updated; const rec = await V.seal(VS.dek, doc.id, doc); await S.put('recs', rec); const i = VS.docs.findIndex((d) => d.id === doc.id); if (i >= 0) VS.docs[i] = doc; else VS.docs.push(doc); };
   Aw.deleteDoc = async (id) => { const d = VS.docs.find((x) => x.id === id); if (d) for (const p of d.pages || []) await S.del('bins', p.id); await S.del('recs', id); VS.docs = VS.docs.filter((x) => x.id !== id); };
@@ -92,7 +94,7 @@
   ['pointerdown', 'keydown'].forEach((e) => addEventListener(e, () => { VS.last = Date.now(); }, { passive: true }));
   let hiddenAt = 0;
   document.addEventListener('visibilitychange', () => { if (document.hidden) hiddenAt = Date.now(); else if (Aw.isOpen() && hiddenAt && Date.now() - hiddenAt > 180000) { Aw.lock(); Aw.toast(t('Locked while you were away.')); } });
-  setInterval(() => { if (Aw.isOpen() && Date.now() - VS.last > 600000 && !$('.sheet')) { Aw.lock(); Aw.toast(t('Locked after 10 minutes without use.')); } }, 30000);
+  setInterval(() => { if (Aw.isOpen() && Date.now() - VS.last > 600000) { Aw.lock(); Aw.toast(t('Locked after 10 minutes without use.')); } }, 30000);
 
   // passkeys: the WebAuthn PRF extension gives a secret only this passkey can make again
   const b64u = (u) => V.b64(u).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
@@ -174,6 +176,7 @@
   const VIEWS = (Aw.views = {});
   let cleanup = null; Aw.onLeave = (fn) => { cleanup = fn; };
   function route() {
+    Aw.closeSheets();
     if (cleanup) { try { cleanup(); } catch (e) { /* ignore */ } cleanup = null; }
     revokeAll();
     const h = location.hash.replace(/^#\/?/, ''); const [path, qs] = h.split('?'); const parts = path.split('/').filter(Boolean); const name = parts[0] || 'wallet';
@@ -296,7 +299,8 @@
     $$('[data-cal]', root).forEach((b) => { b.onclick = () => { const ev = events(docs); if (!ev.length) { Aw.toast(t('Nothing ahead to remind: the dates have passed.')); return; } const k = b.dataset.cal;
       if (k === 'i') { Aw.download(new Blob([AwLinks.ics(ev, t('Awraqi'))], { type: 'text/calendar;charset=utf-8' }), 'awraqi-reminders.ics'); Aw.toast(t('Open the file to add the reminders. Alarms ring the day before and on the day.')); return; }
       if (ev.length > 1 && docs.length > 1) { Aw.toast(t('Google and Outlook take one event at a time: use the phone calendar file for all of them.')); }
-      Aw.open(k === 'g' ? AwLinks.google(ev[0]) : AwLinks.outlook(ev[0], k === 'w')); if (ev[1] && docs.length === 1) setTimeout(() => Aw.toast(t('Added the first date. Tap again after saving it for the second.')), 600); b.dataset.n = '1'; }; });
+      const n = docs.length === 1 && b.dataset.n === '1' && ev[1] ? 1 : 0; // one paper: the first tap adds the first date, the next tap the second
+      Aw.open(k === 'g' ? AwLinks.google(ev[n]) : AwLinks.outlook(ev[n], k === 'w')); if (!n && ev[1] && docs.length === 1) setTimeout(() => Aw.toast(t('Added the first date. Tap again after saving it for the second.')), 600); b.dataset.n = n ? '0' : '1'; }; });
   }
   function calSheet(docs) { const sh = Aw.sheet(t('All reminders to my calendar'), '<p class="mute">' + esc(t('{0} dates ahead for {1} papers. The phone calendar file adds them all at once, with alarms.', events(docs).length, docs.length)) + '</p><div class="acts">' + calButtons() + '</div>'); bindCal(sh.el, docs); }
 
@@ -362,15 +366,15 @@
     on('lk', () => { Aw.lock(); Aw.toast(t('Safe locked.')); });
     on('exp', async () => { const recs = await S.all('recs'), bins = await S.all('bins'); Aw.download(new Blob([V.exportFile(VS.meta, recs, bins)], { type: 'application/json' }), 'awraqi-backup-' + iso(today()) + '.awraqi'); Aw.toast(t('Backup saved. It opens only with your passphrase.')); });
     on('imp', importSheet);
-    on('chp', () => { const sh = Aw.sheet(t('Change passphrase'), '<form id="cpf" novalidate>' + passFields(true) + '<div class="err" id="cpe" role="alert"></div><button class="btn p block" type="submit">' + ic('key') + esc(t('Change it')) + '</button></form>'); bindMeter(sh.el);
-      $('#cpf', sh.el).onsubmit = async (e) => { e.preventDefault(); const a = $('#pw1', sh.el).value; if (a.length < 8) { $('#cpe', sh.el).textContent = t('Use at least 8 characters.'); return; } if (a !== $('#pw2', sh.el).value) { $('#cpe', sh.el).textContent = t('The two passphrases are different.'); return; } await Aw.saveMeta(await V.rekey(VS.meta, VS.dek, a)); sh.close(); Aw.toast(t('Passphrase changed. Make a new backup: old backups still open with the old one.')); }; });
+    on('chp', () => { const sh = Aw.sheet(t('Change passphrase'), '<form id="cpf" novalidate><div class="fld"><label class="f" for="pw0">' + esc(t('Current passphrase')) + '</label><input class="in" id="pw0" type="password" autocomplete="current-password" required></div>' + passFields(true) + '<div class="err" id="cpe" role="alert"></div><button class="btn p block" type="submit">' + ic('key') + esc(t('Change it')) + '</button></form>'); bindMeter(sh.el);
+      $('#cpf', sh.el).onsubmit = async (e) => { e.preventDefault(); const a = $('#pw1', sh.el).value; if (a.length < 8) { $('#cpe', sh.el).textContent = t('Use at least 8 characters.'); return; } if (a !== $('#pw2', sh.el).value) { $('#cpe', sh.el).textContent = t('The two passphrases are different.'); return; } const er = $('#cpe', sh.el); try { await V.unlock(VS.meta, $('#pw0', sh.el).value); } catch (x) { er.textContent = t('That is not your current passphrase.'); $('#pw0', sh.el).focus(); return; } await Aw.saveMeta(await V.rekey(VS.meta, VS.dek, a)); sh.close(); Aw.toast(t('Passphrase changed. Make a new backup: old backups still open with the old one.')); }; });
     on('apk', async () => { try { await Aw.addPasskey(); Aw.toast(t('Done. Next time, open the safe with your face or fingerprint.')); route(); } catch (e) { Aw.toast(e && e.message === 'no_prf' ? t('This phone’s passkeys cannot unlock a safe yet. Keep using your passphrase.') : t('The passkey was not added.')); } });
     on('wipe', async () => { if (await Aw.confirm(t('Delete the safe?'), t('Every paper and scanned page in it is erased from this phone. Only a backup file can bring them back.'), t('Delete everything'), true)) { await S.clear(); VS.meta = null; VS.dek = null; VS.docs = []; shell(); location.hash = '#/wallet'; route(); Aw.toast(t('The safe was deleted.')); } });
   };
   function importSheet() {
     const sh = Aw.sheet(t('Restore a backup'), '<form id="imf" novalidate><div class="fld"><label class="f" for="imfile">' + esc(t('Backup file (.awraqi)')) + '</label><input class="in" id="imfile" type="file" accept=".awraqi,application/json" required></div><div class="fld"><label class="f" for="impw">' + esc(t('Its passphrase')) + '</label><input class="in" id="impw" type="password" autocomplete="current-password" required></div>' +
       (Aw.hasVault() ? '<div class="note warn" style="margin-bottom:12px">' + ic('alert') + '<div>' + esc(t('The backup replaces the safe now on this phone.')) + '</div></div>' : '') + '<div class="err" id="ime" role="alert"></div><button class="btn p block" type="submit" id="img">' + ic('upload') + esc(t('Restore')) + '</button></form>');
-    $('#imf', sh.el).onsubmit = async (e) => { e.preventDefault(); const file = $('#imfile', sh.el).files[0], er = $('#ime', sh.el); if (!file) { er.textContent = t('Choose the backup file.'); return; } const go = $('#img', sh.el); go.disabled = true;
+    $('#imf', sh.el).onsubmit = async (e) => { e.preventDefault(); const file = $('#imfile', sh.el).files[0], er = $('#ime', sh.el); if (!file) { er.textContent = t('Choose the backup file.'); return; } if (file.size > 200 * 1024 * 1024) { er.textContent = t('This is not an Awraqi backup file.'); return; } const go = $('#img', sh.el); go.disabled = true;
       try { const r = await V.importFile(await file.text(), $('#impw', sh.el).value); await S.replaceAll(r.meta, r.recs, r.bins); VS.meta = r.meta; await Aw.unlockWith(r.dek); sh.close(); shell(); location.hash = '#/wallet'; route(); Aw.toast(t('Backup restored.')); }
       catch (x) { er.textContent = x.message === 'wrong_pass' ? t('That passphrase does not open this backup.') : x.message === 'bad_record' ? t('This backup is damaged; nothing was changed.') : t('This is not an Awraqi backup file.'); go.disabled = false; } };
   }
