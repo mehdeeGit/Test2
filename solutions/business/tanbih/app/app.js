@@ -113,7 +113,7 @@
     const p = S.profile; const r = route();
     const prof = p ? esc(pick(R.profiles[p.p]).split(' (')[0]) + (p.w ? ' · ' + esc(wName(wil(p.w))) : '') : '';
     return '<a class="skip" href="#main">' + esc(t('skip')) + '</a>' +
-      '<header class="top"><a class="brand" href="#/home" aria-label="' + esc(t('name') + ' ' + t('tag') + ', ' + t('n_home')) + '">' + TA.logo + '<span>' + esc(t('name')) + '<small>' + esc(t('tag')) + '</small></span></a><span class="sp"></span>' +
+      '<header class="top"><a class="brand" href="#/home" aria-label="' + esc(t('name') + ' ' + t('tag') + ', ' + t('n_home')) + '">' + TA.logo + '<span>' + esc(t('name')) + ' <small>' + esc(t('tag')) + '</small></span></a><span class="sp"></span>' +
       '<span class="chip offline-pill">' + I('wifi0', 's') + esc(t('offline')) + '</span>' +
       (p ? '<button class="chip prof" data-act="setup" title="' + esc(t('edit_prof')) + '" aria-label="' + esc(t('edit_prof') + ': ' + prof.replace(/&[^;]+;/g, ' ')) + '">' + I('edit', 's') + '<span>' + prof + '</span></button>' : '') +
       '<div class="langs" role="group" aria-label="' + esc(t('lang')) + '">' + LANGS.map((l) => '<button data-act="lang" data-l="' + l + '" lang="' + l + '" aria-pressed="' + (l === lang) + '">' + (l === 'ar' ? 'ع' : l.toUpperCase()) + '</button>').join('') + '</div>' +

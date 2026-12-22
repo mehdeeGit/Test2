@@ -317,7 +317,7 @@
   // ---------- events ----------
   function rerender() { const m = document.getElementById('main'); if (m && location.hash.startsWith('#/pro')) render(m); }
   function wire(m) {
-    const { $ } = A();
+    const { $, t } = A();
     const q = $('#fq', m); if (q) q.addEventListener('input', (e) => { F.q = e.target.value; const pos = e.target.selectionStart; rerender(); const n = $('#fq'); if (n) { n.focus(); n.setSelectionRange(pos, pos); } });
     const fp = $('#fp', m); if (fp) fp.addEventListener('change', (e) => { F.prof = e.target.value; rerender(); $('#fp').focus(); });
     const fw = $('#fw', m); if (fw) fw.addEventListener('change', (e) => { F.w = e.target.value; rerender(); $('#fw').focus(); });
