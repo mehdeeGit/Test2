@@ -72,12 +72,17 @@
     if (!p) return { ok: false, why: 'price', grams: String(w) };
     return { ok: true, grams: String(w), minor: round(mul(mul(grams, p), F(pow10(dec(S.cur))))) };
   }
-  const yes = (map, school) => !!(map && (Object.prototype.hasOwnProperty.call(map, school) ? map[school] : map.common));
+  const yes = (map, school) => !!(map && (Object.prototype.hasOwnProperty.call(map, school) ? map[school] : map.texts));
+  // the default basis is 'texts' (the Qur'an and Sunnah; the cautious option where they are not explicit); a school name selects the optional scholars' views
 
+  // the default part of long-term shares that counts, in %: a number, or one per basis ({texts: 100, hanafi: 25, ...})
+  function sharesDefault(R, school) { const d = R.wealth.items.shares_long.sharePercentDefault; return typeof d === 'number' ? d : d && d[school] != null ? d[school] : d && d.texts != null ? d.texts : 100; }
   /* ---------- wealth ----------
      items: [{id, type, cur, amount:"minor", mg, karat, worn, pct, owed:'strong'|'doubtful'}]
      debts: [{id, cur, amount:"minor"}]
-     S: {cur, school, nisab, weights, year:'lunar'|'solar', debts:'auto'|'deduct'|'none', jewel:{<itemId>:true|false}}  */
+     S: {cur, school:'texts'|'hanafi'|..., nisab, weights, year:'lunar'|'solar', debts:'auto'|'deduct'|'none', jewel:'auto'|'count'|'exempt'}
+     Worn jewellery: an item's own choice (it.jewel true/false) wins; else the setting 'count' or 'exempt'; else ('auto') the
+     basis: 'texts' counts it (the cautious option: the texts do not settle it), a school follows its own view.  */
   function wealth(R, S, P, items, debts) {
     const W = R.wealth, out = { lines: [], missing: [], assets: B0, debts: B0, net: B0, due: B0 };
     for (const it of items || []) {
@@ -85,10 +90,10 @@
       if (it.type === 'gold' || it.type === 'silver') {
         const k = W.purity[String(it.karat)] ? W.purity[String(it.karat)][0] : 24;
         value = metalValue(P, it.type === 'gold' ? 'xau' : 'xag', it.mg || 0, k, S.cur);
-        if (it.worn) { const z = it.jewel === true || it.jewel === false ? it.jewel : yes(W.jewellery.zakatable, S.school); if (!z) { share = F(0); note = 'jewel_exempt'; } else note = 'jewel_counted'; }
+        if (it.worn) { const z = it.jewel === true || it.jewel === false ? it.jewel : S.jewel === 'count' ? true : S.jewel === 'exempt' ? false : yes(W.jewellery.zakatable, S.school); if (!z) { share = F(0); note = 'jewel_exempt'; } else note = 'jewel_counted'; }
       } else {
         value = convert(P, BigInt(it.amount || 0), it.cur || S.cur, S.cur);
-        if (it.type === 'shares') { if (it.mode === 'trade') key = 'shares_trade'; else { key = 'shares_long'; const pct = frac(it.pct == null || it.pct === '' ? String(W.items.shares_long.sharePercentDefault) : it.pct); share = pct && pct.n <= BigInt(100) * pct.d ? div(pct, F(100)) : F(W.items.shares_long.sharePercentDefault, 100); } }
+        if (it.type === 'shares') { if (it.mode === 'trade') key = 'shares_trade'; else { key = 'shares_long'; const dp = sharesDefault(R, S.school), pct = frac(it.pct == null || it.pct === '' ? String(dp) : it.pct); share = pct && pct.n <= BigInt(100) * pct.d ? div(pct, F(100)) : F(dp, 100); } }
         else if (it.type === 'owed') { key = it.owed === 'doubtful' ? 'owed_doubtful' : 'owed_strong'; const s = W.items[key].share; share = F(s[0], s[1]); }
         else if (W.items[it.type] && W.items[it.type].share) { const s = W.items[it.type].share; share = F(s[0], s[1]); }
       }
@@ -112,7 +117,9 @@
      kind: camels | cattle | sheep_goats;  h = {count, grazing, working, hawl, trade}  */
   function combos(per, m) { // all ways to write m as sum of per[i].every * k_i (per sorted as in the rules)
     const res = [];
-    (function go(i, left, acc) { if (i === per.length) { if (left === 0) res.push(acc.slice()); return; } for (let k = Math.floor(left / per[i].every); k >= 0; k--) { acc.push(k); go(i + 1, left - k * per[i].every, acc); acc.pop(); } })(0, m, []);
+    (function go(i, left, acc) { if (i === per.length) { if (left === 0) res.push(acc.slice()); return; }
+      if (i === per.length - 1) { if (left % per[i].every === 0) { acc.push(left / per[i].every); go(i + 1, 0, acc); acc.pop(); } return; } // the last unit fills the rest exactly or not at all
+      for (let k = Math.floor(left / per[i].every); k >= 0; k--) { acc.push(k); go(i + 1, left - k * per[i].every, acc); acc.pop(); } })(0, m, []);
     return res.map((ks) => ks.map((k, i) => [per[i].animal, k]).filter((x) => x[1] > 0));
   }
   function livestock(R, school, kind, h) {
@@ -127,7 +134,7 @@
     const band = K.bands.find((b) => n >= b.from && n <= b.to);
     if (band) { out.band = [band.from, band.to]; out.due = band.due.map((x) => x.slice()); out.why = 'due'; return out; }
     const per = K.above.per;
-    for (let m = n; m >= K.above.from - 1; m--) { const cs = combos(per, m); if (cs.length) { out.due = cs[0]; out.alts = cs.slice(1); out.covered = m; break; } }
+    for (let m = n; m >= K.above.from - 1; m--) { const cs = combos(per, m); if (cs.length) { out.due = cs[0]; out.alts = cs.length > 1 ? [cs[cs.length - 1]] : []; out.covered = m; break; } /* the main answer and at most one alternative: the other end of the mix */ }
     out.why = 'due'; out.band = [K.above.from, null];
     return out;
   }
@@ -192,7 +199,7 @@
   }
   const daysBetween = (a, b) => Math.round((noon(b) - noon(a)) / DAY);
 
-  const api = { dec, F, frac, round, mul, div, add, normNum, toMinor, minorStr, rate, metalPrice, convert, metalValue, nisab, wealth, livestock, harvest, combos, hijri, gregorian, nextHijri, daysBetween, hijriCalendar: () => (hf(), HCAL || 'tabular') };
+  const api = { sharesDefault, dec, F, frac, round, mul, div, add, normNum, toMinor, minorStr, rate, metalPrice, convert, metalValue, nisab, wealth, livestock, harvest, combos, hijri, gregorian, nextHijri, daysBetween, hijriCalendar: () => (hf(), HCAL || 'tabular') };
   root.ZK = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof self !== 'undefined' ? self : this);

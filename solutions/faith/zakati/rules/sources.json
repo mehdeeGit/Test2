@@ -1,21 +1,213 @@
 {
-  "_note": "Published sources the rule files cite. Zakati claims no endorsement by any scholar or body. Each rule names the source ids it rests on; the app shows them under \"Why?\". Reviewers: check each rule against these sources and record the review here, never in code.",
-  "version": 1,
-  "reviewed": [],
-  "sources": {
-    "q9_60": { "title": "Qur'an, at-Tawbah 9:60 (who may receive zakat)", "url": "https://quran.com/9/60" },
-    "q9_103": { "title": "Qur'an, at-Tawbah 9:103 (take charity from their wealth)", "url": "https://quran.com/9/103" },
-    "q6_141": { "title": "Qur'an, al-An'am 6:141 (give its due on the day of harvest)", "url": "https://quran.com/6/141" },
-    "bukhari_1405": { "title": "Sahih al-Bukhari 1405: no zakat on less than five awaq of silver, five camels or five awsuq", "url": "https://sunnah.com/bukhari:1405" },
-    "bukhari_1454": { "title": "Sahih al-Bukhari 1454: the letter of Abu Bakr on camels, sheep and silver", "url": "https://sunnah.com/bukhari:1454" },
-    "bukhari_1483": { "title": "Sahih al-Bukhari 1483: a tenth for what rain and springs water, half a tenth for what is irrigated", "url": "https://sunnah.com/bukhari:1483" },
-    "abudawud_1572": { "title": "Sunan Abi Dawud 1572: a quarter of a tenth; 200 dirhams, 5 dirhams; one sheep in every forty", "url": "https://sunnah.com/abudawud:1572" },
-    "abudawud_1573": { "title": "Sunan Abi Dawud 1573: 200 dirhams and 20 dinars after a year", "url": "https://sunnah.com/abudawud:1573" },
-    "tirmidhi_623": { "title": "Jami' at-Tirmidhi 623: Mu'adh in Yemen, a tabi' for every thirty cattle and a musinnah for every forty", "url": "https://sunnah.com/tirmidhi:623" },
-    "fiqh_sunnah": { "title": "Sayyid Sabiq, Fiqh us-Sunnah, vol. 3, Zakah on animals (conditions, tables, the Maliki view)", "url": "https://islambasics.com/chapter/zakah-on-animals/" },
-    "qaradawi_1": { "title": "Yusuf al-Qaradawi, Fiqh al-Zakah, vol. 1 (tr. Monzer Kahf): livestock, agriculture, gold and silver, debts", "url": "https://monzer.kahf.com/books/english/fiqhalzakah_vol1.pdf" },
-    "aaoifi_35": { "title": "AAOIFI Shari'ah Standard No. 35, Zakah (nisab, debts, shares, receivables)", "url": "https://aaoifi.com/" },
-    "baznas": { "title": "BAZNAS, the national zakat board of Indonesia: published zakat guidance", "url": "https://baznas.go.id/" },
-    "nzf": { "title": "National Zakat Foundation (UK): published zakat guidance", "url": "https://nzf.org.uk/" }
+ "_note": "Every reference the rule files cite. kind: quran | hadith | athar (a report of a Companion, not the Prophet's words) | scholar | body. grade: for hadith outside the two Sahihs, the grading and who gave it; g \"bukhari\"/\"muslim\" means it is in that Sahih. Zakati claims no endorsement by any scholar or body. Reviewers: check each reference, grading and meaning (evidence.json) and record it in \"reviewed\".",
+ "version": 1,
+ "reviewed": [],
+ "sources": {
+  "q2_43": {
+   "kind": "quran",
+   "ref": "Qur’an 2:43",
+   "title": "Qur’an, al-Baqarah 2:43 (establish prayer and give zakat)",
+   "url": "https://quran.com/2/43"
+  },
+  "q9_34": {
+   "kind": "quran",
+   "ref": "Qur’an 9:34–35",
+   "title": "Qur’an, at-Tawbah 9:34–35 (those who hoard gold and silver)",
+   "url": "https://quran.com/9/34-35"
+  },
+  "q9_60": {
+   "title": "Qur'an, at-Tawbah 9:60 (who may receive zakat)",
+   "url": "https://quran.com/9/60",
+   "kind": "quran",
+   "ref": "Qur’an 9:60"
+  },
+  "q9_103": {
+   "title": "Qur'an, at-Tawbah 9:103 (take charity from their wealth)",
+   "url": "https://quran.com/9/103",
+   "kind": "quran",
+   "ref": "Qur’an 9:103"
+  },
+  "q6_141": {
+   "title": "Qur'an, al-An'am 6:141 (give its due on the day of harvest)",
+   "url": "https://quran.com/6/141",
+   "kind": "quran",
+   "ref": "Qur’an 6:141"
+  },
+  "bukhari_8": {
+   "kind": "hadith",
+   "ref": "Sahih al-Bukhari 8",
+   "title": "Sahih al-Bukhari 8: Islam is built on five",
+   "url": "https://sunnah.com/bukhari:8",
+   "grade": {
+    "g": "bukhari"
+   }
+  },
+  "bukhari_1395": {
+   "kind": "hadith",
+   "ref": "Sahih al-Bukhari 1395",
+   "title": "Sahih al-Bukhari 1395: Mu’adh sent to Yemen, taken from their rich and given to their poor",
+   "url": "https://sunnah.com/bukhari:1395",
+   "grade": {
+    "g": "bukhari"
+   }
+  },
+  "bukhari_1403": {
+   "kind": "hadith",
+   "ref": "Sahih al-Bukhari 1403",
+   "title": "Sahih al-Bukhari 1403: unpaid zakat, the wealth that becomes a serpent",
+   "url": "https://sunnah.com/bukhari:1403",
+   "grade": {
+    "g": "bukhari"
+   }
+  },
+  "muslim_2588": {
+   "kind": "hadith",
+   "ref": "Sahih Muslim 2588",
+   "title": "Sahih Muslim 2588: charity does not decrease wealth",
+   "url": "https://sunnah.com/muslim:2588",
+   "grade": {
+    "g": "muslim"
+   }
+  },
+  "bukhari_1405": {
+   "title": "Sahih al-Bukhari 1405: no zakat on less than five awaq of silver, five camels or five awsuq",
+   "url": "https://sunnah.com/bukhari:1405",
+   "kind": "hadith",
+   "ref": "Sahih al-Bukhari 1405",
+   "grade": {
+    "g": "bukhari"
+   }
+  },
+  "bukhari_1454": {
+   "title": "Sahih al-Bukhari 1454: the letter of Abu Bakr on camels, sheep and silver",
+   "url": "https://sunnah.com/bukhari:1454",
+   "kind": "hadith",
+   "ref": "Sahih al-Bukhari 1454",
+   "grade": {
+    "g": "bukhari"
+   }
+  },
+  "bukhari_1483": {
+   "title": "Sahih al-Bukhari 1483: a tenth for what rain and springs water, half a tenth for what is irrigated",
+   "url": "https://sunnah.com/bukhari:1483",
+   "kind": "hadith",
+   "ref": "Sahih al-Bukhari 1483",
+   "grade": {
+    "g": "bukhari"
+   }
+  },
+  "abudawud_1572": {
+   "title": "Sunan Abi Dawud 1572: a quarter of a tenth; 200 dirhams, 5 dirhams; one sheep in every forty",
+   "url": "https://sunnah.com/abudawud:1572",
+   "kind": "hadith",
+   "ref": "Sunan Abi Dawud 1572",
+   "grade": {
+    "g": "sahih",
+    "by": "al-Albani",
+    "note": "mawquf",
+    "verify": true
+   }
+  },
+  "abudawud_1573": {
+   "title": "Sunan Abi Dawud 1573: 200 dirhams and 20 dinars after a year",
+   "url": "https://sunnah.com/abudawud:1573",
+   "kind": "hadith",
+   "ref": "Sunan Abi Dawud 1573",
+   "grade": {
+    "g": "sahih",
+    "by": "al-Albani",
+    "note": "mawquf"
+   }
+  },
+  "tirmidhi_623": {
+   "title": "Jami' at-Tirmidhi 623: Mu'adh in Yemen, a tabi' for every thirty cattle and a musinnah for every forty",
+   "url": "https://sunnah.com/tirmidhi:623",
+   "kind": "hadith",
+   "ref": "Jami’ at-Tirmidhi 623",
+   "grade": {
+    "g": "daif",
+    "by": "Darussalam",
+    "note": "mursal"
+   }
+  },
+  "abudawud_1562": {
+   "kind": "hadith",
+   "ref": "Sunan Abi Dawud 1562",
+   "title": "Sunan Abi Dawud 1562: charity on what is kept for sale",
+   "url": "https://sunnah.com/abudawud:1562",
+   "grade": {
+    "g": "daif",
+    "by": "al-Albani",
+    "note": "trade"
+   }
+  },
+  "abudawud_1563": {
+   "kind": "hadith",
+   "ref": "Sunan Abi Dawud 1563",
+   "title": "Sunan Abi Dawud 1563: the two gold bangles",
+   "url": "https://sunnah.com/abudawud:1563",
+   "grade": {
+    "g": "hasan",
+    "by": "al-Albani",
+    "note": "jewel"
+   }
+  },
+  "abudawud_1565": {
+   "kind": "hadith",
+   "ref": "Sunan Abi Dawud 1565",
+   "title": "Sunan Abi Dawud 1565: Aisha’s silver rings",
+   "url": "https://sunnah.com/abudawud:1565",
+   "grade": {
+    "g": "sahih",
+    "by": "al-Albani",
+    "note": "jewel"
+   }
+  },
+  "malik_jewel": {
+   "kind": "athar",
+   "ref": "Muwatta Malik, Book of Zakat",
+   "title": "Muwatta Malik, Book of Zakat: Aisha and Ibn Umar on the jewellery of girls in their care",
+   "url": "https://sunnah.com/malik/17"
+  },
+  "malik_uthman": {
+   "kind": "athar",
+   "ref": "Muwatta Malik, Book of Zakat",
+   "title": "Muwatta Malik, Book of Zakat: Uthman, pay your debts before your zakat",
+   "url": "https://sunnah.com/malik/17"
+  },
+  "fiqh_sunnah": {
+   "title": "Sayyid Sabiq, Fiqh us-Sunnah, vol. 3, Zakah on animals (conditions, tables, the Maliki view)",
+   "url": "https://islambasics.com/chapter/zakah-on-animals/",
+   "kind": "scholar"
+  },
+  "qaradawi_1": {
+   "title": "Yusuf al-Qaradawi, Fiqh al-Zakah, vol. 1 (tr. Monzer Kahf): livestock, agriculture, gold and silver (including worn jewellery, where he prefers no zakat on a usual amount), debts",
+   "url": "https://monzer.kahf.com/books/english/fiqhalzakah_vol1.pdf",
+   "kind": "scholar"
+  },
+  "aaoifi_35": {
+   "title": "AAOIFI Shari'ah Standard No. 35, Zakah (nisab, debts, shares, receivables)",
+   "url": "https://aaoifi.com/",
+   "kind": "body"
+  },
+  "baznas": {
+   "title": "BAZNAS, the national zakat board of Indonesia: published zakat guidance",
+   "url": "https://baznas.go.id/",
+   "kind": "body"
+  },
+  "nzf_gold": {
+   "title": "National Zakat Foundation (UK): Zakat on gold and silver (the Hanafi school counts worn jewellery; the other schools do not)",
+   "url": "https://nzf.org.uk/knowledge/zakat-on-gold-silver-jewellery/",
+   "kind": "body"
+  },
+  "nzf": {
+   "title": "National Zakat Foundation (UK): published zakat guidance",
+   "url": "https://nzf.org.uk/",
+   "kind": "body"
   }
+ },
+ "pending": [
+  "Gradings of Abu Dawud 1562, 1563, 1565, 1572, 1573 and Tirmidhi 623, and the Muwatta reports, were written from the published gradings as listed on sunnah.com but not re-checked in this session (sunnah.com not reachable): a reviewer checks them before release.",
+  "Tirmidhi 623: at-Tirmidhi held the mursal chain (without Mu'adh) more authentic; da'if per Darussalam as raised in AuressQA review, to re-check. Abu Dawud 1572: the note that some held parts to be Ali's own words is carried over from 1573 and is to verify."
+ ]
 }
