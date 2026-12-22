@@ -1,5 +1,5 @@
-/* Tanbih app: profile wizard, dashboard, calendar, penalty estimator, office map, sources. Pro board lives in pro.js.
-   No network calls of its own: the rules ship in rules.js, the map outline in data/dz.js. Profile and reminders stay in localStorage. */
+/* Tanbih app: profile wizard, dashboard, calendar, penalty estimator, wilaya map (drawn by map.js), sources. Pro board lives in pro.js.
+   No network calls of its own: the rules ship in rules.js, the wilayas in data/dz.js and data/dz-geo.js; map tiles only after the opt-in. Profile and reminders stay in localStorage. */
 (function () {
   'use strict';
   const R = self.TANBIH_RULES, TB = self.TB, TA = self.TA, DZ = self.TANBIH_DZ, TW = self.TW;
@@ -16,7 +16,7 @@
   if (!LANGS.includes(lang)) lang = 'fr';
   const ORIGIN = /(^|\.)auresslabs\.com$/.test(location.hostname) ? location.origin : 'https://auresslabs.com';
   const BASE = '/solutions/business/tanbih/';
-  const S = { profile: store.get('profile', null), mine: store.get('mine', []), theme: store.get('theme', null), calView: 'month', calFam: 'all', calMonth: null, calDay: null, chartTable: false, wz: null, pen: null, mapW: null, tiles: store.get('tiles', false) }; // OpenStreetMap tiles only after the person turns them on (privacy notice)
+  const S = { profile: store.get('profile', null), mine: store.get('mine', []), theme: store.get('theme', null), calView: 'month', calFam: 'all', calMonth: null, calDay: null, chartTable: false, wz: null, pen: null, mapW: null, mapPanel: false, mapView: store.get('mapView', 'map'), mapLayer: store.get('mapLayer', 'base'), mapFull: false, heatSample: false, tiles: store.get('tiles', false) }; // OpenStreetMap tiles only after the person turns them on (privacy notice)
   const today = () => TB.todayISO();
   const t = (k, v) => { let s = (TW[lang] || TW.fr)[k]; if (s == null) s = TW.fr[k]; if (s == null) { if (self.TANBIH_DEBUG) console.warn('word', k); s = k; } return v ? TB.fill(s, v) : s; };
   const I = TA.icon;
@@ -24,7 +24,7 @@
   const fmt = (s, o) => TB.fmtDate(s, lang, o);
   const fmtL = (s) => fmt(s, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
   const wil = (n) => DZ.wilayas.find((w) => w[0] === +n);
-  const wName = (w) => (w ? (lang === 'ar' ? w[2] : w[1]) : '');
+  const wName = (w) => (w ? (lang === 'ar' ? w[2] : (lang === 'en' && DZ.en && DZ.en[w[0]]) || w[1]) : '');
   const pad2 = (n) => String(n).padStart(2, '0');
 
   // ---------- theme, language ----------
@@ -127,7 +127,7 @@
   function render(keepFocus) {
     const r = route(); const app = $('#app');
     const changed = r !== curRoute; curRoute = r;
-    if (self.TMAP && r !== 'map') self.TMAP.destroy();
+    if (r !== 'map') { if (self.TMAP) self.TMAP.destroy(); S.mapFull = false; document.documentElement.classList.remove('map-full'); }
     app.innerHTML = shell();
     const m = $('#main');
     ({ setup: viewSetup, home: viewHome, cal: viewCal, map: viewMap, pen: viewPen, pro: viewPro, about: viewAbout })[r](m);
@@ -357,25 +357,208 @@
   }
 
   // ---------- map ----------
+  // official online services, each address read on the body's own site (Tanbih holds no office address: see map_why)
+  const ESERV = [['dgi', 'https://www.mfdgi.gov.dz/', 'doc'], ['cnas', 'https://teledeclaration.cnas.dz/', 'shield'], ['casnos', 'https://damancom.casnos.dz/', 'shield'], ['cnrc', 'https://sidjilcom.cnrc.dz/', 'building'], ['anae', 'https://anae.dz/', 'laptop']];
+  const OFF_IC = { dgi: 'doc', cnas: 'shield', casnos: 'shield', cnrc: 'building', anae: 'laptop' };
+  const MV = { api: null, tok: null, heat: null, from: null };
+  // search: accents, Arabic short vowels, tatweel, hamza and alef forms, and a leading el / al / ال do not matter
+  const normQ = (s) => String(s || '').normalize('NFD').replace(/[\u0300-\u036f\u064B-\u065F\u0670\u0640]/g, '').replace(/[أإآٱ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').replace(/ئ/g, 'ي').replace(/ؤ/g, 'و')
+    .toLowerCase().replace(/(^|[\s-])ال/g, '$1').replace(/(^|\s)(el|al)[\s'’-]+/g, '$1').replace(/[^a-z0-9\u0621-\u064A]/g, '');
+  const wEn = (w) => (DZ.en && DZ.en[w[0]]) || w[1];
+  function findW(q) {
+    const k = normQ(q); if (!k) return [];
+    const res = [];
+    for (const w of DZ.wilayas) {
+      let sc = null;
+      if (/^\d+$/.test(k)) { if (w[0] === +k) sc = 0; else if (String(w[0]).startsWith(String(+k)) && k.length === 1) sc = 3; }
+      else for (const nm of [w[1], w[2], wEn(w)]) { const v = normQ(nm); if (v === k) sc = Math.min(sc == null ? 9 : sc, 0); else if (v.startsWith(k)) sc = Math.min(sc == null ? 9 : sc, 1); else if (v.includes(k)) sc = Math.min(sc == null ? 9 : sc, 2); }
+      if (sc != null) res.push([sc, w]);
+    }
+    return res.sort((a, b) => a[0] - b[0] || a[1][0] - b[1][0]).slice(0, 8).map((x) => x[1]);
+  }
+  const mineW = () => (S.profile && S.profile.w ? +S.profile.w : null);
+  function wLabel(n) {
+    const w = wil(n); let s = pad2(n) + ' · ' + wName(w) + '. ' + t('m_capital', { c: wName(w) });
+    if (n === mineW()) s += '. ' + t('m_yours');
+    if (MV.heat && S.mapLayer === 'heat' && MV.heat.c[n]) s += '. ' + t('m_heat_in', { n: MV.heat.c[n] });
+    return s;
+  }
   function viewMap(m) {
-    const p = P(); if (S.mapW == null) S.mapW = p.w || 16;
-    const w = wil(S.mapW);
-    m.innerHTML = '<h1>' + esc(t('map_title')) + '</h1><p class="muted">' + esc(t('map_lead')) + '</p><div class="grid g21"><div><div id="map" dir="ltr" role="region" aria-label="' + esc(t('map_title')) + '"></div><div class="row" style="margin-top:10px"><label class="check" style="min-height:48px"><input type="checkbox" id="tl"' + (S.tiles ? ' checked' : '') + '> ' + esc(t('tiles')) + '</label><button class="btn sm" data-act="near">' + I('locate', 's') + esc(t('near')) + '</button><span class="tiny">' + esc(t('near_hint')) + '</span></div><p class="tiny" id="mapOff" hidden>' + esc(t('map_off')) + '</p></div>' +
-      '<section class="card" aria-labelledby="wsel"><label class="f" id="wsel" for="mW" style="margin-top:0">' + esc(t('wilaya')) + '</label><select class="in" id="mW">' + DZ.wilayas.map((x) => '<option value="' + x[0] + '"' + (x[0] === +S.mapW ? ' selected' : '') + '>' + pad2(x[0]) + ' · ' + esc(wName(x)) + '</option>').join('') + '</select>' +
-      (w && w[0] >= 59 ? '<p class="note">' + esc(t('new_w')) + '</p>' : '') + (w && w.length < 5 ? '<p class="tiny">' + esc(t('no_point')) + '</p>' : '') +
-      '<div class="offices" style="margin-top:12px">' + Object.entries(R.offices).map(([k, o]) => { const q = (o.q[lang === 'ar' ? 'ar' : 'fr'] || o.q.fr) + ' ' + (lang === 'ar' ? w[2] : w[1]); return '<div class="office"><span class="oi">' + I(k === 'dgi' ? 'doc' : k === 'cnrc' ? 'building' : k === 'anae' ? 'laptop' : 'shield') + '</span><div><b>' + esc(pick(o)) + '</b><div class="btns"><a class="btn sm" href="' + esc(TB.links.osm(q)) + '" target="_blank" rel="noopener">' + I('search', 's') + esc(t('osm')) + '</a><a class="btn sm" href="' + esc(TB.links.gmaps(q)) + '" target="_blank" rel="noopener">' + I('pin', 's') + esc(t('gmaps')) + '</a><a class="btn sm g" href="' + esc(o.url) + '" target="_blank" rel="noopener">' + I('ext', 's') + esc(t('site')) + '</a></div></div></div>'; }).join('') + '</div>' +
-      '<p class="note small"><b>' + esc(t('your_file')) + '</b><br>' + esc(pick(R.dgi_structures)) + '</p><p class="tiny">' + esc(t('map_why')) + '</p><p class="tiny">' + esc(t('ab_credits_t')) + '</p></section></div>';
-    $('#mW', m).addEventListener('change', (e) => { S.mapW = +e.target.value; render(true); $('#mW').focus(); });
-    $('#tl', m).addEventListener('change', (e) => { S.tiles = e.target.checked; store.set('tiles', S.tiles); render(true); $('#tl').focus(); });
-    if (self.TMAP) self.TMAP.mount($('#map', m), { R, DZ, sel: +S.mapW, tiles: S.tiles && navigator.onLine, lang, wName, onPick: (n) => { S.mapW = n; render(true); }, popup: (x) => '<b>' + pad2(x[0]) + ' · ' + esc(wName(x)) + '</b><br><span class="tiny">' + esc(t('capital')) + '</span>' });
-    $('#mapOff', m).hidden = !!(S.tiles && navigator.onLine);
+    const mine = mineW(); if (S.mapW == null) S.mapW = mine || 16;
+    const view = S.mapView || 'map', layer = S.mapLayer || 'base';
+    MV.api = null; MV.tok = null;
+    const seg = (act, cur, opts, label) => '<div class="seg mseg ' + act + '" role="group" aria-label="' + esc(label) + '">' + opts.map(([v, ic, w, extra]) => '<button type="button" data-act="' + act + '" data-v="' + v + '" aria-pressed="' + (cur === v) + '">' + I(ic, 's') + '<span class="sg-t">' + esc(t(w)) + '</span>' + (extra || '') + '</button>').join('') + '</div>';
+    m.innerHTML = '<div class="mapx-head"><h1>' + esc(t('map_title')) + '</h1><p class="muted">' + esc(t('map_lead')) + '</p></div>' +
+      '<div class="mapx' + (S.mapFull ? ' full' : '') + '" id="mapx">' +
+      '<div class="mapx-bar"><div class="msearch"><label class="vh" for="mq">' + esc(t('m_search')) + '</label>' + I('search', 's') +
+      '<input class="in" id="mq" type="search" role="combobox" aria-expanded="false" aria-controls="mqList" aria-autocomplete="list" autocomplete="off" spellcheck="false" placeholder="' + esc(t('m_search_ph')) + '">' +
+      '<ul class="mq-list" id="mqList" role="listbox" aria-label="' + esc(t('m_search')) + '" hidden></ul></div>' +
+      seg('mview', view, [['map', 'map', 'm_v_map'], ['list', 'list', 'm_v_list']], t('m_view')) +
+      seg('mlayer', layer, [['base', 'grid', 'm_l_base'], ['heat', 'users', 'm_l_heat', '<span class="pro-tag">Pro</span>']], t('m_layer')) + '</div>' +
+      '<div class="mapx-stage">' +
+      '<div id="map" dir="ltr" role="region" aria-label="' + esc(t('m_region')) + '" aria-describedby="mapKeys"' + (view === 'list' ? ' hidden' : '') + '><p class="map-msg">' + esc(t('m_loading')) + '</p></div>' +
+      '<p class="vh" id="mapKeys">' + esc(t('m_keys')) + '</p>' +
+      '<div class="mapx-legend" id="mapLegend"' + (view === 'list' ? ' hidden' : '') + '></div>' +
+      '<div class="wlist-wrap" id="mapList"' + (view === 'map' ? ' hidden' : '') + '><h2 class="vh">' + esc(t('m_list_h')) + '</h2><ul class="wlist">' + listItems() + '</ul></div>' +
+      '<aside class="wpanel" id="wpanel" aria-labelledby="wpT" hidden></aside></div></div>' +
+      '<div class="mapx-foot">' +
+      '<label class="switch"><input type="checkbox" role="switch" id="tl"' + (S.tiles ? ' checked' : '') + (navigator.onLine ? '' : ' disabled') + '><span class="sw-ui" aria-hidden="true"></span><span class="sw-t"><b>' + esc(t('tiles')) + '</b><span class="tiny">' + esc(t('tiles_note')) + '</span>' + (navigator.onLine ? '' : '<span class="tiny"> ' + esc(t('map_off')) + '</span>') + '</span></label>' +
+      '<div class="near-box"><button class="btn sm" data-act="near">' + I('locate', 's') + esc(t('near')) + '</button><span class="tiny">' + esc(t('near_hint')) + '</span></div>' +
+      '<p class="tiny">' + esc(t('map_why')) + '</p><p class="tiny">' + esc(t('ab_credits_t')) + '</p></div>';
+    legend();
+    $('#tl', m).addEventListener('change', (e) => { S.tiles = e.target.checked; store.set('tiles', S.tiles); render(true); const x = $('#tl'); if (x) x.focus(); });
+    bindSearch(m);
+    m.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape') return;
+      if ($('#mqList') && !$('#mqList').hidden) return;
+      if (S.mapPanel) { e.preventDefault(); closePanel(true); } else if (S.mapFull) { e.preventDefault(); toggleFull(); }
+    });
+    document.documentElement.classList.toggle('map-full', !!S.mapFull);
+    if (S.mapPanel) openPanel(+S.mapW, 'restore');
+    if (layer === 'heat') loadHeat();
+    if (view === 'map') mountMap(m);
+  }
+  function mountMap(m) {
+    if (!self.TMAP) return;
+    const tok = MV.tok = {};
+    self.TMAP.mount({ el: $('#map', m), DZ, sel: +S.mapW, mine: mineW(), open: !!S.mapPanel, tiles: S.tiles && navigator.onLine, t, wName, label: wLabel,
+      onPick: (n, how) => openPanel(n, how), onEscape: () => { if (S.mapPanel) closePanel(true); else if (S.mapFull) toggleFull(); }, onFull: toggleFull,
+      panel: () => { const e = $('#wpanel'); return e && !e.hidden ? e : null; } })
+      .then((api) => { if (MV.tok !== tok || !api) return; MV.api = api; const msg = $('#map .map-msg'); if (msg) msg.remove(); if (S.mapFull) api.setFull(true); if (S.mapLayer === 'heat' && MV.heat && MV.heat.total) api.setHeat(MV.heat); })
+      .catch(() => { const msg = $('#map .map-msg'); if (msg) msg.textContent = t('m_geo_err'); });
+  }
+  function listItems() {
+    const mine = mineW(); const c = S.mapLayer === 'heat' && MV.heat ? MV.heat.c : {};
+    return DZ.wilayas.map((w) => '<li><button type="button" class="wli" data-act="wsel" data-v="' + w[0] + '" aria-pressed="' + (S.mapPanel && +S.mapW === w[0]) + '"><span class="wli-c">' + pad2(w[0]) + '</span><span class="wli-n"><b>' + esc(wName(w)) + '</b><small' + (lang === 'ar' ? ' lang="fr" dir="ltr">' + esc(w[1]) : ' lang="ar" dir="rtl">' + esc(w[2])) + '</small></span>' +
+      (w[0] === mine ? '<span class="wli-b own">' + I('home', 's') + '<span>' + esc(t('m_yours')) + '</span></span>' : '') + (c[w[0]] ? '<span class="wli-b">' + c[w[0]] + ' <span class="vh">' + esc(t('lg_clients')) + '</span></span>' : '') + '</button></li>').join('');
+  }
+  function legend() {
+    const el = $('#mapLegend'); if (!el) return;
+    if (S.mapLayer !== 'heat') { el.innerHTML = '<h2 class="vh">' + esc(t('m_legend')) + '</h2><ul><li><i class="lg-cap"></i>' + esc(t('lg_cap')) + '</li><li><i class="lg-cap ap"></i>' + esc(t('lg_approx')) + '</li>' + (mineW() ? '<li><i class="lg-own"></i>' + esc(t('m_yours')) + '</li>' : '') + '<li><i class="lg-sel"></i>' + esc(t('lg_sel')) + '</li></ul>'; return; }
+    const h = MV.heat;
+    if (!h) { el.innerHTML = '<p class="tiny">' + esc(t('m_loading')) + '</p>'; return; }
+    if (!h.total) { el.innerHTML = '<h2>' + esc(t('m_heat_t')) + '</h2><p class="small">' + esc(t('m_heat_empty')) + '</p><div class="btns"><button class="btn sm" data-act="heat-demo">' + I('spark', 's') + esc(t('m_heat_demo')) + '</button><a class="btn sm g" href="#/pro">' + esc(t('m_open_pro')) + '</a></div>'; return; }
+    const steps = self.TMAP ? self.TMAP.breaks(h.c) : [];
+    el.innerHTML = '<h2>' + esc(t('m_heat_t')) + (h.sample ? ' <span class="chip sm-chip">' + esc(t('m_heat_sample')) + '</span>' : '') + '</h2><ul class="lg-steps">' +
+      steps.map(([a, b], i) => '<li><i data-h="' + self.TMAP.shade(i, steps.length) + '"></i>' + (a === b ? a : a + '–' + b) + '</li>').join('') + '</ul><p class="tiny">' + esc(t('m_heat_priv')) + '</p>';
+  }
+  async function loadHeat() {
+    if (!self.TPRO || !self.TPRO.wilayaCounts) return;
+    try { MV.heat = await self.TPRO.wilayaCounts(!!S.heatSample); } catch (e) { MV.heat = { c: {}, total: 0 }; }
+    if (route() !== 'map') return;
+    legend();
+    const ul = $('.wlist'); if (ul) ul.innerHTML = listItems();
+    if (MV.api) MV.api.setHeat(MV.heat.total ? MV.heat : null);
+    if (S.mapPanel) { const el = $('#wpanel'); if (el && !el.hidden) { const sc = el.scrollTop; el.innerHTML = panelHtml(+S.mapW); el.scrollTop = sc; } }
+  }
+  function panelHtml(n) {
+    const w = wil(n); if (!w) return '';
+    const mine = mineW(); const approx = (DZ.approx || []).includes(n); const cap = wName(w);
+    const names = [];
+    if (lang !== 'fr' && !(lang === 'en' && wEn(w) === w[1])) names.push(['fr', w[1], 'ltr']);
+    if (lang !== 'ar') names.push(['ar', w[2], 'rtl']);
+    if (lang !== 'en' && wEn(w) !== w[1]) names.push(['en', wEn(w), 'ltr']);
+    const alt = names.map(([l, v, d]) => '<span lang="' + l + '" dir="' + d + '">' + esc(v) + '</span>').join(' · ');
+    const qName = lang === 'ar' ? w[2] : w[1];
+    const up = list().filter((i) => i.days >= 0 && !i.ob.optional).slice(0, 3);
+    const hc = S.mapLayer === 'heat' && MV.heat && MV.heat.total ? (MV.heat.c[n] || 0) : null;
+    const gDir = 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(w[1] + ', Algérie');
+    const oDir = w.length >= 5 && !approx ? 'https://www.openstreetmap.org/directions?route=%3B' + w[3] + '%2C' + w[4] + '#map=11/' + w[3] + '/' + w[4] : null;
+    return '<div class="wp-grab" aria-hidden="true"><i></i></div>' +
+      '<div class="wp-head"><span class="wp-code" aria-hidden="true">' + pad2(n) + '</span><div class="wp-tt"><h2 id="wpT" tabindex="-1">' + esc(cap) + '</h2>' +
+      (alt ? '<p class="wp-alt">' + alt + '</p>' : '') + '<p class="wp-meta">' + esc(t('m_code', { n: pad2(n) })) + ' · ' + esc(t('m_capital', { c: cap })) + '</p>' +
+      '<div class="wp-chips">' + (n === mine ? '<span class="chip own">' + I('home', 's') + esc(t('m_yours')) + '</span>' : '') + (n >= 59 ? '<span class="chip">' + esc(t('m_new')) + '</span>' : '') +
+      (hc != null ? '<span class="chip heat-chip">' + I('users', 's') + esc(hc ? t('m_heat_in', { n: hc }) : t('m_heat_none')) + '</span>' : '') + '</div></div>' +
+      '<button type="button" class="ibtn wp-x" data-act="wp-close" aria-label="' + esc(t('m_close')) + '">' + I('x') + '</button></div>' +
+      '<div class="wp-body">' +
+      '<p class="wp-lbl">' + I('pin', 's') + esc(t('m_dir')) + '</p><div class="btns wp-acts"><a class="btn p sm" href="' + esc(gDir) + '" target="_blank" rel="noopener" aria-label="' + esc(t('m_dir_g')) + '">' + esc(t('gmaps')) + '</a>' + (oDir ? '<a class="btn sm" href="' + esc(oDir) + '" target="_blank" rel="noopener" aria-label="' + esc(t('m_dir_o')) + '">' + esc(t('osm')) + '</a>' : '') +
+      (S.profile && n !== mine ? '<button type="button" class="btn sm g" data-act="wsetmine" data-v="' + n + '">' + I('home', 's') + esc(t('m_setmine')) + '</button>' : '') + '</div>' +
+      (approx ? '<p class="tiny wp-note">' + I('info', 's') + '<span>' + esc(t('m_approx')) + '</span></p>' : '') +
+      (n >= 59 ? '<p class="note small">' + esc(t('new_w')) + '</p>' : '') +
+      '<section class="wp-sec" aria-labelledby="wpN"><h3 id="wpN">' + I('bell', 's') + esc(t('m_next')) + '</h3>' + (up.length ? '<ul class="dl">' + up.map(itemHtml).join('') + '</ul>' : '<p class="small muted">' + esc(t('nothing')) + '</p>') + '<p class="tiny">' + esc(t('m_next_note')) + '</p></section>' +
+      '<section class="wp-sec" aria-labelledby="wpF"><h3 id="wpF">' + I('search', 's') + esc(t('m_find')) + '</h3><p class="tiny">' + esc(t('m_find_hint', { c: cap })) + '</p><ul class="wp-off">' +
+      Object.entries(R.offices).map(([k, o]) => { const q = (o.q[lang === 'ar' ? 'ar' : 'fr'] || o.q.fr) + ' ' + qName; return '<li><span class="oi">' + I(OFF_IC[k] || 'building', 's') + '</span><span class="wp-on">' + esc(pick(o)) + '</span><span class="wp-ob"><a class="btn sm" href="' + esc(TB.links.osm(q)) + '" target="_blank" rel="noopener" aria-label="' + esc(pick(o) + ', ' + cap + ' : ' + t('osm')) + '">' + esc(t('osm')) + '</a><a class="btn sm" href="' + esc(TB.links.gmaps(q)) + '" target="_blank" rel="noopener" aria-label="' + esc(pick(o) + ', ' + cap + ' : ' + t('gmaps')) + '">' + esc(t('gmaps')) + '</a></span></li>'; }).join('') + '</ul></section>' +
+      '<section class="wp-sec" aria-labelledby="wpE"><h3 id="wpE">' + I('laptop', 's') + esc(t('m_eserv')) + '</h3><ul class="wp-es">' + ESERV.map(([k, u, ic]) => '<li><a href="' + esc(u) + '" target="_blank" rel="noopener">' + I(ic, 's') + '<span>' + esc(t('es_' + k)) + '</span>' + I('ext', 's') + '</a></li>').join('') + '</ul></section>' +
+      '<details class="wp-sec"><summary>' + esc(t('your_file')) + '</summary><p class="small">' + esc(pick(R.dgi_structures)) + '</p></details></div>';
+  }
+  function openPanel(n, how) {
+    const el = $('#wpanel'); if (!el || !wil(n)) return;
+    const again = S.mapPanel && +S.mapW === n && !el.hidden;
+    S.mapW = n; S.mapPanel = true;
+    if (how === 'key' || how === 'search' || how === 'list') MV.from = document.activeElement;
+    el.innerHTML = panelHtml(n); el.scrollTop = 0; el.hidden = false; el.style.transform = ''; el.classList.remove('tall');
+    // phones: bring the map under the header so the wilaya shows above the sheet
+    if (how !== 'restore' && S.mapView !== 'list' && !S.mapFull && !matchMedia('(min-width: 960px)').matches) { const x = $('#mapx .mapx-stage'); if (x) { const top = x.getBoundingClientRect().top + scrollY - (($('.top') || {}).offsetHeight || 64); if (Math.abs(scrollY - top) > 4) window.scrollTo({ top, behavior: 'instant' }); } }
+    if (reduceMotion()) el.classList.add('open'); else requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add('open')));
+    $$('.wlist [data-act=wsel]').forEach((b) => b.setAttribute('aria-pressed', String(+b.dataset.v === n)));
+    bindSheet(el);
+    if (how !== 'restore') say(t('m_opened', { w: wName(wil(n)) }));
+    if (how === 'key' || how === 'search' || how === 'list' || how === 'near') { const h = $('#wpT'); if (h) h.focus({ preventScroll: true }); }
+    if (MV.api && how !== 'restore') MV.api.select(n, { fly: !again });
+  }
+  function closePanel(back) {
+    const el = $('#wpanel'); if (!el) return;
+    S.mapPanel = false; el.classList.remove('open', 'tall'); el.style.transform = '';
+    const done = () => { if (!S.mapPanel) { el.hidden = true; el.innerHTML = ''; } };
+    if (reduceMotion()) done(); else setTimeout(done, 260);
+    $$('.wlist [data-act=wsel]').forEach((b) => b.setAttribute('aria-pressed', 'false'));
+    if (MV.api) MV.api.select(null);
+    if (back) {
+      const f = MV.from; MV.from = null;
+      if (f && f.isConnected) f.focus({ preventScroll: true });
+      else if (S.mapView !== 'list' && MV.api) MV.api.focus(+S.mapW);
+      else { const b = $('.wlist [data-act=wsel][data-v="' + S.mapW + '"]'); if (b) b.focus(); }
+    }
+  }
+  const reduceMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // the bottom sheet follows a downward swipe on its handle or header, and closes past 90 px
+  function bindSheet(el) {
+    if (el.dataset.sheet) return; el.dataset.sheet = '1';
+    el.addEventListener('scroll', () => { if (el.scrollTop > 8) el.classList.add('tall'); }, { passive: true });
+    let y0 = null, dy = 0;
+    el.addEventListener('touchstart', (e) => { if (!e.target.closest('.wp-grab, .wp-head') || e.target.closest('button, a') || matchMedia('(min-width: 960px)').matches) return; y0 = e.touches[0].clientY; dy = 0; el.style.transition = 'none'; }, { passive: true });
+    el.addEventListener('touchmove', (e) => { if (y0 == null) return; dy = Math.max(0, e.touches[0].clientY - y0); el.style.transform = 'translateY(' + dy + 'px)'; }, { passive: true });
+    el.addEventListener('touchend', () => { if (y0 == null) return; y0 = null; el.style.transition = ''; if (dy > 90) closePanel(false); else el.style.transform = ''; });
+  }
+  function toggleFull() {
+    S.mapFull = !S.mapFull; const x = $('#mapx'); if (x) x.classList.toggle('full', S.mapFull);
+    document.documentElement.classList.toggle('map-full', S.mapFull);
+    if (MV.api) MV.api.setFull(S.mapFull);
+    const b = $('#map [data-z=full]'); if (b) b.focus();
+  }
+  function bindSearch(m) {
+    const q = $('#mq', m), ul = $('#mqList', m); let res = [], act = -1;
+    const draw = () => {
+      ul.innerHTML = res.length ? res.map((w, i) => '<li role="option" id="mqo' + w[0] + '" data-v="' + w[0] + '" aria-selected="' + (i === act) + '"><span class="wli-c">' + pad2(w[0]) + '</span><b>' + esc(wName(w)) + '</b><small' + (lang === 'ar' ? ' lang="fr" dir="ltr">' + esc(w[1]) : ' lang="ar" dir="rtl">' + esc(w[2])) + '</small></li>').join('') : '<li class="mq-none" role="option" aria-disabled="true" aria-selected="false">' + esc(t('m_noresult')) + '</li>';
+      const open = !!q.value.trim(); ul.hidden = !open; q.setAttribute('aria-expanded', String(open));
+      if (act >= 0 && res[act]) q.setAttribute('aria-activedescendant', 'mqo' + res[act][0]); else q.removeAttribute('aria-activedescendant');
+    };
+    const go = (n) => {
+      q.value = ''; res = []; act = -1; draw();
+      if (S.mapView === 'list') { openPanel(n, 'search'); const b = $('.wlist [data-act=wsel][data-v="' + n + '"]'); if (b) b.scrollIntoView({ block: 'nearest' }); }
+      else openPanel(n, 'search');
+    };
+    q.addEventListener('input', () => { res = findW(q.value); act = res.length ? 0 : -1; draw(); if (q.value.trim()) say(res.length ? t('m_results', { n: res.length }) : t('m_noresult')); });
+    q.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowDown' && res.length) { e.preventDefault(); act = (act + 1) % res.length; draw(); }
+      else if (e.key === 'ArrowUp' && res.length) { e.preventDefault(); act = (act - 1 + res.length) % res.length; draw(); }
+      else if (e.key === 'Enter') { e.preventDefault(); if (res[act]) go(res[act][0]); }
+      else if (e.key === 'Escape' && !ul.hidden) { e.preventDefault(); e.stopPropagation(); q.value = ''; res = []; act = -1; draw(); }
+    });
+    ul.addEventListener('mousedown', (e) => e.preventDefault());
+    ul.addEventListener('click', (e) => { const li = e.target.closest('li[data-v]'); if (li) go(+li.dataset.v); });
+    q.addEventListener('blur', () => setTimeout(() => { if (document.activeElement !== q) { ul.hidden = true; q.setAttribute('aria-expanded', 'false'); } }, 150));
   }
   function nearMe() {
     if (!navigator.geolocation) return toast(t('near_err'));
     navigator.geolocation.getCurrentPosition((pos) => {
       const { latitude: la, longitude: lo } = pos.coords; let best = null, bd = 1e9;
-      for (const w of DZ.wilayas) if (w.length >= 5) { const d = (w[3] - la) ** 2 + ((w[4] - lo) * Math.cos(la * Math.PI / 180)) ** 2; if (d < bd) { bd = d; best = w; } }
-      if (best) { S.mapW = best[0]; render(true); toast(t('near_found', { w: wName(best) })); }
+      let n = MV.api ? MV.api.whereIs(la, lo) : null;
+      if (!n) { for (const w of DZ.wilayas) if (w.length >= 5) { const d = (w[3] - la) ** 2 + ((w[4] - lo) * Math.cos(la * Math.PI / 180)) ** 2; if (d < bd) { bd = d; best = w; } } n = best && best[0]; }
+      if (!n) return toast(t('near_err'));
+      if (MV.api) MV.api.here(la, lo);
+      if (route() === 'map' && $('#wpanel')) openPanel(n, 'near'); else { S.mapW = n; S.mapPanel = true; render(true); }
+      toast(t('near_found', { w: wName(wil(n)) }));
     }, () => toast(t('near_err')), { enableHighAccuracy: false, timeout: 10000, maximumAge: 600000 });
   }
 
@@ -413,7 +596,13 @@
       ics1: () => { const i = list(TB.addDays(today(), -400), TB.addDays(today(), 800)).find((x) => x.key === b.dataset.k); if (i) download('tanbih-' + i.key.replace(/[^a-z0-9]+/gi, '-') + '.ics', TB.ics(R, [i], { lang, words: icsWords(), name: 'Tanbih' }), 'text/calendar'); },
       copy: () => { const v = b.dataset.v; (navigator.clipboard ? navigator.clipboard.writeText(v) : Promise.reject()).then(() => toast(t('copied')), () => { prompt(t('copy_link'), v); }); },
       'pen-from': () => { const i = list(TB.addDays(today(), -400), TB.addDays(today(), 800)).find((x) => x.key === b.dataset.k); if (!i) return; S.pen = { type: i.ob.penalty, amount: '', due: i.date, paid: TB.addDays(i.date, 20), lateFiling: false, nil: false, notice: false }; closeDialog(); location.hash = '#/pen'; },
-      'map-from': () => { closeDialog(); location.hash = '#/map'; },
+      'map-from': () => { closeDialog(); S.mapW = P().w || 16; S.mapPanel = true; S.mapView = 'map'; location.hash = '#/map'; },
+      'wp-close': () => closePanel(true),
+      wsel: () => openPanel(+b.dataset.v, 'list'),
+      mview: () => { S.mapView = b.dataset.v; store.set('mapView', S.mapView); render(true); const nb = $('[data-act=mview][data-v=' + b.dataset.v + ']'); if (nb) nb.focus(); },
+      mlayer: () => { S.mapLayer = b.dataset.v; store.set('mapLayer', S.mapLayer); if (S.mapLayer !== 'heat') S.heatSample = false; render(true); const nb = $('[data-act=mlayer][data-v=' + b.dataset.v + ']'); if (nb) nb.focus(); },
+      'heat-demo': () => { S.heatSample = true; loadHeat().then(() => { const h = $('#mapLegend h2'); if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); } }); },
+      wsetmine: () => { if (!S.profile) return; S.profile = Object.assign({}, S.profile, { w: +b.dataset.v }); store.set('profile', S.profile); toast(t('m_setmine_ok', { w: wName(wil(+b.dataset.v)) })); render(true); const h = $('#wpT'); if (h) h.focus({ preventScroll: true }); },
       calv: () => { S.calView = b.dataset.v; render(true); },
       calf: () => { S.calFam = b.dataset.v; render(true); const nb = $('[data-act=calf][data-v=' + b.dataset.v + ']'); if (nb) nb.focus(); },
       calm: () => { const v = +b.dataset.v; const cur = S.calMonth || today().slice(0, 7); S.calMonth = v === 0 ? today().slice(0, 7) : TB.addMonths(cur + '-01', v).slice(0, 7); S.calDay = v === 0 ? today() : null; render(true); const nb = $('[data-act=calm][data-v="' + v + '"]'); if (nb) nb.focus(); },
