@@ -1,0 +1,322 @@
+{
+ "_note": "Evidence texts for Zakati. Qur'an: Arabic from the Tanzil Project (tanzil.net, Simple text, CC BY 3.0, copied verbatim, not changed) and the published translation named for each language, also verbatim from Tanzil; Danish is Zakati's own rendering of the meaning, and says so. Hadith and reports: the MEANING only, written by Zakati in each language, never shown as the text; the reference and grading are in sources.json. No hadith Arabic text is included: it could not be checked word for word against a reachable source.",
+ "version": 1,
+ "list": [
+  "q2_43",
+  "bukhari_8",
+  "q9_103",
+  "bukhari_1395",
+  "q9_60",
+  "q9_34",
+  "bukhari_1403",
+  "muslim_2588",
+  "bukhari_1405",
+  "q6_141"
+ ],
+ "verses": {
+  "q2_43": {
+   "surah": 2,
+   "ayat": [
+    43
+   ],
+   "ar": "وَأَقِيمُوا الصَّلَاةَ وَآتُوا الزَّكَاةَ وَارْكَعُوا مَعَ الرَّاكِعِينَ",
+   "tr": {
+    "en": "And establish prayer and give zakah and bow with those who bow [in worship and obedience].",
+    "fr": "Et accomplissez la Salât, et acquittez la Zakât, et inclinez-vous avec ceux qui s'inclinent.",
+    "es": "¡Haced la azalá, dad el azaque e inclinaos con los que se inclinan!",
+    "id": "Dan dirikanlah shalat, tunaikanlah zakat dan ruku'lah beserta orang-orang yang ruku'.",
+    "ms": "Dan dirikanlah kamu akan sembahyang dan keluarkanlah zakat, dan rukuklah kamu semua (berjemaah) bersama-sama orang-orang yang rukuk.",
+    "zh-Hans": "你们当谨守拜功，完纳天课，与鞠躬者同齐鞠躬。",
+    "de": "Und verrichtet das Gebet, entrichtet die Abgabe und verbeugt euch (im Gebet) mit den sich Verbeugenden!",
+    "nb": "Forrett bønnen, gi det rituelle bidrag og bøy dere sammen med dem som bøyer seg.",
+    "pl": "Odprawiajcie modlitwę i dawajcie jałmużnę; skłaniajcie się z tymi, którzy się skłaniają!",
+    "da": "Og forret bønnen og giv zakat, og buk jer sammen med dem, der bukker sig."
+   }
+  },
+  "q9_34": {
+   "surah": 9,
+   "ayat": [
+    34,
+    35
+   ],
+   "ar": "يَا أَيُّهَا الَّذِينَ آمَنُوا إِنَّ كَثِيرًا مِّنَ الْأَحْبَارِ وَالرُّهْبَانِ لَيَأْكُلُونَ أَمْوَالَ النَّاسِ بِالْبَاطِلِ وَيَصُدُّونَ عَن سَبِيلِ اللَّهِ ۗ وَالَّذِينَ يَكْنِزُونَ الذَّهَبَ وَالْفِضَّةَ وَلَا يُنفِقُونَهَا فِي سَبِيلِ اللَّهِ فَبَشِّرْهُم بِعَذَابٍ أَلِيمٍ يَوْمَ يُحْمَىٰ عَلَيْهَا فِي نَارِ جَهَنَّمَ فَتُكْوَىٰ بِهَا جِبَاهُهُمْ وَجُنُوبُهُمْ وَظُهُورُهُمْ ۖ هَٰذَا مَا كَنَزْتُمْ لِأَنفُسِكُمْ فَذُوقُوا مَا كُنتُمْ تَكْنِزُونَ",
+   "tr": {
+    "en": "O you who have believed, indeed many of the scholars and the monks devour the wealth of people unjustly and avert [them] from the way of Allah. And those who hoard gold and silver and spend it not in the way of Allah - give them tidings of a painful punishment. The Day when it will be heated in the fire of Hell and seared therewith will be their foreheads, their flanks, and their backs, [it will be said], \"This is what you hoarded for yourselves, so taste what you used to hoard.\"",
+    "fr": "O vous qui croyez! Beaucoup de rabbins et de moines dévorent, les biens des gens illégalement et [leur] obstruent le sentier d'Allah. A ceux qui thésaurisent l'or et l'argent et ne les dépensent pas dans le sentier d'Allah, annonce un châtiment douloureux, le jour où (ces trésors) seront portés à l'incandescence dans le feu de l'Enfer et qu'ils en seront cautérisés, front, flancs et dos: voici ce que vous avez thésaurisé pour vous-mêmes. Goûtez de ce que vous thésaurisiez.»",
+    "es": "¡Creyentes! Muchos doctores y monjes devoran, sí, la hacienda ajena injustamente, desviando a otros del camino de Alá. A quienes atesoran oro y plata y no lo gastan por la causa de Alá, anúnciales un castigo doloroso, el día que esos metales se pongan candentes en el fuego de la gehena y sus frentes, costados y espaldas sean marcados con ellos: «Esto es lo que atesorabais para vosotros. ¡Gustad, pues, lo que atesorabais!»",
+    "id": "Hai orang-orang yang beriman, sesungguhnya sebahagian besar dari orang-orang alim Yahudi dan rahib-rahib Nasrani benar-benar memakan harta orang dengan jalan batil dan mereka menghalang-halangi (manusia) dari jalan Allah. Dan orang-orang yang menyimpan emas dan perak dan tidak menafkahkannya pada jalan Allah, maka beritahukanlah kepada mereka, (bahwa mereka akan mendapat) siksa yang pedih, pada hari dipanaskan emas perak itu dalam neraka jahannam, lalu dibakar dengannya dahi mereka, lambung dan punggung mereka (lalu dikatakan) kepada mereka: \"Inilah harta bendamu yang kamu simpan untuk dirimu sendiri, maka rasakanlah sekarang (akibat dari) apa yang kamu simpan itu\".",
+    "ms": "Wahai orang-orang yang beriman! Sesungguhnya banyak di antara pendita-pendita dan ahli-ahli ugama (Yahudi dan Nasrani) memakan harta orang ramai dengan cara yang salah, dan mereka menghalangi (manusia) dari jalan Allah (ugama Islam). Dan (ingatlah) orang-orang yang menyimpan emas dan perak serta tidak membelanjakannya pada jalan Allah, maka khabarkanlah kepada mereka dengan (balasan) azab seksa yang tidak terperi sakitnya. (Iaitu) pada hari dibakar emas perak (dan harta benda) itu dalam neraka jahanam, lalu diselar dengannya dahi mereka, dan rusuk mereka, serta belakang mereka (sambil dikatakan kepada mereka): \"Inilah apa yang telah kamu simpan untuk diri kamu sendiri, oleh itu rasalah (azab dari) apa yang kamu simpan itu.",
+    "zh-Hans": "信道的人们啊！有许多博士和僧侣，的确借诈术而侵吞别人的财产，并且阻止别人走真主的大道。窖藏金银，而不用于主道者，你应当以痛苦的刑罚向他们报喜。 在那日，要把那些金银放在火狱的火里烧红，然后用来烙他们的前额、肋下和背脊。这是你们为自己而窖藏的金银。你们尝尝藏在窖里的东西的滋味吧！",
+    "de": "O die ihr glaubt, viele von den Gelehrten und den Mönchen verschlingen fürwahr den Besitz der Menschen auf nichtige Weise und halten von Allahs Weg ab. Diejenigen, die Gold und Silber horten und es nicht auf Allahs Weg ausgeben, denen verkünde schmerzhafte Strafe, am Tag, da im Feuer der Hölle darüber heiß gemacht wird und damit ihre Stirnen, ihre Seiten und ihre Rücken gebrandmarkt werden: Dies ist, was ihr für euch selbst gehortet habt. Nun kostet, was ihr zu horten pflegtet!",
+    "nb": "Dere som tror, mange rabbier og munker fortærer folks eiendom til ingenting, og skaper hindringer på Guds vei. De som samler seg skatter av gull og sølv, og ikke bruker dem for Guds sak, for dem skal du bebude en smertelig straff, den dag da skattene gjøres glødende i helvetes ild, og de brennemerkes med dem på pannen, sidene og ryggen: «Dette er det dere har samlet til dere selv! Smak nå det dere har samlet i lader!»",
+    "pl": "O wy, którzy wierzycie! Zaprawdę, wielu spośród uczonych w piśmie - rabinów i mnichów - zjada nadaremnie majątki ludzi i oddala od drogi Boga. A tym, którzy zbierają złoto i srebro, a nie rozdają ich na drodze Boga - obwieść karę bolesną! W Dniu, kiedy te metale będą rozpalone w ogniu Gehenny i będą napiętnowane nimi ich czoła, ich boki i grzbiety: \"Oto co zebraliście dla siebie. Zakosztujcie więc tego, co zebraliście!\"",
+    "da": "I, der tror! Mange af de skriftlærde og munkene fortærer folks rigdom uretfærdigt og holder folk tilbage fra Allahs vej. Og de, der ophober guld og sølv og ikke bruger det på Allahs vej, forkynd dem en smertefuld straf. Den Dag det bliver ophedet i Helvedes ild, og deres pander, sider og rygge brændemærkes dermed: »Dette er, hvad I ophobede til jer selv. Så smag, hvad I ophobede.«"
+   }
+  },
+  "q9_60": {
+   "surah": 9,
+   "ayat": [
+    60
+   ],
+   "ar": "إِنَّمَا الصَّدَقَاتُ لِلْفُقَرَاءِ وَالْمَسَاكِينِ وَالْعَامِلِينَ عَلَيْهَا وَالْمُؤَلَّفَةِ قُلُوبُهُمْ وَفِي الرِّقَابِ وَالْغَارِمِينَ وَفِي سَبِيلِ اللَّهِ وَابْنِ السَّبِيلِ ۖ فَرِيضَةً مِّنَ اللَّهِ ۗ وَاللَّهُ عَلِيمٌ حَكِيمٌ",
+   "tr": {
+    "en": "Zakah expenditures are only for the poor and for the needy and for those employed to collect [zakah] and for bringing hearts together [for Islam] and for freeing captives [or slaves] and for those in debt and for the cause of Allah and for the [stranded] traveler - an obligation [imposed] by Allah. And Allah is Knowing and Wise.",
+    "fr": "Les Sadaqâts ne sont destinés que pour les pauvres, les indigents, ceux qui y travaillent, ceux dont les cœurs sont à gagner (à l'Islam), l'affranchissement des jougs, ceux qui sont lourdement endettés, dans le sentier d'Allah, et pour le voyageur (en détresse). C'est un décret d'Allah! Et Allah est Omniscient et Sage.",
+    "es": "Las limosnas son sólo para los necesitados, los pobres, los limosneros, aquéllos cuya voluntad hay que captar, los cautivos, los insolventes, la causa de Alá y el viajero. Es un deber impuesto por Alá. Alá es omnisciente, sabio.",
+    "id": "Sesungguhnya zakat-zakat itu, hanyalah untuk orang-orang fakir, orang-orang miskin, pengurus-pengurus zakat, para mu'allaf yang dibujuk hatinya, untuk (memerdekakan) budak, orang-orang yang berhutang, untuk jalan Allah dan untuk mereka yuang sedang dalam perjalanan, sebagai suatu ketetapan yang diwajibkan Allah, dan Allah Maha Mengetahui lagi Maha Bijaksana.",
+    "ms": "Sesungguhnya sedekah-sedekah (zakat) itu hanyalah untuk orang-orang fakir, dan orang-orang miskin, dan amil-amil yang mengurusnya, dan orang-orang muallaf yang dijinakkan hatinya, dan untuk hamba-hamba yang hendak memerdekakan dirinya, dan orang-orang yang berhutang, dan untuk (dibelanjakan pada) jalan Allah, dan orang-orang musafir (yang keputusan) dalam perjalanan. (Ketetapan hukum yang demikian itu ialah) sebagai satu ketetapan (yang datangnya) dari Allah. Dan (ingatlah) Allah Maha Mengetahui, lagi Maha Bijaksana.",
+    "zh-Hans": "赈款只归于贫穷者、赤贫者、管理赈务者、心被团结者、无力赎身者、不能还债者、为主道工作者、途中穷困者；这是真主的定制。真主是全知的，是至睿的。",
+    "de": "Die Almosen sind nur für die Armen, die Bedürftigen, diejenigen, die damit beschäftigt sind, diejenigen, deren Herzen vertraut gemacht werden sollen, (den Loskauf von) Sklaven, die Verschuldeten, auf Allahs Weg und (für) den Sohn des Weges, als Verpflichtung von Allah. Allah ist Allwissend und Allweise.",
+    "nb": "Almissegavene er for de fattige og trengende, for dem som arbeider med dem, for dem hvis hjerter skal forsones, til frikjøping av slaver og skyldnere, til fremme av Guds sak og til veifarende. Dette er Guds forskrift. Gud vet, er vis.",
+    "pl": "Jałmużny są tylko dla ubogich i biedaków, i tych, którzy przy nich pracują, i dla tych, których serca zostały pozyskane, i na wykup niewolników, i dla dłużników, i dla drogi Boga, i dla podróżnego. To jest obowiązek nałożony przez Boga! Bóg jest wszechwiedzący, mądry!",
+    "da": "Zakat er kun for de fattige og de trængende, for dem, der arbejder med den, for dem, hvis hjerter skal vindes, til frikøb af fanger, for de gældsatte, for Allahs sag og for den vejfarende: en pligt fra Allah. Og Allah er Alvidende, Vís."
+   }
+  },
+  "q9_103": {
+   "surah": 9,
+   "ayat": [
+    103
+   ],
+   "ar": "خُذْ مِنْ أَمْوَالِهِمْ صَدَقَةً تُطَهِّرُهُمْ وَتُزَكِّيهِم بِهَا وَصَلِّ عَلَيْهِمْ ۖ إِنَّ صَلَاتَكَ سَكَنٌ لَّهُمْ ۗ وَاللَّهُ سَمِيعٌ عَلِيمٌ",
+   "tr": {
+    "en": "Take, [O, Muhammad], from their wealth a charity by which you purify them and cause them increase, and invoke [Allah 's blessings] upon them. Indeed, your invocations are reassurance for them. And Allah is Hearing and Knowing.",
+    "fr": "Prélève de leurs biens une Sadaqa par laquelle tu les purifies et les bénis, et prie pour eux. Ta prière est une quiétude pour eux. Et Allah est Audient et Omniscient.",
+    "es": "¡Deduce de sus bienes una limosna para limpiarles y purificarles con ella! ¡Y ora por ellos! Tu oración les sosiega. Alá todo lo oye, todo lo sabe.",
+    "id": "Ambillah zakat dari sebagian harta mereka, dengan zakat itu kamu membersihkan dan mensucikan mereka dan mendoalah untuk mereka. Sesungguhnya doa kamu itu (menjadi) ketenteraman jiwa bagi mereka. Dan Allah Maha Mendengar lagi Maha Mengetahui.",
+    "ms": "Ambilah (sebahagian) dari harta mereka menjadi sedekah (zakat), supaya dengannya engkau membersihkan mereka (dari dosa) dan mensucikan mereka (dari akhlak yang buruk); dan doakanlah untuk mereka, kerana sesungguhnya doamu itu menjadi ketenteraman bagi mereka. Dan (ingatlah) Allah Maha Mendengar, lagi Maha Mengetahui.",
+    "zh-Hans": "你要从他们的财产中征收赈款，你借赈款使他们乾净，并使他们纯洁。你要为他们祈祷；你的祈祷，确是对他们的安慰。真主是全聪的，是全知的。",
+    "de": "Nimm von ihrem Besitz ein Almosen, mit dem du sie rein machst und läuterst, und bete für sie, denn dein Gebet ist für sie eine Beruhigung! Allah ist Allhörend und Allwissend.",
+    "nb": "Pålegg dem en gave, hvorved du kan rense dem og lutre dem. Fremsi bønn for dem. Dine bønner gir dem ro. Gud hører, vet.",
+    "pl": "Weź z ich majątku jałmużnę, abyś przez nią mógł ich oczyścić i usprawiedliwić, i módl się za nimi! Zaprawdę, twoja modlitwa to uspokojenie dla nich! A Bóg jest słyszący, wszechwiedzący!",
+    "da": "Tag af deres rigdom en almisse, som renser dem og lader dem vokse, og bed for dem. Din bøn giver dem ro. Og Allah er Althørende, Alvidende."
+   }
+  },
+  "q6_141": {
+   "surah": 6,
+   "ayat": [
+    141
+   ],
+   "ar": "وَهُوَ الَّذِي أَنشَأَ جَنَّاتٍ مَّعْرُوشَاتٍ وَغَيْرَ مَعْرُوشَاتٍ وَالنَّخْلَ وَالزَّرْعَ مُخْتَلِفًا أُكُلُهُ وَالزَّيْتُونَ وَالرُّمَّانَ مُتَشَابِهًا وَغَيْرَ مُتَشَابِهٍ ۚ كُلُوا مِن ثَمَرِهِ إِذَا أَثْمَرَ وَآتُوا حَقَّهُ يَوْمَ حَصَادِهِ ۖ وَلَا تُسْرِفُوا ۚ إِنَّهُ لَا يُحِبُّ الْمُسْرِفِينَ",
+   "tr": {
+    "en": "And He it is who causes gardens to grow, [both] trellised and untrellised, and palm trees and crops of different [kinds of] food and olives and pomegranates, similar and dissimilar. Eat of [each of] its fruit when it yields and give its due [zakah] on the day of its harvest. And be not excessive. Indeed, He does not like those who commit excess.",
+    "fr": "C'est Lui qui a créé les jardins, treillagés et non treillagés; ainsi que les palmiers et la culture aux récoltes diverses; [de même que] l'olive et la grenade, d'espèces semblables et différentes. Mangez de leurs fruits, quand ils en produisent; et acquittez-en les droits le jour de la récolte. Et ne gaspillez point car Il n'aime pas les gaspilleurs.",
+    "es": "Él es Quien ha creado huertos, unos con emparrados y otros sin ellos, las palmeras, los cereales de alimento vario, los olivos, los granados, parecidos y diferentes. ¡Comed de su fruto, si lo tienen, pero dad lo debido el día de la cosecha! ¡Y no cometáis excesos, que Alá no ama a los inmoderados!.",
+    "id": "Dan Dialah yang menjadikan kebun-kebun yang berjunjung dan yang tidak berjunjung, pohon korma, tanam-tanaman yang bermacam-macam buahnya, zaitun dan delima yang serupa (bentuk dan warnanya) dan tidak sama (rasanya). Makanlah dari buahnya (yang bermacam-macam itu) bila dia berbuah, dan tunaikanlah haknya di hari memetik hasilnya (dengan disedekahkan kepada fakir miskin); dan janganlah kamu berlebih-lebihan. Sesungguhnya Allah tidak menyukai orang yang berlebih-lebihan.",
+    "ms": "Dan Dia lah (Allah) yang menjadikan (untuk kamu) kebun-kebun yang menjalar tanamannya dan yang tidak menjalar; dan pohon-pohon tamar (kurma) dan tanaman-tanaman yang berlainan (bentuk, rupa dan) rasanya; dan buah zaiton dan delima, yang bersamaan (warnanya atau daunnya) dan tidak bersamaan (rasanya). Makanlah dari buahnya ketika ia berbuah, dan keluarkanlah haknya (zakatnya) pada hari memetik atau menuainya; dan janganlah kamu melampau (pada apa-apa jua yang kamu makan atau belanjakan); sesungguhnya Allah tidak suka kepada orang-orang yang melampau.",
+    "zh-Hans": "他创造了许多园圃，其中有蔓生的和直立的果木，与果实各别的海枣和百谷，与形同味异的橄榄和石榴。当结果的时候，你们可以采食其果实；在收获的日子，你们当施舍其中的一部分，但不要过分。真主的确不喜爱过分的人。",
+    "de": "Und Er ist es, Der Gärten mit Spalieren und ohne Spaliere entstehen läßt, sowie Palmen und (sonstige) Pflanzen mit unterschiedlichen Erntesorten und Öl- und Granatapfelbäume, die einander ähnlich und unähnlich sind. Eßt von ihren Früchten', wenn sie Früchte tragen, und entrichtet am Tag ihrer Ernte ihre(n) Pflicht(anteil, der darauf steht), doch seid nicht maßlos! - Er liebt nicht die Maßlosen.",
+    "nb": "Det er Han som har latt vokse frem haver med og uten vintrær på rekker, palmer og vekster med forskjellige slags frukter, oliven og granatepler, likt og ulikt. Spis av deres frukter når de bærer frukt, og gi det som tilbørlig er på innhøstingsdagen, men sløs ikke! Han liker ikke sløsere!",
+    "pl": "On jest Tym, który sprawił, iż wyrosły ogrody mające drewniane kraty, nie mające ich; I drzewa palmy daktylowej, i zboża dające różne pożywienie, I drzewa oliwne, i drzewa granatu, podobne do siebie i niepodobne. Jedzcie z ich owoców, Kiedy one owocują; I składajcie należną daninę w dniu żniwa; lecz nie bądźcie rozrzutni! Zaprawdę, On nie kocha rozrzutników!",
+    "da": "Det er Ham, der lader haver vokse frem, med og uden espalier, og dadelpalmer og afgrøder af forskellig smag, og oliven og granatæbler, ens og forskellige. Spis af deres frugt, når de bærer frugt, og giv det, der tilkommer, på høstens dag. Og vær ikke ødsle. Han elsker ikke de ødsle."
+   }
+  }
+ },
+ "hadith": {
+  "bukhari_8": {
+   "en": "Islam is built on five: bearing witness that there is no god but Allah and that Muhammad is the Messenger of Allah, establishing prayer, giving zakat, the Hajj, and fasting in Ramadan.",
+   "ar": "أخبر النبي ﷺ أن الإسلام بُني على خمس: شهادة أن لا إله إلا الله وأن محمداً رسول الله، وإقام الصلاة، وإيتاء الزكاة، والحج، وصوم رمضان.",
+   "fr": "L’islam est bâti sur cinq piliers : attester qu’il n’y a de dieu qu’Allah et que Muhammad est Son messager, accomplir la prière, donner la zakat, le pèlerinage et le jeûne du Ramadan.",
+   "es": "El islam se basa en cinco: atestiguar que no hay más dios que Allah y que Muhammad es el Mensajero de Allah, establecer la oración, dar el zakat, el Hajj y ayunar en Ramadán.",
+   "id": "Islam dibangun di atas lima: bersaksi bahwa tiada tuhan selain Allah dan Muhammad adalah utusan Allah, mendirikan salat, menunaikan zakat, haji, dan puasa Ramadan.",
+   "ms": "Islam dibina atas lima perkara: bersaksi bahawa tiada tuhan melainkan Allah dan Muhammad pesuruh Allah, mendirikan solat, menunaikan zakat, haji, dan berpuasa pada bulan Ramadan.",
+   "zh-Hans": "伊斯兰建立在五项基础之上：作证除安拉外别无神灵、穆罕默德是安拉的使者，谨守拜功，交纳天课，朝觐，以及斋戒莱麦丹月。",
+   "de": "Der Islam ist auf fünf Säulen gebaut: das Bezeugen, dass es keinen Gott außer Allah gibt und Muhammad der Gesandte Allahs ist, das Gebet, die Zakat, die Pilgerfahrt und das Fasten im Ramadan.",
+   "nb": "Islam er bygget på fem: å vitne at det ikke finnes noen gud utenom Allah og at Muhammad er Allahs sendebud, å forrette bønnen, å gi zakat, hajj og å faste i ramadan.",
+   "da": "Islam er bygget på fem: at bevidne, at der ingen gud er uden Allah, og at Muhammad er Allahs sendebud, at forrette bønnen, at give zakat, hajj og at faste i ramadanen.",
+   "pl": "Islam opiera się na pięciu filarach: świadectwie, że nie ma boga poza Allahem i że Muhammad jest Jego Wysłannikiem, modlitwie, zakacie, pielgrzymce i poście w ramadanie."
+  },
+  "bukhari_1395": {
+   "en": "When the Prophet sent Mu’adh to Yemen, he told him to teach the people that Allah has made a charity obligatory on their wealth, taken from their rich and given to their poor.",
+   "ar": "لما بعث النبي ﷺ معاذاً إلى اليمن أمره أن يعلّمهم أن الله افترض عليهم صدقة في أموالهم، تؤخذ من أغنيائهم وتُردّ على فقرائهم.",
+   "fr": "Quand le Prophète envoya Mu’adh au Yémen, il lui demanda d’enseigner aux gens qu’Allah leur a prescrit une aumône sur leurs biens, prise chez leurs riches et rendue à leurs pauvres.",
+   "es": "Cuando el Profeta envió a Mu’adh a Yemen, le pidió enseñar a la gente que Allah les ha prescrito una caridad sobre sus bienes, tomada de sus ricos y entregada a sus pobres.",
+   "id": "Ketika Nabi mengutus Mu’adz ke Yaman, beliau memerintahkannya mengajarkan bahwa Allah mewajibkan sedekah atas harta mereka, diambil dari orang kaya mereka dan diberikan kepada orang miskin mereka.",
+   "ms": "Apabila Nabi mengutus Mu’az ke Yaman, baginda menyuruhnya mengajar bahawa Allah mewajibkan sedekah atas harta mereka, diambil daripada orang kaya mereka dan diberikan kepada orang miskin mereka.",
+   "zh-Hans": "先知派穆阿兹去也门时，嘱咐他教导当地人：安拉在他们的财产中规定了施舍，取自他们中的富人，还给他们中的穷人。",
+   "de": "Als der Prophet Mu’adh in den Jemen schickte, trug er ihm auf, die Menschen zu lehren, dass Allah ihnen eine Abgabe auf ihr Vermögen vorgeschrieben hat, genommen von ihren Reichen und gegeben ihren Armen.",
+   "nb": "Da Profeten sendte Mu’adh til Jemen, ba han ham lære folket at Allah har pålagt dem en almisse av formuen, tatt fra de rike blant dem og gitt til de fattige blant dem.",
+   "da": "Da Profeten sendte Mu’adh til Yemen, bad han ham lære folket, at Allah har pålagt dem en almisse af deres rigdom, taget fra de rige blandt dem og givet til de fattige blandt dem.",
+   "pl": "Wysyłając Mu’adha do Jemenu, Prorok polecił mu nauczać, że Allah nałożył na ich majątek jałmużnę, pobieraną od bogatych i oddawaną ubogim."
+  },
+  "bukhari_1403": {
+   "en": "Whoever is given wealth by Allah and does not pay its zakat, on the Day of Resurrection his wealth will be made into a bald serpent that seizes him and says: I am your wealth, I am your treasure. Then the Prophet recited 3:180.",
+   "ar": "أخبر النبي ﷺ أن من آتاه الله مالاً فلم يؤدّ زكاته، مُثّل له ماله يوم القيامة ثعباناً يأخذ به ويقول له: أنا مالك، أنا كنزك. ثم تلا الآية 180 من سورة آل عمران.",
+   "fr": "Celui à qui Allah donne des biens et qui n’en acquitte pas la zakat, ses biens prendront au Jour de la Résurrection la forme d’un serpent qui le saisira en disant : je suis ton bien, je suis ton trésor. Puis le Prophète récita 3:180.",
+   "es": "A quien Allah da bienes y no paga su zakat, el Día de la Resurrección sus bienes tomarán la forma de una serpiente que lo atrapará diciendo: soy tu riqueza, soy tu tesoro. Luego el Profeta recitó 3:180.",
+   "id": "Siapa yang diberi harta oleh Allah lalu tidak menunaikan zakatnya, pada hari kiamat hartanya akan dijadikan seekor ular yang melilitnya dan berkata: aku hartamu, aku simpananmu. Lalu Nabi membaca 3:180.",
+   "ms": "Sesiapa yang diberi harta oleh Allah lalu tidak menunaikan zakatnya, pada hari kiamat hartanya akan dijadikan seekor ular yang membelitnya sambil berkata: aku hartamu, aku simpananmu. Kemudian Nabi membaca 3:180.",
+   "zh-Hans": "安拉赐予财富而不交纳天课的人，复活日他的财富将化作一条秃头大蛇缠住他，说：我是你的财富，我是你的宝藏。随后先知诵读了（3:180）。",
+   "de": "Wem Allah Vermögen gibt und wer dessen Zakat nicht entrichtet, dem wird am Tag der Auferstehung sein Vermögen zu einer Schlange, die ihn packt und sagt: Ich bin dein Vermögen, ich bin dein Schatz. Dann rezitierte der Prophet 3:180.",
+   "nb": "Den som får rikdom av Allah og ikke betaler zakat av den, hans rikdom blir på oppstandelsens dag til en slange som griper ham og sier: Jeg er din rikdom, jeg er din skatt. Så resiterte Profeten 3:180.",
+   "da": "Den, som får rigdom af Allah og ikke betaler zakat af den, hans rigdom bliver på opstandelsens dag til en slange, der griber ham og siger: Jeg er din rigdom, jeg er din skat. Så reciterede Profeten 3:180.",
+   "pl": "Ten, komu Allah dał majątek, a on nie oddał z niego zakatu, w Dniu Zmartwychwstania ujrzy swój majątek jako węża, który go pochwyci i powie: jestem twoim majątkiem, jestem twoim skarbem. Potem Prorok wyrecytował 3:180."
+  },
+  "muslim_2588": {
+   "en": "Charity does not decrease wealth. Allah gives more honour to whoever forgives, and whoever is humble for the sake of Allah, Allah raises him.",
+   "ar": "أخبر النبي ﷺ أن الصدقة لا تُنقص المال، وأن الله يزيد من يعفو عزّاً، ومن تواضع لله رفعه الله.",
+   "fr": "L’aumône ne diminue pas les biens. Allah élève en honneur celui qui pardonne, et quiconque se fait humble pour Allah, Allah l’élève.",
+   "es": "La caridad no disminuye la riqueza. Allah da más honor a quien perdona, y a quien es humilde por Allah, Allah lo eleva.",
+   "id": "Sedekah tidak mengurangi harta. Allah menambah kemuliaan bagi orang yang memaafkan, dan siapa yang rendah hati karena Allah, Allah mengangkat derajatnya.",
+   "ms": "Sedekah tidak mengurangkan harta. Allah menambah kemuliaan bagi orang yang memaafkan, dan sesiapa yang merendah diri kerana Allah, Allah mengangkatnya.",
+   "zh-Hans": "施舍不会减少财富。宽恕他人者，安拉增加他的尊严；为安拉而谦逊者，安拉必提升他。",
+   "de": "Die Spende mindert das Vermögen nicht. Wer vergibt, dem gibt Allah mehr Ehre, und wer um Allahs willen bescheiden ist, den erhöht Allah.",
+   "nb": "Almisse minsker ikke rikdommen. Den som tilgir, gir Allah større ære, og den som er ydmyk for Allahs skyld, opphøyer Allah.",
+   "da": "Almisse mindsker ikke rigdommen. Den, der tilgiver, giver Allah større ære, og den, der er ydmyg for Allahs skyld, ophøjer Allah.",
+   "pl": "Jałmużna nie umniejsza majątku. Allah dodaje godności temu, kto przebacza, a kto jest pokorny dla Allaha, tego Allah wywyższa."
+  },
+  "bukhari_1405": {
+   "en": "There is no zakat on less than five awaq of silver, on fewer than five camels, or on less than five awsuq of produce.",
+   "ar": "أخبر النبي ﷺ أنه لا زكاة فيما دون خمس أواقٍ من الفضة، ولا فيما دون خمس ذودٍ من الإبل، ولا فيما دون خمسة أوسقٍ من الثمر والحب.",
+   "fr": "Pas de zakat sur moins de cinq awaq d’argent, sur moins de cinq chameaux, ni sur moins de cinq awsuq de récolte.",
+   "es": "No hay zakat sobre menos de cinco awaq de plata, menos de cinco camellos ni menos de cinco awsuq de cosecha.",
+   "id": "Tidak ada zakat pada perak kurang dari lima awaq, unta kurang dari lima ekor, dan hasil panen kurang dari lima awsuq.",
+   "ms": "Tiada zakat pada perak kurang daripada lima awaq, unta kurang daripada lima ekor, dan hasil tanaman kurang daripada lima awsuq.",
+   "zh-Hans": "白银不足五乌基亚、骆驼不足五峰、收成不足五瓦斯格者，不纳天课。",
+   "de": "Keine Zakat auf weniger als fünf Awaq Silber, auf weniger als fünf Kamele und auf weniger als fünf Awsuq Ernte.",
+   "nb": "Ingen zakat på mindre enn fem awaq sølv, færre enn fem kameler eller mindre enn fem awsuq avling.",
+   "da": "Ingen zakat på mindre end fem awaq sølv, færre end fem kameler eller mindre end fem awsuq afgrøde.",
+   "pl": "Nie ma zakatu od srebra poniżej pięciu awaq, od mniej niż pięciu wielbłądów ani od plonów poniżej pięciu awsuq."
+  },
+  "bukhari_1454": {
+   "en": "The letter of Abu Bakr records the zakat the Prophet made obligatory: the table for camels, the table for grazing sheep and goats, and a quarter of a tenth on silver.",
+   "ar": "كتاب أبي بكر الصديق في فريضة الصدقة التي فرضها رسول الله ﷺ: جدول الإبل، وجدول الغنم السائمة، وربع العشر في الفضة.",
+   "fr": "La lettre d’Abu Bakr consigne la zakat que le Prophète a prescrite : le barème des chameaux, celui des moutons et chèvres au pâturage, et un quart du dixième sur l’argent.",
+   "es": "La carta de Abu Bakr recoge el zakat que el Profeta prescribió: la tabla de los camellos, la de las ovejas y cabras de pasto, y una cuarta parte del décimo sobre la plata.",
+   "id": "Surat Abu Bakar mencatat zakat yang diwajibkan Nabi: tabel unta, tabel kambing dan domba yang digembalakan, dan seperempat puluh pada perak.",
+   "ms": "Surat Abu Bakar mencatatkan zakat yang diwajibkan Nabi: jadual unta, jadual kambing dan biri-biri yang digembala, dan suku persepuluh pada perak.",
+   "zh-Hans": "艾布·伯克尔的书信记载了先知规定的天课：骆驼的定额表、放牧的绵羊和山羊的定额表，以及白银的四十分之一。",
+   "de": "Der Brief Abu Bakrs hält die Zakat fest, die der Prophet vorgeschrieben hat: die Tabelle für Kamele, die für weidende Schafe und Ziegen und ein Viertel des Zehnten auf Silber.",
+   "nb": "Abu Bakrs brev gjengir den zakat Profeten påla: tabellen for kameler, tabellen for beitende sauer og geiter, og en firedel av tienden på sølv.",
+   "da": "Abu Bakrs brev gengiver den zakat, Profeten pålagde: tabellen for kameler, tabellen for græssende får og geder og en fjerdedel af tiendedelen på sølv.",
+   "pl": "List Abu Bakra zapisuje zakat nałożony przez Proroka: tabelę dla wielbłądów, tabelę dla wypasanych owiec i kóz oraz ćwierć dziesięciny od srebra."
+  },
+  "bukhari_1483": {
+   "en": "On what is watered by rain, springs or the ground itself, a tenth; on what is watered by irrigation, half a tenth.",
+   "ar": "أخبر النبي ﷺ أن فيما سقت السماء والعيون أو كان عَثَرياً العُشر، وفيما سُقي بالنضح نصف العُشر.",
+   "fr": "Sur ce qu’arrosent la pluie, les sources ou le sol lui-même, un dixième ; sur ce qui est irrigué, un demi-dixième.",
+   "es": "Sobre lo que riegan la lluvia, los manantiales o la propia tierra, un décimo; sobre lo regado por irrigación, medio décimo.",
+   "id": "Pada tanaman yang diairi hujan, mata air, atau tanah sendiri, sepersepuluh; pada yang diairi dengan pengairan, seperdua puluh.",
+   "ms": "Pada tanaman yang diairi hujan, mata air atau tanah sendiri, sepersepuluh; pada yang diairi dengan pengairan, setengah persepuluh.",
+   "zh-Hans": "由雨水、泉水或土地自然滋润的收成，纳十分之一；靠人力灌溉的，纳二十分之一。",
+   "de": "Auf das, was Regen, Quellen oder der Boden selbst bewässern, ein Zehntel; auf das künstlich Bewässerte ein halbes Zehntel.",
+   "nb": "Av det som vannes av regn, kilder eller jorden selv, en tidel; av det som vannes ved kunstig vanning, en halv tidel.",
+   "da": "Af det, som vandes af regn, kilder eller jorden selv, en tiendedel; af det, som vandes kunstigt, en halv tiendedel.",
+   "pl": "Z tego, co nawadnia deszcz, źródła lub sama ziemia, dziesiąta część; z tego, co nawadniane sztucznie, połowa dziesiątej."
+  },
+  "abudawud_1572": {
+   "en": "Give a quarter of a tenth: one dirham in every forty. On sheep, one in every forty. There is nothing on working cattle.",
+   "ar": "رُوي عن علي رضي الله عنه عن النبي ﷺ الأمر بإخراج ربع العشر: درهم من كل أربعين، وفي الغنم شاة في كل أربعين، وليس في البقر العاملة شيء.",
+   "fr": "Donnez un quart du dixième : un dirham sur quarante. Pour les moutons, un sur quarante. Rien sur les bovins de travail.",
+   "es": "Dad una cuarta parte del décimo: un dírham de cada cuarenta. De las ovejas, una de cada cuarenta. Nada sobre el ganado de trabajo.",
+   "id": "Keluarkan seperempat puluh: satu dirham dari setiap empat puluh. Pada kambing, satu dari setiap empat puluh. Tidak ada zakat pada sapi pekerja.",
+   "ms": "Keluarkan suku persepuluh: satu dirham bagi setiap empat puluh. Pada kambing, seekor bagi setiap empat puluh. Tiada zakat pada lembu yang bekerja.",
+   "zh-Hans": "交纳四十分之一：每四十迪尔汗交一迪尔汗；羊每四十只交一只；役用的牛不纳天课。",
+   "de": "Gebt ein Viertel des Zehnten: einen Dirham von je vierzig. Von Schafen eines von je vierzig. Auf Arbeitsrinder nichts.",
+   "nb": "Gi en firedel av tienden: én dirham av hver førti. Av sauer én av hver førti. Ingenting på arbeidsdyr.",
+   "da": "Giv en fjerdedel af tiendedelen: én dirham af hver fyrre. Af får ét af hver fyrre. Intet på arbejdsdyr.",
+   "pl": "Dawajcie ćwierć dziesięciny: jeden dirham z każdych czterdziestu. Z owiec jedną z każdych czterdziestu. Nic od bydła roboczego."
+  },
+  "abudawud_1573": {
+   "en": "On 200 dirhams held for a year, 5 dirhams. Nothing is due on gold until it reaches 20 dinars; then half a dinar. No zakat is due on wealth until a year has passed over it.",
+   "ar": "رُوي عن علي رضي الله عنه عن النبي ﷺ: في مئتي درهم حال عليها الحول خمسة دراهم، ولا شيء في الذهب حتى يبلغ عشرين ديناراً ففيها نصف دينار، ولا زكاة في مال حتى يحول عليه الحول.",
+   "fr": "Sur 200 dirhams détenus un an, 5 dirhams. Rien sur l’or avant 20 dinars ; alors un demi-dinar. Pas de zakat sur un bien avant qu’une année ne soit passée.",
+   "es": "Sobre 200 dírhams poseídos un año, 5 dírhams. Nada sobre el oro hasta 20 dinares; entonces medio dinar. No hay zakat sobre un bien hasta que pase un año.",
+   "id": "Pada 200 dirham yang telah dimiliki setahun, 5 dirham. Tidak ada zakat emas sampai 20 dinar; lalu setengah dinar. Tidak ada zakat pada harta sampai berlalu setahun.",
+   "ms": "Pada 200 dirham yang dimiliki setahun, 5 dirham. Tiada zakat emas sehingga 20 dinar; kemudian setengah dinar. Tiada zakat pada harta sehingga berlalu setahun.",
+   "zh-Hans": "持有满一年的二百迪尔汗，纳五迪尔汗；黄金不满二十第纳尔不纳，满则纳半第纳尔；财产未满一年不纳天课。",
+   "de": "Auf 200 Dirham, ein Jahr besessen, 5 Dirham. Auf Gold nichts, bis es 20 Dinar erreicht; dann ein halber Dinar. Keine Zakat auf Vermögen, bevor ein Jahr darüber vergangen ist.",
+   "nb": "Av 200 dirham eid i et år, 5 dirham. Ingenting på gull før det når 20 dinarer; da en halv dinar. Ingen zakat på formue før et år har gått.",
+   "da": "Af 200 dirham ejet i et år, 5 dirham. Intet på guld, før det når 20 dinarer; så en halv dinar. Ingen zakat på formue, før et år er gået.",
+   "pl": "Od 200 dirhamów posiadanych rok, 5 dirhamów. Od złota nic, dopóki nie osiągnie 20 dinarów; wtedy pół dinara. Nie ma zakatu od majątku, zanim minie rok."
+  },
+  "tirmidhi_623": {
+   "en": "The Prophet sent Mu’adh to Yemen and told him to take a one-year-old calf (tabi’) for every thirty cattle and a two-year-old cow (musinnah) for every forty.",
+   "ar": "رُوي أن النبي ﷺ بعث معاذاً إلى اليمن وأمره أن يأخذ من كل ثلاثين بقرة تبيعاً أو تبيعة، ومن كل أربعين مُسنّة.",
+   "fr": "Le Prophète envoya Mu’adh au Yémen et lui dit de prendre un veau d’un an (tabi’) pour trente bovins et une vache de deux ans (musinnah) pour quarante.",
+   "es": "El Profeta envió a Mu’adh a Yemen y le dijo que tomara un ternero de un año (tabi’) por cada treinta reses y una vaca de dos años (musinnah) por cada cuarenta.",
+   "id": "Nabi mengutus Mu’adz ke Yaman dan memerintahkannya mengambil seekor anak sapi berumur setahun (tabi’) dari setiap tiga puluh sapi dan seekor sapi berumur dua tahun (musinnah) dari setiap empat puluh.",
+   "ms": "Nabi mengutus Mu’az ke Yaman dan menyuruhnya mengambil seekor anak lembu berumur setahun (tabi’) bagi setiap tiga puluh lembu dan seekor lembu berumur dua tahun (musinnah) bagi setiap empat puluh.",
+   "zh-Hans": "先知派穆阿兹去也门，嘱咐他每三十头牛取一头一岁的牛犊（塔比厄），每四十头取一头两岁的母牛（穆辛奈）。",
+   "de": "Der Prophet schickte Mu’adh in den Jemen und trug ihm auf, für je dreißig Rinder ein einjähriges Kalb (tabi’) und für je vierzig eine zweijährige Kuh (musinnah) zu nehmen.",
+   "nb": "Profeten sendte Mu’adh til Jemen og ba ham ta en ettårig kalv (tabi’) for hvert tretti storfe og en toårig ku (musinnah) for hvert førti.",
+   "da": "Profeten sendte Mu’adh til Yemen og bad ham tage en etårig kalv (tabi’) for hver tredive kvæg og en toårig ko (musinnah) for hver fyrre.",
+   "pl": "Prorok wysłał Mu’adha do Jemenu i polecił mu brać roczne cielę (tabi’) od każdych trzydziestu sztuk bydła i dwuletnią krowę (musinnah) od każdych czterdziestu."
+  },
+  "abudawud_1563": {
+   "en": "A woman came to the Prophet with her daughter, who wore two heavy gold bangles. He asked whether she paid zakat on them. She said no. He asked whether she would like Allah to put two bangles of fire on her for them on the Day of Resurrection.",
+   "ar": "رُوي أن امرأة أتت النبي ﷺ ومعها ابنتها وفي يدها مَسَكتان غليظتان من ذهب، فسألها هل تؤدّين زكاة هذا؟ قالت: لا، فحذّرها أن يسوّرها الله بهما يوم القيامة سوارين من نار.",
+   "fr": "Une femme vint voir le Prophète avec sa fille, qui portait deux lourds bracelets d’or. Il demanda si elle en payait la zakat. Elle répondit que non. Il lui demanda si elle aimerait qu’Allah lui mette pour cela deux bracelets de feu au Jour de la Résurrection.",
+   "es": "Una mujer vino al Profeta con su hija, que llevaba dos pesados brazaletes de oro. Él preguntó si pagaba su zakat. Dijo que no. Le preguntó si le gustaría que Allah le pusiera por ellos dos brazaletes de fuego el Día de la Resurrección.",
+   "id": "Seorang perempuan datang kepada Nabi bersama putrinya yang memakai dua gelang emas tebal. Beliau bertanya apakah ia menunaikan zakatnya. Ia menjawab tidak. Beliau bertanya apakah ia suka Allah memakaikan dua gelang api karenanya pada hari kiamat.",
+   "ms": "Seorang wanita datang kepada Nabi bersama anak perempuannya yang memakai dua gelang emas yang tebal. Baginda bertanya adakah dia menunaikan zakatnya. Dia menjawab tidak. Baginda bertanya adakah dia suka Allah memakaikannya dua gelang api kerananya pada hari kiamat.",
+   "zh-Hans": "一位妇女带着女儿来见先知，女儿戴着两只粗重的金手镯。先知问她是否为此交纳天课，她说没有。先知问她：你愿意安拉因此在复活日给你戴上两只火手镯吗？",
+   "de": "Eine Frau kam mit ihrer Tochter zum Propheten; die Tochter trug zwei schwere Goldreifen. Er fragte, ob sie dafür Zakat zahle. Sie verneinte. Er fragte, ob sie wolle, dass Allah ihr dafür am Tag der Auferstehung zwei Reifen aus Feuer anlegt.",
+   "nb": "En kvinne kom til Profeten med datteren sin, som bar to tunge gullarmbånd. Han spurte om hun betalte zakat av dem. Hun sa nei. Han spurte om hun ville at Allah skulle gi henne to armbånd av ild for dem på oppstandelsens dag.",
+   "da": "En kvinde kom til Profeten med sin datter, der bar to tunge guldarmbånd. Han spurgte, om hun betalte zakat af dem. Hun sagde nej. Han spurgte, om hun ville have, at Allah gav hende to armbånd af ild for dem på opstandelsens dag.",
+   "pl": "Kobieta przyszła do Proroka z córką, która nosiła dwie ciężkie złote bransolety. Zapytał, czy płaci od nich zakat. Odpowiedziała, że nie. Zapytał, czy chciałaby, aby Allah włożył jej za nie w Dniu Zmartwychwstania dwie bransolety z ognia."
+  },
+  "abudawud_1565": {
+   "en": "Aisha reported that the Prophet saw silver rings on her and asked whether she paid their zakat. She said no. He said that this was enough to bring her to the Fire.",
+   "ar": "رُوي عن عائشة رضي الله عنها أن النبي ﷺ رأى في يدها خواتم من وَرِق، فسألها: أتؤدّين زكاتهن؟ قالت: لا، فأخبرها أن ذلك حسبها من النار.",
+   "fr": "Aïcha rapporte que le Prophète vit sur elle des bagues d’argent et lui demanda si elle en payait la zakat. Elle répondit que non. Il dit que cela suffisait à la mener au Feu.",
+   "es": "Aisha relató que el Profeta vio en ella anillos de plata y le preguntó si pagaba su zakat. Dijo que no. Él dijo que eso bastaba para llevarla al Fuego.",
+   "id": "Aisyah menuturkan bahwa Nabi melihat cincin perak padanya dan bertanya apakah ia menunaikan zakatnya. Ia menjawab tidak. Beliau bersabda bahwa itu cukup membawanya ke neraka.",
+   "ms": "Aisyah meriwayatkan bahawa Nabi melihat cincin perak padanya dan bertanya adakah dia menunaikan zakatnya. Dia menjawab tidak. Baginda bersabda bahawa itu cukup membawanya ke neraka.",
+   "zh-Hans": "阿伊莎传述：先知看到她戴着银戒指，问她是否交纳其天课。她说没有。先知说，这足以使她进入火狱。",
+   "de": "Aischa berichtete, der Prophet habe Silberringe an ihr gesehen und gefragt, ob sie dafür Zakat zahle. Sie verneinte. Er sagte, dies genüge, um sie ins Feuer zu bringen.",
+   "nb": "Aisha fortalte at Profeten så sølvringer på henne og spurte om hun betalte zakat av dem. Hun sa nei. Han sa at det var nok til å bringe henne til Ilden.",
+   "da": "Aisha fortalte, at Profeten så sølvringe på hende og spurgte, om hun betalte zakat af dem. Hun sagde nej. Han sagde, at det var nok til at bringe hende til Ilden.",
+   "pl": "Aisza przekazała, że Prorok zobaczył na niej srebrne pierścienie i zapytał, czy płaci od nich zakat. Odpowiedziała, że nie. Powiedział, że to wystarczy, by zaprowadzić ją do Ognia."
+  },
+  "malik_jewel": {
+   "en": "Reports of the Companions, not words of the Prophet: Aisha looked after her orphaned nieces, who had jewellery, and did not take zakat from it; Abdullah ibn Umar did not pay zakat on the jewellery his daughters wore.",
+   "ar": "آثار عن الصحابة لا عن النبي ﷺ: كانت عائشة رضي الله عنها تلي بنات أخيها اليتامى ولهن حُليّ فلا تُخرج منه الزكاة، وكان عبد الله بن عمر لا يُخرج الزكاة عن حُليّ بناته.",
+   "fr": "Rapports des Compagnons, et non paroles du Prophète : Aïcha s’occupait de ses nièces orphelines, qui avaient des bijoux, et n’en prélevait pas la zakat ; Abdallah ibn Umar ne payait pas la zakat des bijoux de ses filles.",
+   "es": "Relatos de los Compañeros, no palabras del Profeta: Aisha cuidaba de sus sobrinas huérfanas, que tenían joyas, y no tomaba zakat de ellas; Abdullah ibn Umar no pagaba zakat por las joyas de sus hijas.",
+   "id": "Riwayat dari para Sahabat, bukan sabda Nabi: Aisyah mengasuh keponakan-keponakan yatimnya yang memiliki perhiasan dan tidak mengeluarkan zakatnya; Abdullah bin Umar tidak membayar zakat perhiasan putri-putrinya.",
+   "ms": "Riwayat para Sahabat, bukan sabda Nabi: Aisyah menjaga anak-anak saudaranya yang yatim yang memiliki barang kemas dan tidak mengeluarkan zakatnya; Abdullah bin Umar tidak membayar zakat barang kemas anak-anak perempuannya.",
+   "zh-Hans": "这是圣门弟子的事迹，而非先知的言语：阿伊莎照管她失去父亲的侄女们，她们有首饰，她没有为此取天课；阿卜杜拉·本·欧麦尔没有为女儿们佩戴的首饰交天课。",
+   "de": "Berichte über Gefährten, nicht Worte des Propheten: Aischa sorgte für ihre verwaisten Nichten, die Schmuck besaßen, und nahm davon keine Zakat; Abdullah ibn Umar zahlte keine Zakat auf den Schmuck seiner Töchter.",
+   "nb": "Beretninger om følgesvennene, ikke Profetens ord: Aisha tok seg av sine foreldreløse niser, som hadde smykker, og tok ikke zakat av dem; Abdullah ibn Umar betalte ikke zakat av smykkene døtrene hans bar.",
+   "da": "Beretninger om følgesvendene, ikke Profetens ord: Aisha tog sig af sine forældreløse niecer, som havde smykker, og tog ikke zakat af dem; Abdullah ibn Umar betalte ikke zakat af de smykker, hans døtre bar.",
+   "pl": "Przekazy o Towarzyszach, a nie słowa Proroka: Aisza opiekowała się osieroconymi bratanicami, które miały biżuterię, i nie pobierała od niej zakatu; Abdullah ibn Umar nie płacił zakatu od biżuterii swoich córek."
+  },
+  "malik_uthman": {
+   "en": "A report of a Companion, not words of the Prophet: Uthman ibn Affan said, this is the month of your zakat; whoever has a debt, let him pay it, so that your wealth is clear and you pay zakat on it.",
+   "ar": "أثر عن صحابي لا عن النبي ﷺ: قال عثمان بن عفان رضي الله عنه إن هذا شهر زكاتكم، فمن كان عليه دين فليؤدّ دينه حتى تحصل أموالكم فتؤدّوا منها الزكاة.",
+   "fr": "Rapport d’un Compagnon, et non parole du Prophète : Uthman ibn Affan dit que c’était le mois de leur zakat ; que celui qui a une dette la paie, afin que leurs biens soient nets et qu’ils en paient la zakat.",
+   "es": "Relato de un Compañero, no palabra del Profeta: Uthman ibn Affan dijo que era el mes de su zakat; quien tenga una deuda, que la pague, para que sus bienes queden libres y paguen su zakat.",
+   "id": "Riwayat dari seorang Sahabat, bukan sabda Nabi: Utsman bin Affan berkata bahwa ini bulan zakat kalian; siapa yang berutang hendaklah melunasinya, agar harta kalian bersih lalu kalian menunaikan zakatnya.",
+   "ms": "Riwayat seorang Sahabat, bukan sabda Nabi: Uthman bin Affan berkata bahawa ini bulan zakat kamu; sesiapa yang berhutang hendaklah melunaskannya, supaya harta kamu bersih lalu kamu menunaikan zakatnya.",
+   "zh-Hans": "这是一位圣门弟子的话，而非先知的言语：奥斯曼·本·阿凡说，这是你们交天课的月份，谁有债务就先还债，使你们的财产清楚，然后交纳天课。",
+   "de": "Bericht über einen Gefährten, nicht Wort des Propheten: Uthman ibn Affan sagte, dies sei der Monat ihrer Zakat; wer Schulden habe, solle sie begleichen, damit ihr Vermögen frei sei und sie davon Zakat zahlten.",
+   "nb": "Beretning om en følgesvenn, ikke Profetens ord: Uthman ibn Affan sa at dette var måneden for zakat; den som har gjeld, skal betale den, så formuen er klar og zakat betales av den.",
+   "da": "Beretning om en følgesvend, ikke Profetens ord: Uthman ibn Affan sagde, at dette var måneden for zakat; den, der har gæld, skal betale den, så formuen er klar, og zakat betales af den.",
+   "pl": "Przekaz o Towarzyszu, a nie słowa Proroka: Uthman ibn Affan powiedział, że to miesiąc ich zakatu; kto ma dług, niech go spłaci, aby majątek był czysty i by płacić od niego zakat."
+  },
+  "abudawud_1562": {
+   "en": "Samurah ibn Jundub reported that the Prophet ordered them to pay charity (zakat) on what they kept for sale.",
+   "ar": "رُوي عن سمرة بن جندب رضي الله عنه أن النبي ﷺ كان يأمرهم أن يُخرجوا الصدقة مما يُعدّونه للبيع.",
+   "fr": "Samura ibn Jundub rapporte que le Prophète leur ordonnait de payer l’aumône (zakat) sur ce qu’ils gardaient pour la vente.",
+   "es": "Samura ibn Yundub relató que el Profeta les ordenaba pagar la caridad (zakat) sobre lo que tenían para la venta.",
+   "id": "Samurah bin Jundub menuturkan bahwa Nabi memerintahkan mereka mengeluarkan sedekah (zakat) dari barang yang mereka siapkan untuk dijual.",
+   "ms": "Samurah bin Jundub meriwayatkan bahawa Nabi menyuruh mereka mengeluarkan sedekah (zakat) daripada barang yang mereka sediakan untuk dijual.",
+   "zh-Hans": "赛姆莱·本·准杜卜传述：先知命令他们为准备出售的货物交纳施舍（天课）。",
+   "de": "Samura ibn Dschundub berichtete, der Prophet habe ihnen befohlen, auf das, was sie zum Verkauf bereithielten, eine Abgabe (Zakat) zu zahlen.",
+   "nb": "Samura ibn Jundub fortalte at Profeten påla dem å gi almisse (zakat) av det de holdt for salg.",
+   "da": "Samura ibn Jundub fortalte, at Profeten pålagde dem at give almisse (zakat) af det, de holdt til salg.",
+   "pl": "Samura ibn Dżundub przekazał, że Prorok nakazywał im dawać jałmużnę (zakat) od tego, co trzymali na sprzedaż."
+  }
+ },
+ "translations": {
+  "en": "Saheeh International",
+  "fr": "Muhammad Hamidullah",
+  "es": "Julio Cortés",
+  "id": "Kementerian Agama RI",
+  "ms": "Abdullah Muhammad Basmeih",
+  "zh-Hans": "马坚 (Ma Jian)",
+  "de": "A. S. F. Bubenheim und N. Elyas",
+  "nb": "Einar Berg",
+  "pl": "Józef Bielawski"
+ }
+}

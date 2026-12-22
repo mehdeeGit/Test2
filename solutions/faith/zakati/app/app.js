@@ -4,10 +4,10 @@
 (function () {
   'use strict';
   const ZK = self.ZK, W = self.ZW = self.ZW || {};
-  const SK = 'zakati.v1', V = '1';
+  const SK = 'zakati.v1', V = '2';
   const LANGS = [['en', 'English'], ['ar', 'العربية'], ['fr', 'Français'], ['es', 'Español'], ['id', 'Bahasa Indonesia'], ['ms', 'Bahasa Melayu'], ['zh-Hans', '简体中文'], ['de', 'Deutsch'], ['nb', 'Norsk bokmål'], ['da', 'Dansk'], ['pl', 'Polski']];
   const LCODES = LANGS.map((l) => l[0]);
-  const SCHOOLS = ['common', 'hanafi', 'maliki', 'shafii', 'hanbali'];
+  const SCHOOLS = ['texts', 'hanafi', 'maliki', 'shafii', 'hanbali']; // 'texts': the Qur'an and Sunnah (the default); the four schools are the optional scholars' views
   const QUICK = ['QAR', 'SAR', 'AED', 'KWD', 'BHD', 'OMR', 'DZD', 'MAD', 'TND', 'EGP', 'EUR', 'USD', 'GBP', 'IDR', 'MYR', 'CNY', 'NOK', 'DKK', 'PLN', 'TRY', 'PKR', 'INR', 'BDT', 'JOD', 'SGD', 'CAD', 'AUD', 'CHF', 'SEK'];
   const TYPES = [['cash', '💵'], ['gold', '🪙'], ['silver', '🥈'], ['shares', '📈'], ['pension', '🏦'], ['crypto', '🔗'], ['business', '🏪'], ['owed', '🤝'], ['property_sale', '🏠'], ['other', '➕']];
   const ICON = Object.fromEntries(TYPES.concat([['livestock_trade', '🐑']]));
@@ -19,7 +19,7 @@
   const todayIso = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
 
   /* ---------- state on this device ---------- */
-  const blankSet = () => ({ lang: '', cur: '', school: '', nisab: '', weights: 'common', year: 'lunar', debts: 'auto', cropKg: '653', costs: 'auto', adj: 0, theme: 'auto', hide: false, zday: null });
+  const blankSet = () => ({ lang: '', cur: '', school: '', nisab: '', weights: 'common', year: 'lunar', debts: 'auto', jewel: 'auto', cropKg: '653', costs: 'auto', adj: 0, theme: 'auto', hide: false, zday: null });
   const blankHerd = () => ({ count: 0, grazing: true, working: false, hawl: true, trade: false, value: '', cur: '', price: {} });
   const blank = () => ({ v: 1, done: false, set: blankSet(), items: [], debts: [], herd: { camels: blankHerd(), cattle: blankHerd(), sheep_goats: blankHerd() }, crops: [], prices: { fetched: null, manual: { base: '', xau: '', xag: '', rates: {} } } });
   const str = (v, n) => String(v == null ? '' : v).replace(/[\u0000-\u001f\u007f]/g, ' ').slice(0, n);
@@ -29,9 +29,9 @@
   function clean(s) { // also used for a backup file: never trust it
     const o = blank(); if (!s || typeof s !== 'object') return o;
     o.done = !!s.done; const t = s.set || {};
-    o.set.lang = LCODES.includes(t.lang) ? t.lang : ''; o.set.cur = cur3(t.cur, ''); o.set.school = SCHOOLS.includes(t.school) ? t.school : '';
+    o.set.lang = LCODES.includes(t.lang) ? t.lang : ''; o.set.cur = cur3(t.cur, ''); o.set.school = SCHOOLS.includes(t.school) ? t.school : 'texts'; // an older 'common' (v1) becomes the texts
     o.set.nisab = ['gold', 'silver'].includes(t.nisab) ? t.nisab : ''; o.set.weights = t.weights === 'alt' ? 'alt' : 'common'; o.set.year = t.year === 'solar' ? 'solar' : 'lunar';
-    o.set.debts = ['auto', 'deduct', 'none'].includes(t.debts) ? t.debts : 'auto'; o.set.cropKg = decs(t.cropKg) || '653'; o.set.costs = ['auto', 'none', 'debts', 'costs'].includes(t.costs) ? t.costs : 'auto';
+    o.set.debts = ['auto', 'deduct', 'none'].includes(t.debts) ? t.debts : 'auto'; o.set.jewel = ['count', 'exempt'].includes(t.jewel) ? t.jewel : 'auto'; o.set.cropKg = decs(t.cropKg) || '653'; o.set.costs = ['auto', 'none', 'debts', 'costs'].includes(t.costs) ? t.costs : 'auto';
     o.set.adj = [-1, 0, 1].includes(+t.adj) ? +t.adj : 0; o.set.theme = ['auto', 'light', 'dark'].includes(t.theme) ? t.theme : 'auto'; o.set.hide = !!t.hide;
     o.set.zday = t.zday && +t.zday.m >= 1 && +t.zday.m <= 12 && +t.zday.d >= 1 && +t.zday.d <= 30 ? { m: +t.zday.m, d: +t.zday.d } : null;
     const T = TYPES.map((x) => x[0]).concat(['livestock_trade']);
@@ -73,7 +73,7 @@
 
   /* ---------- rules and prices ---------- */
   let R = null;
-  async function loadRules() { const get = (f) => fetch('../rules/' + f + '?v=' + V).then((r) => { if (!r.ok) throw new Error(f); return r.json(); }); const [wealth, livestock, harvest, sources] = await Promise.all(['wealth.json', 'livestock.json', 'harvest.json', 'sources.json'].map(get)); R = { wealth, livestock, harvest, sources }; }
+  async function loadRules() { const get = (f) => fetch('../rules/' + f + '?v=' + V).then((r) => { if (!r.ok) throw new Error(f); return r.json(); }); const [wealth, livestock, harvest, sources, evidence] = await Promise.all(['wealth.json', 'livestock.json', 'harvest.json', 'sources.json', 'evidence.json'].map(get)); R = { wealth, livestock, harvest, sources, evidence }; }
   const P = () => { const f = S.prices.fetched || {}; const m = S.prices.manual; return { usd: f.usd || {}, xau: f.xau || '', xag: f.xag || '', manual: { base: m.base, xau: m.xau, xag: m.xag, rates: m.rates } }; };
   let fetching = false;
   async function fetchPrices(manual) {
@@ -89,8 +89,13 @@
     } catch (e) { if (manual) toast(t('pricesFail')); }
     fetching = false; render();
   }
-  const ageDays = () => (S.prices.fetched ? (Date.now() - S.prices.fetched.at) / 864e5 : Infinity);
-  const ruleSet = () => ({ cur: S.set.cur, school: S.set.school || 'common', nisab: S.set.nisab, weights: S.set.weights, year: S.set.year, debts: S.set.debts, cropKg: S.set.cropKg, costs: S.set.costs });
+  const ageDays = () => (S.prices.fetched && S.prices.fetched.at > 0 ? (Date.now() - S.prices.fetched.at) / 864e5 : Infinity); // since we fetched: when to fetch again
+  const isoDay = (x) => /^\d{4}-\d{2}-\d{2}$/.test(x || '') && !isNaN(Date.parse(x + 'T12:00:00Z'));
+  // the day the prices are from: the source's own date; else the day we fetched them; '' when unknown (an old backup)
+  const priceDay = () => { const f = S.prices.fetched; if (!f) return ''; if (isoDay(f.date)) return f.date; return f.at > 0 ? new Date(f.at).toISOString().slice(0, 10) : ''; };
+  const priceAge = () => { const d = priceDay(); return d ? ZK.daysBetween(d, todayIso()) : Infinity; };
+  const priceDayText = () => { const d = priceDay(); return d ? gDate(d) : t('dateUnknown'); };
+  const ruleSet = () => ({ cur: S.set.cur, school: S.set.school || 'texts', nisab: S.set.nisab, weights: S.set.weights, year: S.set.year, debts: S.set.debts, jewel: S.set.jewel, cropKg: S.set.cropKg, costs: S.set.costs });
 
   /* ---------- the whole calculation ---------- */
   function calc() {
@@ -117,39 +122,96 @@
   let toastT; function toast(m) { const e = $('#toast'); e.textContent = m; e.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => e.classList.remove('on'), 2600); }
   const live = (m) => { const e = $('#live'); e.textContent = ''; setTimeout(() => { e.textContent = m; }, 30); };
   const curOptions = (sel) => { let all = []; try { all = Intl.supportedValuesOf('currency'); } catch (e) { all = QUICK.slice(); } const rest = all.filter((c) => !QUICK.includes(c)); const o = (c) => '<option value="' + c + '"' + (c === sel ? ' selected' : '') + '>' + esc(c + ' · ' + curName(c)) + '</option>'; return '<optgroup label="' + esc(t('curCommon')) + '">' + QUICK.map(o).join('') + '</optgroup><optgroup label="' + esc(t('curAll')) + '">' + rest.map(o).join('') + '</optgroup>'; };
-  const amtIn = (id, minor, cur, label, help) => '<label class="f"><span>' + esc(label) + '</span><input class="in amt" id="' + id + '" inputmode="decimal" autocomplete="off" spellcheck="false" value="' + esc(minor && minor !== '0' ? plain(ZK.minorStr(BigInt(minor), cur), ZK.dec(cur)) : '') + '" placeholder="0">' + (help ? '<small>' + esc(help) + '</small>' : '') + '</label>';
-  const readMinor = (id, cur) => { const v = ZK.normNum($('#' + id) ? $('#' + id).value : '', decSep()); return v ? ZK.toMinor(v, cur).toString() : '0'; };
+  const amtIn = (id, minor, cur, label, help) => '<label class="f"><span>' + esc(label) + '</span><input class="in amt" id="' + id + '" inputmode="decimal" autocomplete="off" spellcheck="false" maxlength="24" value="' + esc(minor && minor !== '0' ? plain(ZK.minorStr(BigInt(minor), cur), ZK.dec(cur)) : '') + '" placeholder="0">' + (help ? '<small>' + esc(help) + '</small>' : '') + '</label>';
+  const MAXD = 15; // digits before the decimal sign: enough for any real amount, and the totals still fit the screen
+  const tooBig = (v) => !!v && v.split('.')[0].length > MAXD;
+  const readMinor = (id, cur) => { const v = ZK.normNum($('#' + id) ? $('#' + id).value : '', decSep()); return v && !tooBig(v) ? ZK.toMinor(v, cur).toString() : '0'; };
   const readDec = (id) => ZK.normNum($('#' + id) ? $('#' + id).value : '', decSep());
   const radios = (name, opts, sel) => '<div class="seg" role="radiogroup">' + opts.map(([v, l]) => '<label><input type="radio" name="' + name + '" value="' + esc(v) + '"' + (String(sel) === String(v) ? ' checked' : '') + '><span>' + esc(l) + '</span></label>').join('') + '</div>';
   const fieldset = (legend, inner, help) => '<fieldset class="f" style="border:0;padding:0;margin:14px 0"><legend style="font-weight:600;margin-bottom:6px;padding:0">' + esc(legend) + '</legend>' + inner + (help ? '<small class="muted small" style="display:block;margin-top:4px">' + esc(help) + '</small>' : '') + '</fieldset>';
   const rv = (name) => { const e = $('input[name="' + name + '"]:checked'); return e ? e.value : ''; };
-  const schoolName = (s) => t('sch_' + (s || 'common'));
+  const schoolName = (s) => t('sch_' + (s || 'texts'));
+  const isTexts = () => (S.set.school || 'texts') === 'texts';
 
   /* ---------- dialogs ---------- */
   let lastFocus = null;
-  function openDlg(title, body, foot) {
+  function openDlg(title, body, foot, first) {
     const d = $('#dlg'); lastFocus = document.activeElement;
     d.innerHTML = '<div class="dh"><h2 id="dlgT">' + esc(title) + '</h2><button class="ib" type="button" data-act="close" aria-label="' + esc(t('close')) + '">' + ic('x') + '</button></div><div class="db">' + body + (foot ? '<div class="row end" style="margin-top:18px">' + foot + '</div>' : '') + '</div>';
     d.setAttribute('aria-labelledby', 'dlgT'); if (!d.open) d.showModal();
-    const f = d.querySelector('.db input,.db select,.db textarea'); if (f) f.focus(); else d.querySelector('[data-act=close]').focus();
+    const f = (first && d.querySelector(first)) || d.querySelector('.db input,.db select,.db textarea'); if (f) f.focus(); else d.querySelector('[data-act=close]').focus();
   }
   function closeDlg() { const d = $('#dlg'); if (d.open) d.close(); }
+  /* ---------- evidence: the Qur'an and Sunnah first ---------- */
+  const SRC = (id) => R.sources.sources[id];
+  const who = (b) => { const k = 'nm_' + String(b || '').replace(/[^A-Za-z]/g, ''), v = t(k); return v === k ? b : v; }; // a grader's name, in Arabic script where we have it
+  // the reference in the reader's language: 'Qur’an 9:60', 'صحيح البخاري 1395'
+  const refLabel = (id, s) => { const m = /^(q|bukhari|muslim|abudawud|tirmidhi|malik)_?(.*)$/.exec(id); if (!m || !s.ref) return s.ref || s.title;
+    if (m[1] === 'malik') return t('col_malik'); if (m[1] === 'q') return t('col_quran', s.ref.replace(/^\D+/, '')); return t('col_' + m[1], m[2]); };
+  const gradeText = (g) => (!g ? '' : [t('gr_' + g.g, who(g.by)), g.note ? t('gn_' + g.note) : ''].filter(Boolean).join('. '));
+  // one piece of evidence: a verse (the Arabic, then a published translation) or a hadith or report (its meaning, never shown as the text)
+  function evItem(id, full) {
+    const s = SRC(id); if (!s) return '';
+    const link = '<a href="' + esc(s.url) + '" target="_blank" rel="noopener noreferrer">' + esc(refLabel(id, s)) + '</a>';
+    if (s.kind === 'quran') {
+      const v = R.evidence.verses[id]; if (!v || !full) return '<li class="ev">' + link + '</li>';
+      const tr = L === 'ar' ? '' : '<p class="mean">' + esc(v.tr[L] || v.tr.en) + '</p>';
+      const by = L === 'ar' ? '' : (R.evidence.translations[L] ? t('transBy', R.evidence.translations[L]) : L === 'da' ? t('transOwn') : t('transBy', R.evidence.translations.en)) + ' · ';
+      return '<li class="ev q"><p class="ayah" lang="ar" dir="rtl">' + esc(v.ar) + '</p>' + tr + '<small>' + link + ' · ' + esc(by + t('quranText')) + '</small></li>';
+    }
+    const m = R.evidence.hadith[id];
+    const meta = [s.kind === 'athar' ? t('kind_athar') : gradeText(s.grade), m ? t('meaningNote') : ''].filter(Boolean).join(' · ');
+    if (!full || !m) return '<li class="ev">' + link + (full && meta ? ' <small>' + esc(meta) + '</small>' : '') + '</li>';
+    return '<li class="ev h"><p class="mean">' + esc(m[L] || m.en) + '</p><small>' + link + ' · ' + esc(meta) + '</small></li>';
+  }
+  const evList = (ids, full) => (ids && ids.length ? '<ul class="evl">' + [...new Set(ids)].map((i) => evItem(i, full !== false)).join('') + '</ul>' : '');
+  const evBlock = (ids) => (ids && ids.length ? '<h3 class="evh">' + esc(t('evidence')) + '</h3>' + evList(ids) : '');
+  // a question the texts do not settle: say so, show each view with its evidence, and which one is in use
+  function openBlock(views, inUse) {
+    return '<div class="open" role="note"><p><b>' + esc(t('notSettled')) + '</b></p><ul class="views">' + views.map(([label, ids, cautious]) => '<li' + (label === inUse ? ' class="use"' : '') + '><b>' + esc(label) + '</b>' + (cautious ? ' <span class="tag">' + esc(t('cautiousTag')) + '</span>' : '') + (ids && ids.length ? evList(ids, false) : '<small class="muted"> · ' + esc(t('noText')) + '</small>') + '</li>').join('') + '</ul><p class="small"><b>' + esc(t('zakatiUses', inUse)) + '</b></p></div>';
+  }
+  const openNote = (k) => '<div class="open" role="note"><p><b>' + esc(t('notSettled')) + '</b> ' + esc(t(k)) + '</p></div>';
+  const schoolsCtx = (rows) => '<details class="ctx"><summary>' + esc(t('scholarsContext')) + '</summary><ul>' + rows + '</ul></details>';
   function whyDlg(key) {
-    const srcs = (ids) => '<h3 style="margin-top:18px">' + esc(t('sources')) + '</h3><ul class="src">' + ids.map((i) => R.sources.sources[i]).filter(Boolean).map((s) => '<li><a href="' + esc(s.url) + '" target="_blank" rel="noopener noreferrer">' + esc(s.title) + '</a></li>').join('') + '</ul>';
-    const W2 = R.wealth, LV = R.livestock, H = R.harvest;
+    const srcs = (ids) => { const l = ids.map(SRC).filter((s) => s && (s.kind === 'scholar' || s.kind === 'body')); return l.length ? '<h3 style="margin-top:18px">' + esc(t('sources')) + '</h3><ul class="src">' + l.map((s) => '<li><a href="' + esc(s.url) + '" target="_blank" rel="noopener noreferrer">' + esc(s.title) + '</a></li>').join('') + '</ul>' : ''; };
+    const W2 = R.wealth, LV = R.livestock, H = R.harvest, sch4 = ['hanafi', 'maliki', 'shafii', 'hanbali'], sc = S.set.school || 'texts';
+    const jUse = S.set.jewel === 'count' ? true : S.set.jewel === 'exempt' ? false : !!W2.jewellery.zakatable[sc];
+    const dUse = S.set.debts === 'deduct' ? true : S.set.debts === 'none' ? false : !!W2.debts.deduct[sc];
     const map = {
-      nisab: [t('w_nisab_h'), '<p>' + esc(t('w_nisab_p')) + '</p><ul><li>' + esc(t('w_nisab_gold')) + '</li><li>' + esc(t('w_nisab_silver')) + '</li></ul><p>' + esc(t('w_nisab_w')) + '</p>', W2.nisab.gold.sources.concat(W2.nisab.silver.sources)],
-      rate: [t('w_rate_h'), '<p>' + esc(t('w_rate_p')) + '</p>', W2.rate.lunar.sources.concat(W2.rate.solar.sources)],
-      debts: [t('w_debts_h'), '<p>' + esc(t('w_debts_p')) + '</p><ul>' + ['hanafi', 'maliki', 'shafii', 'hanbali'].map((s) => '<li><b>' + esc(schoolName(s)) + ':</b> ' + esc(t(W2.debts.deduct[s] ? 'w_debts_yes' : 'w_debts_no')) + '</li>').join('') + '</ul>', W2.debts.sources],
-      jewel: [t('w_jewel_h'), '<p>' + esc(t('w_jewel_p')) + '</p><ul>' + ['hanafi', 'maliki', 'shafii', 'hanbali', 'common'].map((s) => '<li><b>' + esc(schoolName(s)) + ':</b> ' + esc(t(W2.jewellery.zakatable[s] ? 'w_jewel_yes' : 'w_jewel_no')) + '</li>').join('') + '</ul>', W2.jewellery.sources],
-      livestock: [t('w_lv_h'), '<p>' + esc(t('w_lv_p')) + '</p><ul><li>' + esc(t('w_lv_c1')) + '</li><li>' + esc(t('w_lv_c2')) + '</li><li>' + esc(t('w_lv_c3')) + '</li></ul><p>' + esc(t('w_lv_maliki')) + '</p><p>' + esc(t('w_lv_value')) + '</p><p>' + esc(t('w_lv_trade')) + '</p><p>' + esc(t('n_camels_hanafi_120')) + '</p>', LV.sources],
-      harvest: [t('w_hv_h'), '<p>' + esc(t('w_hv_p')) + '</p><ul><li>' + esc(t('w_hv_r1')) + '</li><li>' + esc(t('w_hv_r2')) + '</li><li>' + esc(t('w_hv_r3')) + '</li></ul><p>' + esc(t('w_hv_nisab')) + '</p><p>' + esc(t('w_hv_hanafi')) + '</p><p>' + esc(t('w_hv_costs')) + '</p>', H.sources],
+      nisab: [t('w_nisab_h'), evBlock(W2.nisab.silver.evidence.concat(W2.nisab.gold.evidence)) + '<p>' + esc(t('w_nisab_p')) + '</p><ul><li>' + esc(t('w_nisab_gold')) + '</li><li>' + esc(t('w_nisab_silver')) + '</li></ul>' +
+        openBlock([[t('v_nisab_silver'), W2.nisab.silver.evidence, true], [t('v_nisab_gold'), W2.nisab.gold.evidence]], t(S.set.nisab === 'gold' ? 'v_nisab_gold' : 'v_nisab_silver')) + '<p class="small muted">' + esc(t('w_nisab_open')) + ' ' + esc(t('w_nisab_w')) + '</p>', W2.nisab.gold.sources.concat(W2.nisab.silver.sources)],
+      rate: [t('w_rate_h'), evBlock(W2.rate.lunar.evidence.concat(W2.hawl.evidence)) + '<p>' + esc(t('w_rate_p')) + '</p><p class="small muted">' + esc(t('w_rate_solar')) + '</p>', W2.rate.solar.sources],
+      debts: [t('w_debts_h'), '<p>' + esc(t('w_debts_p')) + '</p>' + openBlock([[t('v_debts_none'), W2.debts.views.none.evidence, true], [t('v_debts_deduct'), W2.debts.views.deduct.evidence]], t(dUse ? 'v_debts_deduct' : 'v_debts_none')) +
+        evBlock(W2.debts.views.deduct.evidence) + schoolsCtx(sch4.map((s) => '<li><b>' + esc(schoolName(s)) + ':</b> ' + esc(t(W2.debts.deduct[s] ? 'w_debts_yes' : 'w_debts_no')) + '</li>').join('')), W2.debts.sources],
+      jewel: [t('w_jewel_h'), '<p>' + esc(t('w_jewel_p')) + '</p>' + openBlock([[t('v_jewel_count'), W2.jewellery.views.count.evidence, true], [t('v_jewel_exempt'), W2.jewellery.views.exempt.evidence]], t(jUse ? 'v_jewel_count' : 'v_jewel_exempt')) +
+        evBlock(W2.jewellery.evidence) + schoolsCtx(sch4.map((s) => '<li><b>' + esc(schoolName(s)) + ':</b> ' + esc(t(W2.jewellery.zakatable[s] ? 'w_jewel_yes' : 'w_jewel_no')) + '</li>').join('') + '<li>' + esc(t('w_jewel_qaradawi')) + '</li>'), W2.jewellery.sources],
+      livestock: [t('w_lv_h'), evBlock(LV.evidence) + '<p>' + esc(t('w_lv_p')) + '</p><ul><li>' + esc(t('w_lv_c1')) + '</li><li>' + esc(t('w_lv_c2')) + '</li><li>' + esc(t('w_lv_c3')) + '</li></ul><p>' + esc(t('w_lv_trade')) + '</p>' +
+        openNote('w_lv_value_open') + schoolsCtx('<li>' + esc(t('w_lv_maliki')) + '</li><li>' + esc(t('w_lv_value')) + '</li><li>' + esc(t('n_camels_hanafi_120')) + '</li>'), LV.sources],
+      harvest: [t('w_hv_h'), evBlock(H.evidence) + '<p>' + esc(t('w_hv_p')) + '</p><ul><li>' + esc(t('w_hv_r1')) + '</li><li>' + esc(t('w_hv_r2')) + '</li><li>' + esc(t('w_hv_r3')) + '</li></ul><p>' + esc(t('w_hv_nisab')) + '</p>' +
+        openNote('w_hv_open') + schoolsCtx('<li>' + esc(t('w_hv_hanafi')) + '</li><li>' + esc(t('w_hv_costs')) + '</li>'), H.sources],
     };
     let m = map[key];
-    if (!m && W2.items[key]) m = [t('ty_' + key), '<p>' + esc(t('wi_' + key)) + '</p>', W2.items[key].sources];
+    if (!m && W2.items[key]) { const I = W2.items[key]; m = [t('ty_' + key), (I.settled === false ? openNote(I.evidence && I.evidence.length ? 'wi_analogy' : 'wi_notext') : '') + evBlock(I.evidence) + '<p>' + esc(t('wi_' + key)) + '</p>', I.sources]; }
     if (!m) return;
     openDlg(m[0], m[1] + '<p class="note">' + esc(t('scholar')) + '</p>' + (m[2] && m[2].length ? srcs([...new Set(m[2])]) : ''));
   }
+
+  /* ---------- artwork: original, inline SVG, coloured by the theme (no photos, no people, no calligraphy) ---------- */
+  let patN = 0;
+  // an eight-pointed star (khatam) lattice, drawn as a repeating tile
+  const pattern = (cls) => { const id = 'zp' + (++patN); return '<svg class="pat ' + (cls || '') + '" aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid slice"><defs><pattern id="' + id + '" width="48" height="48" patternUnits="userSpaceOnUse"><g fill="none" stroke="currentColor" stroke-width="1.1"><path d="M24 7l5 12 12 5-12 5-5 12-5-12-12-5 12-5z"/><path d="M12 12h24v24H12z" transform="rotate(45 24 24)" opacity=".55"/><path d="M0 0l7 7M48 0l-7 7M0 48l7-7M48 48l-7-7M24 0v7M24 48v-7M0 24h7M48 24h-7"/></g></pattern></defs><rect width="100%" height="100%" fill="url(#' + id + ')"/></svg>'; };
+  const svg = (vb, body, cls) => '<svg class="art ' + (cls || '') + '" viewBox="' + vb + '" aria-hidden="true" focusable="false">' + body + '</svg>';
+  const ART = {
+    // a balance: what you own, weighed fairly
+    scale: () => svg('0 0 120 96', '<path class="e" d="M60 14v66M38 84h44M30 26h60" fill="none" stroke-width="4" stroke-linecap="round"/><circle class="g" cx="60" cy="12" r="5"/><path class="e" d="M30 26l-14 30M30 26l14 30M90 26l-14 30M90 26l14 30" fill="none" stroke-width="2"/><path class="g" d="M12 56h36a18 9 0 0 1-36 0zM72 56h36a18 9 0 0 1-36 0z"/>', 'scale'),
+    // wheat and a date palm, for the harvest
+    harvest: () => svg('0 0 160 90', '<path class="e" d="M28 88V30M28 40c-8-2-12-8-12-14 8 1 12 6 12 14zm0 0c8-2 12-8 12-14-8 1-12 6-12 14zM28 54c-8-2-12-8-12-14 8 1 12 6 12 14zm0 0c8-2 12-8 12-14-8 1-12 6-12 14zM28 68c-8-2-12-8-12-14 8 1 12 6 12 14zm0 0c8-2 12-8 12-14-8 1-12 6-12 14zM28 30c-3-6-1-12 0-16 2 4 3 10 0 16z" fill="none" stroke-width="2.2" stroke-linejoin="round"/><path class="e" d="M52 88V44M52 52c-6-1-9-6-9-10 6 1 9 4 9 10zm0 0c6-1 9-6 9-10-6 1-9 4-9 10zM52 64c-6-1-9-6-9-10 6 1 9 4 9 10zm0 0c6-1 9-6 9-10-6 1-9 4-9 10z" fill="none" stroke-width="2" opacity=".7"/><path class="g" d="M118 88c-1-20 0-38 4-54h4c-3 16-4 34-3 54z"/><path class="e" d="M124 34c-14-10-30-8-38 2 14-6 26-4 38-2zm0 0c-10-14-26-18-36-12 14 0 26 4 36 12zm0 0c2-16 14-24 26-22-12 6-20 12-26 22zm0 0c12-8 26-6 34 4-14-4-24-4-34-4zm0 0c-4-14 0-24 8-30-4 10-6 18-8 30z" fill="none" stroke-width="2.2" stroke-linejoin="round"/><circle class="g" cx="118" cy="40" r="3"/><circle class="g" cx="129" cy="41" r="3"/><circle class="g" cx="123" cy="45" r="3"/><path class="e" d="M4 88h152" stroke-width="2" opacity=".5"/>', 'wide'),
+    // a camel, a cow and a sheep, as calm silhouettes
+    herd: () => svg('0 0 200 84', '<path class="g" d="M14 76V54c-6-4-8-12-4-18l6-10c2-4 7-4 9 0l4 8c4-10 12-12 18-4 3 4 5 10 10 10h6c2-6 0-12 4-16 3-3 8-2 9 2 1 5-2 8-5 9 0 8-3 16-9 19v20h-4V62h-6v14h-4V62c-8 1-14-1-20-4v18h-4V58l-4 18z"/><path class="e" d="M86 76V56c-6-2-6-10-2-14 4-3 30-3 38-1 4-6 10-8 14-5l6 4-4 4h-4c0 6-2 10-6 12v20h-4V62h-26v14h-4V60l-4 16z" fill="none" stroke-width="2.4" stroke-linejoin="round"/><path class="g" d="M152 76V62c-4-3-4-10 0-14 6-5 22-6 30-1 3-3 8-3 10 0l2 4-3 3h-4c-1 5-3 8-6 9v13h-4V64h-18v12h-4V64l-3 12z"/><path class="e" d="M2 78h196" stroke-width="2" opacity=".5"/>', 'wide'),
+    // a crescent over a lantern-like arch, for the rules
+    learn: () => svg('0 0 120 90', '<path class="e" d="M30 86V44a30 30 0 0 1 60 0v42" fill="none" stroke-width="3"/><path class="e" d="M40 86V48a20 20 0 0 1 40 0v38" fill="none" stroke-width="2" opacity=".6"/><path class="g" d="M66 8a12 12 0 1 0 8 20 10 10 0 1 1-8-20z"/><path class="e" d="M20 86h80" stroke-width="3" stroke-linecap="round"/>'),
+  };
+  const band = (art) => '<div class="band" aria-hidden="true">' + pattern() + '<span class="bart">' + art + '</span></div>';
 
   /* ---------- views ---------- */
   let view = 'home', step = 1;
@@ -172,14 +234,14 @@
     if (fetching) return '<div class="banner" role="status">' + esc(t('pricesLoading')) + '</div>';
     const pr = P(), cur = S.set.cur, g = ZK.metalPrice(pr, 'xau', cur), s = ZK.metalPrice(pr, 'xag', cur);
     if (!g || !s) return '<div class="banner"><span><b>' + esc(t('noPricesH')) + '</b> ' + esc(t('noPricesP')) + '</span></div><div class="row" style="margin:-4px 0 14px"><button class="btn" type="button" data-act="prices">' + ic('refresh') + esc(t('tryAgain')) + '</button><button class="btn" type="button" data-act="manualPrices">' + esc(t('enterPrices')) + '</button></div>';
-    if (ageDays() > 3 && !(S.prices.manual.xau && S.prices.manual.base === cur)) return '<div class="banner"><span><b>' + esc(t('oldPricesH')) + '</b> ' + esc(t('oldPricesP', S.prices.fetched ? gDate(new Date(S.prices.fetched.at).toISOString().slice(0, 10)) : '—')) + '</span></div>';
+    if (priceAge() > 3 && !(S.prices.manual.xau && S.prices.manual.base === cur)) return '<div class="banner"><span><b>' + esc(t('oldPricesH')) + '</b> ' + esc(t('oldPricesP', priceDayText())) + '</span></div>';
     return '';
   }
   function summaryCard(c) {
     const w = c.w; const n = w.nisab;
     let pct = 0, mark = 50; if (n.ok && n.minor > 0n) { const max = (w.net > n.minor * 2n ? w.net : n.minor * 2n); pct = Number((w.net * 1000n) / (max || 1n)) / 10; mark = Number((n.minor * 1000n) / (max || 1n)) / 10; }
     const status = !S.set.nisab ? '' : !n.ok ? '<span class="st off">' + esc(t('needPrice')) + '</span>' : w.above ? '<span class="st on">✓ ' + esc(t('aboveNisab')) + '</span>' : '<span class="st off">' + esc(t('belowNisab')) + '</span>';
-    return '<section class="hero" aria-labelledby="hz"><span class="kick" id="hz">' + esc(t('zakatOnWealth')) + '</span><p class="amt" aria-live="polite">' + M(w.due) + '</p>' + status +
+    return '<section class="hero" aria-labelledby="hz">' + pattern('hp') + '<span class="kick" id="hz">' + esc(t('zakatOnWealth')) + '</span><p class="amt" aria-live="polite">' + M(w.due) + '</p>' + status +
       '<div class="bar" role="img" aria-label="' + esc(n.ok ? t('barLabel', money(w.net), money(n.minor)) : t('needPrice')) + '"><i style="width:' + Math.min(100, pct) + '%"></i>' + (n.ok ? '<s style="inset-inline-start:calc(' + mark + '% - 1px)"></s>' : '') + '</div>' +
       '<div class="legend"><span>' + esc(t('netWealth')) + ': ' + M(w.net) + '</span><span><b>' + esc(t('nisabShort', t(S.set.nisab === 'gold' ? 'gold' : 'silver'), num(+(n.grams || 0), 2))) + '</b>: ' + (n.ok ? M(n.minor) : '—') + ' <button class="why" type="button" data-why="nisab" style="padding:0 12px;margin-inline-start:4px">' + esc(t('why')) + '</button></span></div>' +
       '<p class="disc">' + esc(t('disclaimer')) + '</p></section>';
@@ -194,7 +256,7 @@
   function itemTitle(it) { if (it.type === 'livestock_trade') return t('ty_livestock_trade') + ' · ' + t('k_' + it.kind); return it.name || t('ty_' + (it.type === 'owed' ? 'owed' : it.type)); }
   function itemSub(it) {
     if (it.type === 'gold' || it.type === 'silver') return num(it.mg / 1000, 3) + ' g · ' + it.karat + 'k' + (it.worn ? ' · ' + t('worn') : '');
-    if (it.type === 'shares') return it.mode === 'trade' ? t('sharesTrade') : t('sharesLongPct', num(+(it.pct || R.wealth.items.shares_long.sharePercentDefault), 2));
+    if (it.type === 'shares') return it.mode === 'trade' ? t('sharesTrade') : t('sharesLongPct', num(+(it.pct || ZK.sharesDefault(R, S.set.school || 'texts')), 2));
     if (it.type === 'owed') return t(it.owed === 'doubtful' ? 'owedDoubtful' : 'owedStrong');
     return it.cur !== S.set.cur ? money(it.amount, it.cur) : '';
   }
@@ -221,7 +283,7 @@
     const pr = P(), cur = S.set.cur, g = ZK.metalPrice(pr, 'xau', cur), s = ZK.metalPrice(pr, 'xag', cur); if (!g || !s) return '';
     const one = (f) => ZK.round(ZK.mul(f, ZK.F(10n ** BigInt(ZK.dec(cur)))));
     const manual = S.prices.manual.base === cur && (S.prices.manual.xau || S.prices.manual.xag);
-    const f = S.prices.fetched; const when = f ? new Date(f.at).toLocaleString(loc(), { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : '';
+    const f = S.prices.fetched; const when = f ? priceDayText() : '';
     return '<section class="card sec" aria-labelledby="pc"><h2 id="pc">' + esc(t('pricesH')) + '</h2><ul class="list"><li class="li"><span class="ico" aria-hidden="true">🪙</span><span class="t"><b>' + esc(t('gold1g')) + '</b></span><span class="v">' + M(one(g)) + '</span></li><li class="li"><span class="ico" aria-hidden="true">🥈</span><span class="t"><b>' + esc(t('silver1g')) + '</b></span><span class="v">' + M(one(s)) + '</span></li></ul><p class="small muted">' + esc(manual ? t('pricesMine') : f ? t('pricesFrom', f.source, when) : '') + '</p><div class="row"><button class="btn" type="button" data-act="prices">' + ic('refresh') + esc(t('update')) + '</button><button class="btn q" type="button" data-act="manualPrices">' + esc(t('enterPrices')) + '</button></div></section>';
   }
   function vHome(c) {
@@ -233,7 +295,7 @@
   const asideSum = (c) => summaryCard(c) + zdayCard();
   function vWealth(c) {
     const tiles = TYPES.map(([k, e]) => '<button class="tile" type="button" data-add="' + k + '"><span aria-hidden="true">' + e + '</span>' + esc(t('ty_' + k)) + '<small>' + esc(t('tyS_' + k)) + '</small></button>').join('');
-    const main = '<h1>' + esc(t('navWealth')) + '</h1><p class="muted">' + esc(t('wealthLead')) + '</p>' + priceBanner() +
+    const main = '<h1>' + esc(t('navWealth')) + '</h1><p class="muted">' + esc(t('wealthLead')) + '</p>' + band(ART.scale()) + priceBanner() +
       '<section class="card sec" aria-labelledby="mine"><h2 id="mine">' + esc(t('whatIOwn')) + '</h2>' + breakdown(c, true) + '</section>' +
       '<section class="sec" aria-labelledby="add"><h2 id="add">' + esc(t('addSomething')) + '</h2><div class="tiles">' + tiles + '</div></section>' +
       '<section class="card sec" aria-labelledby="dh"><h2 id="dh">' + esc(t('debtsH')) + '</h2><p class="muted">' + esc(t('debtsLead')) + '</p><p class="small"><b>' + esc(c.w.debtMode === 'deduct' ? t('debtsModeYes', schoolName(S.set.school)) : t('debtsModeNo', schoolName(S.set.school))) + '</b> <button class="why" type="button" data-why="debts">' + esc(t('why')) + '</button></p><button class="btn" type="button" data-act="addDebt">' + ic('plus') + esc(t('addDebt')) + '</button></section>';
@@ -241,13 +303,13 @@
   }
   function herdCard(k, e, c) {
     const h = S.herd[k], r = c.herd[k], K = R.livestock.kinds[k];
-    const vAllowed = R.livestock.value.allowed[S.set.school || 'common'];
+    const vAllowed = R.livestock.value.allowed[S.set.school || 'texts'];
     let res;
     if (!h.count) res = '';
     else if (r.why === 'due') {
       const opts = [r.due].concat(r.alts || []);
       let cash = ''; const prices = r.due.map(([a]) => a);
-      if (vAllowed !== 'no') cash = '<details style="margin-top:8px"><summary style="min-height:48px;display:flex;align-items:center;cursor:pointer;font-weight:600">' + esc(t('lvCash')) + '</summary><p class="small muted">' + esc(t('lvCash_' + vAllowed)) + '</p>' + [...new Set(prices)].map((a) => amtIn('lp--' + k + '--' + a, h.price[a], S.set.cur, t('lvPrice', animal(a)))).join('') + (() => { let tot = 0n, okk = true; for (const [a, n] of r.due) { const p = h.price[a]; if (!p || p === '0') okk = false; else tot += BigInt(p) * BigInt(n); } return okk ? '<p><b>' + esc(t('lvCashTotal')) + ': ' + M(tot) + '</b></p>' : ''; })() + '</details>';
+      if (vAllowed !== 'no') cash = '<details style="margin-top:8px"><summary style="min-height:48px;display:flex;align-items:center;cursor:pointer;font-weight:600">' + esc(t('lvCash')) + '</summary><p class="small muted">' + esc(isTexts() ? t('w_lv_value_open') + ' ' + t('disclaimer') : t('lvCash_' + vAllowed)) + '</p>' + [...new Set(prices)].map((a) => amtIn('lp--' + k + '--' + a, h.price[a], S.set.cur, t('lvPrice', animal(a)))).join('') + (() => { let tot = 0n, okk = true; for (const [a, n] of r.due) { const p = h.price[a]; if (!p || p === '0') okk = false; else tot += BigInt(p) * BigInt(n); } return okk ? '<p><b>' + esc(t('lvCashTotal')) + ': ' + M(tot) + '</b></p>' : ''; })() + '</details>';
       res = '<div class="due" role="status"><span class="small">' + esc(t('due')) + '</span><br><b>' + opts.map(dueText).map(esc).join(' <span class="muted">' + esc(t('or')) + '</span> ') + '</b>' + (r.alts && r.alts.length ? '<p class="small muted">' + esc(t('lvAlt')) + '</p>' : '') + (r.maliki ? '<p class="small">' + esc(t('lvMaliki')) + '</p>' : '') + '</div>' + cash;
     } else if (r.why === 'trade') res = '<div class="due none" role="status"><b>' + esc(t('lv_trade')) + '</b>' + amtIn('hv-' + k, h.value, S.set.cur, t('lvTradeValue')) + '</div>';
     else res = '<div class="due none" role="status"><b>' + esc(t('lv_' + r.why, num(r.min || K.min, 0))) + '</b></div>';
@@ -262,8 +324,8 @@
   }
   function vFarm(c) {
     const main = '<h1>' + esc(t('navFarm')) + '</h1><p class="muted">' + esc(t('farmLead')) + '</p>' +
-      '<section class="sec" aria-labelledby="lvh"><div class="row" style="justify-content:space-between"><h2 id="lvh">' + esc(t('lvH')) + '</h2><button class="why" type="button" data-why="livestock">' + esc(t('why')) + '</button></div><p class="small muted">' + esc(t('lvLead')) + '</p><div class="stack herd">' + KINDS.map(([k, e]) => herdCard(k, e, c)).join('') + '</div></section>' +
-      '<section class="sec" aria-labelledby="hvh"><div class="row" style="justify-content:space-between"><h2 id="hvh">' + esc(t('hvH')) + '</h2><button class="why" type="button" data-why="harvest">' + esc(t('why')) + '</button></div><p class="small muted">' + esc(t('hvLead', num(+S.set.cropKg, 1))) + '</p><div class="card">' + (c.crops.length ? '<ul class="list">' + c.crops.map(cropRow).join('') + '</ul>' : '<p class="muted">' + esc(t('hvEmpty')) + '</p>') + '<button class="btn" type="button" data-act="addCrop" style="margin-top:10px">' + ic('plus') + esc(t('addCrop')) + '</button></div></section>' +
+      '<section class="sec" aria-labelledby="lvh">' + band(ART.herd()) + '<div class="row" style="justify-content:space-between"><h2 id="lvh">' + esc(t('lvH')) + '</h2><button class="why" type="button" data-why="livestock">' + esc(t('why')) + '</button></div><p class="small muted">' + esc(t('lvLead')) + '</p><div class="stack herd">' + KINDS.map(([k, e]) => herdCard(k, e, c)).join('') + '</div></section>' +
+      '<section class="sec" aria-labelledby="hvh">' + band(ART.harvest()) + '<div class="row" style="justify-content:space-between"><h2 id="hvh">' + esc(t('hvH')) + '</h2><button class="why" type="button" data-why="harvest">' + esc(t('why')) + '</button></div><p class="small muted">' + esc(t('hvLead', num(+S.set.cropKg, 1))) + '</p><div class="card">' + (c.crops.length ? '<ul class="list">' + c.crops.map(cropRow).join('') + '</ul>' : '<p class="muted">' + esc(t('hvEmpty')) + '</p>') + '<button class="btn" type="button" data-act="addCrop" style="margin-top:10px">' + ic('plus') + esc(t('addCrop')) + '</button></div></section>' +
       '<p class="note">' + esc(t('scholar')) + ' <a class="lnk" href="#/learn">' + esc(t('seeRules')) + '</a></p>';
     return shell(main, asideSum(c));
   }
@@ -273,21 +335,26 @@
     return '<div class="tw" tabindex="0" role="region" aria-label="' + esc(t('k_' + k)) + '"><table><caption>' + esc(t('k_' + k)) + '</caption><thead><tr><th scope="col">' + esc(t('thHead')) + '</th><th scope="col">' + esc(t('thDue')) + '</th></tr></thead><tbody>' + rows + '<tr><td class="n">' + num(K.above.from, 0) + '+</td><td>' + esc(above) + '</td></tr></tbody></table></div>' + (K.notes || []).map((n) => '<p class="small muted">' + esc(t('n_' + n)) + '</p>').join('');
   }
   function vLearn() {
-    const H = R.harvest, LV = R.livestock, sch = ['hanafi', 'maliki', 'shafii', 'hanbali', 'common'];
+    const H = R.harvest, LV = R.livestock, sch = ['texts', 'hanafi', 'maliki', 'shafii', 'hanbali'];
     const yn = (v) => '<td class="' + (v ? 'yes' : 'no') + '">' + esc(t(v ? 'yesW' : 'noW')) + '</td>';
     const ages = Object.keys(LV.animals).map((a) => '<li>' + esc(t('ag_' + a)) + '</li>').join('');
     const catT = '<div class="tw" tabindex="0" role="region" aria-label="' + esc(t('hvWhich')) + '"><table><caption>' + esc(t('hvWhich')) + '</caption><thead><tr><th scope="col">' + esc(t('thCrop')) + '</th>' + sch.map((s) => '<th scope="col">' + esc(schoolName(s)) + '</th>').join('') + '</tr></thead><tbody>' + CROPS.map((c) => '<tr><th scope="row">' + esc(t('cat_' + c)) + '<br><small class="muted">' + esc(t('catS_' + c)) + '</small></th>' + sch.map((s) => yn(H.categories[c][s])).join('') + '</tr>').join('') + '<tr><th scope="row">' + esc(t('hvNisabRow')) + '</th>' + sch.map((s) => yn(H.nisab.required[s])).join('') + '</tr></tbody></table></div>';
     const rateT = '<div class="tw" tabindex="0" role="region" aria-label="' + esc(t('hvRates')) + '"><table><caption>' + esc(t('hvRates')) + '</caption><thead><tr><th scope="col">' + esc(t('thWater')) + '</th><th scope="col">' + esc(t('thRate')) + '</th></tr></thead><tbody>' + ['rain', 'irrigated', 'mixed'].map((w) => '<tr><td>' + esc(t('water_' + w)) + '<br><small class="muted">' + esc(t('waterS_' + w)) + '</small></td><td class="n">' + esc(pct(H.rates[w].label)) + '</td></tr>').join('') + '</tbody></table></div>';
     const condT = '<div class="tw" tabindex="0" role="region" aria-label="' + esc(t('lvConds')) + '"><table><caption>' + esc(t('lvConds')) + '</caption><thead><tr><th scope="col">' + esc(t('thCond')) + '</th>' + sch.map((s) => '<th scope="col">' + esc(schoolName(s)) + '</th>').join('') + '</tr></thead><tbody>' + [['grazing', 'cGrazingQ'], ['notWorking', 'cNotWorkingQ'], ['hawl', 'cHawlQ']].map(([k, l]) => '<tr><th scope="row">' + esc(t(l)) + '</th>' + sch.map((s) => yn(LV.conditions[k][s])).join('') + '</tr>').join('') + '</tbody></table></div>';
     const costT = '<div class="tw" tabindex="0" role="region" aria-label="' + esc(t('hvCostsH')) + '"><table><caption>' + esc(t('hvCostsH')) + '</caption><thead><tr><th scope="col">' + esc(t('thOpinion')) + '</th><th scope="col">' + esc(t('thWho')) + '</th></tr></thead><tbody>' + H.costs.options.map((o) => '<tr><td>' + esc(t('cost_' + o)) + '</td><td>' + esc(t('costWho_' + o)) + '</td></tr>').join('') + '</tbody></table></div>';
-    const src = Object.values(R.sources.sources).map((s) => '<li><a href="' + esc(s.url) + '" target="_blank" rel="noopener noreferrer">' + esc(s.title) + '</a></li>').join('');
-    const main = '<h1>' + esc(t('navLearn')) + '</h1><p class="muted">' + esc(t('learnLead')) + '</p><p class="note">' + esc(t('scholar')) + '</p>' +
-      '<section class="card sec"><h2>' + esc(t('w_nisab_h')) + '</h2><p>' + esc(t('w_nisab_p')) + '</p><ul><li>' + esc(t('w_nisab_gold')) + '</li><li>' + esc(t('w_nisab_silver')) + '</li></ul><p>' + esc(t('w_rate_p')) + '</p></section>' +
-      '<section class="card sec"><h2>' + esc(t('lvH')) + '</h2><p>' + esc(t('w_lv_p')) + '</p>' + condT + KINDS.map(([k]) => tableLv(k)).join('') + '<h3>' + esc(t('lvAges')) + '</h3><ul>' + ages + '</ul><p>' + esc(t('w_lv_value')) + '</p><p>' + esc(t('w_lv_trade')) + '</p></section>' +
-      '<section class="card sec"><h2>' + esc(t('hvH')) + '</h2><p>' + esc(t('w_hv_p')) + '</p><p>' + esc(t('w_hv_nisab')) + '</p>' + rateT + catT + '<p class="small muted">' + esc(t('w_hv_hanafi')) + '</p>' + costT + '</section>' +
-      '<section class="card sec"><h2>' + esc(t('sources')) + '</h2><ul class="src">' + src + '</ul><p class="small muted">' + esc(t('noEndorse')) + '</p></section>';
+    const src = Object.values(R.sources.sources).filter((x) => x.kind === 'scholar' || x.kind === 'body').map((s) => '<li><a href="' + esc(s.url) + '" target="_blank" rel="noopener noreferrer">' + esc(s.title) + '</a></li>').join('');
+    const W2 = R.wealth, open = [['jewel', 'w_jewel_h'], ['debts', 'w_debts_h'], ['nisab', 'w_nisab_h'], ['shares_long', 'ty_shares_long'], ['pension', 'ty_pension'], ['crypto', 'ty_crypto']];
+    const main = '<h1>' + esc(t('navLearn')) + '</h1><p class="muted">' + esc(t('learnLead')) + '</p>' + band(ART.learn()) + '<p class="note">' + esc(t('scholar')) + '</p>' +
+      '<section class="card sec hv" aria-labelledby="hvq"><h2 id="hvq">' + esc(t('hadithH')) + '</h2><p class="small muted">' + esc(t('hadithLead')) + '</p><ul class="evl">' + R.evidence.list.map((id) => evItem(id, true)).join('') + '</ul></section>' +
+      '<section class="card sec" aria-labelledby="oq"><h2 id="oq">' + esc(t('openQs')) + '</h2><p>' + esc(t('openLead')) + '</p><ul class="oql">' + open.map(([k, h]) => '<li><button class="why wide" type="button" data-why="' + k + '">' + esc(t(h)) + '</button></li>').join('') + '</ul></section>' +
+      '<section class="card sec"><h2>' + esc(t('w_nisab_h')) + '</h2>' + evBlock(W2.nisab.silver.evidence.concat(W2.nisab.gold.evidence, W2.rate.lunar.evidence, W2.hawl.evidence)) + '<p>' + esc(t('w_nisab_p')) + '</p><ul><li>' + esc(t('w_nisab_gold')) + '</li><li>' + esc(t('w_nisab_silver')) + '</li></ul><p>' + esc(t('w_rate_p')) + '</p></section>' +
+      '<section class="card sec"><h2>' + esc(t('lvH')) + '</h2>' + evBlock(LV.evidence) + '<p>' + esc(t('w_lv_p')) + '</p>' + condT + KINDS.map(([k]) => tableLv(k)).join('') + '<h3>' + esc(t('lvAges')) + '</h3><ul>' + ages + '</ul><p>' + esc(t('w_lv_value')) + '</p><p>' + esc(t('w_lv_trade')) + '</p></section>' +
+      '<section class="card sec"><h2>' + esc(t('hvH')) + '</h2>' + evBlock(H.evidence) + '<p>' + esc(t('w_hv_p')) + '</p><p>' + esc(t('w_hv_nisab')) + '</p>' + rateT + catT + '<p class="small muted">' + esc(t('textsCol')) + ' ' + esc(t('w_hv_hanafi')) + '</p>' + costT + '</section>' +
+      '<section class="card sec"><h2>' + esc(t('scholarsSources')) + '</h2><ul class="src">' + src + '</ul><p class="small muted"><a href="https://tanzil.net/" target="_blank" rel="noopener noreferrer">' + esc(t('quranText')) + '</a></p><p class="small muted">' + esc(t('noEndorse')) + '</p></section>';
     return shell(main, '');
   }
+  // the 'auto' choice says what it means: the cautious option (texts) or the chosen school's view
+  const dflt = (k) => t('byDefault', t(k), isTexts() ? t('cautiousTag') : schoolName(S.set.school));
   function vSettings(c) {
     const s = S.set, man = S.prices.manual, base = S.set.cur;
     const used = [...new Set(S.items.map((i) => i.cur).concat(S.debts.map((d) => d.cur), S.crops.map((x) => x.cur)).filter((x) => x && x !== base && !(['gold', 'silver'].includes(x))))];
@@ -295,12 +362,14 @@
     const main = '<h1>' + esc(t('navSettings')) + '</h1>' +
       '<section class="card sec"><h2>' + esc(t('setBasics')) + '</h2><label class="f"><span>' + esc(t('language')) + '</span><select class="in" id="s-lang">' + LANGS.map(([k, n]) => '<option value="' + k + '"' + (k === L ? ' selected' : '') + ' lang="' + k + '">' + esc(n) + '</option>').join('') + '</select></label>' +
       '<label class="f"><span>' + esc(t('currency')) + '</span><select class="in" id="s-cur">' + curOptions(s.cur) + '</select><small>' + esc(t('currencyHelp')) + '</small></label>' +
-      fieldset(t('school'), radios('s-school', SCHOOLS.map((x) => [x, schoolName(x)]), s.school || 'common'), t('schoolHelp')) + '</section>' +
+      fieldset(t('scholarsViews'), radios('s-school', SCHOOLS.map((x) => [x, x === 'texts' ? t('scholarsOff') : schoolName(x)]), s.school || 'texts'), t('scholarsHelp')) + '</section>' +
       '<section class="card sec"><h2>' + esc(t('setNisab')) + '</h2>' + nisabChoice(s.nisab, 's-nisab') + fieldset(t('weights'), radios('s-weights', [['common', t('weightsCommon')], ['alt', t('weightsAlt')]], s.weights)) +
       fieldset(t('yearType'), radios('s-year', [['lunar', t('yearLunar')], ['solar', t('yearSolar')]], s.year)) +
-      fieldset(t('debtsSetting'), radios('s-debts', [['auto', t('bySchool')], ['deduct', t('deduct')], ['none', t('dontDeduct')]], s.debts)) + '</section>' +
+      '</section><section class="card sec"><h2>' + esc(t('openQs')) + '</h2><p class="small muted">' + esc(t('openQsHelp')) + ' <button class="why" type="button" data-why="jewel">' + esc(t('why')) + '</button></p>' +
+      fieldset(t('jewelSetting'), radios('s-jewel', [['auto', dflt(R.wealth.jewellery.zakatable[s.school || 'texts'] ? 'countIt' : 'dontCount')], ['count', t('countIt')], ['exempt', t('dontCount')]], s.jewel)) +
+      fieldset(t('debtsSetting'), radios('s-debts', [['auto', dflt(R.wealth.debts.deduct[s.school || 'texts'] ? 'deduct' : 'dontDeduct')], ['deduct', t('deduct')], ['none', t('dontDeduct')]], s.debts)) + '</section>' +
       '<section class="card sec"><h2>' + esc(t('setFarm')) + '</h2><label class="f"><span>' + esc(t('cropNisab')) + '</span><input class="in num" id="s-cropkg" inputmode="decimal" value="' + esc(plain(s.cropKg, 2)) + '"><small>' + esc(t('cropNisabHelp')) + '</small></label>' +
-      fieldset(t('hvCostsH'), radios('s-costs', [['auto', t('bySchool')]].concat(R.harvest.costs.options.map((o) => [o, t('costShort_' + o)])), s.costs)) + '</section>' +
+      fieldset(t('hvCostsH'), radios('s-costs', [['auto', dflt('costShort_' + (R.harvest.costs.default[s.school || 'texts'] || 'none'))]].concat(R.harvest.costs.options.map((o) => [o, t('costShort_' + o)])), s.costs)) + '</section>' +
       '<section class="card sec"><h2>' + esc(t('setCalendar')) + '</h2>' + fieldset(t('hijriAdj'), radios('s-adj', [['-1', '−1'], ['0', '0'], ['1', '+1']], String(s.adj)), t('hijriAdjHelp', hDate(todayIso()))) + '<button class="btn" type="button" data-act="zday">' + ic('cal') + esc(t('zdayChoose')) + '</button></section>' +
       '<section class="card sec"><h2>' + esc(t('pricesH')) + '</h2><p class="small muted">' + esc(t('pricesHelp')) + '</p><div class="row"><button class="btn" type="button" data-act="prices">' + ic('refresh') + esc(t('update')) + '</button><button class="btn" type="button" data-act="manualPrices">' + esc(t('enterPrices')) + '</button></div>' + (rateRows ? '<h3 style="margin-top:16px">' + esc(t('ratesH')) + '</h3>' + rateRows + '<button class="btn" type="button" data-act="saveRates">' + esc(t('save')) + '</button>' : '') + '</section>' +
       '<section class="card sec"><h2>' + esc(t('setDisplay')) + '</h2>' + fieldset(t('theme'), radios('s-theme', [['auto', t('themeAuto')], ['light', t('themeLight')], ['dark', t('themeDark')]], s.theme)) + '<label class="chk"><input type="checkbox" id="s-hide"' + (s.hide ? ' checked' : '') + '>' + esc(t('hideAmounts')) + '</label></section>' +
@@ -308,61 +377,62 @@
     return shell(main, '');
   }
   function nisabChoice(sel, name) {
-    const o = (v, em) => '<label class="opt big"><input type="radio" name="' + name + '" value="' + v + '"' + (sel === v ? ' checked' : '') + '><span class="em" aria-hidden="true">' + em + '</span><b>' + esc(t('nisab_' + v)) + '</b><small>' + esc(t('nisab_' + v + '_p')) + '</small></label>';
+    const o = (v, em) => '<label class="opt big"><input type="radio" name="' + name + '" value="' + v + '"' + (sel === v ? ' checked' : '') + '><span class="em" aria-hidden="true">' + em + '</span><b>' + esc(t('nisab_' + v)) + (v === 'silver' ? ' <span class="tag">' + esc(t('cautiousTag')) + '</span>' : '') + '</b><small>' + esc(t('nisab_' + v + '_p')) + '</small></label>';
     return '<fieldset style="border:0;padding:0;margin:0"><legend class="vh">' + esc(t('setNisab')) + '</legend><div class="choice two">' + o('gold', '🪙') + o('silver', '🥈') + '</div></fieldset><p class="small muted" style="margin-top:10px">' + esc(t('nisabChange')) + ' <button class="why" type="button" data-why="nisab">' + esc(t('why')) + '</button></p>';
   }
   function vSetup() {
     const dots = '<div class="dots" aria-hidden="true">' + [1, 2, 3].map((i) => '<i class="' + (i <= step ? 'on' : '') + '"></i>').join('') + '</div><p class="small muted">' + esc(t('stepOf', step, 3)) + '</p>';
     let body = '';
     if (step === 1) body = '<h1 style="margin:8px 0">' + esc(t('welcomeH')) + '</h1><p class="muted">' + esc(t('welcomeP')) + '</p><h2 class="sec" style="font-size:17px">' + esc(t('language')) + '</h2><div class="langs" role="group" aria-label="' + esc(t('language')) + '">' + LANGS.map(([k, n]) => '<button type="button" data-setlang="' + k + '" lang="' + k + '" aria-pressed="' + (k === L ? 'true' : 'false') + '">' + esc(n) + '</button>').join('') + '</div><ul class="small muted" style="margin-top:18px;padding-inline-start:18px"><li>' + esc(t('promise1')) + '</li><li>' + esc(t('promise2')) + '</li><li>' + esc(t('promise3')) + '</li></ul><button class="btn p full sec" type="button" data-act="next">' + esc(t('start')) + '</button>';
-    if (step === 2) body = '<h1 style="margin:8px 0">' + esc(t('s2H')) + '</h1><label class="f"><span>' + esc(t('currency')) + '</span><select class="in" id="u-cur">' + curOptions(S.set.cur || guessCur()) + '</select><small>' + esc(t('currencyHelp')) + '</small></label><fieldset style="border:0;padding:0;margin:18px 0 0"><legend style="font-weight:600;margin-bottom:8px">' + esc(t('school')) + '</legend><div class="choice">' + SCHOOLS.map((x) => '<label class="opt"><input type="radio" name="u-school" value="' + x + '"' + ((S.set.school || 'common') === x ? ' checked' : '') + '><b>' + esc(x === 'common' ? t('sch_common_setup') : schoolName(x)) + '</b>' + (x === 'common' ? '<small>' + esc(t('commonHelp')) + '</small>' : '') + '</label>').join('') + '</div></fieldset><div class="row sec"><button class="btn" type="button" data-act="back">' + esc(t('back')) + '</button><button class="btn p grow" type="button" data-act="next">' + esc(t('next')) + '</button></div>';
+    if (step === 2) body = '<h1 style="margin:8px 0">' + esc(t('s2H')) + '</h1><label class="f"><span>' + esc(t('currency')) + '</span><select class="in" id="u-cur">' + curOptions(S.set.cur || guessCur()) + '</select><small>' + esc(t('currencyHelp')) + '</small></label><div class="basis sec">' + ART.scale() + '<div><h2>' + esc(t('basisH')) + '</h2><p>' + esc(t('basisP')) + '</p><p class="small muted">' + esc(t('basisP2')) + '</p></div></div><div class="row sec"><button class="btn" type="button" data-act="back">' + esc(t('back')) + '</button><button class="btn p grow" type="button" data-act="next">' + esc(t('next')) + '</button></div>';
     if (step === 3) body = '<h1 style="margin:8px 0">' + esc(t('s3H')) + '</h1><p class="muted">' + esc(t('s3P')) + '</p>' + nisabChoice(S.set.nisab, 'u-nisab') + '<p class="err" id="u-err" role="alert"></p><div class="row sec"><button class="btn" type="button" data-act="back">' + esc(t('back')) + '</button><button class="btn p grow" type="button" data-act="finish">' + esc(t('finish')) + '</button></div>';
-    return '<main class="setup" id="main" tabindex="-1"><div class="brand" style="margin-bottom:14px"><img src="../icon.svg" alt="" width="36" height="36"><span><b>' + esc(t('app')) + '</b><small>' + esc(t('tagline')) + '</small></span></div>' + dots + body + '</main>';
+    return '<main class="setup" id="main" tabindex="-1">' + (step === 1 ? band(ART.scale()) : '') + '<div class="brand" style="margin-bottom:14px"><img src="../icon.svg" alt="" width="36" height="36"><span><b>' + esc(t('app')) + '</b><small>' + esc(t('tagline')) + '</small></span></div>' + dots + body + '</main>';
   }
   function guessCur() { try { const r = new Intl.Locale(navigator.language || 'en').maximize().region; const m = { QA: 'QAR', SA: 'SAR', AE: 'AED', KW: 'KWD', BH: 'BHD', OM: 'OMR', DZ: 'DZD', MA: 'MAD', TN: 'TND', EG: 'EGP', ID: 'IDR', MY: 'MYR', CN: 'CNY', NO: 'NOK', DK: 'DKK', PL: 'PLN', GB: 'GBP', US: 'USD', DE: 'EUR', FR: 'EUR', ES: 'EUR', TR: 'TRY', PK: 'PKR', IN: 'INR', SG: 'SGD' }; return m[r] || 'USD'; } catch (e) { return 'USD'; } }
 
   /* ---------- editors ---------- */
+  function wornHelp() { const J = R.wealth.jewellery; if (S.set.jewel !== 'auto') return t(S.set.jewel === 'count' ? 'wornSetCount' : 'wornSetExempt'); return isTexts() ? t('wornHelpTexts') : t('wornHelp', schoolName(S.set.school)) + ' ' + t(J.zakatable[S.set.school] ? 'w_jewel_yes' : 'w_jewel_no') + '.'; }
   function itemDlg(type, id) {
     const it = id ? S.items.find((x) => x.id === id) : { id: '', type, name: '', cur: S.set.cur, amount: '0', mg: 0, karat: type === 'silver' ? 24 : 21, worn: false, jewel: null, mode: 'long', pct: '', owed: 'strong' };
     if (!it) return; type = it.type; let body = '<p class="small muted">' + esc(t('tyS_' + type)) + '</p><label class="f"><span>' + esc(t('nameOpt')) + '</span><input class="in" id="e-name" maxlength="60" value="' + esc(it.name) + '" placeholder="' + esc(t('ph_' + type)) + '" autocomplete="off"></label>';
     if (type === 'gold' || type === 'silver') {
       body += '<label class="f"><span>' + esc(t('grams')) + '</span><input class="in amt" id="e-g" inputmode="decimal" autocomplete="off" value="' + esc(it.mg ? plain(String(it.mg / 1000), 3) : '') + '" placeholder="0"></label>' + fieldset(t('karat'), radios('e-k', (type === 'gold' ? [24, 22, 21, 18, 14, 9] : [24, 22, 21, 18]).map((k) => [k, k + 'k']), it.karat), type === 'silver' ? t('silverKaratHelp') : t('karatHelp')) +
-        '<label class="chk"><input type="checkbox" id="e-worn"' + (it.worn ? ' checked' : '') + '>' + esc(t('wornQ')) + '</label><p class="small muted">' + esc(t('wornHelp', schoolName(S.set.school))) + ' <button class="why" type="button" data-why="jewel">' + esc(t('why')) + '</button></p>' +
-        fieldset(t('jewelOverride'), radios('e-jw', [['', t('bySchool')], ['1', t('countIt')], ['0', t('dontCount')]], it.jewel === true ? '1' : it.jewel === false ? '0' : ''));
+        '<label class="chk"><input type="checkbox" id="e-worn"' + (it.worn ? ' checked' : '') + '>' + esc(t('wornQ')) + '</label><p class="small muted">' + esc(wornHelp()) + ' <button class="why" type="button" data-why="jewel">' + esc(t('why')) + '</button></p>' +
+        fieldset(t('jewelOverride'), radios('e-jw', [['', t('bySettings')], ['1', t('countIt')], ['0', t('dontCount')]], it.jewel === true ? '1' : it.jewel === false ? '0' : ''));
     } else {
       body += '<div class="pair"><span>' + amtIn('e-amt', it.amount, it.cur, t(type === 'business' ? 'amtBusiness' : type === 'pension' ? 'amtPension' : type === 'property_sale' ? 'amtProperty' : 'amount')) + '</span><label class="f"><span>' + esc(t('currencyShort')) + '</span><select class="in" id="e-cur">' + curOptions(it.cur) + '</select></label></div>';
-      if (type === 'shares') body += fieldset(t('sharesWhy'), radios('e-mode', [['long', t('sharesLong')], ['trade', t('sharesTrade')]], it.mode)) + '<label class="f"><span>' + esc(t('sharesPct')) + '</span><input class="in num" id="e-pct" inputmode="decimal" value="' + esc(it.pct ? plain(it.pct, 2) : '') + '" placeholder="' + R.wealth.items.shares_long.sharePercentDefault + '"><small>' + esc(t('sharesPctHelp')) + '</small></label>';
+      if (type === 'shares') body += fieldset(t('sharesWhy'), radios('e-mode', [['long', t('sharesLong')], ['trade', t('sharesTrade')]], it.mode)) + '<label class="f"><span>' + esc(t('sharesPct')) + '</span><input class="in num" id="e-pct" inputmode="decimal" value="' + esc(it.pct ? plain(it.pct, 2) : '') + '" placeholder="' + ZK.sharesDefault(R, S.set.school || 'texts') + '"><small>' + esc(t('sharesPctHelp')) + '</small></label>';
       if (type === 'owed') body += fieldset(t('owedQ'), radios('e-owed', [['strong', t('owedStrong')], ['doubtful', t('owedDoubtful')]], it.owed), t('owedHelp'));
     }
     body += '<p class="err" id="e-err" role="alert"></p>';
-    openDlg(t(id ? 'editH' : 'addH', t('ty_' + type)), body, (id ? '<button class="btn d" type="button" data-act="delItem" data-id="' + esc(id) + '">' + esc(t('delete')) + '</button>' : '') + '<button class="btn p" type="button" data-act="saveItem" data-id="' + esc(id || '') + '" data-type="' + type + '">' + esc(t('save')) + '</button>');
+    openDlg(t(id ? 'editH' : 'addH', t('ty_' + type)), body, (id ? '<button class="btn d" type="button" data-act="delItem" data-id="' + esc(id) + '">' + esc(t('delete')) + '</button>' : '') + '<button class="btn p" type="button" data-act="saveItem" data-id="' + esc(id || '') + '" data-type="' + type + '">' + esc(t('save')) + '</button>', type === 'gold' || type === 'silver' ? '#e-g' : '#e-amt');
   }
   function saveItem(id, type) {
     const o = id ? S.items.find((x) => x.id === id) : { id: uid(), type, karat: 24, mode: 'long', owed: 'strong', jewel: null, mg: 0, amount: '0', cur: S.set.cur };
     o.name = str($('#e-name').value.trim(), 60);
-    if (type === 'gold' || type === 'silver') { const g = readDec('e-g'); if (!g || +g <= 0) { $('#e-err').textContent = t('errNumber'); $('#e-g').focus(); return; } o.mg = Math.round(+g * 1000); o.karat = +rv('e-k') || 24; o.worn = $('#e-worn').checked; const j = rv('e-jw'); o.jewel = j === '1' ? true : j === '0' ? false : null; }
-    else { o.cur = $('#e-cur').value; const raw = $('#e-amt').value; const v = ZK.normNum(raw, decSep()); if (!v) { $('#e-err').textContent = t('errNumber'); $('#e-amt').focus(); return; } o.amount = ZK.toMinor(v, o.cur).toString(); if (type === 'shares') { o.mode = rv('e-mode') || 'long'; o.pct = readDec('e-pct'); if (o.pct && +o.pct > 100) { $('#e-err').textContent = t('errPct'); return; } } if (type === 'owed') o.owed = rv('e-owed') || 'strong'; }
+    if (type === 'gold' || type === 'silver') { const g = readDec('e-g'); if (!g || +g <= 0 || g.split('.')[0].length > 9) { $('#e-err').textContent = t(g && +g > 0 ? 'errTooBig' : 'errNumber', 9); $('#e-g').focus(); return; } o.mg = Math.round(+g * 1000); o.karat = +rv('e-k') || 24; o.worn = $('#e-worn').checked; const j = rv('e-jw'); o.jewel = j === '1' ? true : j === '0' ? false : null; }
+    else { o.cur = $('#e-cur').value; const raw = $('#e-amt').value; const v = ZK.normNum(raw, decSep()); if (!v || tooBig(v)) { $('#e-err').textContent = t(v ? 'errTooBig' : 'errNumber', MAXD); $('#e-amt').focus(); return; } o.amount = ZK.toMinor(v, o.cur).toString(); if (type === 'shares') { o.mode = rv('e-mode') || 'long'; o.pct = readDec('e-pct'); if (o.pct && +o.pct > 100) { $('#e-err').textContent = t('errPct'); return; } } if (type === 'owed') o.owed = rv('e-owed') || 'strong'; }
     if (!id) S.items.push(o); save(); closeDlg(); render(); toast(t('saved'));
   }
   function debtDlg(id) {
     const d = id ? S.debts.find((x) => x.id === id) : { name: '', cur: S.set.cur, amount: '0' }; if (!d) return;
     openDlg(t(id ? 'editDebt' : 'addDebt'), '<p class="small muted">' + esc(t('debtsLead')) + '</p><label class="f"><span>' + esc(t('nameOpt')) + '</span><input class="in" id="e-name" maxlength="60" value="' + esc(d.name) + '" placeholder="' + esc(t('ph_debt')) + '" autocomplete="off"></label><div class="pair"><span>' + amtIn('e-amt', d.amount, d.cur, t('amount')) + '</span><label class="f"><span>' + esc(t('currencyShort')) + '</span><select class="in" id="e-cur">' + curOptions(d.cur) + '</select></label></div><p class="err" id="e-err" role="alert"></p>',
-      (id ? '<button class="btn d" type="button" data-act="delDebt" data-id="' + esc(id) + '">' + esc(t('delete')) + '</button>' : '') + '<button class="btn p" type="button" data-act="saveDebt" data-id="' + esc(id || '') + '">' + esc(t('save')) + '</button>');
+      (id ? '<button class="btn d" type="button" data-act="delDebt" data-id="' + esc(id) + '">' + esc(t('delete')) + '</button>' : '') + '<button class="btn p" type="button" data-act="saveDebt" data-id="' + esc(id || '') + '">' + esc(t('save')) + '</button>', '#e-amt');
   }
   function cropDlg(id) {
     const c = id ? S.crops.find((x) => x.id === id) : { name: '', cat: 'staple', kg: '', water: 'rain', cur: S.set.cur, price: '', costs: '', debts: '' }; if (!c) return;
-    const sch = S.set.school || 'common', mode = S.set.costs === 'auto' ? R.harvest.costs.default[sch] : S.set.costs;
+    const sch = S.set.school || 'texts', mode = S.set.costs === 'auto' ? R.harvest.costs.default[sch] : S.set.costs;
     openDlg(t(id ? 'editCrop' : 'addCrop'), '<label class="f"><span>' + esc(t('cropName')) + '</span><input class="in" id="c-name" maxlength="60" value="' + esc(c.name) + '" placeholder="' + esc(t('ph_crop')) + '" autocomplete="off"></label>' +
       fieldset(t('cropKind'), '<div class="choice">' + CROPS.map((k) => '<label class="opt"><input type="radio" name="c-cat" value="' + k + '"' + (c.cat === k ? ' checked' : '') + '><b>' + esc(t('cat_' + k)) + '</b><small>' + esc(t('catS_' + k)) + '</small></label>').join('') + '</div>') +
       '<label class="f"><span>' + esc(t('cropKg')) + '</span><input class="in amt" id="c-kg" inputmode="decimal" autocomplete="off" value="' + esc(c.kg && c.kg !== '0' ? plain(c.kg, 3) : '') + '" placeholder="0"><small>' + esc(t('cropKgHelp')) + '</small></label>' +
       fieldset(t('waterQ'), '<div class="choice">' + ['rain', 'irrigated', 'mixed'].map((w) => '<label class="opt"><input type="radio" name="c-water" value="' + w + '"' + (c.water === w ? ' checked' : '') + '><b>' + esc(t('water_' + w)) + ' · ' + R.harvest.rates[w].label + '</b><small>' + esc(t('waterS_' + w)) + '</small></label>').join('') + '</div>') +
       '<div class="pair"><span>' + amtIn('c-price', c.price, c.cur, t('cropPrice'), t('cropPriceHelp')) + '</span><label class="f"><span>' + esc(t('currencyShort')) + '</span><select class="in" id="c-cur">' + curOptions(c.cur) + '</select></label></div>' +
       (mode === 'costs' ? amtIn('c-costs', c.costs, c.cur, t('cropCosts'), t('cropCostsHelp')) : mode === 'debts' ? amtIn('c-debts', c.debts, c.cur, t('cropDebts'), t('cropDebtsHelp')) : '<p class="small muted">' + esc(t('cost_none')) + '</p>') + '<p class="err" id="e-err" role="alert"></p>',
-      (id ? '<button class="btn d" type="button" data-act="delCrop" data-id="' + esc(id) + '">' + esc(t('delete')) + '</button>' : '') + '<button class="btn p" type="button" data-act="saveCrop" data-id="' + esc(id || '') + '">' + esc(t('save')) + '</button>');
+      (id ? '<button class="btn d" type="button" data-act="delCrop" data-id="' + esc(id) + '">' + esc(t('delete')) + '</button>' : '') + '<button class="btn p" type="button" data-act="saveCrop" data-id="' + esc(id || '') + '">' + esc(t('save')) + '</button>', '#c-kg');
   }
   function saveCrop(id) {
     const o = id ? S.crops.find((x) => x.id === id) : { id: uid() };
-    const k = readDec('c-kg'); if (!k || +k <= 0) { $('#e-err').textContent = t('errNumber'); $('#c-kg').focus(); return; }
+    const k = readDec('c-kg'); if (!k || +k <= 0 || tooBig(k)) { $('#e-err').textContent = t('errNumber'); $('#c-kg').focus(); return; }
     o.name = str($('#c-name').value.trim(), 60); o.cat = rv('c-cat') || 'staple'; o.kg = k; o.water = rv('c-water') || 'rain'; o.cur = $('#c-cur').value;
     const pr = readMinor('c-price', o.cur); o.price = pr === '0' ? '' : pr;
     if ($('#c-costs')) { const v = readMinor('c-costs', o.cur); o.costs = v === '0' ? '' : v; } if ($('#c-debts')) { const v = readMinor('c-debts', o.cur); o.debts = v === '0' ? '' : v; }
@@ -391,13 +461,17 @@
       out.push('BEGIN:VEVENT', 'UID:zakati-' + d1 + '@auresslabs.com', 'DTSTAMP:' + stamp, 'DTSTART;VALUE=DATE:' + d1, 'DTEND;VALUE=DATE:' + d2, 'SUMMARY:' + e(t('icsTitle') + ' · ' + hDate(n.iso)), 'DESCRIPTION:' + e(t('icsDesc')), 'TRANSP:TRANSPARENT',
         'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + e(t('icsSoon')), 'TRIGGER:-P7D', 'END:VALARM', 'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + e(t('icsTitle')), 'TRIGGER:PT9H', 'END:VALARM', 'END:VEVENT');
       from = new Date(Date.parse(n.iso + 'T12:00:00Z') + 864e5 * 2).toISOString().slice(0, 10); }
-    out.push('END:VCALENDAR'); download('zakati-zakat-day.ics', out.join('\r\n') + '\r\n', 'text/calendar;charset=utf-8'); toast(t('icsDone'));
+    out.push('END:VCALENDAR'); download('zakati-zakat-day.ics', out.map(fold).join('\r\n') + '\r\n', 'text/calendar;charset=utf-8'); toast(t('icsDone'));
   }
+  // RFC 5545 3.1: lines of at most 75 octets; a longer line goes on in lines that start with one space. Cut between
+  // characters (code points), so a UTF-8 sequence (Arabic, Chinese) is never split.
+  const u8len = (ch) => { const c = ch.codePointAt(0); return c < 0x80 ? 1 : c < 0x800 ? 2 : c < 0x10000 ? 3 : 4; };
+  function fold(line) { const parts = []; let cur = '', n = 0, max = 75; for (const ch of line) { const b = u8len(ch); if (n + b > max) { parts.push(cur); cur = ''; n = 0; max = 74; } cur += ch; n += b; } parts.push(cur); return parts.join('\r\n '); }
   function download(name, text, type) { const u = URL.createObjectURL(new Blob([text], { type })); const a = document.createElement('a'); a.href = u; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 4000); }
   function printIt() {
     const c = calc(), w = c.w, p = $('#print');
     const rows = c.items.map((it) => { const l = w.lines.find((x) => x.id === it.id) || {}; return '<tr><td>' + esc(itemTitle(it)) + '</td><td>' + esc(l.value == null ? '—' : money(l.value)) + '</td><td>' + esc(l.zakatable == null ? '—' : money(l.zakatable)) + '</td></tr>'; }).join('');
-    p.innerHTML = '<h1>' + esc(t('app')) + ' · ' + esc(t('printH')) + '</h1><p>' + esc(gDate(todayIso()) + ' · ' + hDate(todayIso())) + '</p><p>' + esc(t('school')) + ': ' + esc(schoolName(S.set.school)) + ' · ' + esc(t('nisabShort', t(S.set.nisab || 'silver'), num(+(w.nisab.grams || 0), 2))) + ': ' + esc(w.nisab.ok ? money(w.nisab.minor) : '—') + '</p><table style="width:100%"><thead><tr><th>' + esc(t('thItem')) + '</th><th>' + esc(t('thValue')) + '</th><th>' + esc(t('thCounted')) + '</th></tr></thead><tbody>' + rows + '</tbody></table><p>' + esc(t('debtsH')) + ': ' + esc(money(w.debts)) + '</p><p><b>' + esc(t('netWealth')) + ': ' + esc(money(w.net)) + '</b></p><p><b>' + esc(t('zakatDue')) + ' (' + esc(pct(w.rate)) + '): ' + esc(money(w.due)) + '</b></p>' +
+    p.innerHTML = '<h1>' + esc(t('app')) + ' · ' + esc(t('printH')) + '</h1><p>' + esc(gDate(todayIso()) + ' · ' + hDate(todayIso())) + '</p><p>' + esc(t('basisShort')) + ': ' + esc(schoolName(S.set.school)) + ' · ' + esc(t('nisabShort', t(S.set.nisab || 'silver'), num(+(w.nisab.grams || 0), 2))) + ': ' + esc(w.nisab.ok ? money(w.nisab.minor) : '—') + '</p><table style="width:100%"><thead><tr><th>' + esc(t('thItem')) + '</th><th>' + esc(t('thValue')) + '</th><th>' + esc(t('thCounted')) + '</th></tr></thead><tbody>' + rows + '</tbody></table><p>' + esc(t('debtsH')) + ': ' + esc(money(w.debts)) + '</p><p><b>' + esc(t('netWealth')) + ': ' + esc(money(w.net)) + '</b></p><p><b>' + esc(t('zakatDue')) + ' (' + esc(pct(w.rate)) + '): ' + esc(money(w.due)) + '</b></p>' +
       KINDS.filter(([k]) => S.herd[k].count).map(([k]) => '<p>' + esc(t('k_' + k)) + ' (' + S.herd[k].count + '): ' + esc(c.herd[k].why === 'due' ? dueText(c.herd[k].due) : t('lv_' + c.herd[k].why, c.herd[k].min || '')) + '</p>').join('') + c.crops.map(({ c: cr, r }) => '<p>' + esc((cr.name || t('cat_' + cr.cat)) + ': ' + (r.why === 'due' ? t('hvDue', kg(r.dueG), pct(r.rate)) : t('hv_' + r.why, kg(r.nisabG || 0)))) + '</p>').join('') + '<p style="margin-top:20px;font-size:10pt">' + esc(t('disclaimer')) + ' ' + esc(t('printFoot')) + '</p>';
     window.print();
   }
@@ -428,8 +502,9 @@
     applyTheme(); const app = $('#app');
     if (!R) { app.innerHTML = '<main class="setup" id="main"><p>' + esc(t('loading')) + '</p></main>'; return; }
     if (!S.done) { app.innerHTML = vSetup(); return; }
-    const c = calc();
+    const c = calc(), onH1 = document.activeElement && document.activeElement.matches('#main h1');
     app.innerHTML = view === 'wealth' ? vWealth(c) : view === 'farm' ? vFarm(c) : view === 'learn' ? vLearn(c) : view === 'settings' ? vSettings(c) : vHome(c);
+    if (onH1) { const h = $('#main h1'); if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); } } // a price refresh keeps the heading focus
   }
   // live updates on the farm screen without losing focus
   function softUpdate() { const a = document.activeElement, id = a && a.id, s0 = a && a.selectionStart; render(); if (id && $('#' + id)) { const e = $('#' + id); e.focus(); try { if (s0 != null) e.setSelectionRange(s0, s0); } catch (x) { /* select */ } } }
@@ -446,9 +521,9 @@
     if (b.dataset.step) { const k = b.dataset.step, h = S.herd[k]; h.count = Math.max(0, (h.count || 0) + +b.dataset.d); save(); softUpdate(); const e = $('[data-step="' + k + '"][data-d="' + b.dataset.d + '"]'); if (e) e.focus(); return; }
     const a = b.dataset.act; if (!a) return;
     if (a === 'close') return closeDlg();
-    if (a === 'next') { if (step === 2) { S.set.cur = $('#u-cur').value; S.set.school = rv('u-school') || 'common'; save(); } if (step === 1 && !S.set.lang) { S.set.lang = L; save(); } step++; render(); $('#main').focus(); return; }
+    if (a === 'next') { if (step === 2) { S.set.cur = $('#u-cur').value; if (!S.set.school) S.set.school = 'texts'; save(); } if (step === 1 && !S.set.lang) { S.set.lang = L; save(); } step++; render(); $('#main').focus(); return; }
     if (a === 'back') { step = Math.max(1, step - 1); render(); $('#main').focus(); return; }
-    if (a === 'finish') { const n = rv('u-nisab'); if (!n) { $('#u-err').textContent = t('errNisab'); return; } S.set.nisab = n; S.done = true; save(); location.hash = '#/home'; route(); if (ageDays() > 0.5) fetchPrices(false); return; }
+    if (a === 'finish') { const n = rv('u-nisab'); if (!n) { $('#u-err').textContent = t('errNisab'); return; } S.set.nisab = n; S.done = true; save(); history.replaceState(null, '', '#/home'); route(); /* replaceState: no hashchange, so a second render cannot drop this focus */ const h1 = $('#main h1'); if (h1) { h1.setAttribute('tabindex', '-1'); h1.focus(); } if (ageDays() > 0.5) fetchPrices(false); return; }
     if (a === 'hide') { S.set.hide = !S.set.hide; save(); render(); return; }
     if (a === 'lang') return langDlg();
     if (a === 'prices') return fetchPrices(true);
@@ -459,7 +534,7 @@
     if (a === 'saveItem') return saveItem(b.dataset.id, b.dataset.type);
     if (a === 'delItem') { if (!confirm(t('delQ'))) return; S.items = S.items.filter((x) => x.id !== b.dataset.id); save(); closeDlg(); render(); return; }
     if (a === 'addDebt') return debtDlg();
-    if (a === 'saveDebt') { const id = b.dataset.id; const d = id ? S.debts.find((x) => x.id === id) : { id: uid() }; d.name = str($('#e-name').value.trim(), 60); d.cur = $('#e-cur').value; const v = ZK.normNum($('#e-amt').value, decSep()); if (!v) { $('#e-err').textContent = t('errNumber'); $('#e-amt').focus(); return; } d.amount = ZK.toMinor(v, d.cur).toString(); if (!id) S.debts.push(d); save(); closeDlg(); render(); toast(t('saved')); return; }
+    if (a === 'saveDebt') { const id = b.dataset.id; const d = id ? S.debts.find((x) => x.id === id) : { id: uid() }; d.name = str($('#e-name').value.trim(), 60); d.cur = $('#e-cur').value; const v = ZK.normNum($('#e-amt').value, decSep()); if (!v || tooBig(v)) { $('#e-err').textContent = t(v ? 'errTooBig' : 'errNumber', MAXD); $('#e-amt').focus(); return; } d.amount = ZK.toMinor(v, d.cur).toString(); if (!id) S.debts.push(d); save(); closeDlg(); render(); toast(t('saved')); return; }
     if (a === 'delDebt') { if (!confirm(t('delQ'))) return; S.debts = S.debts.filter((x) => x.id !== b.dataset.id); save(); closeDlg(); render(); return; }
     if (a === 'addCrop') return cropDlg();
     if (a === 'saveCrop') return saveCrop(b.dataset.id);
@@ -490,6 +565,7 @@
     else if (e.name === 's-weights') s.weights = e.value;
     else if (e.name === 's-year') s.year = e.value;
     else if (e.name === 's-debts') s.debts = e.value;
+    else if (e.name === 's-jewel') s.jewel = ['count', 'exempt'].includes(e.value) ? e.value : 'auto';
     else if (e.name === 's-costs') s.costs = e.value;
     else if (e.name === 's-adj') s.adj = +e.value;
     else if (e.name === 's-theme') s.theme = e.value;

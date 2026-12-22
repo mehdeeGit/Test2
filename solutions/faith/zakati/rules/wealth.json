@@ -1,40 +1,351 @@
 {
-  "_note": "Zakat on money, gold, silver, shares and trade goods. Rates are fractions (numerator/denominator) so no floating point touches money. A reviewer changes this file, never app code.",
+  "_note": "Zakat on money, gold, silver, shares and trade goods. Rates are fractions so no floating point touches money. A reviewer changes this file, never app code. 'texts' is the default: the Qur'an and Sunnah. Where they do not settle a question (settled: false), 'texts' holds the cautious option and the app says so, with the evidence of each view. hanafi, maliki, shafii, hanbali: the optional scholars' views.",
   "version": 1,
   "rate": {
-    "lunar": { "num": 25, "den": 1000, "label": "2.5%", "sources": ["abudawud_1572", "bukhari_1454"] },
-    "solar": { "num": 2577, "den": 100000, "label": "2.577%", "note": "2.5% x 365.25 / 354.37, for people who keep their zakat year by the solar calendar", "sources": ["aaoifi_35"] }
+    "lunar": {
+      "num": 25,
+      "den": 1000,
+      "label": "2.5%",
+      "sources": [
+        "abudawud_1572",
+        "bukhari_1454"
+      ],
+      "evidence": [
+        "abudawud_1572",
+        "bukhari_1454"
+      ]
+    },
+    "solar": {
+      "num": 2577,
+      "den": 100000,
+      "label": "2.577%",
+      "note": "2.5% x 365.25 / 354.37 for a zakat year kept by the solar calendar. This adjustment is a scholars' calculation, not a text.",
+      "sources": [
+        "aaoifi_35"
+      ],
+      "settled": false
+    }
   },
   "nisab": {
-    "_note": "No silent default: the person picks gold or silver during set-up. 20 dinars = 85 g gold and 200 dirhams = 595 g silver is the common conversion; 87.48 g and 612.36 g is the other one found in the literature.",
-    "gold": { "hadith": "20 dinars", "weights": { "common": 85, "alt": 87.48 }, "sources": ["abudawud_1573", "aaoifi_35", "qaradawi_1"] },
-    "silver": { "hadith": "200 dirhams (5 awaq)", "weights": { "common": 595, "alt": 612.36 }, "sources": ["bukhari_1405", "abudawud_1573", "qaradawi_1"] }
+    "_note": "No silent default: the person picks gold or silver during set-up. The texts give 5 awaq of silver (Bukhari 1405) and 20 dinars of gold (Abu Dawud 1573). They do not say which one measures money today (settled: false): silver, the lower threshold, is the cautious choice. 85 g and 595 g is the common conversion; 87.48 g and 612.36 g is the other one found in the literature.",
+    "gold": {
+      "hadith": "20 dinars",
+      "weights": {
+        "common": 85,
+        "alt": 87.48
+      },
+      "sources": [
+        "abudawud_1573",
+        "aaoifi_35",
+        "qaradawi_1"
+      ],
+      "evidence": [
+        "abudawud_1573"
+      ]
+    },
+    "silver": {
+      "hadith": "200 dirhams (5 awaq)",
+      "weights": {
+        "common": 595,
+        "alt": 612.36
+      },
+      "sources": [
+        "bukhari_1405",
+        "abudawud_1573",
+        "qaradawi_1"
+      ],
+      "evidence": [
+        "bukhari_1405",
+        "abudawud_1573"
+      ]
+    },
+    "settled": false,
+    "cautious": "silver"
   },
-  "purity": { "24": [24, 24], "22": [22, 24], "21": [21, 24], "18": [18, 24], "14": [14, 24], "9": [9, 24] },
+  "purity": {
+    "24": [
+      24,
+      24
+    ],
+    "22": [
+      22,
+      24
+    ],
+    "21": [
+      21,
+      24
+    ],
+    "18": [
+      18,
+      24
+    ],
+    "14": [
+      14,
+      24
+    ],
+    "9": [
+      9,
+      24
+    ]
+  },
   "items": {
-    "cash": { "share": [1, 1], "sources": ["abudawud_1572", "aaoifi_35"] },
-    "gold": { "metal": "xau", "sources": ["abudawud_1573", "qaradawi_1"] },
-    "silver": { "metal": "xag", "sources": ["bukhari_1405", "qaradawi_1"] },
-    "shares_trade": { "share": [1, 1], "sources": ["aaoifi_35"] },
-    "shares_long": { "sharePercentDefault": 25, "editable": true, "note": "A proxy for the zakatable assets behind long-term shares when the company's own figures are not known.", "sources": ["aaoifi_35", "nzf"] },
-    "pension": { "share": [1, 1], "note": "Only the part you can take out now, after penalties and tax.", "sources": ["nzf"] },
-    "crypto": { "share": [1, 1], "sources": ["nzf"] },
-    "business": { "share": [1, 1], "note": "Stock at today's selling price, business cash and receivables you expect to be paid. Equipment and premises are not counted.", "sources": ["aaoifi_35", "qaradawi_1"] },
-    "owed_strong": { "share": [1, 1], "sources": ["aaoifi_35", "qaradawi_1"] },
-    "owed_doubtful": { "share": [0, 1], "note": "Counted when it is paid back.", "sources": ["aaoifi_35", "qaradawi_1"] },
-    "property_sale": { "share": [1, 1], "note": "Property bought to sell. Your home and rented-out property are not counted; saved rent is cash.", "sources": ["aaoifi_35"] },
-    "livestock_trade": { "share": [1, 1], "note": "Animals kept for trade count as trade goods at market value, not by head.", "sources": ["fiqh_sunnah", "qaradawi_1"] },
-    "other": { "share": [1, 1], "sources": [] }
+    "cash": {
+      "share": [
+        1,
+        1
+      ],
+      "sources": [
+        "abudawud_1572",
+        "aaoifi_35"
+      ],
+      "evidence": [
+        "abudawud_1572",
+        "q9_34"
+      ],
+      "settled": true
+    },
+    "gold": {
+      "metal": "xau",
+      "sources": [
+        "abudawud_1573",
+        "qaradawi_1"
+      ],
+      "evidence": [
+        "abudawud_1573",
+        "q9_34"
+      ],
+      "settled": true
+    },
+    "silver": {
+      "metal": "xag",
+      "sources": [
+        "bukhari_1405",
+        "qaradawi_1"
+      ],
+      "evidence": [
+        "bukhari_1405",
+        "abudawud_1572"
+      ],
+      "settled": true
+    },
+    "shares_trade": {
+      "share": [
+        1,
+        1
+      ],
+      "sources": [
+        "aaoifi_35"
+      ],
+      "evidence": [
+        "abudawud_1562"
+      ],
+      "settled": false
+    },
+    "shares_long": {
+      "sharePercentDefault": {
+        "texts": 100,
+        "hanafi": 25,
+        "maliki": 25,
+        "shafii": 25,
+        "hanbali": 25
+      },
+      "editable": true,
+      "note": "The texts do not mention shares. Cautious (texts): count the full market value. The scholars' option: a 25% proxy for the zakatable assets behind long-term shares when the company's own figures are not known (AAOIFI 35).",
+      "sources": [
+        "aaoifi_35",
+        "nzf"
+      ],
+      "evidence": [],
+      "settled": false
+    },
+    "pension": {
+      "share": [
+        1,
+        1
+      ],
+      "note": "Only the part you can take out now, after penalties and tax.",
+      "sources": [
+        "nzf"
+      ],
+      "evidence": [],
+      "settled": false
+    },
+    "crypto": {
+      "share": [
+        1,
+        1
+      ],
+      "sources": [
+        "nzf"
+      ],
+      "evidence": [],
+      "settled": false
+    },
+    "business": {
+      "share": [
+        1,
+        1
+      ],
+      "note": "Stock at today's selling price, business cash and receivables you expect to be paid. Equipment and premises are not counted.",
+      "sources": [
+        "aaoifi_35",
+        "qaradawi_1"
+      ],
+      "evidence": [
+        "abudawud_1562"
+      ],
+      "settled": false
+    },
+    "owed_strong": {
+      "share": [
+        1,
+        1
+      ],
+      "sources": [
+        "aaoifi_35",
+        "qaradawi_1"
+      ],
+      "evidence": [],
+      "settled": false
+    },
+    "owed_doubtful": {
+      "share": [
+        0,
+        1
+      ],
+      "note": "Counted when it is paid back.",
+      "sources": [
+        "aaoifi_35",
+        "qaradawi_1"
+      ],
+      "evidence": [],
+      "settled": false
+    },
+    "property_sale": {
+      "share": [
+        1,
+        1
+      ],
+      "note": "Property bought to sell. Your home and rented-out property are not counted; saved rent is cash.",
+      "sources": [
+        "aaoifi_35"
+      ],
+      "evidence": [
+        "abudawud_1562"
+      ],
+      "settled": false
+    },
+    "livestock_trade": {
+      "share": [
+        1,
+        1
+      ],
+      "note": "Animals kept for trade count as trade goods at market value, not by head.",
+      "sources": [
+        "fiqh_sunnah",
+        "qaradawi_1"
+      ],
+      "evidence": [
+        "abudawud_1562"
+      ],
+      "settled": false
+    },
+    "other": {
+      "share": [
+        1,
+        1
+      ],
+      "sources": [],
+      "evidence": [],
+      "settled": false
+    }
   },
   "jewellery": {
-    "_note": "Personal jewellery that is worn, of a usual amount.",
-    "zakatable": { "hanafi": true, "maliki": false, "shafii": false, "hanbali": false, "common": true },
-    "common_note": "The common approach here counts it, as the cautious choice. Change it per item.",
-    "sources": ["qaradawi_1", "nzf"]
+    "_note": "Personal gold and silver jewellery that is worn, of a usual amount. Gold and silver kept as savings or investment always count (items.gold, items.silver). The texts do not settle it: hadith are cited for counting it and Companions' reports for not counting it. 'texts' takes the cautious option, counting it, and the app shows both.",
+    "settled": false,
+    "zakatable": {
+      "texts": true,
+      "hanafi": true,
+      "maliki": false,
+      "shafii": false,
+      "hanbali": false
+    },
+    "views": {
+      "count": {
+        "cautious": true,
+        "evidence": [
+          "abudawud_1563",
+          "abudawud_1565",
+          "q9_34"
+        ],
+        "heldBy": [
+          "hanafi"
+        ]
+      },
+      "exempt": {
+        "evidence": [
+          "malik_jewel"
+        ],
+        "heldBy": [
+          "maliki",
+          "shafii",
+          "hanbali"
+        ],
+        "_also": "al-Qaradawi prefers this view (qaradawi_1); NZF records the split (nzf_gold)."
+      }
+    },
+    "evidence": [
+      "abudawud_1563",
+      "abudawud_1565",
+      "q9_34",
+      "malik_jewel"
+    ],
+    "sources": [
+      "nzf_gold",
+      "qaradawi_1"
+    ]
   },
   "debts": {
-    "_note": "Debts you owe that are due now or within the next 12 months.",
-    "deduct": { "hanafi": true, "maliki": true, "shafii": false, "hanbali": true, "common": true },
-    "sources": ["aaoifi_35", "qaradawi_1"]
+    "_note": "Debts you owe that are due now or within the next 12 months. No text of the Prophet settles it; a report of Uthman (Muwatta) is cited for deducting. 'texts' takes the cautious option: not deducted, so nothing owed to the poor is left out.",
+    "settled": false,
+    "deduct": {
+      "texts": false,
+      "hanafi": true,
+      "maliki": true,
+      "shafii": false,
+      "hanbali": true
+    },
+    "views": {
+      "none": {
+        "cautious": true,
+        "evidence": [
+          "q9_103",
+          "abudawud_1573"
+        ]
+      },
+      "deduct": {
+        "evidence": [
+          "malik_uthman"
+        ],
+        "heldBy": [
+          "hanafi",
+          "maliki",
+          "hanbali"
+        ]
+      }
+    },
+    "evidence": [
+      "malik_uthman"
+    ],
+    "sources": [
+      "aaoifi_35",
+      "qaradawi_1"
+    ]
+  },
+  "hawl": {
+    "evidence": [
+      "abudawud_1573"
+    ],
+    "_note": "Zakat on wealth is due once a lunar year has passed over it."
   }
 }

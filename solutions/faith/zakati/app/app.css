@@ -68,7 +68,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .banner{display:flex;gap:10px;align-items:flex-start;background:var(--warn-bg);color:var(--ink);border:1px solid color-mix(in srgb,var(--warn) 35%,transparent);border-radius:14px;padding:12px 14px;margin:0 0 14px;font-size:15px}
 .banner b{color:var(--warn)}
 /* hero */
-.hero{background:linear-gradient(160deg,var(--bg2),var(--gold-bg));border:1px solid var(--line2);border-radius:24px;padding:22px 20px;box-shadow:var(--sh)}
+.hero{position:relative;overflow:hidden;isolation:isolate;background:linear-gradient(160deg,var(--bg2),var(--gold-bg));border:1px solid var(--line2);border-radius:24px;padding:22px 20px;box-shadow:var(--sh)}
 .hero .amt{font-family:var(--fs);font-size:clamp(36px,10vw,58px);line-height:1.05;margin:6px 0 4px;color:var(--ink);font-weight:600;overflow-wrap:anywhere}
 .aside .hero .amt{font-size:clamp(30px,2.9vw,44px)}
 .hero .st{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:15px;padding:4px 12px;border-radius:999px;background:var(--bg2);border:1px solid var(--line)}
@@ -95,14 +95,14 @@ button,input,select,textarea{font:inherit;color:inherit}
 .list{list-style:none;margin:0;padding:0}
 .li{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line2);min-height:56px}
 .li:first-child{border-top:0}
-.li .t{flex:1;min-width:0}.li .t b{display:block;font-weight:600;overflow-wrap:anywhere}.li .t small{display:block;color:var(--ink2);font-size:13.5px}
-.li .v{text-align:end;white-space:nowrap;font-weight:700}
+.li .t{flex:1 1 9em;min-width:9em}.li .t b{display:block;font-weight:600;overflow-wrap:anywhere}.li .t small{display:block;color:var(--ink2);font-size:13.5px}
+.li .v{text-align:end;font-weight:700;min-width:0;max-width:100%;overflow-wrap:anywhere;margin-inline-start:auto}
 .li .v small{display:block;font-weight:500;color:var(--ink2);font-size:13px}
-.li button.ed{flex:1;display:flex;align-items:center;gap:12px;min-height:48px;border:0;background:transparent;text-align:start;padding:0;cursor:pointer;border-radius:10px}
+.li button.ed{flex:1;min-width:0;display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;min-height:48px;border:0;background:transparent;text-align:start;padding:0;cursor:pointer;border-radius:10px}
 .ico{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--bg3);font-size:20px}
 .why.q1{width:48px;padding:0;font-size:18px}
 .why{min-height:48px;min-width:48px;border:1px solid var(--line);background:var(--bg2);border-radius:999px;color:var(--pri);font-weight:700;font-size:14px;cursor:pointer;padding:0 14px}
-.tot{display:flex;justify-content:space-between;gap:10px;padding:12px 0 0;margin-top:6px;border-top:2px solid var(--line);font-weight:800}
+.tot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 10px;overflow-wrap:anywhere;padding:12px 0 0;margin-top:6px;border-top:2px solid var(--line);font-weight:800}
 /* tiles */
 .tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 @media(min-width:620px){.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
@@ -187,3 +187,35 @@ body.hide .money{filter:blur(9px);user-select:none}
 @media print{body>*:not(#print){display:none!important}#print{display:block;color:#000;font:12pt/1.45 var(--f)}#print h1{font-size:20pt}#print table{font-size:11pt}#print th,#print td{border-top:1px solid #999}}
 .lnk{display:inline-flex;align-items:center;min-height:48px;font-weight:700}
 #main:focus:not(:focus-visible),main[tabindex="-1"]:focus{outline:none}
+
+/* v2: big amounts never push the page sideways (they wrap under the label) */
+.li .v .money,.tot .money,.legend .money{overflow-wrap:anywhere}
+/* v2 artwork: original inline SVG, coloured by the theme; decorative only */
+.pat{position:absolute;inset:0;width:100%;height:100%;color:var(--gold-bar);opacity:.16;z-index:-1;pointer-events:none}
+.hero .pat{opacity:.13}
+.band{position:relative;overflow:hidden;isolation:isolate;display:flex;align-items:center;justify-content:center;height:104px;margin:14px 0;border-radius:20px;background:linear-gradient(135deg,color-mix(in srgb,var(--pri) 10%,var(--bg2)),var(--gold-bg));border:1px solid var(--line2)}
+.band .pat{opacity:.22}
+.bart{display:block;height:84px}.art{display:block;height:100%;width:auto;max-width:100%}
+.art .e{stroke:var(--pri2);fill:none}.art .g{fill:var(--gold-bar)}.art path.e[fill]:not([fill=none]){fill:none}
+.basis{display:flex;gap:14px;align-items:flex-start;background:var(--bg2);border:1px solid var(--line2);border-radius:var(--r);padding:16px}
+.basis .art{height:64px;flex:none}
+@media(max-width:420px){.basis{flex-direction:column}}
+/* v2 evidence: the Qur'an and Sunnah first */
+.evh{margin:16px 0 6px;font-size:15px;text-transform:uppercase;letter-spacing:.05em;color:var(--ink2)}
+[lang=ar] .evh,[lang=zh-Hans] .evh{text-transform:none;letter-spacing:0}
+.evl{list-style:none;margin:6px 0;padding:0}
+.evl .ev{padding:10px 0;border-top:1px solid var(--line2)}.evl .ev:first-child{border-top:0}
+.evl .ev>a{display:inline-flex;align-items:center;min-height:44px}
+.evl .ev small{display:block;color:var(--ink2);font-size:13px;margin-top:4px}.evl .ev small a{display:inline;min-height:0;font-weight:600}
+.ayah{font-family:"Amiri","Noto Naskh Arabic","Scheherazade New",var(--fs);font-size:22px;line-height:2;margin:0 0 6px;color:var(--ink);text-align:right}
+.mean{margin:0;line-height:1.6}
+.ev.h .mean{border-inline-start:3px solid var(--gold-bar);padding-inline-start:10px}
+.hv .ev{padding:14px 0}
+.open{margin:12px 0;padding:12px 14px;border-radius:14px;background:var(--bg3);border:1px dashed var(--line)}
+.open p{margin:0 0 6px}.views{list-style:none;margin:0;padding:0}.views>li{padding:6px 0}.views>li.use>b{color:var(--ok)}
+.views .evl{margin:2px 0 0}.views .evl .ev{padding:0;border:0;display:inline}.views .evl .ev+.ev::before{content:" · "}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:1px 8px;border-radius:999px;background:var(--gold-bg);color:var(--gold);border:1px solid color-mix(in srgb,var(--gold) 35%,transparent);vertical-align:middle}
+.ctx{margin:12px 0}.ctx summary{min-height:48px;display:flex;align-items:center;cursor:pointer;font-weight:600}
+.oql{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}.why.wide{text-align:start}
+@media print{.pat,.band{display:none}}
+.views .evl{display:flex;flex-wrap:wrap;gap:0 16px}.views .evl .ev{display:block}.views .evl .ev+.ev::before{content:none}
