@@ -18,6 +18,8 @@
   const BASE = '/solutions/business/tanbih/';
   const S = { profile: store.get('profile', null), mine: store.get('mine', []), theme: store.get('theme', null), calView: 'month', calFam: 'all', calMonth: null, calDay: null, chartTable: false, wz: null, pen: null, mapW: null, mapPanel: false, mapView: store.get('mapView', 'map'), mapLayer: store.get('mapLayer', 'base'), mapFull: false, heatSample: false, tiles: store.get('tiles', false) }; // OpenStreetMap tiles only after the person turns them on (privacy notice)
   const today = () => TB.todayISO();
+  // a word that changes with a count (Intl plural categories: one, two, few, many, other), falling back to the plain key
+  const tp = (k, n) => { let c = 'other'; try { c = new Intl.PluralRules(lang).select(n); } catch (e) { /* old browser */ } const w = TW[lang] || TW.fr; return t(w[k + '_' + c] != null ? k + '_' + c : w[k + '_other'] != null ? k + '_other' : k, { n }); };
   const t = (k, v) => { let s = (TW[lang] || TW.fr)[k]; if (s == null) s = TW.fr[k]; if (s == null) { if (self.TANBIH_DEBUG) console.warn('word', k); s = k; } return v ? TB.fill(s, v) : s; };
   const I = TA.icon;
   const pick = (o) => TB.pick(o, lang);
@@ -371,7 +373,7 @@
     for (const w of DZ.wilayas) {
       let sc = null;
       if (/^\d+$/.test(k)) { if (w[0] === +k) sc = 0; else if (String(w[0]).startsWith(String(+k)) && k.length === 1) sc = 3; }
-      else for (const nm of [w[1], w[2], wEn(w)]) { const v = normQ(nm); if (v === k) sc = Math.min(sc == null ? 9 : sc, 0); else if (v.startsWith(k)) sc = Math.min(sc == null ? 9 : sc, 1); else if (v.includes(k)) sc = Math.min(sc == null ? 9 : sc, 2); }
+      else for (const nm of [w[1], w[2], wEn(w), (DZ.alias || {})[w[0]] || '']) { const v = normQ(nm); if (v === k) sc = Math.min(sc == null ? 9 : sc, 0); else if (v.startsWith(k)) sc = Math.min(sc == null ? 9 : sc, 1); else if (v.includes(k)) sc = Math.min(sc == null ? 9 : sc, 2); }
       if (sc != null) res.push([sc, w]);
     }
     return res.sort((a, b) => a[0] - b[0] || a[1][0] - b[1][0]).slice(0, 8).map((x) => x[1]);
@@ -380,7 +382,7 @@
   function wLabel(n) {
     const w = wil(n); let s = pad2(n) + ' · ' + wName(w) + '. ' + t('m_capital', { c: wName(w) });
     if (n === mineW()) s += '. ' + t('m_yours');
-    if (MV.heat && S.mapLayer === 'heat' && MV.heat.c[n]) s += '. ' + t('m_heat_in', { n: MV.heat.c[n] });
+    if (MV.heat && S.mapLayer === 'heat' && MV.heat.c[n]) s += '. ' + tp('m_heat_in', MV.heat.c[n]);
     return s;
   }
   function viewMap(m) {
@@ -430,11 +432,11 @@
   function listItems() {
     const mine = mineW(); const c = S.mapLayer === 'heat' && MV.heat ? MV.heat.c : {};
     return DZ.wilayas.map((w) => '<li><button type="button" class="wli" data-act="wsel" data-v="' + w[0] + '" aria-pressed="' + (S.mapPanel && +S.mapW === w[0]) + '"><span class="wli-c">' + pad2(w[0]) + '</span><span class="wli-n"><b>' + esc(wName(w)) + '</b><small' + (lang === 'ar' ? ' lang="fr" dir="ltr">' + esc(w[1]) : ' lang="ar" dir="rtl">' + esc(w[2])) + '</small></span>' +
-      (w[0] === mine ? '<span class="wli-b own">' + I('home', 's') + '<span>' + esc(t('m_yours')) + '</span></span>' : '') + (c[w[0]] ? '<span class="wli-b">' + c[w[0]] + ' <span class="vh">' + esc(t('lg_clients')) + '</span></span>' : '') + '</button></li>').join('');
+      (w[0] === mine ? '<span class="wli-b own">' + I('home', 's') + '<span>' + esc(t('m_yours')) + '</span></span>' : '') + (c[w[0]] ? '<span class="wli-b"><span aria-hidden="true">' + c[w[0]] + '</span><span class="vh">' + esc(tp('cl', c[w[0]])) + '</span></span>' : '') + '</button></li>').join('');
   }
   function legend() {
     const el = $('#mapLegend'); if (!el) return;
-    if (S.mapLayer !== 'heat') { el.innerHTML = '<h2 class="vh">' + esc(t('m_legend')) + '</h2><ul><li><i class="lg-cap"></i>' + esc(t('lg_cap')) + '</li><li><i class="lg-cap ap"></i>' + esc(t('lg_approx')) + '</li>' + (mineW() ? '<li><i class="lg-own"></i>' + esc(t('m_yours')) + '</li>' : '') + '<li><i class="lg-sel"></i>' + esc(t('lg_sel')) + '</li></ul>'; return; }
+    if (S.mapLayer !== 'heat') { el.innerHTML = '<h2 class="vh">' + esc(t('m_legend')) + '</h2><ul><li><i class="lg-cap"></i>' + esc(t('lg_cap')) + '</li>' + (mineW() ? '<li><i class="lg-own"></i>' + esc(t('m_yours')) + '</li>' : '') + '<li><i class="lg-sel"></i>' + esc(t('lg_sel')) + '</li></ul>'; return; }
     const h = MV.heat;
     if (!h) { el.innerHTML = '<p class="tiny">' + esc(t('m_loading')) + '</p>'; return; }
     if (!h.total) { el.innerHTML = '<h2>' + esc(t('m_heat_t')) + '</h2><p class="small">' + esc(t('m_heat_empty')) + '</p><div class="btns"><button class="btn sm" data-act="heat-demo">' + I('spark', 's') + esc(t('m_heat_demo')) + '</button><a class="btn sm g" href="#/pro">' + esc(t('m_open_pro')) + '</a></div>'; return; }
@@ -453,7 +455,7 @@
   }
   function panelHtml(n) {
     const w = wil(n); if (!w) return '';
-    const mine = mineW(); const approx = (DZ.approx || []).includes(n); const cap = wName(w);
+    const mine = mineW(); const cap = wName(w);
     const names = [];
     if (lang !== 'fr' && !(lang === 'en' && wEn(w) === w[1])) names.push(['fr', w[1], 'ltr']);
     if (lang !== 'ar') names.push(['ar', w[2], 'rtl']);
@@ -463,17 +465,16 @@
     const up = list().filter((i) => i.days >= 0 && !i.ob.optional).slice(0, 3);
     const hc = S.mapLayer === 'heat' && MV.heat && MV.heat.total ? (MV.heat.c[n] || 0) : null;
     const gDir = 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(w[1] + ', Algérie');
-    const oDir = w.length >= 5 && !approx ? 'https://www.openstreetmap.org/directions?route=%3B' + w[3] + '%2C' + w[4] + '#map=11/' + w[3] + '/' + w[4] : null;
+    const oDir = w.length >= 5 ? 'https://www.openstreetmap.org/directions?route=%3B' + w[3] + '%2C' + w[4] + '#map=11/' + w[3] + '/' + w[4] : null;
     return '<div class="wp-grab" aria-hidden="true"><i></i></div>' +
       '<div class="wp-head"><span class="wp-code" aria-hidden="true">' + pad2(n) + '</span><div class="wp-tt"><h2 id="wpT" tabindex="-1">' + esc(cap) + '</h2>' +
       (alt ? '<p class="wp-alt">' + alt + '</p>' : '') + '<p class="wp-meta">' + esc(t('m_code', { n: pad2(n) })) + ' · ' + esc(t('m_capital', { c: cap })) + '</p>' +
       '<div class="wp-chips">' + (n === mine ? '<span class="chip own">' + I('home', 's') + esc(t('m_yours')) + '</span>' : '') + (n >= 59 ? '<span class="chip">' + esc(t('m_new')) + '</span>' : '') +
-      (hc != null ? '<span class="chip heat-chip">' + I('users', 's') + esc(hc ? t('m_heat_in', { n: hc }) : t('m_heat_none')) + '</span>' : '') + '</div></div>' +
+      (hc != null ? '<span class="chip heat-chip">' + I('users', 's') + esc(hc ? tp('m_heat_in', hc) : t('m_heat_none')) + '</span>' : '') + '</div></div>' +
       '<button type="button" class="ibtn wp-x" data-act="wp-close" aria-label="' + esc(t('m_close')) + '">' + I('x') + '</button></div>' +
       '<div class="wp-body">' +
       '<p class="wp-lbl">' + I('pin', 's') + esc(t('m_dir')) + '</p><div class="btns wp-acts"><a class="btn p sm" href="' + esc(gDir) + '" target="_blank" rel="noopener" aria-label="' + esc(t('m_dir_g')) + '">' + esc(t('gmaps')) + '</a>' + (oDir ? '<a class="btn sm" href="' + esc(oDir) + '" target="_blank" rel="noopener" aria-label="' + esc(t('m_dir_o')) + '">' + esc(t('osm')) + '</a>' : '') +
       (S.profile && n !== mine ? '<button type="button" class="btn sm g" data-act="wsetmine" data-v="' + n + '">' + I('home', 's') + esc(t('m_setmine')) + '</button>' : '') + '</div>' +
-      (approx ? '<p class="tiny wp-note">' + I('info', 's') + '<span>' + esc(t('m_approx')) + '</span></p>' : '') +
       (n >= 59 ? '<p class="note small">' + esc(t('new_w')) + '</p>' : '') +
       '<section class="wp-sec" aria-labelledby="wpN"><h3 id="wpN">' + I('bell', 's') + esc(t('m_next')) + '</h3>' + (up.length ? '<ul class="dl">' + up.map(itemHtml).join('') + '</ul>' : '<p class="small muted">' + esc(t('nothing')) + '</p>') + '<p class="tiny">' + esc(t('m_next_note')) + '</p></section>' +
       '<section class="wp-sec" aria-labelledby="wpF"><h3 id="wpF">' + I('search', 's') + esc(t('m_find')) + '</h3><p class="tiny">' + esc(t('m_find_hint', { c: cap })) + '</p><ul class="wp-off">' +
@@ -496,6 +497,12 @@
     if (how === 'key' || how === 'search' || how === 'list' || how === 'near') { const h = $('#wpT'); if (h) h.focus({ preventScroll: true }); }
     if (MV.api && how !== 'restore') MV.api.select(n, { fly: !again });
   }
+  // Escape also closes the card (or leaves full screen) when focus is outside the map, as after a mouse or touch pick (focus on body)
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape' || e.defaultPrevented || !$('#mapx') || $('dialog[open]')) return;
+    if ($('#mapx').contains(e.target) && e.target !== document.body) return; // the map's own listener handles it
+    if (S.mapPanel) { e.preventDefault(); closePanel(false); } else if (S.mapFull) { e.preventDefault(); toggleFull(); }
+  });
   function closePanel(back) {
     const el = $('#wpanel'); if (!el) return;
     S.mapPanel = false; el.classList.remove('open', 'tall'); el.style.transform = '';

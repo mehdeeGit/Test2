@@ -86,8 +86,7 @@
     // capitals: markers, and the keyboard stops (one tab stop for the whole map, arrows move between wilayas)
     for (const w of DZ.wilayas) {
       const n = w[0]; if (w.length < 5) continue;
-      const approx = (DZ.approx || []).includes(n);
-      const m = L.marker([w[3], w[4]], { keyboard: false, riseOnHover: true, icon: L.divIcon({ className: 'capm' + (n === o.mine ? ' own' : '') + (approx ? ' approx' : ''), iconSize: [28, 28], iconAnchor: [14, 14], html: '<span class="cap"></span>' }) }).addTo(map);
+      const m = L.marker([w[3], w[4]], { keyboard: false, riseOnHover: true, icon: L.divIcon({ className: 'capm' + (n === o.mine ? ' own' : ''), iconSize: [28, 28], iconAnchor: [14, 14], html: '<span class="cap"></span>' }) }).addTo(map);
       const el = m.getElement();
       el.setAttribute('role', 'button'); el.setAttribute('aria-label', o.label(n)); el.removeAttribute('title'); el.tabIndex = -1; el.dataset.n = n;
       m.on('click', (e) => { L.DomEvent.stop(e); pick(n, 'pointer'); });
