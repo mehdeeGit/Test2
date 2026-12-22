@@ -103,7 +103,9 @@
    "ref": "Sunan Abi Dawud 1572",
    "grade": {
     "g": "sahih",
-    "by": "al-Albani"
+    "by": "al-Albani",
+    "note": "mawquf",
+    "verify": true
    }
   },
   "abudawud_1573": {
@@ -123,8 +125,9 @@
    "kind": "hadith",
    "ref": "Jami’ at-Tirmidhi 623",
    "grade": {
-    "g": "hasan",
-    "by": "at-Tirmidhi"
+    "g": "daif",
+    "by": "Darussalam",
+    "note": "mursal"
    }
   },
   "abudawud_1562": {
@@ -204,6 +207,7 @@
   }
  },
  "pending": [
-  "Gradings of Abu Dawud 1562, 1563, 1565, 1572, 1573 and Tirmidhi 623, and the Muwatta reports, were written from the published gradings as listed on sunnah.com but not re-checked in this session (sunnah.com not reachable): a reviewer checks them before release."
+  "Gradings of Abu Dawud 1562, 1563, 1565, 1572, 1573 and Tirmidhi 623, and the Muwatta reports, were written from the published gradings as listed on sunnah.com but not re-checked in this session (sunnah.com not reachable): a reviewer checks them before release.",
+  "Tirmidhi 623: at-Tirmidhi held the mursal chain (without Mu'adh) more authentic; da'if per Darussalam as raised in AuressQA review, to re-check. Abu Dawud 1572: the note that some held parts to be Ali's own words is carried over from 1573 and is to verify."
  ]
 }

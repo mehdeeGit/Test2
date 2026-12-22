@@ -145,5 +145,21 @@
   col_muslim: 'Sahih Muslim {0}',
   col_abudawud: 'Sunan Abi Daud {0}',
   col_tirmidhi: 'Jami’ at-Tirmizi {0}',
-  col_malik: 'Al-Muwatta’ Malik, Kitab Zakat'
+  col_malik: 'Al-Muwatta’ Malik, Kitab Zakat',
+  rulesNewH: 'Peraturan Zakati telah berubah',
+  rulesNewP: 'Zakati kini mengikut Al-Quran dan Sunnah dahulu, dan menggunakan pilihan berhati-hati apabila nas tidak memutuskan sesuatu persoalan. Dengan data simpanan anda, dua perkara berubah:',
+  rulesNewDebts: 'Hutang anda tidak lagi ditolak (sebelum ini: ditolak).',
+  rulesNewShares: 'Saham jangka panjang tanpa peratusan kini dikira 100% daripada nilainya (sebelum ini: 25%).',
+  rulesKeep: 'Kekalkan pilihan saya sebelum ini',
+  rulesOk: 'Guna tetapan baharu',
+  rulesSettings: 'Buka Tetapan',
+  rulesKept: 'Pilihan sebelum ini dikekalkan: hutang ditolak, saham jangka panjang 25%.',
+  rulesAccepted: 'Tetapan baharu digunakan. Anda boleh mengubahnya dalam Tetapan.',
+  debtsModeTexts: 'Lalai berhati-hati (nas tidak memutuskannya): hutang tidak ditolak.',
+  debtsModeMineYes: 'Tetapan anda: hutang ditolak.',
+  debtsModeMineNo: 'Tetapan anda: hutang tidak ditolak.',
+  v_debts_none_ev: 'tiada nas langsung; perintah umum membayar zakat',
+  gn_mursal: 'At-Tirmizi berkata sanad tanpa Mu’adh (mursal) lebih sahih.',
+  toVerify: 'perlu disemak',
+  w_lv_inferred: 'Dengan tetapan Al-Quran dan Sunnah, hanya haiwan yang diragut bebas dikira dan haiwan yang bekerja dikecualikan. Ini disimpulkan daripada Bukhari 1454 (“kambing yang diragut bebas”) dan Abu Dawud 1572 (“tiada zakat pada lembu yang bekerja”), bukan dinyatakan sebagai peraturan umum. Ini pilihan yang kurang berhati-hati: mazhab Maliki turut mengira haiwan yang diberi makan dan yang bekerja.'
 };

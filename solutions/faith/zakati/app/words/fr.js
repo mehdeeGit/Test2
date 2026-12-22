@@ -145,5 +145,21 @@
   col_muslim: 'Sahih Muslim {0}',
   col_abudawud: 'Sunan Abi Dawud {0}',
   col_tirmidhi: 'Jami’ at-Tirmidhi {0}',
-  col_malik: 'Muwatta de Malik, livre de la zakat'
+  col_malik: 'Muwatta de Malik, livre de la zakat',
+  rulesNewH: 'Les règles de Zakati ont changé',
+  rulesNewP: 'Zakati suit désormais d’abord le Coran et la Sunna, et retient l’option prudente là où les textes ne tranchent pas. Avec vos données enregistrées, deux choses ont changé :',
+  rulesNewDebts: 'Vos dettes ne sont plus déduites (avant : déduites).',
+  rulesNewShares: 'Les actions à long terme sans pourcentage comptent désormais pour 100 % de leur valeur (avant : 25 %).',
+  rulesKeep: 'Garder mes choix précédents',
+  rulesOk: 'Utiliser les nouveaux réglages',
+  rulesSettings: 'Ouvrir les Réglages',
+  rulesKept: 'Choix précédents gardés : dettes déduites, actions à long terme à 25 %.',
+  rulesAccepted: 'Nouveaux réglages appliqués. Vous pouvez les changer dans les Réglages.',
+  debtsModeTexts: 'Par prudence (les textes ne tranchent pas) : les dettes ne sont pas déduites.',
+  debtsModeMineYes: 'Votre réglage : les dettes sont déduites.',
+  debtsModeMineNo: 'Votre réglage : les dettes ne sont pas déduites.',
+  v_debts_none_ev: 'aucun texte direct ; l’ordre général de payer la zakat',
+  gn_mursal: 'At-Tirmidhi a dit que la chaîne sans Mu’adh (mursal) est plus authentique.',
+  toVerify: 'à vérifier',
+  w_lv_inferred: 'Avec le réglage Coran et Sunna, seules les bêtes au pâturage comptent et les bêtes de travail sont exclues. C’est déduit de Bukhari 1454 (« les moutons au pâturage ») et d’Abu Dawud 1572 (« rien sur les bovins de travail »), sans être énoncé comme règle générale. C’est l’option la moins prudente : l’école malikite compte aussi les bêtes nourries et de travail.'
 };

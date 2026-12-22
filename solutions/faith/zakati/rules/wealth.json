@@ -318,10 +318,9 @@
     "views": {
       "none": {
         "cautious": true,
-        "evidence": [
-          "q9_103",
-          "abudawud_1573"
-        ]
+        "evidence": [],
+        "noText": true,
+        "_note": "No direct text either way: this view rests only on the general command to pay zakat on wealth that reaches the nisab."
       },
       "deduct": {
         "evidence": [

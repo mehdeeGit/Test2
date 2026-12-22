@@ -145,5 +145,21 @@
   col_muslim: 'Sahih Muslim {0}',
   col_abudawud: 'Sunan Abi Dawud {0}',
   col_tirmidhi: 'Dschami’ at-Tirmidhi {0}',
-  col_malik: 'Muwatta Malik, Buch der Zakat'
+  col_malik: 'Muwatta Malik, Buch der Zakat',
+  rulesNewH: 'Die Regeln von Zakati haben sich geändert',
+  rulesNewP: 'Zakati folgt jetzt zuerst dem Koran und der Sunna und nimmt die vorsichtige Option, wo die Texte eine Frage nicht entscheiden. Bei Ihren gespeicherten Daten hat sich zweierlei geändert:',
+  rulesNewDebts: 'Ihre Schulden werden nicht mehr abgezogen (vorher: abgezogen).',
+  rulesNewShares: 'Langfristige Aktien ohne Prozentsatz zählen jetzt zu 100 % ihres Werts (vorher: 25 %).',
+  rulesKeep: 'Meine bisherige Wahl behalten',
+  rulesOk: 'Neue Standards verwenden',
+  rulesSettings: 'Einstellungen öffnen',
+  rulesKept: 'Bisherige Wahl behalten: Schulden abgezogen, langfristige Aktien zu 25 %.',
+  rulesAccepted: 'Neue Standards in Gebrauch. Sie können sie in den Einstellungen ändern.',
+  debtsModeTexts: 'Vorsichtiger Standard (die Texte entscheiden es nicht): Schulden werden nicht abgezogen.',
+  debtsModeMineYes: 'Ihre Einstellung: Schulden werden abgezogen.',
+  debtsModeMineNo: 'Ihre Einstellung: Schulden werden nicht abgezogen.',
+  v_debts_none_ev: 'kein direkter Text; das allgemeine Gebot, Zakat zu zahlen',
+  gn_mursal: 'At-Tirmidhi sagte, die Kette ohne Mu’adh (mursal) sei authentischer.',
+  toVerify: 'zu prüfen',
+  w_lv_inferred: 'Mit der Einstellung Koran und Sunna zählen nur weidende Tiere, Arbeitstiere bleiben außen vor. Das ist aus Buchari 1454 („weidende Schafe“) und Abu Dawud 1572 („auf Arbeitsrinder nichts“) abgeleitet, nicht als allgemeine Regel gesagt. Es ist die weniger vorsichtige Wahl: Die malikitische Schule zählt auch gefütterte und Arbeitstiere.'
 };

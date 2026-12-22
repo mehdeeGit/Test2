@@ -145,5 +145,21 @@
   col_muslim: 'Shahih Muslim {0}',
   col_abudawud: 'Sunan Abu Dawud {0}',
   col_tirmidhi: 'Jami’ at-Tirmidzi {0}',
-  col_malik: 'Al-Muwaththa’ Malik, Kitab Zakat'
+  col_malik: 'Al-Muwaththa’ Malik, Kitab Zakat',
+  rulesNewH: 'Aturan Zakati telah berubah',
+  rulesNewP: 'Zakati kini mengikuti Al-Qur’an dan Sunnah lebih dulu, dan memakai pilihan yang hati-hati bila nash tidak memutuskan suatu masalah. Dengan data tersimpan Anda, dua hal berubah:',
+  rulesNewDebts: 'Utang Anda tidak lagi dikurangkan (sebelumnya: dikurangkan).',
+  rulesNewShares: 'Saham jangka panjang tanpa persentase kini dihitung 100% dari nilainya (sebelumnya: 25%).',
+  rulesKeep: 'Pertahankan pilihan saya sebelumnya',
+  rulesOk: 'Pakai pengaturan baru',
+  rulesSettings: 'Buka Pengaturan',
+  rulesKept: 'Pilihan sebelumnya dipertahankan: utang dikurangkan, saham jangka panjang 25%.',
+  rulesAccepted: 'Pengaturan baru dipakai. Anda dapat mengubahnya di Pengaturan.',
+  debtsModeTexts: 'Bawaan hati-hati (nash tidak memutuskannya): utang tidak dikurangkan.',
+  debtsModeMineYes: 'Pengaturan Anda: utang dikurangkan.',
+  debtsModeMineNo: 'Pengaturan Anda: utang tidak dikurangkan.',
+  v_debts_none_ev: 'tidak ada nash langsung; perintah umum membayar zakat',
+  gn_mursal: 'At-Tirmidzi berkata bahwa sanad tanpa Mu’adz (mursal) lebih sahih.',
+  toVerify: 'perlu diperiksa',
+  w_lv_inferred: 'Dengan pengaturan Al-Qur’an dan Sunnah, hanya hewan yang digembalakan yang dihitung dan hewan pekerja dikecualikan. Ini disimpulkan dari Bukhari 1454 (“kambing yang digembalakan”) dan Abu Dawud 1572 (“tidak ada zakat pada sapi pekerja”), bukan dinyatakan sebagai aturan umum. Ini pilihan yang kurang hati-hati: mazhab Maliki juga menghitung hewan yang diberi pakan dan hewan pekerja.'
 };

@@ -147,5 +147,22 @@
   col_muslim: '《穆斯林圣训实录》{0}',
   col_abudawud: '《艾布·达乌德圣训集》{0}',
   col_tirmidhi: '《提尔密济圣训集》{0}',
-  col_malik: '《穆宛塔圣训集》天课篇'
+  col_malik: '《穆宛塔圣训集》天课篇',
+  rulesNewH: 'Zakati 的规则已更新',
+  rulesNewP: 'Zakati 现在以《古兰经》与圣训为先，在经训未明确之处采用谨慎做法。对于你保存的数据，有两处变化：',
+  rulesNewDebts: '你所欠的债务不再扣除（之前：扣除）。',
+  rulesNewShares: '未填写百分比的长期股票现按其价值的 100% 计算（之前：25%）。',
+  rulesKeep: '保留我之前的选择',
+  rulesOk: '使用新的默认设置',
+  rulesSettings: '打开设置',
+  rulesKept: '已保留之前的选择：扣除债务，长期股票按 25% 计算。',
+  rulesAccepted: '已使用新的默认设置。你可以在设置中更改。',
+  debtsModeTexts: '谨慎的默认做法（经训未明确）：不扣除债务。',
+  debtsModeMineYes: '你的设置：扣除债务。',
+  debtsModeMineNo: '你的设置：不扣除债务。',
+  v_debts_none_ev: '无直接经训；缴纳天课的总体命令',
+  gn_mursal: '提尔密济说，不含穆阿兹的传述链（穆尔赛勒）更为可靠。',
+  toVerify: '待核实',
+  w_lv_inferred: '在“《古兰经》与圣训”设置下，只计算放牧的牲畜，役用牲畜不计。这是从布哈里 1454（“放牧的羊”）和艾布·达乌德 1572（“役用的牛无天课”）推断的，并非作为一般规则明文规定。这是较不谨慎的做法：马立克学派也计算圈养和役用的牲畜。',
+  nm_Darussalam: '达鲁萨兰出版社'
 };

@@ -281,7 +281,7 @@
     }
   },
   "conditions": {
-    "_note": "true = the condition must hold for zakat by head to be due. The Maliki school counts fed and working animals too (Malik and al-Layth, in Fiqh us-Sunnah).",
+    "_note": "true = the condition must hold for zakat by head to be due. The Maliki school counts fed and working animals too (Malik and al-Layth, in Fiqh us-Sunnah). Under 'texts', grazing and the exclusion of working animals are inferred from Bukhari 1454 ('grazing sheep') and Abu Dawud 1572 ('nothing on working cattle'), not stated as a general rule; this is the less cautious choice, and the Maliki school counts fed and working animals too.",
     "grazing": {
       "hanafi": true,
       "maliki": false,
@@ -290,7 +290,8 @@
       "texts": true,
       "evidence": [
         "bukhari_1454"
-      ]
+      ],
+      "inferred": true
     },
     "notWorking": {
       "hanafi": true,
@@ -300,7 +301,8 @@
       "texts": true,
       "evidence": [
         "abudawud_1572"
-      ]
+      ],
+      "inferred": true
     },
     "hawl": {
       "hanafi": true,

@@ -145,5 +145,21 @@
   col_muslim: 'Sahih Muslim {0}',
   col_abudawud: 'Sunan Abi Dawud {0}',
   col_tirmidhi: 'Dżami’ at-Tirmidhi {0}',
-  col_malik: 'Muwatta Malika, Księga zakatu'
+  col_malik: 'Muwatta Malika, Księga zakatu',
+  rulesNewH: 'Zasady Zakati się zmieniły',
+  rulesNewP: 'Zakati kieruje się teraz najpierw Koranem i Sunną i stosuje opcję ostrożną tam, gdzie teksty nie rozstrzygają kwestii. Przy twoich zapisanych danych zmieniły się dwie rzeczy:',
+  rulesNewDebts: 'Twoje długi nie są już odliczane (wcześniej: odliczane).',
+  rulesNewShares: 'Akcje długoterminowe bez podanego procentu liczą się teraz w 100% wartości (wcześniej: 25%).',
+  rulesKeep: 'Zachowaj moje poprzednie wybory',
+  rulesOk: 'Użyj nowych ustawień',
+  rulesSettings: 'Otwórz Ustawienia',
+  rulesKept: 'Zachowano poprzednie wybory: długi odliczane, akcje długoterminowe w 25%.',
+  rulesAccepted: 'Używane są nowe ustawienia. Możesz je zmienić w Ustawieniach.',
+  debtsModeTexts: 'Domyślnie ostrożnie (teksty tego nie rozstrzygają): długi nie są odliczane.',
+  debtsModeMineYes: 'Twoje ustawienie: długi są odliczane.',
+  debtsModeMineNo: 'Twoje ustawienie: długi nie są odliczane.',
+  v_debts_none_ev: 'brak bezpośredniego tekstu; ogólny nakaz płacenia zakatu',
+  gn_mursal: 'At-Tirmidhi powiedział, że łańcuch bez Mu’adha (mursal) jest bardziej autentyczny.',
+  toVerify: 'do sprawdzenia',
+  w_lv_inferred: 'Przy ustawieniu Koran i Sunna liczą się tylko zwierzęta wypasane, a zwierzęta robocze są pomijane. Wynika to z Buchari 1454 („wypasane owce”) i Abu Dawud 1572 („nic od bydła roboczego”), a nie z wyraźnej ogólnej zasady. To opcja mniej ostrożna: szkoła malikicka liczy też zwierzęta karmione i robocze.'
 };

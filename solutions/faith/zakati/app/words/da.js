@@ -145,5 +145,21 @@
   col_muslim: 'Sahih Muslim {0}',
   col_abudawud: 'Sunan Abi Dawud {0}',
   col_tirmidhi: 'Jami’ at-Tirmidhi {0}',
-  col_malik: 'Muwatta Malik, bogen om zakat'
+  col_malik: 'Muwatta Malik, bogen om zakat',
+  rulesNewH: 'Zakatis regler er ændret',
+  rulesNewP: 'Zakati følger nu Koranen og sunna først og bruger det forsigtige valg, hvor teksterne ikke afgør et spørgsmål. For dine gemte data er to ting ændret:',
+  rulesNewDebts: 'Gæld, du skylder, trækkes ikke længere fra (før: trukket fra).',
+  rulesNewShares: 'Langsigtede aktier uden procent tæller nu med 100 % af værdien (før: 25 %).',
+  rulesKeep: 'Behold mine tidligere valg',
+  rulesOk: 'Brug de nye standarder',
+  rulesSettings: 'Åbn Indstillinger',
+  rulesKept: 'Tidligere valg beholdt: gæld trækkes fra, langsigtede aktier med 25 %.',
+  rulesAccepted: 'De nye standarder bruges. Du kan ændre dem under Indstillinger.',
+  debtsModeTexts: 'Forsigtig standard (teksterne afgør det ikke): gæld trækkes ikke fra.',
+  debtsModeMineYes: 'Din indstilling: gæld trækkes fra.',
+  debtsModeMineNo: 'Din indstilling: gæld trækkes ikke fra.',
+  v_debts_none_ev: 'ingen direkte tekst; det generelle påbud om at betale zakat',
+  gn_mursal: 'At-Tirmidhi sagde, at kæden uden Mu’adh (mursal) er mere autentisk.',
+  toVerify: 'skal kontrolleres',
+  w_lv_inferred: 'Med indstillingen Koranen og sunna tælles kun græssende dyr, og arbejdsdyr holdes uden for. Det er udledt af Bukhari 1454 (»græssende får«) og Abu Dawud 1572 (»intet på arbejdsdyr«), ikke sagt som en generel regel. Det er det mindst forsigtige valg: Maliki-skolen tæller også fodrede dyr og arbejdsdyr.'
 };

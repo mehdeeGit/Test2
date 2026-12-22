@@ -145,5 +145,21 @@
   col_muslim: 'Sahih Muslim {0}',
   col_abudawud: 'Sunan Abi Dawud {0}',
   col_tirmidhi: 'Jami’ at-Tirmidhi {0}',
-  col_malik: 'Muwatta Malik, boken om zakat'
+  col_malik: 'Muwatta Malik, boken om zakat',
+  rulesNewH: 'Zakatis regler er endret',
+  rulesNewP: 'Zakati følger nå Koranen og sunna først, og bruker det forsiktige valget der tekstene ikke avgjør et spørsmål. For dine lagrede data er to ting endret:',
+  rulesNewDebts: 'Gjeld du skylder trekkes ikke lenger fra (før: trukket fra).',
+  rulesNewShares: 'Langsiktige aksjer uten prosent teller nå med 100 % av verdien (før: 25 %).',
+  rulesKeep: 'Behold mine tidligere valg',
+  rulesOk: 'Bruk de nye standardene',
+  rulesSettings: 'Åpne Innstillinger',
+  rulesKept: 'Tidligere valg beholdt: gjeld trekkes fra, langsiktige aksjer med 25 %.',
+  rulesAccepted: 'De nye standardene brukes. Du kan endre dem i Innstillinger.',
+  debtsModeTexts: 'Forsiktig standard (tekstene avgjør det ikke): gjeld trekkes ikke fra.',
+  debtsModeMineYes: 'Din innstilling: gjeld trekkes fra.',
+  debtsModeMineNo: 'Din innstilling: gjeld trekkes ikke fra.',
+  v_debts_none_ev: 'ingen direkte tekst; det generelle påbudet om å betale zakat',
+  gn_mursal: 'At-Tirmidhi sa at kjeden uten Mu’adh (mursal) er mer autentisk.',
+  toVerify: 'skal kontrolleres',
+  w_lv_inferred: 'Med innstillingen Koranen og sunna telles bare beitende dyr, og arbeidsdyr holdes utenfor. Dette er utledet av Bukhari 1454 («beitende sauer») og Abu Dawud 1572 («ingenting på arbeidsdyr»), ikke sagt som en generell regel. Det er det minst forsiktige valget: Maliki-skolen teller også fôrede dyr og arbeidsdyr.'
 };

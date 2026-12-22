@@ -145,5 +145,21 @@
   col_muslim: 'Sahih Muslim {0}',
   col_abudawud: 'Sunan Abi Dawud {0}',
   col_tirmidhi: 'Yami’ at-Tirmidhi {0}',
-  col_malik: 'Muwatta de Malik, libro del zakat'
+  col_malik: 'Muwatta de Malik, libro del zakat',
+  rulesNewH: 'Las reglas de Zakati han cambiado',
+  rulesNewP: 'Zakati ahora sigue primero el Corán y la Sunna, y aplica la opción prudente donde los textos no resuelven una cuestión. Con tus datos guardados, cambiaron dos cosas:',
+  rulesNewDebts: 'Tus deudas ya no se descuentan (antes: se descontaban).',
+  rulesNewShares: 'Las acciones a largo plazo sin porcentaje cuentan ahora al 100 % de su valor (antes: 25 %).',
+  rulesKeep: 'Mantener mis elecciones anteriores',
+  rulesOk: 'Usar los nuevos ajustes',
+  rulesSettings: 'Abrir Ajustes',
+  rulesKept: 'Elecciones anteriores mantenidas: deudas descontadas, acciones a largo plazo al 25 %.',
+  rulesAccepted: 'Nuevos ajustes en uso. Puedes cambiarlos en Ajustes.',
+  debtsModeTexts: 'Por prudencia (los textos no lo resuelven): las deudas no se descuentan.',
+  debtsModeMineYes: 'Tu ajuste: las deudas se descuentan.',
+  debtsModeMineNo: 'Tu ajuste: las deudas no se descuentan.',
+  v_debts_none_ev: 'sin texto directo; la orden general de pagar el zakat',
+  gn_mursal: 'At-Tirmidhi dijo que la cadena sin Mu’adh (mursal) es más auténtica.',
+  toVerify: 'por verificar',
+  w_lv_inferred: 'Con el ajuste Corán y Sunna solo cuentan los animales de pastoreo y se excluyen los de trabajo. Se deduce de Bujari 1454 («ovejas de pastoreo») y Abu Dawud 1572 («nada sobre el ganado de trabajo»), sin estar dicho como regla general. Es la opción menos prudente: la escuela malikí cuenta también los animales alimentados y de trabajo.'
 };

@@ -4,7 +4,7 @@
 (function () {
   'use strict';
   const ZK = self.ZK, W = self.ZW = self.ZW || {};
-  const SK = 'zakati.v1', V = '2';
+  const SK = 'zakati.v1', V = '3';
   const LANGS = [['en', 'English'], ['ar', 'العربية'], ['fr', 'Français'], ['es', 'Español'], ['id', 'Bahasa Indonesia'], ['ms', 'Bahasa Melayu'], ['zh-Hans', '简体中文'], ['de', 'Deutsch'], ['nb', 'Norsk bokmål'], ['da', 'Dansk'], ['pl', 'Polski']];
   const LCODES = LANGS.map((l) => l[0]);
   const SCHOOLS = ['texts', 'hanafi', 'maliki', 'shafii', 'hanbali']; // 'texts': the Qur'an and Sunnah (the default); the four schools are the optional scholars' views
@@ -21,7 +21,7 @@
   /* ---------- state on this device ---------- */
   const blankSet = () => ({ lang: '', cur: '', school: '', nisab: '', weights: 'common', year: 'lunar', debts: 'auto', jewel: 'auto', cropKg: '653', costs: 'auto', adj: 0, theme: 'auto', hide: false, zday: null });
   const blankHerd = () => ({ count: 0, grazing: true, working: false, hawl: true, trade: false, value: '', cur: '', price: {} });
-  const blank = () => ({ v: 1, done: false, set: blankSet(), items: [], debts: [], herd: { camels: blankHerd(), cattle: blankHerd(), sheep_goats: blankHerd() }, crops: [], prices: { fetched: null, manual: { base: '', xau: '', xag: '', rates: {} } } });
+  const blank = () => ({ v: 1, done: false, notice: '', set: blankSet(), items: [], debts: [], herd: { camels: blankHerd(), cattle: blankHerd(), sheep_goats: blankHerd() }, crops: [], prices: { fetched: null, manual: { base: '', xau: '', xag: '', rates: {} } } });
   const str = (v, n) => String(v == null ? '' : v).replace(/[\u0000-\u001f\u007f]/g, ' ').slice(0, n);
   const digits = (v) => (/^\d{1,20}$/.test(String(v)) ? String(v) : '0');
   const decs = (v) => (/^\d{1,18}(\.\d{1,18})?$/.test(String(v)) ? String(v) : '');
@@ -29,6 +29,7 @@
   function clean(s) { // also used for a backup file: never trust it
     const o = blank(); if (!s || typeof s !== 'object') return o;
     o.done = !!s.done; const t = s.set || {};
+    o.notice = o.done && (s.notice === 'rules2' || t.school === 'common') ? 'rules2' : ''; // v1 'common' rules changed under it: tell the person once
     o.set.lang = LCODES.includes(t.lang) ? t.lang : ''; o.set.cur = cur3(t.cur, ''); o.set.school = SCHOOLS.includes(t.school) ? t.school : 'texts'; // an older 'common' (v1) becomes the texts
     o.set.nisab = ['gold', 'silver'].includes(t.nisab) ? t.nisab : ''; o.set.weights = t.weights === 'alt' ? 'alt' : 'common'; o.set.year = t.year === 'solar' ? 'solar' : 'lunar';
     o.set.debts = ['auto', 'deduct', 'none'].includes(t.debts) ? t.debts : 'auto'; o.set.jewel = ['count', 'exempt'].includes(t.jewel) ? t.jewel : 'auto'; o.set.cropKg = decs(t.cropKg) || '653'; o.set.costs = ['auto', 'none', 'debts', 'costs'].includes(t.costs) ? t.costs : 'auto';
@@ -148,7 +149,7 @@
   // the reference in the reader's language: 'Qur’an 9:60', 'صحيح البخاري 1395'
   const refLabel = (id, s) => { const m = /^(q|bukhari|muslim|abudawud|tirmidhi|malik)_?(.*)$/.exec(id); if (!m || !s.ref) return s.ref || s.title;
     if (m[1] === 'malik') return t('col_malik'); if (m[1] === 'q') return t('col_quran', s.ref.replace(/^\D+/, '')); return t('col_' + m[1], m[2]); };
-  const gradeText = (g) => (!g ? '' : [t('gr_' + g.g, who(g.by)), g.note ? t('gn_' + g.note) : ''].filter(Boolean).join('. '));
+  const gradeText = (g) => (!g ? '' : [t('gr_' + g.g, who(g.by)), g.note ? t('gn_' + g.note) + (g.verify ? ' (' + t('toVerify') + ')' : '') : ''].filter(Boolean).join('. '));
   // one piece of evidence: a verse (the Arabic, then a published translation) or a hadith or report (its meaning, never shown as the text)
   function evItem(id, full) {
     const s = SRC(id); if (!s) return '';
@@ -168,7 +169,7 @@
   const evBlock = (ids) => (ids && ids.length ? '<h3 class="evh">' + esc(t('evidence')) + '</h3>' + evList(ids) : '');
   // a question the texts do not settle: say so, show each view with its evidence, and which one is in use
   function openBlock(views, inUse) {
-    return '<div class="open" role="note"><p><b>' + esc(t('notSettled')) + '</b></p><ul class="views">' + views.map(([label, ids, cautious]) => '<li' + (label === inUse ? ' class="use"' : '') + '><b>' + esc(label) + '</b>' + (cautious ? ' <span class="tag">' + esc(t('cautiousTag')) + '</span>' : '') + (ids && ids.length ? evList(ids, false) : '<small class="muted"> · ' + esc(t('noText')) + '</small>') + '</li>').join('') + '</ul><p class="small"><b>' + esc(t('zakatiUses', inUse)) + '</b></p></div>';
+    return '<div class="open" role="note"><p><b>' + esc(t('notSettled')) + '</b></p><ul class="views">' + views.map(([label, ids, cautious, none]) => '<li' + (label === inUse ? ' class="use"' : '') + '><b>' + esc(label) + '</b>' + (cautious ? ' <span class="tag">' + esc(t('cautiousTag')) + '</span>' : '') + (ids && ids.length ? evList(ids, false) : '<small class="muted"> · ' + esc(t(none || 'noText')) + '</small>') + '</li>').join('') + '</ul><p class="small"><b>' + esc(t('zakatiUses', inUse)) + '</b></p></div>';
   }
   const openNote = (k) => '<div class="open" role="note"><p><b>' + esc(t('notSettled')) + '</b> ' + esc(t(k)) + '</p></div>';
   const schoolsCtx = (rows) => '<details class="ctx"><summary>' + esc(t('scholarsContext')) + '</summary><ul>' + rows + '</ul></details>';
@@ -181,11 +182,11 @@
       nisab: [t('w_nisab_h'), evBlock(W2.nisab.silver.evidence.concat(W2.nisab.gold.evidence)) + '<p>' + esc(t('w_nisab_p')) + '</p><ul><li>' + esc(t('w_nisab_gold')) + '</li><li>' + esc(t('w_nisab_silver')) + '</li></ul>' +
         openBlock([[t('v_nisab_silver'), W2.nisab.silver.evidence, true], [t('v_nisab_gold'), W2.nisab.gold.evidence]], t(S.set.nisab === 'gold' ? 'v_nisab_gold' : 'v_nisab_silver')) + '<p class="small muted">' + esc(t('w_nisab_open')) + ' ' + esc(t('w_nisab_w')) + '</p>', W2.nisab.gold.sources.concat(W2.nisab.silver.sources)],
       rate: [t('w_rate_h'), evBlock(W2.rate.lunar.evidence.concat(W2.hawl.evidence)) + '<p>' + esc(t('w_rate_p')) + '</p><p class="small muted">' + esc(t('w_rate_solar')) + '</p>', W2.rate.solar.sources],
-      debts: [t('w_debts_h'), '<p>' + esc(t('w_debts_p')) + '</p>' + openBlock([[t('v_debts_none'), W2.debts.views.none.evidence, true], [t('v_debts_deduct'), W2.debts.views.deduct.evidence]], t(dUse ? 'v_debts_deduct' : 'v_debts_none')) +
+      debts: [t('w_debts_h'), '<p>' + esc(t('w_debts_p')) + '</p>' + openBlock([[t('v_debts_none'), W2.debts.views.none.evidence, true, 'v_debts_none_ev'], [t('v_debts_deduct'), W2.debts.views.deduct.evidence]], t(dUse ? 'v_debts_deduct' : 'v_debts_none')) +
         evBlock(W2.debts.views.deduct.evidence) + schoolsCtx(sch4.map((s) => '<li><b>' + esc(schoolName(s)) + ':</b> ' + esc(t(W2.debts.deduct[s] ? 'w_debts_yes' : 'w_debts_no')) + '</li>').join('')), W2.debts.sources],
       jewel: [t('w_jewel_h'), '<p>' + esc(t('w_jewel_p')) + '</p>' + openBlock([[t('v_jewel_count'), W2.jewellery.views.count.evidence, true], [t('v_jewel_exempt'), W2.jewellery.views.exempt.evidence]], t(jUse ? 'v_jewel_count' : 'v_jewel_exempt')) +
         evBlock(W2.jewellery.evidence) + schoolsCtx(sch4.map((s) => '<li><b>' + esc(schoolName(s)) + ':</b> ' + esc(t(W2.jewellery.zakatable[s] ? 'w_jewel_yes' : 'w_jewel_no')) + '</li>').join('') + '<li>' + esc(t('w_jewel_qaradawi')) + '</li>'), W2.jewellery.sources],
-      livestock: [t('w_lv_h'), evBlock(LV.evidence) + '<p>' + esc(t('w_lv_p')) + '</p><ul><li>' + esc(t('w_lv_c1')) + '</li><li>' + esc(t('w_lv_c2')) + '</li><li>' + esc(t('w_lv_c3')) + '</li></ul><p>' + esc(t('w_lv_trade')) + '</p>' +
+      livestock: [t('w_lv_h'), evBlock(LV.evidence) + openNote('w_lv_inferred') + '<p>' + esc(t('w_lv_p')) + '</p><ul><li>' + esc(t('w_lv_c1')) + '</li><li>' + esc(t('w_lv_c2')) + '</li><li>' + esc(t('w_lv_c3')) + '</li></ul><p>' + esc(t('w_lv_trade')) + '</p>' +
         openNote('w_lv_value_open') + schoolsCtx('<li>' + esc(t('w_lv_maliki')) + '</li><li>' + esc(t('w_lv_value')) + '</li><li>' + esc(t('n_camels_hanafi_120')) + '</li>'), LV.sources],
       harvest: [t('w_hv_h'), evBlock(H.evidence) + '<p>' + esc(t('w_hv_p')) + '</p><ul><li>' + esc(t('w_hv_r1')) + '</li><li>' + esc(t('w_hv_r2')) + '</li><li>' + esc(t('w_hv_r3')) + '</li></ul><p>' + esc(t('w_hv_nisab')) + '</p>' +
         openNote('w_hv_open') + schoolsCtx('<li>' + esc(t('w_hv_hanafi')) + '</li><li>' + esc(t('w_hv_costs')) + '</li>'), H.sources],
@@ -218,6 +219,12 @@
   function route() { const h = (location.hash || '').replace(/^#\/?/, ''); view = ['home', 'wealth', 'farm', 'learn', 'settings'].includes(h) ? h : 'home'; render(); const m = $('#main'); if (m && document.activeElement !== m && routed) m.focus({ preventScroll: true }); routed = true; window.scrollTo(0, 0); }
   let routed = false;
   const NAV = [['home', 'home', 'navHome'], ['wealth', 'wealth', 'navWealth'], ['farm', 'farm', 'navFarm', 'navFarmShort'], ['learn', 'learn', 'navLearn']];
+  // shown once after v1 data loads under the v2 rules: what changed, and a one-tap way back to the previous choices
+  function rulesNotice() {
+    if (S.notice !== 'rules2') return '';
+    return '<section class="notice" aria-labelledby="rn-h"><h2 id="rn-h" tabindex="-1">' + esc(t('rulesNewH')) + '</h2><p>' + esc(t('rulesNewP')) + '</p><ul><li>' + esc(t('rulesNewDebts')) + '</li><li>' + esc(t('rulesNewShares')) + '</li></ul>' +
+      '<div class="row"><button class="btn p" type="button" data-act="rulesKeep">' + esc(t('rulesKeep')) + '</button><button class="btn" type="button" data-act="rulesOk">' + esc(t('rulesOk')) + '</button><a class="btn q" href="#/settings">' + esc(t('rulesSettings')) + '</a></div></section>';
+  }
   function shell(inner, aside) {
     const nav = (cls) => NAV.map(([v, i, k, ks]) => '<a href="#/' + v + '"' + (view === v ? ' aria-current="page"' : '') + (cls === 'tabs' && ks ? ' aria-label="' + esc(t(k)) + '"' : '') + '>' + ic(i) + '<span>' + esc(t(cls === 'tabs' && ks ? ks : k)) + '</span></a>').join('') + (cls === 'side' ? '<a href="#/settings"' + (view === 'settings' ? ' aria-current="page"' : '') + '>' + ic('gear') + '<span>' + esc(t('navSettings')) + '</span></a>' : '');
     const today = todayIso();
@@ -225,7 +232,7 @@
       '<button class="ib" type="button" data-act="hide" aria-pressed="' + (S.set.hide ? 'true' : 'false') + '" aria-label="' + esc(t('hideAmounts')) + '" title="' + esc(t('hideAmounts')) + '">' + ic(S.set.hide ? 'eyeoff' : 'eye') + '</button>' +
       '<button class="ib" type="button" data-act="lang" aria-label="' + esc(t('language')) + '" title="' + esc(t('language')) + '">' + ic('globe') + '<span>' + esc(L === 'zh-Hans' ? '中文' : L.toUpperCase()) + '</span></button>' +
       '<a class="ib" href="#/settings" aria-label="' + esc(t('navSettings')) + '" title="' + esc(t('navSettings')) + '"' + (view === 'settings' ? ' aria-current="page"' : '') + '>' + ic('gear') + '</a></div></header>' +
-      '<div class="lay' + (aside ? '' : ' wide') + '"><nav class="side" aria-label="' + esc(t('app')) + '">' + nav('side') + '</nav><main id="main" tabindex="-1">' + inner + foot() + '</main>' + (aside ? '<aside class="aside" aria-label="' + esc(t('yourZakat')) + '">' + aside + '</aside>' : '') + '</div>' +
+      '<div class="lay' + (aside ? '' : ' wide') + '"><nav class="side" aria-label="' + esc(t('app')) + '">' + nav('side') + '</nav><main id="main" tabindex="-1">' + rulesNotice() + inner + foot() + '</main>' + (aside ? '<aside class="aside" aria-label="' + esc(t('yourZakat')) + '">' + aside + '</aside>' : '') + '</div>' +
       '<nav class="tabs" aria-label="' + esc(t('app')) + '">' + nav('tabs') + '</nav>';
   }
   const foot = () => '<div class="foot">' + SUMMIT + '<span>' + esc(t('madeBy')) + '</span><a href="/privacy/zakati/' + (L === 'ar' || L === 'fr' ? '?lang=' + L : '') + '">' + esc(t('privacy')) + '</a><a href="/solutions/faith/zakati/' + (L === 'ar' || L === 'fr' ? '?lang=' + L : '') + '">' + esc(t('about')) + '</a></div>';
@@ -298,7 +305,7 @@
     const main = '<h1>' + esc(t('navWealth')) + '</h1><p class="muted">' + esc(t('wealthLead')) + '</p>' + band(ART.scale()) + priceBanner() +
       '<section class="card sec" aria-labelledby="mine"><h2 id="mine">' + esc(t('whatIOwn')) + '</h2>' + breakdown(c, true) + '</section>' +
       '<section class="sec" aria-labelledby="add"><h2 id="add">' + esc(t('addSomething')) + '</h2><div class="tiles">' + tiles + '</div></section>' +
-      '<section class="card sec" aria-labelledby="dh"><h2 id="dh">' + esc(t('debtsH')) + '</h2><p class="muted">' + esc(t('debtsLead')) + '</p><p class="small"><b>' + esc(c.w.debtMode === 'deduct' ? t('debtsModeYes', schoolName(S.set.school)) : t('debtsModeNo', schoolName(S.set.school))) + '</b> <button class="why" type="button" data-why="debts">' + esc(t('why')) + '</button></p><button class="btn" type="button" data-act="addDebt">' + ic('plus') + esc(t('addDebt')) + '</button></section>';
+      '<section class="card sec" aria-labelledby="dh"><h2 id="dh">' + esc(t('debtsH')) + '</h2><p class="muted">' + esc(t('debtsLead')) + '</p><p class="small"><b>' + esc(S.set.debts !== 'auto' ? t(c.w.debtMode === 'deduct' ? 'debtsModeMineYes' : 'debtsModeMineNo') : isTexts() ? t(c.w.debtMode === 'deduct' ? 'debtsModeYes' : 'debtsModeTexts', schoolName(S.set.school)) : t(c.w.debtMode === 'deduct' ? 'debtsModeYes' : 'debtsModeNo', schoolName(S.set.school))) + '</b> <button class="why" type="button" data-why="debts">' + esc(t('why')) + '</button></p><button class="btn" type="button" data-act="addDebt">' + ic('plus') + esc(t('addDebt')) + '</button></section>';
     return shell(main, asideSum(c));
   }
   function herdCard(k, e, c) {
@@ -348,7 +355,7 @@
       '<section class="card sec hv" aria-labelledby="hvq"><h2 id="hvq">' + esc(t('hadithH')) + '</h2><p class="small muted">' + esc(t('hadithLead')) + '</p><ul class="evl">' + R.evidence.list.map((id) => evItem(id, true)).join('') + '</ul></section>' +
       '<section class="card sec" aria-labelledby="oq"><h2 id="oq">' + esc(t('openQs')) + '</h2><p>' + esc(t('openLead')) + '</p><ul class="oql">' + open.map(([k, h]) => '<li><button class="why wide" type="button" data-why="' + k + '">' + esc(t(h)) + '</button></li>').join('') + '</ul></section>' +
       '<section class="card sec"><h2>' + esc(t('w_nisab_h')) + '</h2>' + evBlock(W2.nisab.silver.evidence.concat(W2.nisab.gold.evidence, W2.rate.lunar.evidence, W2.hawl.evidence)) + '<p>' + esc(t('w_nisab_p')) + '</p><ul><li>' + esc(t('w_nisab_gold')) + '</li><li>' + esc(t('w_nisab_silver')) + '</li></ul><p>' + esc(t('w_rate_p')) + '</p></section>' +
-      '<section class="card sec"><h2>' + esc(t('lvH')) + '</h2>' + evBlock(LV.evidence) + '<p>' + esc(t('w_lv_p')) + '</p>' + condT + KINDS.map(([k]) => tableLv(k)).join('') + '<h3>' + esc(t('lvAges')) + '</h3><ul>' + ages + '</ul><p>' + esc(t('w_lv_value')) + '</p><p>' + esc(t('w_lv_trade')) + '</p></section>' +
+      '<section class="card sec"><h2>' + esc(t('lvH')) + '</h2>' + evBlock(LV.evidence) + '<p>' + esc(t('w_lv_p')) + '</p>' + condT + (isTexts() ? openNote('w_lv_inferred') : '') + KINDS.map(([k]) => tableLv(k)).join('') + '<h3>' + esc(t('lvAges')) + '</h3><ul>' + ages + '</ul><p>' + esc(t('w_lv_value')) + '</p><p>' + esc(t('w_lv_trade')) + '</p></section>' +
       '<section class="card sec"><h2>' + esc(t('hvH')) + '</h2>' + evBlock(H.evidence) + '<p>' + esc(t('w_hv_p')) + '</p><p>' + esc(t('w_hv_nisab')) + '</p>' + rateT + catT + '<p class="small muted">' + esc(t('textsCol')) + ' ' + esc(t('w_hv_hanafi')) + '</p>' + costT + '</section>' +
       '<section class="card sec"><h2>' + esc(t('scholarsSources')) + '</h2><ul class="src">' + src + '</ul><p class="small muted"><a href="https://tanzil.net/" target="_blank" rel="noopener noreferrer">' + esc(t('quranText')) + '</a></p><p class="small muted">' + esc(t('noEndorse')) + '</p></section>';
     return shell(main, '');
@@ -502,9 +509,9 @@
     applyTheme(); const app = $('#app');
     if (!R) { app.innerHTML = '<main class="setup" id="main"><p>' + esc(t('loading')) + '</p></main>'; return; }
     if (!S.done) { app.innerHTML = vSetup(); return; }
-    const c = calc(), onH1 = document.activeElement && document.activeElement.matches('#main h1');
+    const c = calc(), ae = document.activeElement, onH1 = ae && ae.matches('#main h1'), onRn = ae && ae.id === 'rn-h';
     app.innerHTML = view === 'wealth' ? vWealth(c) : view === 'farm' ? vFarm(c) : view === 'learn' ? vLearn(c) : view === 'settings' ? vSettings(c) : vHome(c);
-    if (onH1) { const h = $('#main h1'); if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); } } // a price refresh keeps the heading focus
+    if (onRn && $('#rn-h')) $('#rn-h').focus({ preventScroll: true }); else if (onH1) { const h = $('#main h1'); if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); } } // a price refresh keeps the heading focus
   }
   // live updates on the farm screen without losing focus
   function softUpdate() { const a = document.activeElement, id = a && a.id, s0 = a && a.selectionStart; render(); if (id && $('#' + id)) { const e = $('#' + id); e.focus(); try { if (s0 != null) e.setSelectionRange(s0, s0); } catch (x) { /* select */ } } }
@@ -523,6 +530,11 @@
     if (a === 'close') return closeDlg();
     if (a === 'next') { if (step === 2) { S.set.cur = $('#u-cur').value; if (!S.set.school) S.set.school = 'texts'; save(); } if (step === 1 && !S.set.lang) { S.set.lang = L; save(); } step++; render(); $('#main').focus(); return; }
     if (a === 'back') { step = Math.max(1, step - 1); render(); $('#main').focus(); return; }
+    if (a === 'rulesKeep' || a === 'rulesOk') {
+      if (a === 'rulesKeep') { S.set.debts = 'deduct'; for (const it of S.items) if (it.type === 'shares' && it.mode !== 'trade' && !it.pct) it.pct = '25'; }
+      S.notice = ''; save(); render(); const h1 = $('#main h1'); if (h1) { h1.setAttribute('tabindex', '-1'); h1.focus(); }
+      toast(t(a === 'rulesKeep' ? 'rulesKept' : 'rulesAccepted')); return;
+    }
     if (a === 'finish') { const n = rv('u-nisab'); if (!n) { $('#u-err').textContent = t('errNisab'); return; } S.set.nisab = n; S.done = true; save(); history.replaceState(null, '', '#/home'); route(); /* replaceState: no hashchange, so a second render cannot drop this focus */ const h1 = $('#main h1'); if (h1) { h1.setAttribute('tabindex', '-1'); h1.focus(); } if (ageDays() > 0.5) fetchPrices(false); return; }
     if (a === 'hide') { S.set.hide = !S.set.hide; save(); render(); return; }
     if (a === 'lang') return langDlg();
@@ -590,6 +602,7 @@
     render();
     try { await loadRules(); } catch (e) { $('#app').innerHTML = '<main class="setup" id="main"><p>' + esc(t('loadFail')) + '</p></main>'; return; }
     route();
+    if (S.notice === 'rules2' && $('#rn-h')) $('#rn-h').focus(); // the notice is the first thing read
     if (S.done && ageDays() > 0.5) fetchPrices(false);
     if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) navigator.serviceWorker.register('sw.js').catch(() => {});
   })();

@@ -155,5 +155,21 @@
   col_muslim: 'Sahih Muslim {0}',
   col_abudawud: 'Sunan Abi Dawud {0}',
   col_tirmidhi: 'Jami’ at-Tirmidhi {0}',
-  col_malik: 'Muwatta Malik, Book of Zakat'
+  col_malik: 'Muwatta Malik, Book of Zakat',
+  rulesNewH: 'Zakati’s rules have changed',
+  rulesNewP: 'Zakati now follows the Qur’an and Sunnah first, and uses the cautious option where the texts do not settle a question. With your saved data, two things changed:',
+  rulesNewDebts: 'Debts you owe are no longer deducted (before: deducted).',
+  rulesNewShares: 'Long-term shares with no percentage now count at 100% of their value (before: 25%).',
+  rulesKeep: 'Keep my previous choices',
+  rulesOk: 'Use the new defaults',
+  rulesSettings: 'Open Settings',
+  rulesKept: 'Previous choices kept: debts deducted, long-term shares at 25%.',
+  rulesAccepted: 'New defaults in use. You can change them in Settings.',
+  debtsModeTexts: 'Cautious default (the texts don’t settle this): debts are not deducted.',
+  debtsModeMineYes: 'Your setting: debts are deducted.',
+  debtsModeMineNo: 'Your setting: debts are not deducted.',
+  v_debts_none_ev: 'no direct text; the general command to pay zakat',
+  gn_mursal: 'At-Tirmidhi said the chain without Mu’adh (mursal) is more authentic.',
+  toVerify: 'to verify',
+  w_lv_inferred: 'Under the Qur’an and Sunnah setting, only grazing animals are counted and working animals are left out. This is inferred from Bukhari 1454 (“grazing sheep”) and Abu Dawud 1572 (“nothing on working cattle”), not stated as a general rule. It is the less cautious choice: the Maliki school counts fed and working animals too.'
 };
