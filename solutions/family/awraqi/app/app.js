@@ -134,7 +134,7 @@
   Aw.maskNum = maskNum;
   const holderOf = (d) => d.holder || t('Me');
   const dcard = (d) => { const k = KINDS[d.kind] || KINDS.other; const st = Aw.status(d);
-    return '<a class="dcard ' + esc(own(KINDS, d.kind) ? d.kind : 'other') + '" href="#/doc/' + esc(d.id) + '" aria-label="' + esc(Aw.kindName(d.kind) + ', ' + holderOf(d) + ', ' + (st.n == null ? t('No expiry date') : st.n < 0 ? t('Expired {0} ago', span(st.n)) : t('{0} left', span(st.n)))) + '">' +
+    return '<a class="dcard ' + esc(own(KINDS, d.kind) ? d.kind : 'other') + '" href="#/doc/' + esc(d.id) + '">' + '<span class="sr">' + esc(holderOf(d) + ', ' + (st.n == null ? t('No expiry date') : st.n < 0 ? t('Expired {0} ago', span(st.n)) : t('{0} left', span(st.n)))) + '</span>' +
       '<span class="k">' + ic(k.i) + esc(d.label || Aw.kindName(d.kind)) + '</span><span class="chipi"></span>' +
       '<span class="exp">' + ring(d) + '<small>' + esc(st.n == null ? '—' : st.n < 0 ? t('expired') : span(st.n)) + '</small></span>' +
       '<span class="who">' + esc([d.given, d.surname].filter(Boolean).join(' ') || holderOf(d)) + '</span>' +
@@ -146,7 +146,7 @@
     const R = (n) => { if (n == null) return 104; if (n < 0) return 10; const m = n / 30.44; return m <= 3 ? 14 + m * 9 : m <= 6 ? 41 + (m - 3) * 8.3 : m <= 12 ? 66 + (m - 6) * 3.7 : Math.min(104, 88 + (m - 12) * 1.33); };
     const col = (s) => (s === 'bad' ? 'var(--bad)' : s === 'warn' ? 'var(--sand)' : s === 'none' ? 'var(--mute)' : 'var(--acc)');
     const ds = docs.filter((d) => d.expiry); const n = Math.max(1, ds.length);
-    const dots = ds.map((d, i) => { const st = Aw.status(d), a = (i / n) * 2 * Math.PI - Math.PI / 2 + 0.4, r = R(st.n); return '<a href="#/doc/' + esc(d.id) + '" aria-label="' + esc(Aw.kindName(d.kind) + ', ' + holderOf(d)) + '"><circle cx="' + (110 + r * Math.cos(a)).toFixed(1) + '" cy="' + (110 + r * Math.sin(a)).toFixed(1) + '" r="7.5" fill="' + col(st.s) + '" stroke="var(--paper)" stroke-width="2.5"/></a>'; }).join('');
+    const dots = ds.map((d, i) => { const st = Aw.status(d), a = (i / n) * 2 * Math.PI - Math.PI / 2 + 0.4, r = R(st.n); return '<g data-doc="' + esc(d.id) + '" style="cursor:pointer"><circle cx="' + (110 + r * Math.cos(a)).toFixed(1) + '" cy="' + (110 + r * Math.sin(a)).toFixed(1) + '" r="7.5" fill="' + col(st.s) + '" stroke="var(--paper)" stroke-width="2.5"/></g>'; }).join('');
     const ringsL = [[41, '3'], [66, '6'], [88, '12']];
     return '<svg viewBox="0 0 220 220" role="img" aria-labelledby="rd-t"><title id="rd-t">' + esc(t('Expiry radar: the closer to the centre, the sooner a paper expires')) + '</title>' +
       '<defs><radialGradient id="rdg"><stop offset="0" stop-color="var(--acc)" stop-opacity=".16"/><stop offset="1" stop-color="var(--acc)" stop-opacity="0"/></radialGradient><linearGradient id="swg" x1="0" x2="1"><stop offset="0" stop-color="var(--acc)" stop-opacity="0"/><stop offset="1" stop-color="var(--acc)" stop-opacity=".28"/></linearGradient></defs>' +
@@ -206,6 +206,7 @@
       '<div class="wall" style="margin-top:16px"><a class="addcard" href="#/add">' + ic('plus') + '<span>' + esc(t('Add a paper')) + '</span><small class="mute">' + esc(t('Scan the code with the camera, or type it')) + '</small></a></div>' +
       (!docs.length ? '<div class="note" style="margin-top:16px">' + ic('spark') + '<div><p style="margin:0 0 8px">' + esc(t('Want to see how it works first? Add a sample passport (the ICAO specimen, not a real person). Delete it any time.')) + '</p><button class="btn sm" type="button" id="sample">' + esc(t('Add the samples')) + '</button></div></div>' : '') + quick();
     const ab = $('#allics'); if (ab) ab.onclick = () => calSheet(docs);
+    $$('[data-doc]').forEach((g) => { g.onclick = () => { location.hash = '#/doc/' + g.dataset.doc; }; }); // the legend beside it has the same links for keyboards
     const sb = $('#sample'); if (sb) sb.onclick = async () => { for (const d of samples()) await Aw.saveDoc(d); route(); Aw.toast(t('Samples added.')); };
   };
   function quick() {

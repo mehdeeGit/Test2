@@ -36,7 +36,7 @@
     draw();
     let layer = null;
     const markers = () => { if (!map) return; if (layer) layer.remove(); layer = window.L.layerGroup().addTo(map);
-      missions.list.filter((m) => m.lat).forEach((m) => { const mk = window.L.marker([m.lat, m.lon], { icon: window.L.divIcon({ html: pinSVG(mine() === m.id), className: '', iconSize: [34, 44], iconAnchor: [17, 43], popupAnchor: [0, -38] }), title: L(m.city), alt: L(m.city), keyboard: true });
+      missions.list.filter((m) => m.lat).forEach((m) => { const mk = window.L.marker([m.lat, m.lon], { icon: window.L.divIcon({ html: pinSVG(mine() === m.id), className: '', iconSize: [34, 44], iconAnchor: [17, 43], popupAnchor: [0, -38] }), title: L(m.city), alt: L(m.city), keyboard: false }); // keyboard and screen reader users get the same in the list below
         const div = document.createElement('div'); div.innerHTML = '<b>' + esc(L(m.city)) + '</b><br><span dir="ltr">' + esc(m.address) + '</span><br><a href="#m-' + esc(m.id) + '">' + esc(t('Details')) + '</a> · <a href="' + esc(dirs(m)) + '" target="_blank" rel="noopener noreferrer">' + esc(t('Directions')) + '</a>';
         mk.bindPopup(div); mk.addTo(layer); }); };
     const fit = () => { if (!map) return; const pts = list().filter((m) => m.lat).map((m) => [m.lat, m.lon]); if (here) pts.push(here); if (pts.length === 1) map.setView(pts[0], 13); else if (pts.length) map.fitBounds(pts, { padding: [30, 30], maxZoom: 12 }); };

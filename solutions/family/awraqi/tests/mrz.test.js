@@ -50,6 +50,12 @@ ok(r.ok && r.valid, 'extra filler at the end of the lines is cut', r);
 r = M.parse(['P<UTOERIKSSON<<ANNA<MARIA<<<<<<<<<<<<<<<<<', 'L898902C36UTO7408122F1204159ZE184226B<<<10'].join('\n'), { now });
 ok(r.ok && r.format === 'TD3', 'missing filler is padded', r);
 
+// a stray character inserted by OCR (seen with the live camera): dropped because exactly one deletion fixes every check
+r = M.parse('P<UTOERIKSSON<<ANNA<MARIA<<<<<<<<<<<<<<<<<<<\nL898902C36UT07408122F12041597ZE184226B<<<<<10\n', { now });
+ok(r.ok && !r.valid, 'two different deletions both satisfy the check digits here (mod-10 collision): the parser refuses to guess', r.checks);
+r = M.parse('P<UTOERIKSSON<<ANNA<MARIA<<<<<<<<<<<<<<<<<<<\nL898902C36UTO74081822F1204159ZE184226B<<<<<10\n', { now });
+ok(r.ok && r.valid && r.birth === '1974-08-12' && r.repairedFields.includes('line'), 'a stray character with only one fix is removed, and flagged', r.checks);
+
 // what must NOT pass
 r = M.parse(['P<UTOERIKSSON<<ANNA<MARIA<<<<<<<<<<<<<<<<<<<', 'L898902C36UTO7408122F1204158ZE184226B<<<<<10'].join('\n'), { now });
 ok(r.ok && !r.valid && r.checks.expiryCd === false && r.expiry === '2012-04-15', 'a changed expiry check digit is flagged, never silently rewritten', r.checks);

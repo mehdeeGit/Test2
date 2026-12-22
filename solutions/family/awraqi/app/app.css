@@ -104,7 +104,7 @@ bdi,.ltr{unicode-bidi:isolate}
 .chip{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:999px;font-size:.78rem;font-weight:650;background:var(--tint);color:var(--ink-soft);line-height:1.5;text-decoration:none;white-space:nowrap}
 .chip .ic{width:15px;height:15px}
 .chip.ok{background:var(--ok-wash);color:var(--ok)}.chip.warn{background:var(--warn-wash);color:var(--warn)}.chip.bad{background:var(--bad-wash);color:var(--bad)}.chip.info{background:var(--info-wash);color:var(--info)}.chip.sand{background:var(--sand-wash);color:var(--sand-text)}
-a.chip{min-height:32px}
+a.chip{min-height:44px;padding:6px 12px}
 a.chip:hover{text-decoration:underline}
 .note{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:var(--r-sm);background:var(--info-wash);color:var(--ink);font-size:.92rem}
 .note .ic{color:var(--info);margin-top:2px}
@@ -128,7 +128,7 @@ textarea.in{min-height:96px;resize:vertical}
 .hint{font-size:.84rem;color:var(--mute);margin-top:5px}
 .err{font-size:.86rem;color:var(--bad);margin-top:5px;font-weight:600}
 .seg{display:inline-flex;background:var(--tint);border-radius:14px;padding:4px;gap:4px;flex-wrap:wrap}
-.seg button{min-height:42px;padding:0 14px;border:0;border-radius:11px;background:transparent;cursor:pointer;font-weight:650;color:var(--ink-soft)}
+.seg button{min-height:44px;padding:0 14px;border:0;border-radius:11px;background:transparent;cursor:pointer;font-weight:650;color:var(--ink-soft)}
 .seg button[aria-pressed=true]{background:var(--paper);color:var(--ink);box-shadow:var(--shadow)}
 .list{list-style:none;margin:0;padding:0}
 .empty{padding:28px 16px;text-align:center;color:var(--mute)}
@@ -302,7 +302,7 @@ textarea.in{min-height:96px;resize:vertical}
 .mcard .btns .btn{flex:0 1 auto}
 .pinm{width:34px;height:44px;filter:drop-shadow(0 3px 4px rgba(0,0,0,.35))}
 .leaflet-popup-content{font:14px/1.45 var(--font)}
-.leaflet-control-attribution{font-size:11px}
+.leaflet-control-attribution{font-size:11px;background:#fff!important;color:#333!important}
 .leaflet-control-attribution a{color:#1F5AA6}
 .ccfilter{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px}
 .ccfilter button{flex:none;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--paper);cursor:pointer;font-weight:650}

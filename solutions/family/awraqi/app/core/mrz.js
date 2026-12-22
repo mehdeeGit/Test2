@@ -103,6 +103,19 @@
   /** parse(text) -> { ok, format, fields..., checks: {name: bool}, valid: all checks pass, repaired: n, lines } or { ok:false, error } */
   function parse(text, opts) {
     const lines = Array.isArray(text) ? text.map((l) => String(l).toUpperCase().replace(/\s+/g, '')) : cleanLines(text);
+    const first = parseLines(lines, opts); if (!first.ok || first.valid) return first;
+    // OCR sometimes adds one stray character to a line (a speck read as a letter). Try dropping each character of an
+    // over-long line in turn; keep a version only if it makes every check digit agree, and only if exactly one does.
+    const W = { TD1: 30, TD2: 36, MRVB: 36, TD3: 44, MRVA: 44 }[first.format];
+    const hits = [];
+    lines.forEach((l, li) => { if (l.length !== W + 1 && l.length !== W + 2) return; const seen = new Set();
+      for (let i = 0; i < l.length; i++) { const cand = l.slice(0, i) + l.slice(i + 1); if (seen.has(cand)) continue; seen.add(cand);
+        const ls = lines.slice(); ls[li] = cand.length > W && /<$/.test(cand) ? cand.slice(0, W) : cand; const r = parseLines(ls, opts); if (r.ok && r.valid && !r.repaired) hits.push(r); } }); // a deletion that also needs a letter swap is a guess: refused
+    const uniq = [...new Map(hits.map((r) => [r.lines.join('|'), r])).values()];
+    if (uniq.length === 1) { const r = uniq[0]; r.repaired += 1; r.repairedFields = r.repairedFields.concat(['line']); return r; }
+    return first;
+  }
+  function parseLines(lines, opts) {
     const d = detect(lines); if (!d) return { ok: false, error: 'no_mrz', lines };
     let f = normalise(d.fmt, split(d.fmt, d.lines)); let checks = verify(d.fmt, f); let repaired = [];
     if (!Object.values(checks).every(Boolean)) { repaired = repair(d.fmt, f, checks); if (repaired.length) checks = verify(d.fmt, f); }

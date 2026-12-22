@@ -31,8 +31,8 @@
   Aw.ocrEngine = getEngine;
   const dropEngine = async () => { if (engine) { const e = engine; engine = null; try { await e.terminate(); } catch (x) { /* gone */ } } };
   // grey, contrast stretched, scaled so a character is about 40 px tall: what Tesseract reads best
-  function prep(src, sx, sy, sw, sh) {
-    const c = document.createElement('canvas'), s = Math.max(1, Math.min(3, 1500 / sw)); c.width = Math.round(sw * s); c.height = Math.round(sh * s);
+  function prep(src, sx, sy, sw, sh, target) {
+    const c = document.createElement('canvas'), s = Math.max(0.6, Math.min(3, (target || 1500) / sw)); c.width = Math.round(sw * s); c.height = Math.round(sh * s);
     const g = c.getContext('2d', { willReadFrequently: true }); g.imageSmoothingQuality = 'high'; g.drawImage(src, sx, sy, sw, sh, 0, 0, c.width, c.height);
     const out = SC.enhance(toImg(c), 'gray'); g.putImageData(new ImageData(out.data, out.width, out.height), 0, 0); return c;
   }
@@ -59,7 +59,7 @@
         st(tries < 3 ? t('Hold the code inside the frame, flat and lit…') : tries < 8 ? t('Closer, and avoid reflections…') : t('Still trying. You can also type the lines.'));
         const box = $('#mcam', sh.el).getBoundingClientRect(), vw = video.videoWidth, vh = video.videoHeight, s = Math.max(box.width / vw, box.height / vh), ox = (vw * s - box.width) / 2, oy = (vh * s - box.height) / 2;
         const fx = box.width * 0.03, fy = box.height * (1 - 0.12 - 0.3), fw = box.width * 0.94, fh = box.height * 0.32;
-        const c = prep(video, (fx + ox) / s, (fy + oy) / s, fw / s, fh / s);
+        const c = prep(video, (fx + ox) / s, (fy + oy) / s, fw / s, fh / s, [1500, 1150, 1850, 1300][tries % 4]); // a new scale each frame: OCR slips rarely repeat
         let r; try { r = await readCanvas(w, c); } catch (e) { break; }
         if (!alive || consider(r)) return;
         await new Promise((res) => setTimeout(res, 120));
@@ -67,7 +67,7 @@
     }
     $('#muse', sh.el).onclick = () => { if (best) done(best); };
     $('#mfile', sh.el).onchange = async (e) => { const f = e.target.files[0]; if (!f) return; stopCam(video); st(t('Reading the photo…')); const c0 = await fileToCanvas(f, 2600);
-      try { const w = await getEngine(prog); for (const [a, b] of [[0.55, 0.45], [0.66, 0.34], [0, 1], [0.4, 0.6]]) { if (!alive) break; const r = await readCanvas(w, prep(c0, 0, c0.height * a, c0.width, c0.height * b)); if (consider(r)) { wipe(c0); return; } } } catch (x) { /* reported below */ }
+      try { const w = await getEngine(prog); for (const [a, b, z] of [[0.55, 0.45, 1500], [0.66, 0.34, 1500], [0.55, 0.45, 1150], [0.66, 0.34, 1850], [0, 1, 1500], [0.4, 0.6, 1300]]) { if (!alive) break; const r = await readCanvas(w, prep(c0, 0, c0.height * a, c0.width, c0.height * b, z)); if (consider(r)) { wipe(c0); return; } } } catch (x) { /* reported below */ }
       wipe(c0); if (alive) st(best ? t('Read, but not every check digit matches. Use what was read and correct it, or try a sharper photo.') : t('No code found in this photo. Try a sharper, straight photo of the photo page.')); };
     if (camOK()) openCam(video).then(() => { if (alive) loop(); else stopCam(video); }).catch(() => { $('#mcam', sh.el).hidden = true; st(t('No camera here (or it was refused). Use a photo, or type the lines.')); });
     else { $('#mcam', sh.el).hidden = true; st(t('No camera here. Use a photo, or type the lines.')); }
