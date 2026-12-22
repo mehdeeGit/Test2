@@ -1355,6 +1355,26 @@
         "ar": "مُدِّد مرتين: من 30 جوان إلى 30 جويلية ثم إلى الأربعاء 30 سبتمبر 2026. كانت الرزنامات المطبوعة خاطئة طيلة ثلاثة أشهر.",
         "en": "Extended twice: from 30 June to 30 July, then to Wednesday 30 September 2026. A printed calendar was wrong for three months."
       }
+    },
+    {
+      "key": "irg_solde:2025",
+      "date": "2026-07-30",
+      "src": "dgi_2026_07",
+      "note": {
+        "fr": "Le solde est payé avec la G50 de juin, prorogée au 30 juillet 2026 par la DGI.",
+        "ar": "يُدفع الرصيد مع G50 لشهر جوان، الذي مددته المديرية العامة للضرائب إلى 30 جويلية 2026.",
+        "en": "The balance is paid with the June G50, which the DGI extended to 30 July 2026."
+      }
+    },
+    {
+      "key": "ibs_solde:2025",
+      "date": "2026-07-30",
+      "src": "dgi_2026_07",
+      "note": {
+        "fr": "Le solde est payé avec la G50 de juin, prorogée au 30 juillet 2026 par la DGI.",
+        "ar": "يُدفع الرصيد مع G50 لشهر جوان، الذي مددته المديرية العامة للضرائب إلى 30 جويلية 2026.",
+        "en": "The balance is paid with the June G50, which the DGI extended to 30 July 2026."
+      }
     }
   ],
   "penalties": {
