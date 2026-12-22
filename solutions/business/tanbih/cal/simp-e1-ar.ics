@@ -1,0 +1,1336 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Auress Labs//Tanbih 1//AR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:تنبيه · الآجال · مهنة حرة في النظا
+ م المبسط (أرباح المهن غير التجارية)
+X-WR-TIMEZONE:Africa/Algiers
+X-WR-CALDESC:تنبيه (Auress Labs): معلومات من النصوص ا
+ لرسمية وليست استشارة جبائية. تحققوا لدى 
+ إدارتكم أو محاسبكم.
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:g50_q:2026-Q4-simp-e1-ar@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20270120
+DTEND;VALUE=DATE:20270121
+SUMMARY:التصريح الفصلي G50 (الرسم على القيمة ا
+ لمضافة والاقتطاعات)
+DESCRIPTION:عن الفصل الرابع 2026\nالخاضعون للنظا
+ م المبسط للمهن غير التجارية: يُصرَّح بال
+ رسم على القيمة المضافة ويُدفع كل فصل في أ
+ جل أقصاه 20 من الشهر الموالي، مع الضريبة ا
+ لمقتطعة من أجور الفصل.\nالسند القانوني : CT
+ CA art. 78 bis (LFC 2022\, art. 17) \; CIDTA art. 26 et 129-1\nCode des ta
+ xes sur le chiffre d'affaires\, édition 2026 (DGI) https://www.mfdgi.gov.
+ dz/files/803/2026/3725/CodedesTaxessurle-Chiffred-Affaires2026fr\nCode des
+  impôts directs et taxes assimilées\, édition 2026 (DGI) https://www.mf
+ dgi.gov.dz/files/803/2026/3726/CodedesImpotsDirectsetTaxesAssimilees2026fr
+ \nتم التحقق في 22 ديسمبر 2026\nتنبيه (Auress Labs): 
+ معلومات من النصوص الرسمية وليست استشارة 
+ جبائية. تحققوا لدى إدارتكم أو محاسبكم.
+CATEGORIES:الضرائب
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=ar
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:التصريح الفصلي G50 (الرسم على القيمة
+  المضافة والاقتطاعات)
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:التصريح الفصلي G50 (الرسم على القيمة
+  المضافة والاقتطاعات)
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tfp_ta:2027-1-simp-e1-ar@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20270120
+DTEND;VALUE=DATE:20270121
+SUMMARY:TFP / TA · الرسم على التكوين المهني ورسم 
+ التمهين: تصريح السداسي
+DESCRIPTION:السداسي المنقضي\nالمستخدمون الذين 
+ لا يخصصون 1 % من كتلة الأجور للتكوين و1 % لل
+ تمهين. يجب التصريح ولو بدون مبلغ. لا يخص ر
+ سم التكوين المستخدمين الذين يشغلون أقل م
+ ن 20 أجيراً.\nالسند القانوني : CIDTA art. 196 bis à 1
+ 96 septies (LF 2022\, art. 56 \; LF 2026\, art. 21)\nCode des impôts dire
+ cts et taxes assimilées\, édition 2026 (DGI) https://www.mfdgi.gov.dz/fi
+ les/803/2026/3726/CodedesImpotsDirectsetTaxesAssimilees2026fr\nLoi n° 25-
+ 17 portant loi de finances pour 2026 (JO n° 88 de 2025) https://www.jorad
+ p.dz/FTP/jo-francais/2025/F2025088.pdf\nتم التحقق في 22 ديسم
+ بر 2026\nتنبيه (Auress Labs): معلومات من النصوص ال
+ رسمية وليست استشارة جبائية. تحققوا لدى إ
+ دارتكم أو محاسبكم.
+CATEGORIES:الضرائب
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=ar
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:TFP / TA · الرسم على التكوين المهني ور
+ سم التمهين: تصريح السداسي
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:TFP / TA · الرسم على التكوين المهني ور
+ سم التمهين: تصريح السداسي
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:cnas_das:2026-simp-e1-ar@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20270130
+DTEND;VALUE=DATE:20270131
+SUMMARY:التصريح السنوي بالأجور والأجراء (DAS)
+DESCRIPTION:سنة 2026\nكل المستخدمين: خلال 30 يوماً 
+ من نهاية السنة.\nيصادف نهاية الأسبوع: لا ن
+ ص يؤجل الأجل، أودعوا قبله.\nالسند القانون
+ ي : Loi n° 83-14\, art. 14\nLoi n° 83-14 du 2 juillet 1983 relative aux
+  obligations des assujettis en matière de sécurité sociale (JO n° 28 d
+ e 1983)\, modifiée par la loi n° 86-15 https://cnas.dz/fr/employeur/\nCN
+ AS\, espace employeur https://cnas.dz/fr/employeur/\nتم التحقق ف
+ ي 22 ديسمبر 2026\nتنبيه (Auress Labs): معلومات من ا
+ لنصوص الرسمية وليست استشارة جبائية. تحقق
+ وا لدى إدارتكم أو محاسبكم.
+CATEGORIES:الضمان الاجتماعي
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=ar
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:التصريح السنوي بالأجور والأجراء (DA
+ S)
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:التصريح السنوي بالأجور والأجراء (DA
+ S)
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:cnas_q:2026-Q4-simp-e1-ar@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20270130
+DTEND;VALUE=DATE:20270131
+SUMMARY:CNAS · الصندوق الوطني للتأمينات الاجتم
+ اعية: تصريح واشتراكات الفصل
+DESCRIPTION:الفصل الرابع 2026\nالمستخدمون الذين 
+ يشغلون أقل من 10 أجراء: خلال 30 يوماً من نها
+ ية الفصل.\nيصادف نهاية الأسبوع: لا نص يؤجل
+  الأجل، أودعوا قبله.\nالسند القانوني : Loi n
+ ° 83-14\, art. 21 (loi n° 86-15\, art. 118) \; majoration : art. 24\nLoi
+  n° 83-14 du 2 juillet 1983 relative aux obligations des assujettis en ma
+ tière de sécurité sociale (JO n° 28 de 1983)\, modifiée par la loi n
+ ° 86-15 https://cnas.dz/fr/employeur/\nCNAS\, espace employeur https://cn
+ as.dz/fr/employeur/\nتم التحقق في 22 ديسمبر 2026\nتنبي
+ ه (Auress Labs): معلومات من النصوص الرسمية وليس
+ ت استشارة جبائية. تحققوا لدى إدارتكم أو م
+ حاسبكم.
+CATEGORIES:الضمان الاجتماعي
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=ar
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:CNAS · الصندوق الوطني للتأمينات الاج
+ تماعية: تصريح واشتراكات الفصل
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:CNAS · الصندوق الوطني للتأمينات الاج
+ تماعية: تصريح واشتراكات الفصل
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:casnos_base:2027-simp-e1-ar@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20270301
+DTEND;VALUE=DATE:20270302
+SUMMARY:CASNOS · كازنوس: التصريح بوعاء الاشتراك 
+ السنوي
+DESCRIPTION:اشتراك 2027\nغير الأجراء (التجار، الح
+ رفيون، المهن الحرة، المسيرون، المقاولون
+  الذاتيون). بدون تصريح، يمكن للصندوق اعتم
+ اد وعاء السنة السابقة مع زيادة 5 %.\nالسند 
+ القانوني : Décret exécutif n° 15-289\, art. 14 (décrets 22-121
+ \, 24-49 et 26-257)\nDécret exécutif n° 15-289 (sécurité sociale des 
+ non-salariés)\, art. 14 et 15\, dans la rédaction des décrets 22-121\, 
+ 24-49 et 26-257 (JO n° 53 du 23 juillet 2026) https://joradp.dz/FTP/jo-fr
+ ancais/2026/F2026053.pdf\nCASNOS https://www.casnos.com.dz/\nتم التح
+ قق في 22 ديسمبر 2026\nتنبيه (Auress Labs): معلومات 
+ من النصوص الرسمية وليست استشارة جبائية. 
+ تحققوا لدى إدارتكم أو محاسبكم.
+CATEGORIES:الضمان الاجتماعي
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=ar
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:CASNOS · كازنوس: التصريح بوعاء الاشتر
+ اك السنوي
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:CASNOS · كازنوس: التصريح بوعاء الاشتر
+ اك السنوي
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:irg_ac1:2027-simp-e1-ar@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20270320
+DTEND;VALUE=DATE:20270321
+SUMMARY:IRG · الضريبة على الدخل الإجمالي: التس
+ بيق الأول (30 %)
+DESCRIPTION:سنة 2027\nالأرباح الصناعية والتجارية
+  أو غير التجارية في النظام الحقيقي. لا تس
+ بيق في السنة الأولى.\nيصادف نهاية الأسبوع
+ : لا نص يؤجل الأجل، أودعوا قبله.\nالسند ال
+ قانوني : CIDTA art. 355 (LF 2026\, art. 26)\nCode des impôts direct
+ s et taxes assimilées\, édition 2026 (DGI) https://www.mfdgi.gov.dz/file
+ s/803/2026/3726/CodedesImpotsDirectsetTaxesAssimilees2026fr\nLoi n° 25-17
+  portant loi de finances pour 2026 (JO n° 88 de 2025) https://www.joradp.
+ dz/FTP/jo-francais/2025/F2025088.pdf\nتم التحقق في 22 ديسمب
+ ر 2026\nتنبيه (Auress Labs): معلومات من النصوص الر
+ سمية وليست استشارة جبائية. تحققوا لدى إد
+ ارتكم أو محاسبكم.
+CATEGORIES:الضرائب
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=ar
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:IRG · الضريبة على الدخل الإجمالي: ال
+ تسبيق الأول (30 %)
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:IRG · الضريبة على الدخل الإجمالي: ال
+ تسبيق الأول (30 %)
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:g50_q:2027-Q1-simp-e1-ar@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20270420
+DTEND;VALUE=DATE:20270421
+SUMMARY:التصريح الفصلي G50 (الرسم على القيمة ا
+ لمضافة والاقتطاعات)
+DESCRIPTION:عن الفصل الأول 2027\nالخاضعون للنظام 
+ المبسط للمهن غير التجارية: يُصرَّح بالرس
+ م على القيمة المضافة ويُدفع كل فصل في أجل
+  أقصاه 20 من الشهر الموالي، مع الضريبة الم
+ قتطعة من أجور الفصل.\nالسند القانوني : CTCA a
+ rt. 78 bis (LFC 2022\, art. 17) \; CIDTA art. 26 et 129-1\nCode des taxes 
+ sur le chiffre d'affaires\, édition 2026 (DGI) https://www.mfdgi.gov.dz/f
+ iles/803/2026/3725/CodedesTaxessurle-Chiffred-Affaires2026fr\nCode des imp
+ ôts directs et taxes assimilées\, édition 2026 (DGI) https://www.mfdgi.
+ gov.dz/files/803/2026/3726/CodedesImpotsDirectsetTaxesAssimilees2026fr\nت
+ م التحقق في 22 ديسمبر 2026\nتنبيه (Auress Labs): مع
+ لومات من النصوص الرسمية وليست استشارة جب
+ ائية. تحققوا لدى إدارتكم أو محاسبكم.
+CATEGORIES:الضرائب
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=ar
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:التصريح الفصلي G50 (الرسم على القيمة
+  المضافة والاقتطاعات)
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:التصريح الفصلي G50 (الرسم على القيمة
+  المضافة والاقتطاعات)
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:cnas_q:2027-Q1-simp-e1-ar@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20270430
+DTEND;VALUE=DATE:20270501
+SUMMARY:CNAS · الصندوق الوطني للتأمينات الاجتم
+ اعية: تصريح واشتراكات الفصل
+DESCRIPTION:الفصل الأول 2027\nالمستخدمون الذين ي
+ شغلون أقل من 10 أجراء: خلال 30 يوماً من نهاي
+ ة الفصل.\nيصادف نهاية الأسبوع: لا نص يؤجل 
+ الأجل، أودعوا قبله.\nالسند القانوني : Loi n°
+  83-14\, art. 21 (loi n° 86-15\, art. 118) \; majoration : art. 24\nLoi n
+ ° 83-14 du 2 juillet 1983 relative aux obligations des assujettis en mati
+ ère de sécurité sociale (JO n° 28 de 1983)\, modifiée par la loi n° 
+ 86-15 https://cnas.dz/fr/employeur/\nCNAS\, espace employeur https://cnas.
+ dz/fr/employeur/\nتم التحقق في 22 ديسمبر 2026\nتنبيه 
+ (Auress Labs): معلومات من النصوص الرسمية وليست 
+ استشارة جبائية. تحققوا لدى إدارتكم أو مح
+ اسبكم.
+CATEGORIES:الضمان الاجتماعي
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=ar
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:CNAS · الصندوق الوطني للتأمينات الاج
+ تماعية: تصريح واشتراكات الفصل
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:CNAS · الصندوق الوطني للتأمينات الاج
+ تماعية: تصريح واشتراكات الفصل
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:irg_spec:2026-simp-e1-ar@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20270430
+DTEND;VALUE=DATE:20270501
+SUMMARY:التصريح الخاص بالنتيجة (G11)
+DESCRIPTION:سنة 2026 المالية\nالأشخاص الطبيعيون 
+ في الأرباح الصناعية والتجارية الحقيقية 
+ أو المهن غير التجارية (النظام المبسط).\nيص
+ ادف نهاية الأسبوع: لا نص يؤجل الأجل، أودع
+ وا قبله.\nالسند القانوني : CIDTA art. 18 (LF 2022\, art
+ . 7) et art. 31 bis\nCode des impôts directs et taxes assimilées\, édit
+ ion 2026 (DGI) https://www.mfdgi.gov.dz/files/803/2026/3726/CodedesImpotsD
+ irectsetTaxesAssimilees2026fr\nCommuniqué DGI du 16 avril 2026 (APS / Rad
+ io Algérienne) : G4\, G11 et G29 au 30 juin 2026\, G1 au 30 juillet 2026 
+ https://news.radioalgerie.dz/fr/node/83986\nتم التحقق في 22 دي
+ سمبر 2026\nتنبيه (Auress Labs): معلومات من النصوص 
+ الرسمية وليست استشارة جبائية. تحققوا لدى
+  إدارتكم أو محاسبكم.
+CATEGORIES:الضرائب
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=ar
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:التصريح الخاص بالنتيجة (G11)
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:التصريح الخاص بالنتيجة (G11)
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:irg_solde:2026-simp-e1-ar@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20270520
+DTEND;VALUE=DATE:20270521
+SUMMARY:Solde IRG · رصيد الضريبة على الدخل الإجما
+ لي (أرباح صناعية وتجارية وغير تجارية) وال
+ حد الأدنى للضريبة
+DESCRIPTION:سنة 2026\nيُدفع الرصيد، بعد خصم التسب
+ يقات، في أجل أقصاه 20 من الشهر الموالي لآخ
+ ر أجل للتصريح الخاص؛ وإذا مُدِّد التصريح
+  مُدِّد الرصيد أيضاً. الحد الأدنى 10.000 دج.\
+ nالسند القانوني : CIDTA art. 355-1 et 355-6\nCode des impôts
+  directs et taxes assimilées\, édition 2026 (DGI) https://www.mfdgi.gov.
+ dz/files/803/2026/3726/CodedesImpotsDirectsetTaxesAssimilees2026fr\nتم 
+ التحقق في 22 ديسمبر 2026\nتنبيه (Auress Labs): معلو
+ مات من النصوص الرسمية وليست استشارة جبائ
+ ية. تحققوا لدى إدارتكم أو محاسبكم.
+CATEGORIES:الضرائب
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=ar
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Solde IRG · رصيد الضريبة على الدخل الإج
+ مالي (أرباح صناعية وتجارية وغير تجارية) و
+ الحد الأدنى للضريبة
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Solde IRG · رصيد الضريبة على الدخل الإج
+ مالي (أرباح صناعية وتجارية وغير تجارية) و
+ الحد الأدنى للضريبة
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:irg_ac2:2027-simp-e1-ar@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20270620
+DTEND;VALUE=DATE:20270621
+SUMMARY:IRG · الضريبة على الدخل الإجمالي: التس
+ بيق الثاني (30 %)
+DESCRIPTION:سنة 2027\nنفس المكلفين المعنيين بالت
+ سبيق الأول.\nالسند القانوني : CIDTA art. 355 (LF 202
+ 6\, art. 26)\nCode des impôts directs et taxes assimilées\, édition 202
+ 6 (DGI) https://www.mfdgi.gov.dz/files/803/2026/3726/CodedesImpotsDirectse
+ tTaxesAssimilees2026fr\nLoi n° 25-17 portant loi de finances pour 2026 (J
+ O n° 88 de 2025) https://www.joradp.dz/FTP/jo-francais/2025/F2025088.pdf\
+ nتم التحقق في 22 ديسمبر 2026\nتنبيه (Auress Labs): م
+ علومات من النصوص الرسمية وليست استشارة ج
+ بائية. تحققوا لدى إدارتكم أو محاسبكم.
+CATEGORIES:الضرائب
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=ar
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:IRG · الضريبة على الدخل الإجمالي: ال
+ تسبيق الثاني (30 %)
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:IRG · الضريبة على الدخل الإجمالي: ال
+ تسبيق الثاني (30 %)
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:casnos_pay:2027-simp-e1-ar@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20270630
+DTEND;VALUE=DATE:20270701
+SUMMARY:CASNOS · كازنوس: دفع الاشتراك السنوي (قب
+ ل 1 جويلية)
+DESCRIPTION:اشتراك 2027\nمستحق في 1 جانفي ويُدفع ق
+ بل 1 جويلية (قبل 1 أكتوبر للنشاط الفلاحي و
+ حده). يمكن للمقاول الذاتي اختيار الاشترا
+ ك الجزافي 24 000 دج سنوياً.\nالسند القانوني :
+  Décret exécutif n° 15-289\, art. 14 et 15 (décrets 22-121\, 24-49 et 
+ 26-257)\nDécret exécutif n° 15-289 (sécurité sociale des non-salarié
+ s)\, art. 14 et 15\, dans la rédaction des décrets 22-121\, 24-49 et 26-
+ 257 (JO n° 53 du 23 juillet 2026) https://joradp.dz/FTP/jo-francais/2026/
+ F2026053.pdf\nCASNOS https://www.casnos.com.dz/\nتم التحقق في 22
+  ديسمبر 2026\nتنبيه (Auress Labs): معلومات من النص
+ وص الرسمية وليست استشارة جبائية. تحققوا 
+ لدى إدارتكم أو محاسبكم.
+CATEGORIES:الضمان الاجتماعي
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=ar
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:CASNOS · كازنوس: دفع الاشتراك السنوي (
+ قبل 1 جويلية)
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:CASNOS · كازنوس: دفع الاشتراك السنوي (
+ قبل 1 جويلية)
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:irg_g1:2026-simp-e1-ar@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20270630
+DTEND;VALUE=DATE:20270701
+SUMMARY:التصريح السنوي بالمداخيل (G1)
+DESCRIPTION:مداخيل 2026\nالخاضعون للضريبة على ال
+ دخل الإجمالي، بمن فيهم الأجراء الذين لهم
+  مداخيل أخرى.\nالسند القانوني : CIDTA art. 99-1 (LF
+  2025\, art. 7)\nCode des impôts directs et taxes assimilées\, édition 
+ 2026 (DGI) https://www.mfdgi.gov.dz/files/803/2026/3726/CodedesImpotsDirec
+ tsetTaxesAssimilees2026fr\nCommuniqué DGI du 16 avril 2026 (APS / Radio A
+ lgérienne) : G4\, G11 et G29 au 30 juin 2026\, G1 au 30 juillet 2026 http
+ s://news.radioalgerie.dz/fr/node/83986\nCommuniqué DGI du 19 juillet 2026
+  (APS / Radio Algérienne) : G50 de juin au 30 juillet\, G1 au 13 août\, 
+ G12 au 30 septembre 2026 https://news.radioalgerie.dz/fr/node/90750\nتم 
+ التحقق في 22 ديسمبر 2026\nتنبيه (Auress Labs): معلو
+ مات من النصوص الرسمية وليست استشارة جبائ
+ ية. تحققوا لدى إدارتكم أو محاسبكم.
+CATEGORIES:الضرائب
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=ar
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:التصريح السنوي بالمداخيل (G1)
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:التصريح السنوي بالمداخيل (G1)
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:g50_q:2027-Q2-simp-e1-ar@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20270720
+DTEND;VALUE=DATE:20270721
+SUMMARY:التصريح الفصلي G50 (الرسم على القيمة ا
+ لمضافة والاقتطاعات)
+DESCRIPTION:عن الفصل الثاني 2027\nالخاضعون للنظا
+ م المبسط للمهن غير التجارية: يُصرَّح بال
+ رسم على القيمة المضافة ويُدفع كل فصل في أ
+ جل أقصاه 20 من الشهر الموالي، مع الضريبة ا
+ لمقتطعة من أجور الفصل.\nالسند القانوني : CT
+ CA art. 78 bis (LFC 2022\, art. 17) \; CIDTA art. 26 et 129-1\nCode des ta
+ xes sur le chiffre d'affaires\, édition 2026 (DGI) https://www.mfdgi.gov.
+ dz/files/803/2026/3725/CodedesTaxessurle-Chiffred-Affaires2026fr\nCode des
+  impôts directs et taxes assimilées\, édition 2026 (DGI) https://www.mf
+ dgi.gov.dz/files/803/2026/3726/CodedesImpotsDirectsetTaxesAssimilees2026fr
+ \nتم التحقق في 22 ديسمبر 2026\nتنبيه (Auress Labs): 
+ معلومات من النصوص الرسمية وليست استشارة 
+ جبائية. تحققوا لدى إدارتكم أو محاسبكم.
+CATEGORIES:الضرائب
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=ar
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:التصريح الفصلي G50 (الرسم على القيمة
+  المضافة والاقتطاعات)
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:التصريح الفصلي G50 (الرسم على القيمة
+  المضافة والاقتطاعات)
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tfp_ta:2027-2-simp-e1-ar@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20270720
+DTEND;VALUE=DATE:20270721
+SUMMARY:TFP / TA · الرسم على التكوين المهني ورسم 
+ التمهين: تصريح السداسي
+DESCRIPTION:السداسي المنقضي\nالمستخدمون الذين 
+ لا يخصصون 1 % من كتلة الأجور للتكوين و1 % لل
+ تمهين. يجب التصريح ولو بدون مبلغ. لا يخص ر
+ سم التكوين المستخدمين الذين يشغلون أقل م
+ ن 20 أجيراً.\nالسند القانوني : CIDTA art. 196 bis à 1
+ 96 septies (LF 2022\, art. 56 \; LF 2026\, art. 21)\nCode des impôts dire
+ cts et taxes assimilées\, édition 2026 (DGI) https://www.mfdgi.gov.dz/fi
+ les/803/2026/3726/CodedesImpotsDirectsetTaxesAssimilees2026fr\nLoi n° 25-
+ 17 portant loi de finances pour 2026 (JO n° 88 de 2025) https://www.jorad
+ p.dz/FTP/jo-francais/2025/F2025088.pdf\nتم التحقق في 22 ديسم
+ بر 2026\nتنبيه (Auress Labs): معلومات من النصوص ال
+ رسمية وليست استشارة جبائية. تحققوا لدى إ
+ دارتكم أو محاسبكم.
+CATEGORIES:الضرائب
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=ar
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:TFP / TA · الرسم على التكوين المهني ور
+ سم التمهين: تصريح السداسي
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:TFP / TA · الرسم على التكوين المهني ور
+ سم التمهين: تصريح السداسي
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:cnas_q:2027-Q2-simp-e1-ar@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20270730
+DTEND;VALUE=DATE:20270731
+SUMMARY:CNAS · الصندوق الوطني للتأمينات الاجتم
+ اعية: تصريح واشتراكات الفصل
+DESCRIPTION:الفصل الثاني 2027\nالمستخدمون الذين 
+ يشغلون أقل من 10 أجراء: خلال 30 يوماً من نها
+ ية الفصل.\nيصادف نهاية الأسبوع: لا نص يؤجل
+  الأجل، أودعوا قبله.\nالسند القانوني : Loi n
+ ° 83-14\, art. 21 (loi n° 86-15\, art. 118) \; majoration : art. 24\nLoi
+  n° 83-14 du 2 juillet 1983 relative aux obligations des assujettis en ma
+ tière de sécurité sociale (JO n° 28 de 1983)\, modifiée par la loi n
+ ° 86-15 https://cnas.dz/fr/employeur/\nCNAS\, espace employeur https://cn
+ as.dz/fr/employeur/\nتم التحقق في 22 ديسمبر 2026\nتنبي
+ ه (Auress Labs): معلومات من النصوص الرسمية وليس
+ ت استشارة جبائية. تحققوا لدى إدارتكم أو م
+ حاسبكم.
+CATEGORIES:الضمان الاجتماعي
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=ar
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:CNAS · الصندوق الوطني للتأمينات الاج
+ تماعية: تصريح واشتراكات الفصل
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:CNAS · الصندوق الوطني للتأمينات الاج
+ تماعية: تصريح واشتراكات الفصل
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:g50_q:2027-Q3-simp-e1-ar@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20271020
+DTEND;VALUE=DATE:20271021
+SUMMARY:التصريح الفصلي G50 (الرسم على القيمة ا
+ لمضافة والاقتطاعات)
+DESCRIPTION:عن الفصل الثالث 2027\nالخاضعون للنظا
+ م المبسط للمهن غير التجارية: يُصرَّح بال
+ رسم على القيمة المضافة ويُدفع كل فصل في أ
+ جل أقصاه 20 من الشهر الموالي، مع الضريبة ا
+ لمقتطعة من أجور الفصل.\nالسند القانوني : CT
+ CA art. 78 bis (LFC 2022\, art. 17) \; CIDTA art. 26 et 129-1\nCode des ta
+ xes sur le chiffre d'affaires\, édition 2026 (DGI) https://www.mfdgi.gov.
+ dz/files/803/2026/3725/CodedesTaxessurle-Chiffred-Affaires2026fr\nCode des
+  impôts directs et taxes assimilées\, édition 2026 (DGI) https://www.mf
+ dgi.gov.dz/files/803/2026/3726/CodedesImpotsDirectsetTaxesAssimilees2026fr
+ \nتم التحقق في 22 ديسمبر 2026\nتنبيه (Auress Labs): 
+ معلومات من النصوص الرسمية وليست استشارة 
+ جبائية. تحققوا لدى إدارتكم أو محاسبكم.
+CATEGORIES:الضرائب
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=ar
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:التصريح الفصلي G50 (الرسم على القيمة
+  المضافة والاقتطاعات)
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:التصريح الفصلي G50 (الرسم على القيمة
+  المضافة والاقتطاعات)
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:cnas_q:2027-Q3-simp-e1-ar@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20271030
+DTEND;VALUE=DATE:20271031
+SUMMARY:CNAS · الصندوق الوطني للتأمينات الاجتم
+ اعية: تصريح واشتراكات الفصل
+DESCRIPTION:الفصل الثالث 2027\nالمستخدمون الذين 
+ يشغلون أقل من 10 أجراء: خلال 30 يوماً من نها
+ ية الفصل.\nيصادف نهاية الأسبوع: لا نص يؤجل
+  الأجل، أودعوا قبله.\nالسند القانوني : Loi n
+ ° 83-14\, art. 21 (loi n° 86-15\, art. 118) \; majoration : art. 24\nLoi
+  n° 83-14 du 2 juillet 1983 relative aux obligations des assujettis en ma
+ tière de sécurité sociale (JO n° 28 de 1983)\, modifiée par la loi n
+ ° 86-15 https://cnas.dz/fr/employeur/\nCNAS\, espace employeur https://cn
+ as.dz/fr/employeur/\nتم التحقق في 22 ديسمبر 2026\nتنبي
+ ه (Auress Labs): معلومات من النصوص الرسمية وليس
+ ت استشارة جبائية. تحققوا لدى إدارتكم أو م
+ حاسبكم.
+CATEGORIES:الضمان الاجتماعي
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=ar
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:CNAS · الصندوق الوطني للتأمينات الاج
+ تماعية: تصريح واشتراكات الفصل
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:CNAS · الصندوق الوطني للتأمينات الاج
+ تماعية: تصريح واشتراكات الفصل
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:g50_q:2027-Q4-simp-e1-ar@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20280120
+DTEND;VALUE=DATE:20280121
+SUMMARY:التصريح الفصلي G50 (الرسم على القيمة ا
+ لمضافة والاقتطاعات)
+DESCRIPTION:عن الفصل الرابع 2027\nالخاضعون للنظا
+ م المبسط للمهن غير التجارية: يُصرَّح بال
+ رسم على القيمة المضافة ويُدفع كل فصل في أ
+ جل أقصاه 20 من الشهر الموالي، مع الضريبة ا
+ لمقتطعة من أجور الفصل.\nالسند القانوني : CT
+ CA art. 78 bis (LFC 2022\, art. 17) \; CIDTA art. 26 et 129-1\nCode des ta
+ xes sur le chiffre d'affaires\, édition 2026 (DGI) https://www.mfdgi.gov.
+ dz/files/803/2026/3725/CodedesTaxessurle-Chiffred-Affaires2026fr\nCode des
+  impôts directs et taxes assimilées\, édition 2026 (DGI) https://www.mf
+ dgi.gov.dz/files/803/2026/3726/CodedesImpotsDirectsetTaxesAssimilees2026fr
+ \nتم التحقق في 22 ديسمبر 2026\nتنبيه (Auress Labs): 
+ معلومات من النصوص الرسمية وليست استشارة 
+ جبائية. تحققوا لدى إدارتكم أو محاسبكم.
+CATEGORIES:الضرائب
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=ar
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:التصريح الفصلي G50 (الرسم على القيمة
+  المضافة والاقتطاعات)
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:التصريح الفصلي G50 (الرسم على القيمة
+  المضافة والاقتطاعات)
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tfp_ta:2028-1-simp-e1-ar@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20280120
+DTEND;VALUE=DATE:20280121
+SUMMARY:TFP / TA · الرسم على التكوين المهني ورسم 
+ التمهين: تصريح السداسي
+DESCRIPTION:السداسي المنقضي\nالمستخدمون الذين 
+ لا يخصصون 1 % من كتلة الأجور للتكوين و1 % لل
+ تمهين. يجب التصريح ولو بدون مبلغ. لا يخص ر
+ سم التكوين المستخدمين الذين يشغلون أقل م
+ ن 20 أجيراً.\nالسند القانوني : CIDTA art. 196 bis à 1
+ 96 septies (LF 2022\, art. 56 \; LF 2026\, art. 21)\nCode des impôts dire
+ cts et taxes assimilées\, édition 2026 (DGI) https://www.mfdgi.gov.dz/fi
+ les/803/2026/3726/CodedesImpotsDirectsetTaxesAssimilees2026fr\nLoi n° 25-
+ 17 portant loi de finances pour 2026 (JO n° 88 de 2025) https://www.jorad
+ p.dz/FTP/jo-francais/2025/F2025088.pdf\nتم التحقق في 22 ديسم
+ بر 2026\nتنبيه (Auress Labs): معلومات من النصوص ال
+ رسمية وليست استشارة جبائية. تحققوا لدى إ
+ دارتكم أو محاسبكم.
+CATEGORIES:الضرائب
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=ar
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:TFP / TA · الرسم على التكوين المهني ور
+ سم التمهين: تصريح السداسي
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:TFP / TA · الرسم على التكوين المهني ور
+ سم التمهين: تصريح السداسي
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:cnas_das:2027-simp-e1-ar@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20280130
+DTEND;VALUE=DATE:20280131
+SUMMARY:التصريح السنوي بالأجور والأجراء (DAS)
+DESCRIPTION:سنة 2027\nكل المستخدمين: خلال 30 يوماً 
+ من نهاية السنة.\nالسند القانوني : Loi n° 83-14\,
+  art. 14\nLoi n° 83-14 du 2 juillet 1983 relative aux obligations des ass
+ ujettis en matière de sécurité sociale (JO n° 28 de 1983)\, modifiée 
+ par la loi n° 86-15 https://cnas.dz/fr/employeur/\nCNAS\, espace employeu
+ r https://cnas.dz/fr/employeur/\nتم التحقق في 22 ديسمبر 20
+ 26\nتنبيه (Auress Labs): معلومات من النصوص الرسم
+ ية وليست استشارة جبائية. تحققوا لدى إدار
+ تكم أو محاسبكم.
+CATEGORIES:الضمان الاجتماعي
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=ar
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:التصريح السنوي بالأجور والأجراء (DA
+ S)
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:التصريح السنوي بالأجور والأجراء (DA
+ S)
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:cnas_q:2027-Q4-simp-e1-ar@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20280130
+DTEND;VALUE=DATE:20280131
+SUMMARY:CNAS · الصندوق الوطني للتأمينات الاجتم
+ اعية: تصريح واشتراكات الفصل
+DESCRIPTION:الفصل الرابع 2027\nالمستخدمون الذين 
+ يشغلون أقل من 10 أجراء: خلال 30 يوماً من نها
+ ية الفصل.\nالسند القانوني : Loi n° 83-14\, art. 21 (l
+ oi n° 86-15\, art. 118) \; majoration : art. 24\nLoi n° 83-14 du 2 juill
+ et 1983 relative aux obligations des assujettis en matière de sécurité 
+ sociale (JO n° 28 de 1983)\, modifiée par la loi n° 86-15 https://cnas.
+ dz/fr/employeur/\nCNAS\, espace employeur https://cnas.dz/fr/employeur/\n
+ تم التحقق في 22 ديسمبر 2026\nتنبيه (Auress Labs): م
+ علومات من النصوص الرسمية وليست استشارة ج
+ بائية. تحققوا لدى إدارتكم أو محاسبكم.
+CATEGORIES:الضمان الاجتماعي
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=ar
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:CNAS · الصندوق الوطني للتأمينات الاج
+ تماعية: تصريح واشتراكات الفصل
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:CNAS · الصندوق الوطني للتأمينات الاج
+ تماعية: تصريح واشتراكات الفصل
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:casnos_base:2028-simp-e1-ar@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20280301
+DTEND;VALUE=DATE:20280302
+SUMMARY:CASNOS · كازنوس: التصريح بوعاء الاشتراك 
+ السنوي
+DESCRIPTION:اشتراك 2028\nغير الأجراء (التجار، الح
+ رفيون، المهن الحرة، المسيرون، المقاولون
+  الذاتيون). بدون تصريح، يمكن للصندوق اعتم
+ اد وعاء السنة السابقة مع زيادة 5 %.\nالسند 
+ القانوني : Décret exécutif n° 15-289\, art. 14 (décrets 22-121
+ \, 24-49 et 26-257)\nDécret exécutif n° 15-289 (sécurité sociale des 
+ non-salariés)\, art. 14 et 15\, dans la rédaction des décrets 22-121\, 
+ 24-49 et 26-257 (JO n° 53 du 23 juillet 2026) https://joradp.dz/FTP/jo-fr
+ ancais/2026/F2026053.pdf\nCASNOS https://www.casnos.com.dz/\nتم التح
+ قق في 22 ديسمبر 2026\nتنبيه (Auress Labs): معلومات 
+ من النصوص الرسمية وليست استشارة جبائية. 
+ تحققوا لدى إدارتكم أو محاسبكم.
+CATEGORIES:الضمان الاجتماعي
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=ar
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:CASNOS · كازنوس: التصريح بوعاء الاشتر
+ اك السنوي
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:CASNOS · كازنوس: التصريح بوعاء الاشتر
+ اك السنوي
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:irg_ac1:2028-simp-e1-ar@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20280320
+DTEND;VALUE=DATE:20280321
+SUMMARY:IRG · الضريبة على الدخل الإجمالي: التس
+ بيق الأول (30 %)
+DESCRIPTION:سنة 2028\nالأرباح الصناعية والتجارية
+  أو غير التجارية في النظام الحقيقي. لا تس
+ بيق في السنة الأولى.\nالسند القانوني : CIDTA 
+ art. 355 (LF 2026\, art. 26)\nCode des impôts directs et taxes assimilée
+ s\, édition 2026 (DGI) https://www.mfdgi.gov.dz/files/803/2026/3726/Coded
+ esImpotsDirectsetTaxesAssimilees2026fr\nLoi n° 25-17 portant loi de finan
+ ces pour 2026 (JO n° 88 de 2025) https://www.joradp.dz/FTP/jo-francais/20
+ 25/F2025088.pdf\nتم التحقق في 22 ديسمبر 2026\nتنبيه (
+ Auress Labs): معلومات من النصوص الرسمية وليست 
+ استشارة جبائية. تحققوا لدى إدارتكم أو مح
+ اسبكم.
+CATEGORIES:الضرائب
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=ar
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:IRG · الضريبة على الدخل الإجمالي: ال
+ تسبيق الأول (30 %)
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:IRG · الضريبة على الدخل الإجمالي: ال
+ تسبيق الأول (30 %)
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:g50_q:2028-Q1-simp-e1-ar@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20280420
+DTEND;VALUE=DATE:20280421
+SUMMARY:التصريح الفصلي G50 (الرسم على القيمة ا
+ لمضافة والاقتطاعات)
+DESCRIPTION:عن الفصل الأول 2028\nالخاضعون للنظام 
+ المبسط للمهن غير التجارية: يُصرَّح بالرس
+ م على القيمة المضافة ويُدفع كل فصل في أجل
+  أقصاه 20 من الشهر الموالي، مع الضريبة الم
+ قتطعة من أجور الفصل.\nالسند القانوني : CTCA a
+ rt. 78 bis (LFC 2022\, art. 17) \; CIDTA art. 26 et 129-1\nCode des taxes 
+ sur le chiffre d'affaires\, édition 2026 (DGI) https://www.mfdgi.gov.dz/f
+ iles/803/2026/3725/CodedesTaxessurle-Chiffred-Affaires2026fr\nCode des imp
+ ôts directs et taxes assimilées\, édition 2026 (DGI) https://www.mfdgi.
+ gov.dz/files/803/2026/3726/CodedesImpotsDirectsetTaxesAssimilees2026fr\nت
+ م التحقق في 22 ديسمبر 2026\nتنبيه (Auress Labs): مع
+ لومات من النصوص الرسمية وليست استشارة جب
+ ائية. تحققوا لدى إدارتكم أو محاسبكم.
+CATEGORIES:الضرائب
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=ar
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:التصريح الفصلي G50 (الرسم على القيمة
+  المضافة والاقتطاعات)
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:التصريح الفصلي G50 (الرسم على القيمة
+  المضافة والاقتطاعات)
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:cnas_q:2028-Q1-simp-e1-ar@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20280430
+DTEND;VALUE=DATE:20280501
+SUMMARY:CNAS · الصندوق الوطني للتأمينات الاجتم
+ اعية: تصريح واشتراكات الفصل
+DESCRIPTION:الفصل الأول 2028\nالمستخدمون الذين ي
+ شغلون أقل من 10 أجراء: خلال 30 يوماً من نهاي
+ ة الفصل.\nالسند القانوني : Loi n° 83-14\, art. 21 (loi
+  n° 86-15\, art. 118) \; majoration : art. 24\nLoi n° 83-14 du 2 juillet
+  1983 relative aux obligations des assujettis en matière de sécurité so
+ ciale (JO n° 28 de 1983)\, modifiée par la loi n° 86-15 https://cnas.dz
+ /fr/employeur/\nCNAS\, espace employeur https://cnas.dz/fr/employeur/\nت
+ م التحقق في 22 ديسمبر 2026\nتنبيه (Auress Labs): مع
+ لومات من النصوص الرسمية وليست استشارة جب
+ ائية. تحققوا لدى إدارتكم أو محاسبكم.
+CATEGORIES:الضمان الاجتماعي
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=ar
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:CNAS · الصندوق الوطني للتأمينات الاج
+ تماعية: تصريح واشتراكات الفصل
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:CNAS · الصندوق الوطني للتأمينات الاج
+ تماعية: تصريح واشتراكات الفصل
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:irg_spec:2027-simp-e1-ar@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20280430
+DTEND;VALUE=DATE:20280501
+SUMMARY:التصريح الخاص بالنتيجة (G11)
+DESCRIPTION:سنة 2027 المالية\nالأشخاص الطبيعيون 
+ في الأرباح الصناعية والتجارية الحقيقية 
+ أو المهن غير التجارية (النظام المبسط).\nال
+ سند القانوني : CIDTA art. 18 (LF 2022\, art. 7) et art. 31 bis\
+ nCode des impôts directs et taxes assimilées\, édition 2026 (DGI) https
+ ://www.mfdgi.gov.dz/files/803/2026/3726/CodedesImpotsDirectsetTaxesAssimil
+ ees2026fr\nCommuniqué DGI du 16 avril 2026 (APS / Radio Algérienne) : G4
+ \, G11 et G29 au 30 juin 2026\, G1 au 30 juillet 2026 https://news.radioal
+ gerie.dz/fr/node/83986\nتم التحقق في 22 ديسمبر 2026\nتن
+ بيه (Auress Labs): معلومات من النصوص الرسمية ول
+ يست استشارة جبائية. تحققوا لدى إدارتكم أ
+ و محاسبكم.
+CATEGORIES:الضرائب
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=ar
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:التصريح الخاص بالنتيجة (G11)
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:التصريح الخاص بالنتيجة (G11)
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:irg_solde:2027-simp-e1-ar@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20280520
+DTEND;VALUE=DATE:20280521
+SUMMARY:Solde IRG · رصيد الضريبة على الدخل الإجما
+ لي (أرباح صناعية وتجارية وغير تجارية) وال
+ حد الأدنى للضريبة
+DESCRIPTION:سنة 2027\nيُدفع الرصيد، بعد خصم التسب
+ يقات، في أجل أقصاه 20 من الشهر الموالي لآخ
+ ر أجل للتصريح الخاص؛ وإذا مُدِّد التصريح
+  مُدِّد الرصيد أيضاً. الحد الأدنى 10.000 دج.\
+ nيصادف نهاية الأسبوع: لا نص يؤجل الأجل، أ
+ ودعوا قبله.\nالسند القانوني : CIDTA art. 355-1 et 35
+ 5-6\nCode des impôts directs et taxes assimilées\, édition 2026 (DGI) h
+ ttps://www.mfdgi.gov.dz/files/803/2026/3726/CodedesImpotsDirectsetTaxesAss
+ imilees2026fr\nتم التحقق في 22 ديسمبر 2026\nتنبيه (Au
+ ress Labs): معلومات من النصوص الرسمية وليست ا
+ ستشارة جبائية. تحققوا لدى إدارتكم أو محا
+ سبكم.
+CATEGORIES:الضرائب
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=ar
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Solde IRG · رصيد الضريبة على الدخل الإج
+ مالي (أرباح صناعية وتجارية وغير تجارية) و
+ الحد الأدنى للضريبة
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Solde IRG · رصيد الضريبة على الدخل الإج
+ مالي (أرباح صناعية وتجارية وغير تجارية) و
+ الحد الأدنى للضريبة
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:irg_ac2:2028-simp-e1-ar@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20280620
+DTEND;VALUE=DATE:20280621
+SUMMARY:IRG · الضريبة على الدخل الإجمالي: التس
+ بيق الثاني (30 %)
+DESCRIPTION:سنة 2028\nنفس المكلفين المعنيين بالت
+ سبيق الأول.\nالسند القانوني : CIDTA art. 355 (LF 202
+ 6\, art. 26)\nCode des impôts directs et taxes assimilées\, édition 202
+ 6 (DGI) https://www.mfdgi.gov.dz/files/803/2026/3726/CodedesImpotsDirectse
+ tTaxesAssimilees2026fr\nLoi n° 25-17 portant loi de finances pour 2026 (J
+ O n° 88 de 2025) https://www.joradp.dz/FTP/jo-francais/2025/F2025088.pdf\
+ nتم التحقق في 22 ديسمبر 2026\nتنبيه (Auress Labs): م
+ علومات من النصوص الرسمية وليست استشارة ج
+ بائية. تحققوا لدى إدارتكم أو محاسبكم.
+CATEGORIES:الضرائب
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=ar
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:IRG · الضريبة على الدخل الإجمالي: ال
+ تسبيق الثاني (30 %)
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:IRG · الضريبة على الدخل الإجمالي: ال
+ تسبيق الثاني (30 %)
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:casnos_pay:2028-simp-e1-ar@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20280630
+DTEND;VALUE=DATE:20280701
+SUMMARY:CASNOS · كازنوس: دفع الاشتراك السنوي (قب
+ ل 1 جويلية)
+DESCRIPTION:اشتراك 2028\nمستحق في 1 جانفي ويُدفع ق
+ بل 1 جويلية (قبل 1 أكتوبر للنشاط الفلاحي و
+ حده). يمكن للمقاول الذاتي اختيار الاشترا
+ ك الجزافي 24 000 دج سنوياً.\nيصادف نهاية الأ
+ سبوع: لا نص يؤجل الأجل، أودعوا قبله.\nالسن
+ د القانوني : Décret exécutif n° 15-289\, art. 14 et 15 (décre
+ ts 22-121\, 24-49 et 26-257)\nDécret exécutif n° 15-289 (sécurité soc
+ iale des non-salariés)\, art. 14 et 15\, dans la rédaction des décrets 
+ 22-121\, 24-49 et 26-257 (JO n° 53 du 23 juillet 2026) https://joradp.dz/
+ FTP/jo-francais/2026/F2026053.pdf\nCASNOS https://www.casnos.com.dz/\nتم
+  التحقق في 22 ديسمبر 2026\nتنبيه (Auress Labs): معل
+ ومات من النصوص الرسمية وليست استشارة جبا
+ ئية. تحققوا لدى إدارتكم أو محاسبكم.
+CATEGORIES:الضمان الاجتماعي
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=ar
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:CASNOS · كازنوس: دفع الاشتراك السنوي (
+ قبل 1 جويلية)
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:CASNOS · كازنوس: دفع الاشتراك السنوي (
+ قبل 1 جويلية)
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:irg_g1:2027-simp-e1-ar@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20280630
+DTEND;VALUE=DATE:20280701
+SUMMARY:التصريح السنوي بالمداخيل (G1)
+DESCRIPTION:مداخيل 2027\nالخاضعون للضريبة على ال
+ دخل الإجمالي، بمن فيهم الأجراء الذين لهم
+  مداخيل أخرى.\nيصادف نهاية الأسبوع: لا نص 
+ يؤجل الأجل، أودعوا قبله.\nالسند القانوني 
+ : CIDTA art. 99-1 (LF 2025\, art. 7)\nCode des impôts directs et taxes as
+ similées\, édition 2026 (DGI) https://www.mfdgi.gov.dz/files/803/2026/37
+ 26/CodedesImpotsDirectsetTaxesAssimilees2026fr\nCommuniqué DGI du 16 avri
+ l 2026 (APS / Radio Algérienne) : G4\, G11 et G29 au 30 juin 2026\, G1 au
+  30 juillet 2026 https://news.radioalgerie.dz/fr/node/83986\nCommuniqué D
+ GI du 19 juillet 2026 (APS / Radio Algérienne) : G50 de juin au 30 juille
+ t\, G1 au 13 août\, G12 au 30 septembre 2026 https://news.radioalgerie.dz
+ /fr/node/90750\nتم التحقق في 22 ديسمبر 2026\nتنبيه (A
+ uress Labs): معلومات من النصوص الرسمية وليست ا
+ ستشارة جبائية. تحققوا لدى إدارتكم أو محا
+ سبكم.
+CATEGORIES:الضرائب
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=ar
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:التصريح السنوي بالمداخيل (G1)
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:التصريح السنوي بالمداخيل (G1)
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:g50_q:2028-Q2-simp-e1-ar@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20280720
+DTEND;VALUE=DATE:20280721
+SUMMARY:التصريح الفصلي G50 (الرسم على القيمة ا
+ لمضافة والاقتطاعات)
+DESCRIPTION:عن الفصل الثاني 2028\nالخاضعون للنظا
+ م المبسط للمهن غير التجارية: يُصرَّح بال
+ رسم على القيمة المضافة ويُدفع كل فصل في أ
+ جل أقصاه 20 من الشهر الموالي، مع الضريبة ا
+ لمقتطعة من أجور الفصل.\nالسند القانوني : CT
+ CA art. 78 bis (LFC 2022\, art. 17) \; CIDTA art. 26 et 129-1\nCode des ta
+ xes sur le chiffre d'affaires\, édition 2026 (DGI) https://www.mfdgi.gov.
+ dz/files/803/2026/3725/CodedesTaxessurle-Chiffred-Affaires2026fr\nCode des
+  impôts directs et taxes assimilées\, édition 2026 (DGI) https://www.mf
+ dgi.gov.dz/files/803/2026/3726/CodedesImpotsDirectsetTaxesAssimilees2026fr
+ \nتم التحقق في 22 ديسمبر 2026\nتنبيه (Auress Labs): 
+ معلومات من النصوص الرسمية وليست استشارة 
+ جبائية. تحققوا لدى إدارتكم أو محاسبكم.
+CATEGORIES:الضرائب
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=ar
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:التصريح الفصلي G50 (الرسم على القيمة
+  المضافة والاقتطاعات)
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:التصريح الفصلي G50 (الرسم على القيمة
+  المضافة والاقتطاعات)
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tfp_ta:2028-2-simp-e1-ar@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20280720
+DTEND;VALUE=DATE:20280721
+SUMMARY:TFP / TA · الرسم على التكوين المهني ورسم 
+ التمهين: تصريح السداسي
+DESCRIPTION:السداسي المنقضي\nالمستخدمون الذين 
+ لا يخصصون 1 % من كتلة الأجور للتكوين و1 % لل
+ تمهين. يجب التصريح ولو بدون مبلغ. لا يخص ر
+ سم التكوين المستخدمين الذين يشغلون أقل م
+ ن 20 أجيراً.\nالسند القانوني : CIDTA art. 196 bis à 1
+ 96 septies (LF 2022\, art. 56 \; LF 2026\, art. 21)\nCode des impôts dire
+ cts et taxes assimilées\, édition 2026 (DGI) https://www.mfdgi.gov.dz/fi
+ les/803/2026/3726/CodedesImpotsDirectsetTaxesAssimilees2026fr\nLoi n° 25-
+ 17 portant loi de finances pour 2026 (JO n° 88 de 2025) https://www.jorad
+ p.dz/FTP/jo-francais/2025/F2025088.pdf\nتم التحقق في 22 ديسم
+ بر 2026\nتنبيه (Auress Labs): معلومات من النصوص ال
+ رسمية وليست استشارة جبائية. تحققوا لدى إ
+ دارتكم أو محاسبكم.
+CATEGORIES:الضرائب
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=ar
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:TFP / TA · الرسم على التكوين المهني ور
+ سم التمهين: تصريح السداسي
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:TFP / TA · الرسم على التكوين المهني ور
+ سم التمهين: تصريح السداسي
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:cnas_q:2028-Q2-simp-e1-ar@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20280730
+DTEND;VALUE=DATE:20280731
+SUMMARY:CNAS · الصندوق الوطني للتأمينات الاجتم
+ اعية: تصريح واشتراكات الفصل
+DESCRIPTION:الفصل الثاني 2028\nالمستخدمون الذين 
+ يشغلون أقل من 10 أجراء: خلال 30 يوماً من نها
+ ية الفصل.\nالسند القانوني : Loi n° 83-14\, art. 21 (l
+ oi n° 86-15\, art. 118) \; majoration : art. 24\nLoi n° 83-14 du 2 juill
+ et 1983 relative aux obligations des assujettis en matière de sécurité 
+ sociale (JO n° 28 de 1983)\, modifiée par la loi n° 86-15 https://cnas.
+ dz/fr/employeur/\nCNAS\, espace employeur https://cnas.dz/fr/employeur/\n
+ تم التحقق في 22 ديسمبر 2026\nتنبيه (Auress Labs): م
+ علومات من النصوص الرسمية وليست استشارة ج
+ بائية. تحققوا لدى إدارتكم أو محاسبكم.
+CATEGORIES:الضمان الاجتماعي
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=ar
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:CNAS · الصندوق الوطني للتأمينات الاج
+ تماعية: تصريح واشتراكات الفصل
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:CNAS · الصندوق الوطني للتأمينات الاج
+ تماعية: تصريح واشتراكات الفصل
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:g50_q:2028-Q3-simp-e1-ar@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20281020
+DTEND;VALUE=DATE:20281021
+SUMMARY:التصريح الفصلي G50 (الرسم على القيمة ا
+ لمضافة والاقتطاعات)
+DESCRIPTION:عن الفصل الثالث 2028\nالخاضعون للنظا
+ م المبسط للمهن غير التجارية: يُصرَّح بال
+ رسم على القيمة المضافة ويُدفع كل فصل في أ
+ جل أقصاه 20 من الشهر الموالي، مع الضريبة ا
+ لمقتطعة من أجور الفصل.\nيصادف نهاية الأسب
+ وع: لا نص يؤجل الأجل، أودعوا قبله.\nالسند 
+ القانوني : CTCA art. 78 bis (LFC 2022\, art. 17) \; CIDTA art. 26 
+ et 129-1\nCode des taxes sur le chiffre d'affaires\, édition 2026 (DGI) h
+ ttps://www.mfdgi.gov.dz/files/803/2026/3725/CodedesTaxessurle-Chiffred-Aff
+ aires2026fr\nCode des impôts directs et taxes assimilées\, édition 2026
+  (DGI) https://www.mfdgi.gov.dz/files/803/2026/3726/CodedesImpotsDirectset
+ TaxesAssimilees2026fr\nتم التحقق في 22 ديسمبر 2026\nتنب
+ يه (Auress Labs): معلومات من النصوص الرسمية ولي
+ ست استشارة جبائية. تحققوا لدى إدارتكم أو 
+ محاسبكم.
+CATEGORIES:الضرائب
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=ar
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:التصريح الفصلي G50 (الرسم على القيمة
+  المضافة والاقتطاعات)
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:التصريح الفصلي G50 (الرسم على القيمة
+  المضافة والاقتطاعات)
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:cnas_q:2028-Q3-simp-e1-ar@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20281030
+DTEND;VALUE=DATE:20281031
+SUMMARY:CNAS · الصندوق الوطني للتأمينات الاجتم
+ اعية: تصريح واشتراكات الفصل
+DESCRIPTION:الفصل الثالث 2028\nالمستخدمون الذين 
+ يشغلون أقل من 10 أجراء: خلال 30 يوماً من نها
+ ية الفصل.\nالسند القانوني : Loi n° 83-14\, art. 21 (l
+ oi n° 86-15\, art. 118) \; majoration : art. 24\nLoi n° 83-14 du 2 juill
+ et 1983 relative aux obligations des assujettis en matière de sécurité 
+ sociale (JO n° 28 de 1983)\, modifiée par la loi n° 86-15 https://cnas.
+ dz/fr/employeur/\nCNAS\, espace employeur https://cnas.dz/fr/employeur/\n
+ تم التحقق في 22 ديسمبر 2026\nتنبيه (Auress Labs): م
+ علومات من النصوص الرسمية وليست استشارة ج
+ بائية. تحققوا لدى إدارتكم أو محاسبكم.
+CATEGORIES:الضمان الاجتماعي
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=ar
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:CNAS · الصندوق الوطني للتأمينات الاج
+ تماعية: تصريح واشتراكات الفصل
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:CNAS · الصندوق الوطني للتأمينات الاج
+ تماعية: تصريح واشتراكات الفصل
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+END:VCALENDAR

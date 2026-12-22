@@ -12,7 +12,7 @@ X-WR-CALDESC:تنبيه (Auress Labs): معلومات من النصوص ا
 REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
-UID:g50:2026-11@tanbih.auresslabs.com
+UID:g50:2026-11-societe-e1-ar@tanbih.auresslabs.com
 DTSTAMP:20261222T000000Z
 SEQUENCE:0
 DTSTART;VALUE=DATE:20261220
@@ -50,7 +50,7 @@ TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:g50:2026-12@tanbih.auresslabs.com
+UID:g50:2026-12-societe-e1-ar@tanbih.auresslabs.com
 DTSTAMP:20261222T000000Z
 SEQUENCE:0
 DTSTART;VALUE=DATE:20270120
@@ -88,7 +88,7 @@ TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:tfp_ta:2027-1@tanbih.auresslabs.com
+UID:tfp_ta:2027-1-societe-e1-ar@tanbih.auresslabs.com
 DTSTAMP:20261222T000000Z
 SEQUENCE:0
 DTSTART;VALUE=DATE:20270120
@@ -126,7 +126,7 @@ TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:cnas_das:2026@tanbih.auresslabs.com
+UID:cnas_das:2026-societe-e1-ar@tanbih.auresslabs.com
 DTSTAMP:20261222T000000Z
 SEQUENCE:0
 DTSTART;VALUE=DATE:20270130
@@ -160,7 +160,7 @@ TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:cnas_q:2026-Q4@tanbih.auresslabs.com
+UID:cnas_q:2026-Q4-societe-e1-ar@tanbih.auresslabs.com
 DTSTAMP:20261222T000000Z
 SEQUENCE:0
 DTSTART;VALUE=DATE:20270130
@@ -197,7 +197,7 @@ TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:g50:2027-01@tanbih.auresslabs.com
+UID:g50:2027-01-societe-e1-ar@tanbih.auresslabs.com
 DTSTAMP:20261222T000000Z
 SEQUENCE:0
 DTSTART;VALUE=DATE:20270220
@@ -236,7 +236,7 @@ TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:casnos_base:2027@tanbih.auresslabs.com
+UID:casnos_base:2027-societe-e1-ar@tanbih.auresslabs.com
 DTSTAMP:20261222T000000Z
 SEQUENCE:0
 DTSTART;VALUE=DATE:20270301
@@ -273,7 +273,7 @@ TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:g50:2027-02@tanbih.auresslabs.com
+UID:g50:2027-02-societe-e1-ar@tanbih.auresslabs.com
 DTSTAMP:20261222T000000Z
 SEQUENCE:0
 DTSTART;VALUE=DATE:20270320
@@ -312,7 +312,7 @@ TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:ibs_ac:2027-1@tanbih.auresslabs.com
+UID:ibs_ac:2027-1-societe-e1-ar@tanbih.auresslabs.com
 DTSTAMP:20261222T000000Z
 SEQUENCE:0
 DTSTART;VALUE=DATE:20270320
@@ -347,7 +347,7 @@ TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:g50:2027-03@tanbih.auresslabs.com
+UID:g50:2027-03-societe-e1-ar@tanbih.auresslabs.com
 DTSTAMP:20261222T000000Z
 SEQUENCE:0
 DTSTART;VALUE=DATE:20270420
@@ -385,7 +385,7 @@ TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:cnas_q:2027-Q1@tanbih.auresslabs.com
+UID:cnas_q:2027-Q1-societe-e1-ar@tanbih.auresslabs.com
 DTSTAMP:20261222T000000Z
 SEQUENCE:0
 DTSTART;VALUE=DATE:20270430
@@ -422,7 +422,7 @@ TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:ibs_liasse:2026@tanbih.auresslabs.com
+UID:ibs_liasse:2026-societe-e1-ar@tanbih.auresslabs.com
 DTSTAMP:20261222T000000Z
 SEQUENCE:0
 DTSTART;VALUE=DATE:20270430
@@ -431,17 +431,17 @@ SUMMARY:التصريح السنوي بالنتائج، الضريبة عل
  ى أرباح الشركات (G4)
 DESCRIPTION:سنة 2026 المالية\nالشركات الخاضعة لل
  ضريبة على أرباح الشركات ولو في حالة عجز. 
- يُدفع رصيد التصفية في أجل أقصاه 20 من الشه
- ر الموالي.\nيصادف نهاية الأسبوع: لا نص يؤج
- ل الأجل، أودعوا قبله.\nالسند القانوني : CIDT
- A art. 151-1 \; art. 356 (solde)\nCode des impôts directs et taxes assimi
- lées\, édition 2026 (DGI) https://www.mfdgi.gov.dz/files/803/2026/3726/C
- odedesImpotsDirectsetTaxesAssimilees2026fr\nCommuniqué DGI du 16 avril 20
- 26 (APS / Radio Algérienne) : G4\, G11 et G29 au 30 juin 2026\, G1 au 30 
- juillet 2026 https://news.radioalgerie.dz/fr/node/83986\nتم التحقق
-  في 22 ديسمبر 2026\nتنبيه (Auress Labs): معلومات من 
- النصوص الرسمية وليست استشارة جبائية. تحق
- قوا لدى إدارتكم أو محاسبكم.
+ يُدفع الرصيد على حدة (انظر «رصيد تصفية ال
+ ضريبة على أرباح الشركات»).\nيصادف نهاية ا
+ لأسبوع: لا نص يؤجل الأجل، أودعوا قبله.\nال
+ سند القانوني : CIDTA art. 151-1\nCode des impôts directs et ta
+ xes assimilées\, édition 2026 (DGI) https://www.mfdgi.gov.dz/files/803/2
+ 026/3726/CodedesImpotsDirectsetTaxesAssimilees2026fr\nCommuniqué DGI du 1
+ 6 avril 2026 (APS / Radio Algérienne) : G4\, G11 et G29 au 30 juin 2026\,
+  G1 au 30 juillet 2026 https://news.radioalgerie.dz/fr/node/83986\nتم ا
+ لتحقق في 22 ديسمبر 2026\nتنبيه (Auress Labs): معلوم
+ ات من النصوص الرسمية وليست استشارة جبائي
+ ة. تحققوا لدى إدارتكم أو محاسبكم.
 CATEGORIES:الضرائب
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
@@ -460,7 +460,7 @@ TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:g50:2027-04@tanbih.auresslabs.com
+UID:g50:2027-04-societe-e1-ar@tanbih.auresslabs.com
 DTSTAMP:20261222T000000Z
 SEQUENCE:0
 DTSTART;VALUE=DATE:20270520
@@ -498,7 +498,43 @@ TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:g50:2027-05@tanbih.auresslabs.com
+UID:ibs_solde:2026-societe-e1-ar@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20270520
+DTEND;VALUE=DATE:20270521
+SUMMARY:Solde IBS · رصيد تصفية الضريبة على أرباح 
+ الشركات والحد الأدنى للضريبة
+DESCRIPTION:سنة 2026 المالية\nيُدفع الرصيد، بعد خ
+ صم التسبيقات، في أجل أقصاه 20 من الشهر الم
+ والي لآخر أجل للتصريح السنوي؛ وإذا مُدِّ
+ د التصريح مُدِّد الرصيد أيضاً. الحد الأد
+ نى 10.000 دج.\nالسند القانوني : CIDTA art. 356-6 et 356-9
+ \nCode des impôts directs et taxes assimilées\, édition 2026 (DGI) http
+ s://www.mfdgi.gov.dz/files/803/2026/3726/CodedesImpotsDirectsetTaxesAssimi
+ lees2026fr\nتم التحقق في 22 ديسمبر 2026\nتنبيه (Aures
+ s Labs): معلومات من النصوص الرسمية وليست است
+ شارة جبائية. تحققوا لدى إدارتكم أو محاسب
+ كم.
+CATEGORIES:الضرائب
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=ar
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Solde IBS · رصيد تصفية الضريبة على أربا
+ ح الشركات والحد الأدنى للضريبة
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Solde IBS · رصيد تصفية الضريبة على أربا
+ ح الشركات والحد الأدنى للضريبة
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:g50:2027-05-societe-e1-ar@tanbih.auresslabs.com
 DTSTAMP:20261222T000000Z
 SEQUENCE:0
 DTSTART;VALUE=DATE:20270620
@@ -536,7 +572,7 @@ TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:ibs_ac:2027-2@tanbih.auresslabs.com
+UID:ibs_ac:2027-2-societe-e1-ar@tanbih.auresslabs.com
 DTSTAMP:20261222T000000Z
 SEQUENCE:0
 DTSTART;VALUE=DATE:20270620
@@ -570,7 +606,7 @@ TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:casnos_pay:2027@tanbih.auresslabs.com
+UID:casnos_pay:2027-societe-e1-ar@tanbih.auresslabs.com
 DTSTAMP:20261222T000000Z
 SEQUENCE:0
 DTSTART;VALUE=DATE:20270630
@@ -607,7 +643,7 @@ TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:g50:2027-06@tanbih.auresslabs.com
+UID:g50:2027-06-societe-e1-ar@tanbih.auresslabs.com
 DTSTAMP:20261222T000000Z
 SEQUENCE:0
 DTSTART;VALUE=DATE:20270720
@@ -645,7 +681,7 @@ TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:tfp_ta:2027-2@tanbih.auresslabs.com
+UID:tfp_ta:2027-2-societe-e1-ar@tanbih.auresslabs.com
 DTSTAMP:20261222T000000Z
 SEQUENCE:0
 DTSTART;VALUE=DATE:20270720
@@ -683,7 +719,7 @@ TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:cnas_q:2027-Q2@tanbih.auresslabs.com
+UID:cnas_q:2027-Q2-societe-e1-ar@tanbih.auresslabs.com
 DTSTAMP:20261222T000000Z
 SEQUENCE:0
 DTSTART;VALUE=DATE:20270730
@@ -720,7 +756,7 @@ TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:cnrc_cs:2026@tanbih.auresslabs.com
+UID:cnrc_cs:2026-societe-e1-ar@tanbih.auresslabs.com
 DTSTAMP:20261222T000000Z
 SEQUENCE:0
 DTSTART;VALUE=DATE:20270731
@@ -761,7 +797,7 @@ TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:g50:2027-07@tanbih.auresslabs.com
+UID:g50:2027-07-societe-e1-ar@tanbih.auresslabs.com
 DTSTAMP:20261222T000000Z
 SEQUENCE:0
 DTSTART;VALUE=DATE:20270820
@@ -800,7 +836,7 @@ TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:g50:2027-08@tanbih.auresslabs.com
+UID:g50:2027-08-societe-e1-ar@tanbih.auresslabs.com
 DTSTAMP:20261222T000000Z
 SEQUENCE:0
 DTSTART;VALUE=DATE:20270920
@@ -838,7 +874,7 @@ TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:era:2026@tanbih.auresslabs.com
+UID:era:2026-societe-e1-ar@tanbih.auresslabs.com
 DTSTAMP:20261222T000000Z
 SEQUENCE:0
 DTSTART;VALUE=DATE:20270929
@@ -868,7 +904,7 @@ TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:g50:2027-09@tanbih.auresslabs.com
+UID:g50:2027-09-societe-e1-ar@tanbih.auresslabs.com
 DTSTAMP:20261222T000000Z
 SEQUENCE:0
 DTSTART;VALUE=DATE:20271020
@@ -906,7 +942,7 @@ TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:cnas_q:2027-Q3@tanbih.auresslabs.com
+UID:cnas_q:2027-Q3-societe-e1-ar@tanbih.auresslabs.com
 DTSTAMP:20261222T000000Z
 SEQUENCE:0
 DTSTART;VALUE=DATE:20271030
@@ -943,7 +979,7 @@ TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:g50:2027-10@tanbih.auresslabs.com
+UID:g50:2027-10-societe-e1-ar@tanbih.auresslabs.com
 DTSTAMP:20261222T000000Z
 SEQUENCE:0
 DTSTART;VALUE=DATE:20271120
@@ -982,7 +1018,7 @@ TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:ibs_ac:2027-3@tanbih.auresslabs.com
+UID:ibs_ac:2027-3-societe-e1-ar@tanbih.auresslabs.com
 DTSTAMP:20261222T000000Z
 SEQUENCE:0
 DTSTART;VALUE=DATE:20271120
@@ -1017,7 +1053,7 @@ TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:g50:2027-11@tanbih.auresslabs.com
+UID:g50:2027-11-societe-e1-ar@tanbih.auresslabs.com
 DTSTAMP:20261222T000000Z
 SEQUENCE:0
 DTSTART;VALUE=DATE:20271220
@@ -1055,7 +1091,7 @@ TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:g50:2027-12@tanbih.auresslabs.com
+UID:g50:2027-12-societe-e1-ar@tanbih.auresslabs.com
 DTSTAMP:20261222T000000Z
 SEQUENCE:0
 DTSTART;VALUE=DATE:20280120
@@ -1093,7 +1129,7 @@ TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:tfp_ta:2028-1@tanbih.auresslabs.com
+UID:tfp_ta:2028-1-societe-e1-ar@tanbih.auresslabs.com
 DTSTAMP:20261222T000000Z
 SEQUENCE:0
 DTSTART;VALUE=DATE:20280120
@@ -1131,7 +1167,7 @@ TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:cnas_das:2027@tanbih.auresslabs.com
+UID:cnas_das:2027-societe-e1-ar@tanbih.auresslabs.com
 DTSTAMP:20261222T000000Z
 SEQUENCE:0
 DTSTART;VALUE=DATE:20280130
@@ -1164,7 +1200,7 @@ TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:cnas_q:2027-Q4@tanbih.auresslabs.com
+UID:cnas_q:2027-Q4-societe-e1-ar@tanbih.auresslabs.com
 DTSTAMP:20261222T000000Z
 SEQUENCE:0
 DTSTART;VALUE=DATE:20280130
@@ -1199,7 +1235,7 @@ TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:g50:2028-01@tanbih.auresslabs.com
+UID:g50:2028-01-societe-e1-ar@tanbih.auresslabs.com
 DTSTAMP:20261222T000000Z
 SEQUENCE:0
 DTSTART;VALUE=DATE:20280220
@@ -1237,7 +1273,7 @@ TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:casnos_base:2028@tanbih.auresslabs.com
+UID:casnos_base:2028-societe-e1-ar@tanbih.auresslabs.com
 DTSTAMP:20261222T000000Z
 SEQUENCE:0
 DTSTART;VALUE=DATE:20280301
@@ -1274,7 +1310,7 @@ TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:g50:2028-02@tanbih.auresslabs.com
+UID:g50:2028-02-societe-e1-ar@tanbih.auresslabs.com
 DTSTAMP:20261222T000000Z
 SEQUENCE:0
 DTSTART;VALUE=DATE:20280320
@@ -1312,7 +1348,7 @@ TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:ibs_ac:2028-1@tanbih.auresslabs.com
+UID:ibs_ac:2028-1-societe-e1-ar@tanbih.auresslabs.com
 DTSTAMP:20261222T000000Z
 SEQUENCE:0
 DTSTART;VALUE=DATE:20280320
@@ -1342,6 +1378,744 @@ BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:IBS · الضريبة على أرباح الشركات: تسب
  يق (30 %)
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:g50:2028-03-societe-e1-ar@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20280420
+DTEND;VALUE=DATE:20280421
+SUMMARY:التصريح الشهري G50 (الرسم على القيمة ا
+ لمضافة والاقتطاعات)
+DESCRIPTION:عن شهر مارس 2028\nكل من يقوم بعمليات خ
+ اضعة للرسم على القيمة المضافة، ولو بدون 
+ عمليات (تصريح «لا شيء»)؛ ويدفع فيه المستخ
+ دم أيضاً الضريبة المقتطعة من الأجور.\nالس
+ ند القانوني : CTCA art. 76-1 (LF 2024\, art. 40) et art. 79 \; C
+ IDTA art. 129-1\nCode des taxes sur le chiffre d'affaires\, édition 2026 
+ (DGI) https://www.mfdgi.gov.dz/files/803/2026/3725/CodedesTaxessurle-Chiff
+ red-Affaires2026fr\nCode des impôts directs et taxes assimilées\, éditi
+ on 2026 (DGI) https://www.mfdgi.gov.dz/files/803/2026/3726/CodedesImpotsDi
+ rectsetTaxesAssimilees2026fr\nتم التحقق في 22 ديسمبر 2026\
+ nتنبيه (Auress Labs): معلومات من النصوص الرسمية
+  وليست استشارة جبائية. تحققوا لدى إدارتك
+ م أو محاسبكم.
+CATEGORIES:الضرائب
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=ar
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:التصريح الشهري G50 (الرسم على القيمة
+  المضافة والاقتطاعات)
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:التصريح الشهري G50 (الرسم على القيمة
+  المضافة والاقتطاعات)
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:cnas_q:2028-Q1-societe-e1-ar@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20280430
+DTEND;VALUE=DATE:20280501
+SUMMARY:CNAS · الصندوق الوطني للتأمينات الاجتم
+ اعية: تصريح واشتراكات الفصل
+DESCRIPTION:الفصل الأول 2028\nالمستخدمون الذين ي
+ شغلون أقل من 10 أجراء: خلال 30 يوماً من نهاي
+ ة الفصل.\nالسند القانوني : Loi n° 83-14\, art. 21 (loi
+  n° 86-15\, art. 118) \; majoration : art. 24\nLoi n° 83-14 du 2 juillet
+  1983 relative aux obligations des assujettis en matière de sécurité so
+ ciale (JO n° 28 de 1983)\, modifiée par la loi n° 86-15 https://cnas.dz
+ /fr/employeur/\nCNAS\, espace employeur https://cnas.dz/fr/employeur/\nت
+ م التحقق في 22 ديسمبر 2026\nتنبيه (Auress Labs): مع
+ لومات من النصوص الرسمية وليست استشارة جب
+ ائية. تحققوا لدى إدارتكم أو محاسبكم.
+CATEGORIES:الضمان الاجتماعي
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=ar
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:CNAS · الصندوق الوطني للتأمينات الاج
+ تماعية: تصريح واشتراكات الفصل
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:CNAS · الصندوق الوطني للتأمينات الاج
+ تماعية: تصريح واشتراكات الفصل
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ibs_liasse:2027-societe-e1-ar@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20280430
+DTEND;VALUE=DATE:20280501
+SUMMARY:التصريح السنوي بالنتائج، الضريبة عل
+ ى أرباح الشركات (G4)
+DESCRIPTION:سنة 2027 المالية\nالشركات الخاضعة لل
+ ضريبة على أرباح الشركات ولو في حالة عجز. 
+ يُدفع الرصيد على حدة (انظر «رصيد تصفية ال
+ ضريبة على أرباح الشركات»).\nالسند القانون
+ ي : CIDTA art. 151-1\nCode des impôts directs et taxes assimilées\, éd
+ ition 2026 (DGI) https://www.mfdgi.gov.dz/files/803/2026/3726/CodedesImpot
+ sDirectsetTaxesAssimilees2026fr\nCommuniqué DGI du 16 avril 2026 (APS / R
+ adio Algérienne) : G4\, G11 et G29 au 30 juin 2026\, G1 au 30 juillet 202
+ 6 https://news.radioalgerie.dz/fr/node/83986\nتم التحقق في 22 د
+ يسمبر 2026\nتنبيه (Auress Labs): معلومات من النصو
+ ص الرسمية وليست استشارة جبائية. تحققوا ل
+ دى إدارتكم أو محاسبكم.
+CATEGORIES:الضرائب
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=ar
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:التصريح السنوي بالنتائج، الضريبة 
+ على أرباح الشركات (G4)
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:التصريح السنوي بالنتائج، الضريبة 
+ على أرباح الشركات (G4)
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:g50:2028-04-societe-e1-ar@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20280520
+DTEND;VALUE=DATE:20280521
+SUMMARY:التصريح الشهري G50 (الرسم على القيمة ا
+ لمضافة والاقتطاعات)
+DESCRIPTION:عن شهر أفريل 2028\nكل من يقوم بعمليات 
+ خاضعة للرسم على القيمة المضافة، ولو بدون
+  عمليات (تصريح «لا شيء»)؛ ويدفع فيه المست
+ خدم أيضاً الضريبة المقتطعة من الأجور.\nيص
+ ادف نهاية الأسبوع: لا نص يؤجل الأجل، أودع
+ وا قبله.\nالسند القانوني : CTCA art. 76-1 (LF 2024\, ar
+ t. 40) et art. 79 \; CIDTA art. 129-1\nCode des taxes sur le chiffre d'aff
+ aires\, édition 2026 (DGI) https://www.mfdgi.gov.dz/files/803/2026/3725/C
+ odedesTaxessurle-Chiffred-Affaires2026fr\nCode des impôts directs et taxe
+ s assimilées\, édition 2026 (DGI) https://www.mfdgi.gov.dz/files/803/202
+ 6/3726/CodedesImpotsDirectsetTaxesAssimilees2026fr\nتم التحقق في
+  22 ديسمبر 2026\nتنبيه (Auress Labs): معلومات من ال
+ نصوص الرسمية وليست استشارة جبائية. تحققو
+ ا لدى إدارتكم أو محاسبكم.
+CATEGORIES:الضرائب
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=ar
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:التصريح الشهري G50 (الرسم على القيمة
+  المضافة والاقتطاعات)
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:التصريح الشهري G50 (الرسم على القيمة
+  المضافة والاقتطاعات)
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ibs_solde:2027-societe-e1-ar@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20280520
+DTEND;VALUE=DATE:20280521
+SUMMARY:Solde IBS · رصيد تصفية الضريبة على أرباح 
+ الشركات والحد الأدنى للضريبة
+DESCRIPTION:سنة 2027 المالية\nيُدفع الرصيد، بعد خ
+ صم التسبيقات، في أجل أقصاه 20 من الشهر الم
+ والي لآخر أجل للتصريح السنوي؛ وإذا مُدِّ
+ د التصريح مُدِّد الرصيد أيضاً. الحد الأد
+ نى 10.000 دج.\nيصادف نهاية الأسبوع: لا نص يؤج
+ ل الأجل، أودعوا قبله.\nالسند القانوني : CIDT
+ A art. 356-6 et 356-9\nCode des impôts directs et taxes assimilées\, éd
+ ition 2026 (DGI) https://www.mfdgi.gov.dz/files/803/2026/3726/CodedesImpot
+ sDirectsetTaxesAssimilees2026fr\nتم التحقق في 22 ديسمبر 20
+ 26\nتنبيه (Auress Labs): معلومات من النصوص الرسم
+ ية وليست استشارة جبائية. تحققوا لدى إدار
+ تكم أو محاسبكم.
+CATEGORIES:الضرائب
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=ar
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Solde IBS · رصيد تصفية الضريبة على أربا
+ ح الشركات والحد الأدنى للضريبة
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Solde IBS · رصيد تصفية الضريبة على أربا
+ ح الشركات والحد الأدنى للضريبة
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:g50:2028-05-societe-e1-ar@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20280620
+DTEND;VALUE=DATE:20280621
+SUMMARY:التصريح الشهري G50 (الرسم على القيمة ا
+ لمضافة والاقتطاعات)
+DESCRIPTION:عن شهر ماي 2028\nكل من يقوم بعمليات خا
+ ضعة للرسم على القيمة المضافة، ولو بدون ع
+ مليات (تصريح «لا شيء»)؛ ويدفع فيه المستخد
+ م أيضاً الضريبة المقتطعة من الأجور.\nالسن
+ د القانوني : CTCA art. 76-1 (LF 2024\, art. 40) et art. 79 \; CID
+ TA art. 129-1\nCode des taxes sur le chiffre d'affaires\, édition 2026 (D
+ GI) https://www.mfdgi.gov.dz/files/803/2026/3725/CodedesTaxessurle-Chiffre
+ d-Affaires2026fr\nCode des impôts directs et taxes assimilées\, édition
+  2026 (DGI) https://www.mfdgi.gov.dz/files/803/2026/3726/CodedesImpotsDire
+ ctsetTaxesAssimilees2026fr\nتم التحقق في 22 ديسمبر 2026\n
+ تنبيه (Auress Labs): معلومات من النصوص الرسمية 
+ وليست استشارة جبائية. تحققوا لدى إدارتكم
+  أو محاسبكم.
+CATEGORIES:الضرائب
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=ar
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:التصريح الشهري G50 (الرسم على القيمة
+  المضافة والاقتطاعات)
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:التصريح الشهري G50 (الرسم على القيمة
+  المضافة والاقتطاعات)
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ibs_ac:2028-2-societe-e1-ar@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20280620
+DTEND;VALUE=DATE:20280621
+SUMMARY:IBS · الضريبة على أرباح الشركات: تسبيق 
+ (30 %)
+DESCRIPTION:التسبيق 2 لسنة 2028\nالشركات الخاضعة 
+ للضريبة على أرباح الشركات: ثلاث تسبيقات 
+ بـ 30 % من ضريبة آخر سنة مقفلة.\nالسند القان
+ وني : CIDTA art. 356 (LF 2025\, art. 27)\nCode des impôts directs et t
+ axes assimilées\, édition 2026 (DGI) https://www.mfdgi.gov.dz/files/803/
+ 2026/3726/CodedesImpotsDirectsetTaxesAssimilees2026fr\nتم التحقق 
+ في 22 ديسمبر 2026\nتنبيه (Auress Labs): معلومات من 
+ النصوص الرسمية وليست استشارة جبائية. تحق
+ قوا لدى إدارتكم أو محاسبكم.
+CATEGORIES:الضرائب
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=ar
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:IBS · الضريبة على أرباح الشركات: تسب
+ يق (30 %)
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:IBS · الضريبة على أرباح الشركات: تسب
+ يق (30 %)
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:casnos_pay:2028-societe-e1-ar@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20280630
+DTEND;VALUE=DATE:20280701
+SUMMARY:CASNOS · كازنوس: دفع الاشتراك السنوي (قب
+ ل 1 جويلية)
+DESCRIPTION:اشتراك 2028\nمستحق في 1 جانفي ويُدفع ق
+ بل 1 جويلية (قبل 1 أكتوبر للنشاط الفلاحي و
+ حده). يمكن للمقاول الذاتي اختيار الاشترا
+ ك الجزافي 24 000 دج سنوياً.\nيصادف نهاية الأ
+ سبوع: لا نص يؤجل الأجل، أودعوا قبله.\nالسن
+ د القانوني : Décret exécutif n° 15-289\, art. 14 et 15 (décre
+ ts 22-121\, 24-49 et 26-257)\nDécret exécutif n° 15-289 (sécurité soc
+ iale des non-salariés)\, art. 14 et 15\, dans la rédaction des décrets 
+ 22-121\, 24-49 et 26-257 (JO n° 53 du 23 juillet 2026) https://joradp.dz/
+ FTP/jo-francais/2026/F2026053.pdf\nCASNOS https://www.casnos.com.dz/\nتم
+  التحقق في 22 ديسمبر 2026\nتنبيه (Auress Labs): معل
+ ومات من النصوص الرسمية وليست استشارة جبا
+ ئية. تحققوا لدى إدارتكم أو محاسبكم.
+CATEGORIES:الضمان الاجتماعي
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=ar
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:CASNOS · كازنوس: دفع الاشتراك السنوي (
+ قبل 1 جويلية)
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:CASNOS · كازنوس: دفع الاشتراك السنوي (
+ قبل 1 جويلية)
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:g50:2028-06-societe-e1-ar@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20280720
+DTEND;VALUE=DATE:20280721
+SUMMARY:التصريح الشهري G50 (الرسم على القيمة ا
+ لمضافة والاقتطاعات)
+DESCRIPTION:عن شهر جوان 2028\nكل من يقوم بعمليات خ
+ اضعة للرسم على القيمة المضافة، ولو بدون 
+ عمليات (تصريح «لا شيء»)؛ ويدفع فيه المستخ
+ دم أيضاً الضريبة المقتطعة من الأجور.\nالس
+ ند القانوني : CTCA art. 76-1 (LF 2024\, art. 40) et art. 79 \; C
+ IDTA art. 129-1\nCode des taxes sur le chiffre d'affaires\, édition 2026 
+ (DGI) https://www.mfdgi.gov.dz/files/803/2026/3725/CodedesTaxessurle-Chiff
+ red-Affaires2026fr\nCode des impôts directs et taxes assimilées\, éditi
+ on 2026 (DGI) https://www.mfdgi.gov.dz/files/803/2026/3726/CodedesImpotsDi
+ rectsetTaxesAssimilees2026fr\nتم التحقق في 22 ديسمبر 2026\
+ nتنبيه (Auress Labs): معلومات من النصوص الرسمية
+  وليست استشارة جبائية. تحققوا لدى إدارتك
+ م أو محاسبكم.
+CATEGORIES:الضرائب
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=ar
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:التصريح الشهري G50 (الرسم على القيمة
+  المضافة والاقتطاعات)
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:التصريح الشهري G50 (الرسم على القيمة
+  المضافة والاقتطاعات)
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tfp_ta:2028-2-societe-e1-ar@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20280720
+DTEND;VALUE=DATE:20280721
+SUMMARY:TFP / TA · الرسم على التكوين المهني ورسم 
+ التمهين: تصريح السداسي
+DESCRIPTION:السداسي المنقضي\nالمستخدمون الذين 
+ لا يخصصون 1 % من كتلة الأجور للتكوين و1 % لل
+ تمهين. يجب التصريح ولو بدون مبلغ. لا يخص ر
+ سم التكوين المستخدمين الذين يشغلون أقل م
+ ن 20 أجيراً.\nالسند القانوني : CIDTA art. 196 bis à 1
+ 96 septies (LF 2022\, art. 56 \; LF 2026\, art. 21)\nCode des impôts dire
+ cts et taxes assimilées\, édition 2026 (DGI) https://www.mfdgi.gov.dz/fi
+ les/803/2026/3726/CodedesImpotsDirectsetTaxesAssimilees2026fr\nLoi n° 25-
+ 17 portant loi de finances pour 2026 (JO n° 88 de 2025) https://www.jorad
+ p.dz/FTP/jo-francais/2025/F2025088.pdf\nتم التحقق في 22 ديسم
+ بر 2026\nتنبيه (Auress Labs): معلومات من النصوص ال
+ رسمية وليست استشارة جبائية. تحققوا لدى إ
+ دارتكم أو محاسبكم.
+CATEGORIES:الضرائب
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=ar
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:TFP / TA · الرسم على التكوين المهني ور
+ سم التمهين: تصريح السداسي
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:TFP / TA · الرسم على التكوين المهني ور
+ سم التمهين: تصريح السداسي
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:cnas_q:2028-Q2-societe-e1-ar@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20280730
+DTEND;VALUE=DATE:20280731
+SUMMARY:CNAS · الصندوق الوطني للتأمينات الاجتم
+ اعية: تصريح واشتراكات الفصل
+DESCRIPTION:الفصل الثاني 2028\nالمستخدمون الذين 
+ يشغلون أقل من 10 أجراء: خلال 30 يوماً من نها
+ ية الفصل.\nالسند القانوني : Loi n° 83-14\, art. 21 (l
+ oi n° 86-15\, art. 118) \; majoration : art. 24\nLoi n° 83-14 du 2 juill
+ et 1983 relative aux obligations des assujettis en matière de sécurité 
+ sociale (JO n° 28 de 1983)\, modifiée par la loi n° 86-15 https://cnas.
+ dz/fr/employeur/\nCNAS\, espace employeur https://cnas.dz/fr/employeur/\n
+ تم التحقق في 22 ديسمبر 2026\nتنبيه (Auress Labs): م
+ علومات من النصوص الرسمية وليست استشارة ج
+ بائية. تحققوا لدى إدارتكم أو محاسبكم.
+CATEGORIES:الضمان الاجتماعي
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=ar
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:CNAS · الصندوق الوطني للتأمينات الاج
+ تماعية: تصريح واشتراكات الفصل
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:CNAS · الصندوق الوطني للتأمينات الاج
+ تماعية: تصريح واشتراكات الفصل
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:cnrc_cs:2027-societe-e1-ar@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20280731
+DTEND;VALUE=DATE:20280801
+SUMMARY:CNRC · إيداع الحسابات الاجتماعية لدى ا
+ لمركز الوطني للسجل التجاري
+DESCRIPTION:سنة 2027 المالية\nالشركات ذات المسؤو
+ لية المحدودة والمساهمة والتضامن: خلال ال
+ شهر الذي يلي الجمعية التي تصادق على الحس
+ ابات، والتي تنعقد قبل 30 جوان. هذا التاريخ
+  هو إذن آخر أجل ممكن؛ ويكون أبكر إذا انعق
+ دت الجمعية قبل ذلك.\nالسند القانوني : Code de 
+ commerce\, art. 717 et 676 \; loi n° 04-08\, art. 35\nCode de commerce\, 
+ art. 717 (dépôt des comptes sociaux au CNRC dans le mois de leur approba
+ tion) et art. 676 (assemblée annuelle dans les six mois de la clôture) \
+ ; loi n° 04-08\, art. 35 (amende de 30 000 à 300 000 DA) https://legal-d
+ octrine.com/fr/edition/qui-est-concerne-par-le-depot-des-comptes-sociaux\n
+ تم التحقق في 22 ديسمبر 2026\nتنبيه (Auress Labs): م
+ علومات من النصوص الرسمية وليست استشارة ج
+ بائية. تحققوا لدى إدارتكم أو محاسبكم.
+CATEGORIES:السجل التجاري
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=ar
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:CNRC · إيداع الحسابات الاجتماعية لدى
+  المركز الوطني للسجل التجاري
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:CNRC · إيداع الحسابات الاجتماعية لدى
+  المركز الوطني للسجل التجاري
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:g50:2028-07-societe-e1-ar@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20280820
+DTEND;VALUE=DATE:20280821
+SUMMARY:التصريح الشهري G50 (الرسم على القيمة ا
+ لمضافة والاقتطاعات)
+DESCRIPTION:عن شهر جويلية 2028\nكل من يقوم بعمليا
+ ت خاضعة للرسم على القيمة المضافة، ولو بد
+ ون عمليات (تصريح «لا شيء»)؛ ويدفع فيه الم
+ ستخدم أيضاً الضريبة المقتطعة من الأجور.\n
+ السند القانوني : CTCA art. 76-1 (LF 2024\, art. 40) et art. 7
+ 9 \; CIDTA art. 129-1\nCode des taxes sur le chiffre d'affaires\, édition
+  2026 (DGI) https://www.mfdgi.gov.dz/files/803/2026/3725/CodedesTaxessurle
+ -Chiffred-Affaires2026fr\nCode des impôts directs et taxes assimilées\, 
+ édition 2026 (DGI) https://www.mfdgi.gov.dz/files/803/2026/3726/CodedesIm
+ potsDirectsetTaxesAssimilees2026fr\nتم التحقق في 22 ديسمبر
+  2026\nتنبيه (Auress Labs): معلومات من النصوص الرس
+ مية وليست استشارة جبائية. تحققوا لدى إدا
+ رتكم أو محاسبكم.
+CATEGORIES:الضرائب
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=ar
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:التصريح الشهري G50 (الرسم على القيمة
+  المضافة والاقتطاعات)
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:التصريح الشهري G50 (الرسم على القيمة
+  المضافة والاقتطاعات)
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:g50:2028-08-societe-e1-ar@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20280920
+DTEND;VALUE=DATE:20280921
+SUMMARY:التصريح الشهري G50 (الرسم على القيمة ا
+ لمضافة والاقتطاعات)
+DESCRIPTION:عن شهر أوت 2028\nكل من يقوم بعمليات خا
+ ضعة للرسم على القيمة المضافة، ولو بدون ع
+ مليات (تصريح «لا شيء»)؛ ويدفع فيه المستخد
+ م أيضاً الضريبة المقتطعة من الأجور.\nالسن
+ د القانوني : CTCA art. 76-1 (LF 2024\, art. 40) et art. 79 \; CID
+ TA art. 129-1\nCode des taxes sur le chiffre d'affaires\, édition 2026 (D
+ GI) https://www.mfdgi.gov.dz/files/803/2026/3725/CodedesTaxessurle-Chiffre
+ d-Affaires2026fr\nCode des impôts directs et taxes assimilées\, édition
+  2026 (DGI) https://www.mfdgi.gov.dz/files/803/2026/3726/CodedesImpotsDire
+ ctsetTaxesAssimilees2026fr\nتم التحقق في 22 ديسمبر 2026\n
+ تنبيه (Auress Labs): معلومات من النصوص الرسمية 
+ وليست استشارة جبائية. تحققوا لدى إدارتكم
+  أو محاسبكم.
+CATEGORIES:الضرائب
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=ar
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:التصريح الشهري G50 (الرسم على القيمة
+  المضافة والاقتطاعات)
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:التصريح الشهري G50 (الرسم على القيمة
+  المضافة والاقتطاعات)
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:era:2027-societe-e1-ar@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20280929
+DTEND;VALUE=DATE:20280930
+SUMMARY:الكشف التلخيصي السنوي (ERA) عن بعد
+DESCRIPTION:سنة 2027 المالية\nالشركات الخاضعة لل
+ ضريبة على أرباح الشركات: قبل 30 سبتمبر.\nيص
+ ادف نهاية الأسبوع: لا نص يؤجل الأجل، أودع
+ وا قبله.\nالسند القانوني : CIDTA art. 151 bis-1 et 192 
+ bis\nCode des impôts directs et taxes assimilées\, édition 2026 (DGI) h
+ ttps://www.mfdgi.gov.dz/files/803/2026/3726/CodedesImpotsDirectsetTaxesAss
+ imilees2026fr\nتم التحقق في 22 ديسمبر 2026\nتنبيه (Au
+ ress Labs): معلومات من النصوص الرسمية وليست ا
+ ستشارة جبائية. تحققوا لدى إدارتكم أو محا
+ سبكم.
+CATEGORIES:الضرائب
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=ar
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الكشف التلخيصي السنوي (ERA) عن بعد
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الكشف التلخيصي السنوي (ERA) عن بعد
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:g50:2028-09-societe-e1-ar@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20281020
+DTEND;VALUE=DATE:20281021
+SUMMARY:التصريح الشهري G50 (الرسم على القيمة ا
+ لمضافة والاقتطاعات)
+DESCRIPTION:عن شهر سبتمبر 2028\nكل من يقوم بعمليا
+ ت خاضعة للرسم على القيمة المضافة، ولو بد
+ ون عمليات (تصريح «لا شيء»)؛ ويدفع فيه الم
+ ستخدم أيضاً الضريبة المقتطعة من الأجور.\n
+ يصادف نهاية الأسبوع: لا نص يؤجل الأجل، أو
+ دعوا قبله.\nالسند القانوني : CTCA art. 76-1 (LF 2024\
+ , art. 40) et art. 79 \; CIDTA art. 129-1\nCode des taxes sur le chiffre d
+ 'affaires\, édition 2026 (DGI) https://www.mfdgi.gov.dz/files/803/2026/37
+ 25/CodedesTaxessurle-Chiffred-Affaires2026fr\nCode des impôts directs et 
+ taxes assimilées\, édition 2026 (DGI) https://www.mfdgi.gov.dz/files/803
+ /2026/3726/CodedesImpotsDirectsetTaxesAssimilees2026fr\nتم التحقق 
+ في 22 ديسمبر 2026\nتنبيه (Auress Labs): معلومات من 
+ النصوص الرسمية وليست استشارة جبائية. تحق
+ قوا لدى إدارتكم أو محاسبكم.
+CATEGORIES:الضرائب
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=ar
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:التصريح الشهري G50 (الرسم على القيمة
+  المضافة والاقتطاعات)
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:التصريح الشهري G50 (الرسم على القيمة
+  المضافة والاقتطاعات)
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:cnas_q:2028-Q3-societe-e1-ar@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20281030
+DTEND;VALUE=DATE:20281031
+SUMMARY:CNAS · الصندوق الوطني للتأمينات الاجتم
+ اعية: تصريح واشتراكات الفصل
+DESCRIPTION:الفصل الثالث 2028\nالمستخدمون الذين 
+ يشغلون أقل من 10 أجراء: خلال 30 يوماً من نها
+ ية الفصل.\nالسند القانوني : Loi n° 83-14\, art. 21 (l
+ oi n° 86-15\, art. 118) \; majoration : art. 24\nLoi n° 83-14 du 2 juill
+ et 1983 relative aux obligations des assujettis en matière de sécurité 
+ sociale (JO n° 28 de 1983)\, modifiée par la loi n° 86-15 https://cnas.
+ dz/fr/employeur/\nCNAS\, espace employeur https://cnas.dz/fr/employeur/\n
+ تم التحقق في 22 ديسمبر 2026\nتنبيه (Auress Labs): م
+ علومات من النصوص الرسمية وليست استشارة ج
+ بائية. تحققوا لدى إدارتكم أو محاسبكم.
+CATEGORIES:الضمان الاجتماعي
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=ar
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:CNAS · الصندوق الوطني للتأمينات الاج
+ تماعية: تصريح واشتراكات الفصل
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:CNAS · الصندوق الوطني للتأمينات الاج
+ تماعية: تصريح واشتراكات الفصل
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:g50:2028-10-societe-e1-ar@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20281120
+DTEND;VALUE=DATE:20281121
+SUMMARY:التصريح الشهري G50 (الرسم على القيمة ا
+ لمضافة والاقتطاعات)
+DESCRIPTION:عن شهر أكتوبر 2028\nكل من يقوم بعمليا
+ ت خاضعة للرسم على القيمة المضافة، ولو بد
+ ون عمليات (تصريح «لا شيء»)؛ ويدفع فيه الم
+ ستخدم أيضاً الضريبة المقتطعة من الأجور.\n
+ السند القانوني : CTCA art. 76-1 (LF 2024\, art. 40) et art. 7
+ 9 \; CIDTA art. 129-1\nCode des taxes sur le chiffre d'affaires\, édition
+  2026 (DGI) https://www.mfdgi.gov.dz/files/803/2026/3725/CodedesTaxessurle
+ -Chiffred-Affaires2026fr\nCode des impôts directs et taxes assimilées\, 
+ édition 2026 (DGI) https://www.mfdgi.gov.dz/files/803/2026/3726/CodedesIm
+ potsDirectsetTaxesAssimilees2026fr\nتم التحقق في 22 ديسمبر
+  2026\nتنبيه (Auress Labs): معلومات من النصوص الرس
+ مية وليست استشارة جبائية. تحققوا لدى إدا
+ رتكم أو محاسبكم.
+CATEGORIES:الضرائب
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=ar
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:التصريح الشهري G50 (الرسم على القيمة
+  المضافة والاقتطاعات)
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:التصريح الشهري G50 (الرسم على القيمة
+  المضافة والاقتطاعات)
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ibs_ac:2028-3-societe-e1-ar@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20281120
+DTEND;VALUE=DATE:20281121
+SUMMARY:IBS · الضريبة على أرباح الشركات: تسبيق 
+ (30 %)
+DESCRIPTION:التسبيق 3 لسنة 2028\nالشركات الخاضعة 
+ للضريبة على أرباح الشركات: ثلاث تسبيقات 
+ بـ 30 % من ضريبة آخر سنة مقفلة.\nالسند القان
+ وني : CIDTA art. 356 (LF 2025\, art. 27)\nCode des impôts directs et t
+ axes assimilées\, édition 2026 (DGI) https://www.mfdgi.gov.dz/files/803/
+ 2026/3726/CodedesImpotsDirectsetTaxesAssimilees2026fr\nتم التحقق 
+ في 22 ديسمبر 2026\nتنبيه (Auress Labs): معلومات من 
+ النصوص الرسمية وليست استشارة جبائية. تحق
+ قوا لدى إدارتكم أو محاسبكم.
+CATEGORIES:الضرائب
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=ar
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:IBS · الضريبة على أرباح الشركات: تسب
+ يق (30 %)
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:IBS · الضريبة على أرباح الشركات: تسب
+ يق (30 %)
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:g50:2028-11-societe-e1-ar@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20281220
+DTEND;VALUE=DATE:20281221
+SUMMARY:التصريح الشهري G50 (الرسم على القيمة ا
+ لمضافة والاقتطاعات)
+DESCRIPTION:عن شهر نوفمبر 2028\nكل من يقوم بعمليا
+ ت خاضعة للرسم على القيمة المضافة، ولو بد
+ ون عمليات (تصريح «لا شيء»)؛ ويدفع فيه الم
+ ستخدم أيضاً الضريبة المقتطعة من الأجور.\n
+ السند القانوني : CTCA art. 76-1 (LF 2024\, art. 40) et art. 7
+ 9 \; CIDTA art. 129-1\nCode des taxes sur le chiffre d'affaires\, édition
+  2026 (DGI) https://www.mfdgi.gov.dz/files/803/2026/3725/CodedesTaxessurle
+ -Chiffred-Affaires2026fr\nCode des impôts directs et taxes assimilées\, 
+ édition 2026 (DGI) https://www.mfdgi.gov.dz/files/803/2026/3726/CodedesIm
+ potsDirectsetTaxesAssimilees2026fr\nتم التحقق في 22 ديسمبر
+  2026\nتنبيه (Auress Labs): معلومات من النصوص الرس
+ مية وليست استشارة جبائية. تحققوا لدى إدا
+ رتكم أو محاسبكم.
+CATEGORIES:الضرائب
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=ar
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:التصريح الشهري G50 (الرسم على القيمة
+  المضافة والاقتطاعات)
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:التصريح الشهري G50 (الرسم على القيمة
+  المضافة والاقتطاعات)
 TRIGGER:-P1D
 END:VALARM
 END:VEVENT

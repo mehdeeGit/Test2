@@ -10,7 +10,7 @@ X-WR-CALDESC:Tanbih (Auress Labs): information from the official texts\, no
 REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
-UID:g50:2026-11@tanbih.auresslabs.com
+UID:g50:2026-11-reel-en@tanbih.auresslabs.com
 DTSTAMP:20261222T000000Z
 SEQUENCE:0
 DTSTART;VALUE=DATE:20261220
@@ -42,7 +42,7 @@ TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:g50:2026-12@tanbih.auresslabs.com
+UID:g50:2026-12-reel-en@tanbih.auresslabs.com
 DTSTAMP:20261222T000000Z
 SEQUENCE:0
 DTSTART;VALUE=DATE:20270120
@@ -74,7 +74,7 @@ TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:g50:2027-01@tanbih.auresslabs.com
+UID:g50:2027-01-reel-en@tanbih.auresslabs.com
 DTSTAMP:20261222T000000Z
 SEQUENCE:0
 DTSTART;VALUE=DATE:20270220
@@ -107,7 +107,7 @@ TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:casnos_base:2027@tanbih.auresslabs.com
+UID:casnos_base:2027-reel-en@tanbih.auresslabs.com
 DTSTAMP:20261222T000000Z
 SEQUENCE:0
 DTSTART;VALUE=DATE:20270301
@@ -139,7 +139,7 @@ TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:g50:2027-02@tanbih.auresslabs.com
+UID:g50:2027-02-reel-en@tanbih.auresslabs.com
 DTSTAMP:20261222T000000Z
 SEQUENCE:0
 DTSTART;VALUE=DATE:20270320
@@ -172,7 +172,7 @@ TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:irg_ac1:2027@tanbih.auresslabs.com
+UID:irg_ac1:2027-reel-en@tanbih.auresslabs.com
 DTSTAMP:20261222T000000Z
 SEQUENCE:0
 DTSTART;VALUE=DATE:20270320
@@ -203,7 +203,7 @@ TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:g50:2027-03@tanbih.auresslabs.com
+UID:g50:2027-03-reel-en@tanbih.auresslabs.com
 DTSTAMP:20261222T000000Z
 SEQUENCE:0
 DTSTART;VALUE=DATE:20270420
@@ -235,7 +235,7 @@ TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:irg_spec:2026@tanbih.auresslabs.com
+UID:irg_spec:2026-reel-en@tanbih.auresslabs.com
 DTSTAMP:20261222T000000Z
 SEQUENCE:0
 DTSTART;VALUE=DATE:20270430
@@ -267,7 +267,7 @@ TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:g50:2027-04@tanbih.auresslabs.com
+UID:g50:2027-04-reel-en@tanbih.auresslabs.com
 DTSTAMP:20261222T000000Z
 SEQUENCE:0
 DTSTART;VALUE=DATE:20270520
@@ -299,7 +299,37 @@ TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:g50:2027-05@tanbih.auresslabs.com
+UID:irg_solde:2026-reel-en@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20270520
+DTEND;VALUE=DATE:20270521
+SUMMARY:Solde IRG · Income tax balance (BIC\, BNC) and minimum tax
+DESCRIPTION:2026 tax year\nThe balance\, after the instalments\, is paid by
+  the 20th of the month after the deadline of the special return\; if that 
+ return is extended\, so is the balance. Minimum 10\,000 DA.\nLegal basis :
+  CIDTA art. 355-1 et 355-6\nCode des impôts directs et taxes assimilées\
+ , édition 2026 (DGI) https://www.mfdgi.gov.dz/files/803/2026/3726/Codedes
+ ImpotsDirectsetTaxesAssimilees2026fr\nChecked on 22 December 2026\nTanbih 
+ (Auress Labs): information from the official texts\, not tax advice. Check
+  with your tax office or accountant.
+CATEGORIES:Tax (DGI)
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=en
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Solde IRG · Income tax balance (BIC\, BNC) and minimum tax
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Solde IRG · Income tax balance (BIC\, BNC) and minimum tax
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:g50:2027-05-reel-en@tanbih.auresslabs.com
 DTSTAMP:20261222T000000Z
 SEQUENCE:0
 DTSTART;VALUE=DATE:20270620
@@ -331,7 +361,7 @@ TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:irg_ac2:2027@tanbih.auresslabs.com
+UID:irg_ac2:2027-reel-en@tanbih.auresslabs.com
 DTSTAMP:20261222T000000Z
 SEQUENCE:0
 DTSTART;VALUE=DATE:20270620
@@ -361,7 +391,7 @@ TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:casnos_pay:2027@tanbih.auresslabs.com
+UID:casnos_pay:2027-reel-en@tanbih.auresslabs.com
 DTSTAMP:20261222T000000Z
 SEQUENCE:0
 DTSTART;VALUE=DATE:20270630
@@ -393,7 +423,7 @@ TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:irg_g1:2026@tanbih.auresslabs.com
+UID:irg_g1:2026-reel-en@tanbih.auresslabs.com
 DTSTAMP:20261222T000000Z
 SEQUENCE:0
 DTSTART;VALUE=DATE:20270630
@@ -426,7 +456,7 @@ TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:g50:2027-06@tanbih.auresslabs.com
+UID:g50:2027-06-reel-en@tanbih.auresslabs.com
 DTSTAMP:20261222T000000Z
 SEQUENCE:0
 DTSTART;VALUE=DATE:20270720
@@ -458,7 +488,7 @@ TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:g50:2027-07@tanbih.auresslabs.com
+UID:g50:2027-07-reel-en@tanbih.auresslabs.com
 DTSTAMP:20261222T000000Z
 SEQUENCE:0
 DTSTART;VALUE=DATE:20270820
@@ -491,7 +521,7 @@ TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:g50:2027-08@tanbih.auresslabs.com
+UID:g50:2027-08-reel-en@tanbih.auresslabs.com
 DTSTAMP:20261222T000000Z
 SEQUENCE:0
 DTSTART;VALUE=DATE:20270920
@@ -523,7 +553,7 @@ TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:g50:2027-09@tanbih.auresslabs.com
+UID:g50:2027-09-reel-en@tanbih.auresslabs.com
 DTSTAMP:20261222T000000Z
 SEQUENCE:0
 DTSTART;VALUE=DATE:20271020
@@ -555,7 +585,7 @@ TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:g50:2027-10@tanbih.auresslabs.com
+UID:g50:2027-10-reel-en@tanbih.auresslabs.com
 DTSTAMP:20261222T000000Z
 SEQUENCE:0
 DTSTART;VALUE=DATE:20271120
@@ -588,7 +618,7 @@ TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:g50:2027-11@tanbih.auresslabs.com
+UID:g50:2027-11-reel-en@tanbih.auresslabs.com
 DTSTAMP:20261222T000000Z
 SEQUENCE:0
 DTSTART;VALUE=DATE:20271220
@@ -620,7 +650,7 @@ TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:g50:2027-12@tanbih.auresslabs.com
+UID:g50:2027-12-reel-en@tanbih.auresslabs.com
 DTSTAMP:20261222T000000Z
 SEQUENCE:0
 DTSTART;VALUE=DATE:20280120
@@ -652,7 +682,7 @@ TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:g50:2028-01@tanbih.auresslabs.com
+UID:g50:2028-01-reel-en@tanbih.auresslabs.com
 DTSTAMP:20261222T000000Z
 SEQUENCE:0
 DTSTART;VALUE=DATE:20280220
@@ -684,7 +714,7 @@ TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:casnos_base:2028@tanbih.auresslabs.com
+UID:casnos_base:2028-reel-en@tanbih.auresslabs.com
 DTSTAMP:20261222T000000Z
 SEQUENCE:0
 DTSTART;VALUE=DATE:20280301
@@ -716,7 +746,7 @@ TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:g50:2028-02@tanbih.auresslabs.com
+UID:g50:2028-02-reel-en@tanbih.auresslabs.com
 DTSTAMP:20261222T000000Z
 SEQUENCE:0
 DTSTART;VALUE=DATE:20280320
@@ -748,7 +778,7 @@ TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:irg_ac1:2028@tanbih.auresslabs.com
+UID:irg_ac1:2028-reel-en@tanbih.auresslabs.com
 DTSTAMP:20261222T000000Z
 SEQUENCE:0
 DTSTART;VALUE=DATE:20280320
@@ -775,6 +805,454 @@ END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:Income tax (IRG): first advance payment (30 %)
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:g50:2028-03-reel-en@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20280420
+DTEND;VALUE=DATE:20280421
+SUMMARY:Monthly return G50 (VAT and withholding)
+DESCRIPTION:for March 2028\nAnyone carrying out VAT-able operations\, with 
+ a 'nil' return when there are none\; employers also pay the income tax wit
+ hheld on salaries with it.\nLegal basis : CTCA art. 76-1 (LF 2024\, art. 4
+ 0) et art. 79 \; CIDTA art. 129-1\nCode des taxes sur le chiffre d'affaire
+ s\, édition 2026 (DGI) https://www.mfdgi.gov.dz/files/803/2026/3725/Coded
+ esTaxessurle-Chiffred-Affaires2026fr\nCode des impôts directs et taxes as
+ similées\, édition 2026 (DGI) https://www.mfdgi.gov.dz/files/803/2026/37
+ 26/CodedesImpotsDirectsetTaxesAssimilees2026fr\nChecked on 22 December 202
+ 6\nTanbih (Auress Labs): information from the official texts\, not tax adv
+ ice. Check with your tax office or accountant.
+CATEGORIES:Tax (DGI)
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=en
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Monthly return G50 (VAT and withholding)
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Monthly return G50 (VAT and withholding)
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:irg_spec:2027-reel-en@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20280430
+DTEND;VALUE=DATE:20280501
+SUMMARY:G11 · Special profit return (series G no. 11)
+DESCRIPTION:2027 financial year\nIndividuals with actual industrial and com
+ mercial profits\, or professionals on the simplified regime.\nLegal basis 
+ : CIDTA art. 18 (LF 2022\, art. 7) et art. 31 bis\nCode des impôts direct
+ s et taxes assimilées\, édition 2026 (DGI) https://www.mfdgi.gov.dz/file
+ s/803/2026/3726/CodedesImpotsDirectsetTaxesAssimilees2026fr\nCommuniqué D
+ GI du 16 avril 2026 (APS / Radio Algérienne) : G4\, G11 et G29 au 30 juin
+  2026\, G1 au 30 juillet 2026 https://news.radioalgerie.dz/fr/node/83986\n
+ Checked on 22 December 2026\nTanbih (Auress Labs): information from the of
+ ficial texts\, not tax advice. Check with your tax office or accountant.
+CATEGORIES:Tax (DGI)
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=en
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:G11 · Special profit return (series G no. 11)
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:G11 · Special profit return (series G no. 11)
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:g50:2028-04-reel-en@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20280520
+DTEND;VALUE=DATE:20280521
+SUMMARY:Monthly return G50 (VAT and withholding)
+DESCRIPTION:for April 2028\nAnyone carrying out VAT-able operations\, with 
+ a 'nil' return when there are none\; employers also pay the income tax wit
+ hheld on salaries with it.\nFalls on a weekend: no text moves the deadline
+ \, file before.\nLegal basis : CTCA art. 76-1 (LF 2024\, art. 40) et art. 
+ 79 \; CIDTA art. 129-1\nCode des taxes sur le chiffre d'affaires\, éditio
+ n 2026 (DGI) https://www.mfdgi.gov.dz/files/803/2026/3725/CodedesTaxessurl
+ e-Chiffred-Affaires2026fr\nCode des impôts directs et taxes assimilées\,
+  édition 2026 (DGI) https://www.mfdgi.gov.dz/files/803/2026/3726/CodedesI
+ mpotsDirectsetTaxesAssimilees2026fr\nChecked on 22 December 2026\nTanbih (
+ Auress Labs): information from the official texts\, not tax advice. Check 
+ with your tax office or accountant.
+CATEGORIES:Tax (DGI)
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=en
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Monthly return G50 (VAT and withholding)
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Monthly return G50 (VAT and withholding)
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:irg_solde:2027-reel-en@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20280520
+DTEND;VALUE=DATE:20280521
+SUMMARY:Solde IRG · Income tax balance (BIC\, BNC) and minimum tax
+DESCRIPTION:2027 tax year\nThe balance\, after the instalments\, is paid by
+  the 20th of the month after the deadline of the special return\; if that 
+ return is extended\, so is the balance. Minimum 10\,000 DA.\nFalls on a we
+ ekend: no text moves the deadline\, file before.\nLegal basis : CIDTA art.
+  355-1 et 355-6\nCode des impôts directs et taxes assimilées\, édition 
+ 2026 (DGI) https://www.mfdgi.gov.dz/files/803/2026/3726/CodedesImpotsDirec
+ tsetTaxesAssimilees2026fr\nChecked on 22 December 2026\nTanbih (Auress Lab
+ s): information from the official texts\, not tax advice. Check with your 
+ tax office or accountant.
+CATEGORIES:Tax (DGI)
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=en
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Solde IRG · Income tax balance (BIC\, BNC) and minimum tax
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Solde IRG · Income tax balance (BIC\, BNC) and minimum tax
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:g50:2028-05-reel-en@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20280620
+DTEND;VALUE=DATE:20280621
+SUMMARY:Monthly return G50 (VAT and withholding)
+DESCRIPTION:for May 2028\nAnyone carrying out VAT-able operations\, with a 
+ 'nil' return when there are none\; employers also pay the income tax withh
+ eld on salaries with it.\nLegal basis : CTCA art. 76-1 (LF 2024\, art. 40)
+  et art. 79 \; CIDTA art. 129-1\nCode des taxes sur le chiffre d'affaires\
+ , édition 2026 (DGI) https://www.mfdgi.gov.dz/files/803/2026/3725/Codedes
+ Taxessurle-Chiffred-Affaires2026fr\nCode des impôts directs et taxes assi
+ milées\, édition 2026 (DGI) https://www.mfdgi.gov.dz/files/803/2026/3726
+ /CodedesImpotsDirectsetTaxesAssimilees2026fr\nChecked on 22 December 2026\
+ nTanbih (Auress Labs): information from the official texts\, not tax advic
+ e. Check with your tax office or accountant.
+CATEGORIES:Tax (DGI)
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=en
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Monthly return G50 (VAT and withholding)
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Monthly return G50 (VAT and withholding)
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:irg_ac2:2028-reel-en@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20280620
+DTEND;VALUE=DATE:20280621
+SUMMARY:Income tax (IRG): second advance payment (30 %)
+DESCRIPTION:year 2028\nSame taxpayers as the first advance.\nLegal basis : 
+ CIDTA art. 355 (LF 2026\, art. 26)\nCode des impôts directs et taxes assi
+ milées\, édition 2026 (DGI) https://www.mfdgi.gov.dz/files/803/2026/3726
+ /CodedesImpotsDirectsetTaxesAssimilees2026fr\nLoi n° 25-17 portant loi de
+  finances pour 2026 (JO n° 88 de 2025) https://www.joradp.dz/FTP/jo-franc
+ ais/2025/F2025088.pdf\nChecked on 22 December 2026\nTanbih (Auress Labs): 
+ information from the official texts\, not tax advice. Check with your tax 
+ office or accountant.
+CATEGORIES:Tax (DGI)
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=en
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Income tax (IRG): second advance payment (30 %)
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Income tax (IRG): second advance payment (30 %)
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:casnos_pay:2028-reel-en@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20280630
+DTEND;VALUE=DATE:20280701
+SUMMARY:CASNOS: annual contribution payment (before 1 July)
+DESCRIPTION:2028 contribution\nDue from 1 January\, payable before 1 July (
+ before 1 October for farming only). An auto-entrepreneur may choose the fl
+ at 24\,000 DA a year.\nFalls on a weekend: no text moves the deadline\, fi
+ le before.\nLegal basis : Décret exécutif n° 15-289\, art. 14 et 15 (d
+ écrets 22-121\, 24-49 et 26-257)\nDécret exécutif n° 15-289 (sécurit
+ é sociale des non-salariés)\, art. 14 et 15\, dans la rédaction des dé
+ crets 22-121\, 24-49 et 26-257 (JO n° 53 du 23 juillet 2026) https://jora
+ dp.dz/FTP/jo-francais/2026/F2026053.pdf\nCASNOS https://www.casnos.com.dz/
+ \nChecked on 22 December 2026\nTanbih (Auress Labs): information from the 
+ official texts\, not tax advice. Check with your tax office or accountant.
+CATEGORIES:Social security
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=en
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:CASNOS: annual contribution payment (before 1 July)
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:CASNOS: annual contribution payment (before 1 July)
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:irg_g1:2027-reel-en@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20280630
+DTEND;VALUE=DATE:20280701
+SUMMARY:G1 · Annual income return (series G no. 1)
+DESCRIPTION:2027 income\nPeople subject to income tax\, including employees
+  with other income.\nFalls on a weekend: no text moves the deadline\, file
+  before.\nLegal basis : CIDTA art. 99-1 (LF 2025\, art. 7)\nCode des impô
+ ts directs et taxes assimilées\, édition 2026 (DGI) https://www.mfdgi.go
+ v.dz/files/803/2026/3726/CodedesImpotsDirectsetTaxesAssimilees2026fr\nComm
+ uniqué DGI du 16 avril 2026 (APS / Radio Algérienne) : G4\, G11 et G29 a
+ u 30 juin 2026\, G1 au 30 juillet 2026 https://news.radioalgerie.dz/fr/nod
+ e/83986\nCommuniqué DGI du 19 juillet 2026 (APS / Radio Algérienne) : G5
+ 0 de juin au 30 juillet\, G1 au 13 août\, G12 au 30 septembre 2026 https:
+ //news.radioalgerie.dz/fr/node/90750\nChecked on 22 December 2026\nTanbih 
+ (Auress Labs): information from the official texts\, not tax advice. Check
+  with your tax office or accountant.
+CATEGORIES:Tax (DGI)
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=en
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:G1 · Annual income return (series G no. 1)
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:G1 · Annual income return (series G no. 1)
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:g50:2028-06-reel-en@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20280720
+DTEND;VALUE=DATE:20280721
+SUMMARY:Monthly return G50 (VAT and withholding)
+DESCRIPTION:for June 2028\nAnyone carrying out VAT-able operations\, with a
+  'nil' return when there are none\; employers also pay the income tax with
+ held on salaries with it.\nLegal basis : CTCA art. 76-1 (LF 2024\, art. 40
+ ) et art. 79 \; CIDTA art. 129-1\nCode des taxes sur le chiffre d'affaires
+ \, édition 2026 (DGI) https://www.mfdgi.gov.dz/files/803/2026/3725/Codede
+ sTaxessurle-Chiffred-Affaires2026fr\nCode des impôts directs et taxes ass
+ imilées\, édition 2026 (DGI) https://www.mfdgi.gov.dz/files/803/2026/372
+ 6/CodedesImpotsDirectsetTaxesAssimilees2026fr\nChecked on 22 December 2026
+ \nTanbih (Auress Labs): information from the official texts\, not tax advi
+ ce. Check with your tax office or accountant.
+CATEGORIES:Tax (DGI)
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=en
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Monthly return G50 (VAT and withholding)
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Monthly return G50 (VAT and withholding)
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:g50:2028-07-reel-en@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20280820
+DTEND;VALUE=DATE:20280821
+SUMMARY:Monthly return G50 (VAT and withholding)
+DESCRIPTION:for July 2028\nAnyone carrying out VAT-able operations\, with a
+  'nil' return when there are none\; employers also pay the income tax with
+ held on salaries with it.\nLegal basis : CTCA art. 76-1 (LF 2024\, art. 40
+ ) et art. 79 \; CIDTA art. 129-1\nCode des taxes sur le chiffre d'affaires
+ \, édition 2026 (DGI) https://www.mfdgi.gov.dz/files/803/2026/3725/Codede
+ sTaxessurle-Chiffred-Affaires2026fr\nCode des impôts directs et taxes ass
+ imilées\, édition 2026 (DGI) https://www.mfdgi.gov.dz/files/803/2026/372
+ 6/CodedesImpotsDirectsetTaxesAssimilees2026fr\nChecked on 22 December 2026
+ \nTanbih (Auress Labs): information from the official texts\, not tax advi
+ ce. Check with your tax office or accountant.
+CATEGORIES:Tax (DGI)
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=en
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Monthly return G50 (VAT and withholding)
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Monthly return G50 (VAT and withholding)
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:g50:2028-08-reel-en@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20280920
+DTEND;VALUE=DATE:20280921
+SUMMARY:Monthly return G50 (VAT and withholding)
+DESCRIPTION:for August 2028\nAnyone carrying out VAT-able operations\, with
+  a 'nil' return when there are none\; employers also pay the income tax wi
+ thheld on salaries with it.\nLegal basis : CTCA art. 76-1 (LF 2024\, art. 
+ 40) et art. 79 \; CIDTA art. 129-1\nCode des taxes sur le chiffre d'affair
+ es\, édition 2026 (DGI) https://www.mfdgi.gov.dz/files/803/2026/3725/Code
+ desTaxessurle-Chiffred-Affaires2026fr\nCode des impôts directs et taxes a
+ ssimilées\, édition 2026 (DGI) https://www.mfdgi.gov.dz/files/803/2026/3
+ 726/CodedesImpotsDirectsetTaxesAssimilees2026fr\nChecked on 22 December 20
+ 26\nTanbih (Auress Labs): information from the official texts\, not tax ad
+ vice. Check with your tax office or accountant.
+CATEGORIES:Tax (DGI)
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=en
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Monthly return G50 (VAT and withholding)
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Monthly return G50 (VAT and withholding)
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:g50:2028-09-reel-en@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20281020
+DTEND;VALUE=DATE:20281021
+SUMMARY:Monthly return G50 (VAT and withholding)
+DESCRIPTION:for September 2028\nAnyone carrying out VAT-able operations\, w
+ ith a 'nil' return when there are none\; employers also pay the income tax
+  withheld on salaries with it.\nFalls on a weekend: no text moves the dead
+ line\, file before.\nLegal basis : CTCA art. 76-1 (LF 2024\, art. 40) et a
+ rt. 79 \; CIDTA art. 129-1\nCode des taxes sur le chiffre d'affaires\, éd
+ ition 2026 (DGI) https://www.mfdgi.gov.dz/files/803/2026/3725/CodedesTaxes
+ surle-Chiffred-Affaires2026fr\nCode des impôts directs et taxes assimilé
+ es\, édition 2026 (DGI) https://www.mfdgi.gov.dz/files/803/2026/3726/Code
+ desImpotsDirectsetTaxesAssimilees2026fr\nChecked on 22 December 2026\nTanb
+ ih (Auress Labs): information from the official texts\, not tax advice. Ch
+ eck with your tax office or accountant.
+CATEGORIES:Tax (DGI)
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=en
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Monthly return G50 (VAT and withholding)
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Monthly return G50 (VAT and withholding)
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:g50:2028-10-reel-en@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20281120
+DTEND;VALUE=DATE:20281121
+SUMMARY:Monthly return G50 (VAT and withholding)
+DESCRIPTION:for October 2028\nAnyone carrying out VAT-able operations\, wit
+ h a 'nil' return when there are none\; employers also pay the income tax w
+ ithheld on salaries with it.\nLegal basis : CTCA art. 76-1 (LF 2024\, art.
+  40) et art. 79 \; CIDTA art. 129-1\nCode des taxes sur le chiffre d'affai
+ res\, édition 2026 (DGI) https://www.mfdgi.gov.dz/files/803/2026/3725/Cod
+ edesTaxessurle-Chiffred-Affaires2026fr\nCode des impôts directs et taxes 
+ assimilées\, édition 2026 (DGI) https://www.mfdgi.gov.dz/files/803/2026/
+ 3726/CodedesImpotsDirectsetTaxesAssimilees2026fr\nChecked on 22 December 2
+ 026\nTanbih (Auress Labs): information from the official texts\, not tax a
+ dvice. Check with your tax office or accountant.
+CATEGORIES:Tax (DGI)
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=en
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Monthly return G50 (VAT and withholding)
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Monthly return G50 (VAT and withholding)
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:g50:2028-11-reel-en@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20281220
+DTEND;VALUE=DATE:20281221
+SUMMARY:Monthly return G50 (VAT and withholding)
+DESCRIPTION:for November 2028\nAnyone carrying out VAT-able operations\, wi
+ th a 'nil' return when there are none\; employers also pay the income tax 
+ withheld on salaries with it.\nLegal basis : CTCA art. 76-1 (LF 2024\, art
+ . 40) et art. 79 \; CIDTA art. 129-1\nCode des taxes sur le chiffre d'affa
+ ires\, édition 2026 (DGI) https://www.mfdgi.gov.dz/files/803/2026/3725/Co
+ dedesTaxessurle-Chiffred-Affaires2026fr\nCode des impôts directs et taxes
+  assimilées\, édition 2026 (DGI) https://www.mfdgi.gov.dz/files/803/2026
+ /3726/CodedesImpotsDirectsetTaxesAssimilees2026fr\nChecked on 22 December 
+ 2026\nTanbih (Auress Labs): information from the official texts\, not tax 
+ advice. Check with your tax office or accountant.
+CATEGORIES:Tax (DGI)
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=en
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Monthly return G50 (VAT and withholding)
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Monthly return G50 (VAT and withholding)
 TRIGGER:-P1D
 END:VALARM
 END:VEVENT

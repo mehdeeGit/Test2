@@ -11,7 +11,7 @@ X-WR-CALDESC:Tanbih (Auress Labs) : information tirée des textes officiels
 REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
-UID:cnas_m:2026-10@tanbih.auresslabs.com
+UID:cnas_m:2026-10-reel-e10-fr@tanbih.auresslabs.com
 DTSTAMP:20261222T000000Z
 SEQUENCE:0
 DTSTART;VALUE=DATE:20261130
@@ -42,7 +42,7 @@ TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:g50:2026-11@tanbih.auresslabs.com
+UID:g50:2026-11-reel-e10-fr@tanbih.auresslabs.com
 DTSTAMP:20261222T000000Z
 SEQUENCE:0
 DTSTART;VALUE=DATE:20261220
@@ -75,7 +75,7 @@ TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:cnas_m:2026-11@tanbih.auresslabs.com
+UID:cnas_m:2026-11-reel-e10-fr@tanbih.auresslabs.com
 DTSTAMP:20261222T000000Z
 SEQUENCE:0
 DTSTART;VALUE=DATE:20261230
@@ -106,7 +106,7 @@ TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:g50:2026-12@tanbih.auresslabs.com
+UID:g50:2026-12-reel-e10-fr@tanbih.auresslabs.com
 DTSTAMP:20261222T000000Z
 SEQUENCE:0
 DTSTART;VALUE=DATE:20270120
@@ -139,7 +139,7 @@ TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:tfp_ta:2027-1@tanbih.auresslabs.com
+UID:tfp_ta:2027-1-reel-e10-fr@tanbih.auresslabs.com
 DTSTAMP:20261222T000000Z
 SEQUENCE:0
 DTSTART;VALUE=DATE:20270120
@@ -176,7 +176,7 @@ TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:cnas_das:2026@tanbih.auresslabs.com
+UID:cnas_das:2026-reel-e10-fr@tanbih.auresslabs.com
 DTSTAMP:20261222T000000Z
 SEQUENCE:0
 DTSTART;VALUE=DATE:20270130
@@ -209,7 +209,7 @@ TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:cnas_m:2026-12@tanbih.auresslabs.com
+UID:cnas_m:2026-12-reel-e10-fr@tanbih.auresslabs.com
 DTSTAMP:20261222T000000Z
 SEQUENCE:0
 DTSTART;VALUE=DATE:20270130
@@ -241,7 +241,7 @@ TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:g50:2027-01@tanbih.auresslabs.com
+UID:g50:2027-01-reel-e10-fr@tanbih.auresslabs.com
 DTSTAMP:20261222T000000Z
 SEQUENCE:0
 DTSTART;VALUE=DATE:20270220
@@ -275,7 +275,7 @@ TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:casnos_base:2027@tanbih.auresslabs.com
+UID:casnos_base:2027-reel-e10-fr@tanbih.auresslabs.com
 DTSTAMP:20261222T000000Z
 SEQUENCE:0
 DTSTART;VALUE=DATE:20270301
@@ -308,7 +308,7 @@ TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:cnas_m:2027-01@tanbih.auresslabs.com
+UID:cnas_m:2027-01-reel-e10-fr@tanbih.auresslabs.com
 DTSTAMP:20261222T000000Z
 SEQUENCE:0
 DTSTART;VALUE=DATE:20270302
@@ -339,7 +339,7 @@ TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:g50:2027-02@tanbih.auresslabs.com
+UID:g50:2027-02-reel-e10-fr@tanbih.auresslabs.com
 DTSTAMP:20261222T000000Z
 SEQUENCE:0
 DTSTART;VALUE=DATE:20270320
@@ -373,7 +373,7 @@ TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:irg_ac1:2027@tanbih.auresslabs.com
+UID:irg_ac1:2027-reel-e10-fr@tanbih.auresslabs.com
 DTSTAMP:20261222T000000Z
 SEQUENCE:0
 DTSTART;VALUE=DATE:20270320
@@ -405,7 +405,7 @@ TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:cnas_m:2027-02@tanbih.auresslabs.com
+UID:cnas_m:2027-02-reel-e10-fr@tanbih.auresslabs.com
 DTSTAMP:20261222T000000Z
 SEQUENCE:0
 DTSTART;VALUE=DATE:20270330
@@ -436,7 +436,7 @@ TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:g50:2027-03@tanbih.auresslabs.com
+UID:g50:2027-03-reel-e10-fr@tanbih.auresslabs.com
 DTSTAMP:20261222T000000Z
 SEQUENCE:0
 DTSTART;VALUE=DATE:20270420
@@ -469,7 +469,7 @@ TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:cnas_m:2027-03@tanbih.auresslabs.com
+UID:cnas_m:2027-03-reel-e10-fr@tanbih.auresslabs.com
 DTSTAMP:20261222T000000Z
 SEQUENCE:0
 DTSTART;VALUE=DATE:20270430
@@ -501,7 +501,7 @@ TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:irg_spec:2026@tanbih.auresslabs.com
+UID:irg_spec:2026-reel-e10-fr@tanbih.auresslabs.com
 DTSTAMP:20261222T000000Z
 SEQUENCE:0
 DTSTART;VALUE=DATE:20270430
@@ -534,7 +534,7 @@ TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:g50:2027-04@tanbih.auresslabs.com
+UID:g50:2027-04-reel-e10-fr@tanbih.auresslabs.com
 DTSTAMP:20261222T000000Z
 SEQUENCE:0
 DTSTART;VALUE=DATE:20270520
@@ -567,7 +567,38 @@ TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:cnas_m:2027-04@tanbih.auresslabs.com
+UID:irg_solde:2026-reel-e10-fr@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20270520
+DTEND;VALUE=DATE:20270521
+SUMMARY:Solde IRG · Solde de l'IRG (BIC\, BNC) et minimum d'imposition
+DESCRIPTION:exercice 2026\nLe solde\, après déduction des acomptes\, se p
+ aie au plus tard le 20 du mois qui suit la date limite de la déclaration 
+ spéciale \; si celle-ci est prorogée\, le solde l'est aussi. Minimum 10 
+ 000 DA.\nBase légale : CIDTA art. 355-1 et 355-6\nCode des impôts direct
+ s et taxes assimilées\, édition 2026 (DGI) https://www.mfdgi.gov.dz/file
+ s/803/2026/3726/CodedesImpotsDirectsetTaxesAssimilees2026fr\nVérifié le 
+ 22 décembre 2026\nTanbih (Auress Labs) : information tirée des textes of
+ ficiels\, pas un conseil fiscal. Vérifiez auprès de votre administration
+  ou de votre comptable.
+CATEGORIES:Impôts (DGI)
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=fr
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Solde IRG · Solde de l'IRG (BIC\, BNC) et minimum d'imposition
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Solde IRG · Solde de l'IRG (BIC\, BNC) et minimum d'imposition
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:cnas_m:2027-04-reel-e10-fr@tanbih.auresslabs.com
 DTSTAMP:20261222T000000Z
 SEQUENCE:0
 DTSTART;VALUE=DATE:20270530
@@ -598,7 +629,7 @@ TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:g50:2027-05@tanbih.auresslabs.com
+UID:g50:2027-05-reel-e10-fr@tanbih.auresslabs.com
 DTSTAMP:20261222T000000Z
 SEQUENCE:0
 DTSTART;VALUE=DATE:20270620
@@ -631,7 +662,7 @@ TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:irg_ac2:2027@tanbih.auresslabs.com
+UID:irg_ac2:2027-reel-e10-fr@tanbih.auresslabs.com
 DTSTAMP:20261222T000000Z
 SEQUENCE:0
 DTSTART;VALUE=DATE:20270620
@@ -661,7 +692,7 @@ TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:casnos_pay:2027@tanbih.auresslabs.com
+UID:casnos_pay:2027-reel-e10-fr@tanbih.auresslabs.com
 DTSTAMP:20261222T000000Z
 SEQUENCE:0
 DTSTART;VALUE=DATE:20270630
@@ -696,7 +727,7 @@ TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:cnas_m:2027-05@tanbih.auresslabs.com
+UID:cnas_m:2027-05-reel-e10-fr@tanbih.auresslabs.com
 DTSTAMP:20261222T000000Z
 SEQUENCE:0
 DTSTART;VALUE=DATE:20270630
@@ -727,7 +758,7 @@ TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:irg_g1:2026@tanbih.auresslabs.com
+UID:irg_g1:2026-reel-e10-fr@tanbih.auresslabs.com
 DTSTAMP:20261222T000000Z
 SEQUENCE:0
 DTSTART;VALUE=DATE:20270630
@@ -761,7 +792,7 @@ TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:g50:2027-06@tanbih.auresslabs.com
+UID:g50:2027-06-reel-e10-fr@tanbih.auresslabs.com
 DTSTAMP:20261222T000000Z
 SEQUENCE:0
 DTSTART;VALUE=DATE:20270720
@@ -794,7 +825,7 @@ TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:tfp_ta:2027-2@tanbih.auresslabs.com
+UID:tfp_ta:2027-2-reel-e10-fr@tanbih.auresslabs.com
 DTSTAMP:20261222T000000Z
 SEQUENCE:0
 DTSTART;VALUE=DATE:20270720
@@ -831,7 +862,7 @@ TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:cnas_m:2027-06@tanbih.auresslabs.com
+UID:cnas_m:2027-06-reel-e10-fr@tanbih.auresslabs.com
 DTSTAMP:20261222T000000Z
 SEQUENCE:0
 DTSTART;VALUE=DATE:20270730
@@ -863,7 +894,7 @@ TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:g50:2027-07@tanbih.auresslabs.com
+UID:g50:2027-07-reel-e10-fr@tanbih.auresslabs.com
 DTSTAMP:20261222T000000Z
 SEQUENCE:0
 DTSTART;VALUE=DATE:20270820
@@ -897,7 +928,7 @@ TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:cnas_m:2027-07@tanbih.auresslabs.com
+UID:cnas_m:2027-07-reel-e10-fr@tanbih.auresslabs.com
 DTSTAMP:20261222T000000Z
 SEQUENCE:0
 DTSTART;VALUE=DATE:20270830
@@ -928,7 +959,7 @@ TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:g50:2027-08@tanbih.auresslabs.com
+UID:g50:2027-08-reel-e10-fr@tanbih.auresslabs.com
 DTSTAMP:20261222T000000Z
 SEQUENCE:0
 DTSTART;VALUE=DATE:20270920
@@ -961,7 +992,7 @@ TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:cnas_m:2027-08@tanbih.auresslabs.com
+UID:cnas_m:2027-08-reel-e10-fr@tanbih.auresslabs.com
 DTSTAMP:20261222T000000Z
 SEQUENCE:0
 DTSTART;VALUE=DATE:20270930
@@ -992,7 +1023,7 @@ TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:g50:2027-09@tanbih.auresslabs.com
+UID:g50:2027-09-reel-e10-fr@tanbih.auresslabs.com
 DTSTAMP:20261222T000000Z
 SEQUENCE:0
 DTSTART;VALUE=DATE:20271020
@@ -1025,7 +1056,7 @@ TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:cnas_m:2027-09@tanbih.auresslabs.com
+UID:cnas_m:2027-09-reel-e10-fr@tanbih.auresslabs.com
 DTSTAMP:20261222T000000Z
 SEQUENCE:0
 DTSTART;VALUE=DATE:20271030
@@ -1057,7 +1088,7 @@ TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:g50:2027-10@tanbih.auresslabs.com
+UID:g50:2027-10-reel-e10-fr@tanbih.auresslabs.com
 DTSTAMP:20261222T000000Z
 SEQUENCE:0
 DTSTART;VALUE=DATE:20271120
@@ -1091,7 +1122,7 @@ TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:cnas_m:2027-10@tanbih.auresslabs.com
+UID:cnas_m:2027-10-reel-e10-fr@tanbih.auresslabs.com
 DTSTAMP:20261222T000000Z
 SEQUENCE:0
 DTSTART;VALUE=DATE:20271130
@@ -1122,7 +1153,7 @@ TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:g50:2027-11@tanbih.auresslabs.com
+UID:g50:2027-11-reel-e10-fr@tanbih.auresslabs.com
 DTSTAMP:20261222T000000Z
 SEQUENCE:0
 DTSTART;VALUE=DATE:20271220
@@ -1155,7 +1186,7 @@ TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:cnas_m:2027-11@tanbih.auresslabs.com
+UID:cnas_m:2027-11-reel-e10-fr@tanbih.auresslabs.com
 DTSTAMP:20261222T000000Z
 SEQUENCE:0
 DTSTART;VALUE=DATE:20271230
@@ -1186,7 +1217,7 @@ TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:g50:2027-12@tanbih.auresslabs.com
+UID:g50:2027-12-reel-e10-fr@tanbih.auresslabs.com
 DTSTAMP:20261222T000000Z
 SEQUENCE:0
 DTSTART;VALUE=DATE:20280120
@@ -1219,7 +1250,7 @@ TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:tfp_ta:2028-1@tanbih.auresslabs.com
+UID:tfp_ta:2028-1-reel-e10-fr@tanbih.auresslabs.com
 DTSTAMP:20261222T000000Z
 SEQUENCE:0
 DTSTART;VALUE=DATE:20280120
@@ -1256,7 +1287,7 @@ TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:cnas_das:2027@tanbih.auresslabs.com
+UID:cnas_das:2027-reel-e10-fr@tanbih.auresslabs.com
 DTSTAMP:20261222T000000Z
 SEQUENCE:0
 DTSTART;VALUE=DATE:20280130
@@ -1288,7 +1319,7 @@ TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:cnas_m:2027-12@tanbih.auresslabs.com
+UID:cnas_m:2027-12-reel-e10-fr@tanbih.auresslabs.com
 DTSTAMP:20261222T000000Z
 SEQUENCE:0
 DTSTART;VALUE=DATE:20280130
@@ -1319,7 +1350,7 @@ TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:g50:2028-01@tanbih.auresslabs.com
+UID:g50:2028-01-reel-e10-fr@tanbih.auresslabs.com
 DTSTAMP:20261222T000000Z
 SEQUENCE:0
 DTSTART;VALUE=DATE:20280220
@@ -1352,7 +1383,7 @@ TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:casnos_base:2028@tanbih.auresslabs.com
+UID:casnos_base:2028-reel-e10-fr@tanbih.auresslabs.com
 DTSTAMP:20261222T000000Z
 SEQUENCE:0
 DTSTART;VALUE=DATE:20280301
@@ -1385,7 +1416,7 @@ TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:cnas_m:2028-01@tanbih.auresslabs.com
+UID:cnas_m:2028-01-reel-e10-fr@tanbih.auresslabs.com
 DTSTAMP:20261222T000000Z
 SEQUENCE:0
 DTSTART;VALUE=DATE:20280301
@@ -1416,7 +1447,7 @@ TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:g50:2028-02@tanbih.auresslabs.com
+UID:g50:2028-02-reel-e10-fr@tanbih.auresslabs.com
 DTSTAMP:20261222T000000Z
 SEQUENCE:0
 DTSTART;VALUE=DATE:20280320
@@ -1449,7 +1480,7 @@ TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:irg_ac1:2028@tanbih.auresslabs.com
+UID:irg_ac1:2028-reel-e10-fr@tanbih.auresslabs.com
 DTSTAMP:20261222T000000Z
 SEQUENCE:0
 DTSTART;VALUE=DATE:20280320
@@ -1480,7 +1511,7 @@ TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:cnas_m:2028-02@tanbih.auresslabs.com
+UID:cnas_m:2028-02-reel-e10-fr@tanbih.auresslabs.com
 DTSTAMP:20261222T000000Z
 SEQUENCE:0
 DTSTART;VALUE=DATE:20280330
@@ -1495,6 +1526,789 @@ DESCRIPTION:pour février 2028\nEmployeurs de 10 salariés ou plus : dans l
  yeur/\nVérifié le 22 décembre 2026\nTanbih (Auress Labs) : information 
  tirée des textes officiels\, pas un conseil fiscal. Vérifiez auprès de 
  votre administration ou de votre comptable.
+CATEGORIES:Sécurité sociale
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=fr
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:CNAS : déclaration et cotisations du mois
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:CNAS : déclaration et cotisations du mois
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:g50:2028-03-reel-e10-fr@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20280420
+DTEND;VALUE=DATE:20280421
+SUMMARY:Déclaration mensuelle G50 (TVA et retenues)
+DESCRIPTION:pour mars 2028\nToute personne qui réalise des opérations sou
+ mises à la TVA\, y compris « néant » sans opération \; l'employeur y 
+ verse aussi l'IRG retenu sur les salaires.\nBase légale : CTCA art. 76-1 
+ (LF 2024\, art. 40) et art. 79 \; CIDTA art. 129-1\nCode des taxes sur le 
+ chiffre d'affaires\, édition 2026 (DGI) https://www.mfdgi.gov.dz/files/80
+ 3/2026/3725/CodedesTaxessurle-Chiffred-Affaires2026fr\nCode des impôts di
+ rects et taxes assimilées\, édition 2026 (DGI) https://www.mfdgi.gov.dz/
+ files/803/2026/3726/CodedesImpotsDirectsetTaxesAssimilees2026fr\nVérifié
+  le 22 décembre 2026\nTanbih (Auress Labs) : information tirée des texte
+ s officiels\, pas un conseil fiscal. Vérifiez auprès de votre administra
+ tion ou de votre comptable.
+CATEGORIES:Impôts (DGI)
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=fr
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Déclaration mensuelle G50 (TVA et retenues)
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Déclaration mensuelle G50 (TVA et retenues)
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:cnas_m:2028-03-reel-e10-fr@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20280430
+DTEND;VALUE=DATE:20280501
+SUMMARY:CNAS : déclaration et cotisations du mois
+DESCRIPTION:pour mars 2028\nEmployeurs de 10 salariés ou plus : dans les 3
+ 0 jours qui suivent la fin du mois.\nBase légale : Loi n° 83-14\, art. 2
+ 1 (loi n° 86-15\, art. 118) \; majoration : art. 24\nLoi n° 83-14 du 2 j
+ uillet 1983 relative aux obligations des assujettis en matière de sécuri
+ té sociale (JO n° 28 de 1983)\, modifiée par la loi n° 86-15 https://c
+ nas.dz/fr/employeur/\nCNAS\, espace employeur https://cnas.dz/fr/employeur
+ /\nVérifié le 22 décembre 2026\nTanbih (Auress Labs) : information tir
+ ée des textes officiels\, pas un conseil fiscal. Vérifiez auprès de vot
+ re administration ou de votre comptable.
+CATEGORIES:Sécurité sociale
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=fr
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:CNAS : déclaration et cotisations du mois
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:CNAS : déclaration et cotisations du mois
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:irg_spec:2027-reel-e10-fr@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20280430
+DTEND;VALUE=DATE:20280501
+SUMMARY:G11 · Déclaration spéciale du résultat (série G n° 11)
+DESCRIPTION:exercice 2027\nPersonnes physiques aux bénéfices industriels 
+ et commerciaux réels ou aux professions non commerciales (régime simplif
+ ié).\nBase légale : CIDTA art. 18 (LF 2022\, art. 7) et art. 31 bis\nCod
+ e des impôts directs et taxes assimilées\, édition 2026 (DGI) https://w
+ ww.mfdgi.gov.dz/files/803/2026/3726/CodedesImpotsDirectsetTaxesAssimilees2
+ 026fr\nCommuniqué DGI du 16 avril 2026 (APS / Radio Algérienne) : G4\, G
+ 11 et G29 au 30 juin 2026\, G1 au 30 juillet 2026 https://news.radioalgeri
+ e.dz/fr/node/83986\nVérifié le 22 décembre 2026\nTanbih (Auress Labs) :
+  information tirée des textes officiels\, pas un conseil fiscal. Vérifie
+ z auprès de votre administration ou de votre comptable.
+CATEGORIES:Impôts (DGI)
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=fr
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:G11 · Déclaration spéciale du résultat (série G n° 11)
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:G11 · Déclaration spéciale du résultat (série G n° 11)
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:g50:2028-04-reel-e10-fr@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20280520
+DTEND;VALUE=DATE:20280521
+SUMMARY:Déclaration mensuelle G50 (TVA et retenues)
+DESCRIPTION:pour avril 2028\nToute personne qui réalise des opérations so
+ umises à la TVA\, y compris « néant » sans opération \; l'employeur y
+  verse aussi l'IRG retenu sur les salaires.\nTombe un week-end : aucun tex
+ te ne reporte l’échéance\, déposez avant.\nBase légale : CTCA art. 7
+ 6-1 (LF 2024\, art. 40) et art. 79 \; CIDTA art. 129-1\nCode des taxes sur
+  le chiffre d'affaires\, édition 2026 (DGI) https://www.mfdgi.gov.dz/file
+ s/803/2026/3725/CodedesTaxessurle-Chiffred-Affaires2026fr\nCode des impôt
+ s directs et taxes assimilées\, édition 2026 (DGI) https://www.mfdgi.gov
+ .dz/files/803/2026/3726/CodedesImpotsDirectsetTaxesAssimilees2026fr\nVéri
+ fié le 22 décembre 2026\nTanbih (Auress Labs) : information tirée des t
+ extes officiels\, pas un conseil fiscal. Vérifiez auprès de votre admini
+ stration ou de votre comptable.
+CATEGORIES:Impôts (DGI)
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=fr
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Déclaration mensuelle G50 (TVA et retenues)
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Déclaration mensuelle G50 (TVA et retenues)
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:irg_solde:2027-reel-e10-fr@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20280520
+DTEND;VALUE=DATE:20280521
+SUMMARY:Solde IRG · Solde de l'IRG (BIC\, BNC) et minimum d'imposition
+DESCRIPTION:exercice 2027\nLe solde\, après déduction des acomptes\, se p
+ aie au plus tard le 20 du mois qui suit la date limite de la déclaration 
+ spéciale \; si celle-ci est prorogée\, le solde l'est aussi. Minimum 10 
+ 000 DA.\nTombe un week-end : aucun texte ne reporte l’échéance\, dépo
+ sez avant.\nBase légale : CIDTA art. 355-1 et 355-6\nCode des impôts dir
+ ects et taxes assimilées\, édition 2026 (DGI) https://www.mfdgi.gov.dz/f
+ iles/803/2026/3726/CodedesImpotsDirectsetTaxesAssimilees2026fr\nVérifié 
+ le 22 décembre 2026\nTanbih (Auress Labs) : information tirée des textes
+  officiels\, pas un conseil fiscal. Vérifiez auprès de votre administrat
+ ion ou de votre comptable.
+CATEGORIES:Impôts (DGI)
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=fr
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Solde IRG · Solde de l'IRG (BIC\, BNC) et minimum d'imposition
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Solde IRG · Solde de l'IRG (BIC\, BNC) et minimum d'imposition
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:cnas_m:2028-04-reel-e10-fr@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20280530
+DTEND;VALUE=DATE:20280531
+SUMMARY:CNAS : déclaration et cotisations du mois
+DESCRIPTION:pour avril 2028\nEmployeurs de 10 salariés ou plus : dans les 
+ 30 jours qui suivent la fin du mois.\nBase légale : Loi n° 83-14\, art. 
+ 21 (loi n° 86-15\, art. 118) \; majoration : art. 24\nLoi n° 83-14 du 2 
+ juillet 1983 relative aux obligations des assujettis en matière de sécur
+ ité sociale (JO n° 28 de 1983)\, modifiée par la loi n° 86-15 https://
+ cnas.dz/fr/employeur/\nCNAS\, espace employeur https://cnas.dz/fr/employeu
+ r/\nVérifié le 22 décembre 2026\nTanbih (Auress Labs) : information tir
+ ée des textes officiels\, pas un conseil fiscal. Vérifiez auprès de vot
+ re administration ou de votre comptable.
+CATEGORIES:Sécurité sociale
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=fr
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:CNAS : déclaration et cotisations du mois
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:CNAS : déclaration et cotisations du mois
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:g50:2028-05-reel-e10-fr@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20280620
+DTEND;VALUE=DATE:20280621
+SUMMARY:Déclaration mensuelle G50 (TVA et retenues)
+DESCRIPTION:pour mai 2028\nToute personne qui réalise des opérations soum
+ ises à la TVA\, y compris « néant » sans opération \; l'employeur y v
+ erse aussi l'IRG retenu sur les salaires.\nBase légale : CTCA art. 76-1 (
+ LF 2024\, art. 40) et art. 79 \; CIDTA art. 129-1\nCode des taxes sur le c
+ hiffre d'affaires\, édition 2026 (DGI) https://www.mfdgi.gov.dz/files/803
+ /2026/3725/CodedesTaxessurle-Chiffred-Affaires2026fr\nCode des impôts dir
+ ects et taxes assimilées\, édition 2026 (DGI) https://www.mfdgi.gov.dz/f
+ iles/803/2026/3726/CodedesImpotsDirectsetTaxesAssimilees2026fr\nVérifié 
+ le 22 décembre 2026\nTanbih (Auress Labs) : information tirée des textes
+  officiels\, pas un conseil fiscal. Vérifiez auprès de votre administrat
+ ion ou de votre comptable.
+CATEGORIES:Impôts (DGI)
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=fr
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Déclaration mensuelle G50 (TVA et retenues)
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Déclaration mensuelle G50 (TVA et retenues)
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:irg_ac2:2028-reel-e10-fr@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20280620
+DTEND;VALUE=DATE:20280621
+SUMMARY:IRG : 2e acompte provisionnel (30 %)
+DESCRIPTION:année 2028\nMêmes contribuables que le 1er acompte.\nBase lé
+ gale : CIDTA art. 355 (LF 2026\, art. 26)\nCode des impôts directs et tax
+ es assimilées\, édition 2026 (DGI) https://www.mfdgi.gov.dz/files/803/20
+ 26/3726/CodedesImpotsDirectsetTaxesAssimilees2026fr\nLoi n° 25-17 portant
+  loi de finances pour 2026 (JO n° 88 de 2025) https://www.joradp.dz/FTP/j
+ o-francais/2025/F2025088.pdf\nVérifié le 22 décembre 2026\nTanbih (Aure
+ ss Labs) : information tirée des textes officiels\, pas un conseil fiscal
+ . Vérifiez auprès de votre administration ou de votre comptable.
+CATEGORIES:Impôts (DGI)
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=fr
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:IRG : 2e acompte provisionnel (30 %)
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:IRG : 2e acompte provisionnel (30 %)
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:casnos_pay:2028-reel-e10-fr@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20280630
+DTEND;VALUE=DATE:20280701
+SUMMARY:CASNOS : paiement de la cotisation annuelle (avant le 1er juillet)
+DESCRIPTION:cotisation 2028\nExigible au 1er janvier\, payable avant le 1er
+  juillet (avant le 1er octobre pour une activité uniquement agricole). L'
+ auto-entrepreneur peut choisir la cotisation forfaitaire de 24 000 DA par 
+ an.\nTombe un week-end : aucun texte ne reporte l’échéance\, déposez 
+ avant.\nBase légale : Décret exécutif n° 15-289\, art. 14 et 15 (décr
+ ets 22-121\, 24-49 et 26-257)\nDécret exécutif n° 15-289 (sécurité so
+ ciale des non-salariés)\, art. 14 et 15\, dans la rédaction des décrets
+  22-121\, 24-49 et 26-257 (JO n° 53 du 23 juillet 2026) https://joradp.dz
+ /FTP/jo-francais/2026/F2026053.pdf\nCASNOS https://www.casnos.com.dz/\nVé
+ rifié le 22 décembre 2026\nTanbih (Auress Labs) : information tirée des
+  textes officiels\, pas un conseil fiscal. Vérifiez auprès de votre admi
+ nistration ou de votre comptable.
+CATEGORIES:Sécurité sociale
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=fr
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:CASNOS : paiement de la cotisation annuelle (avant le 1er juill
+ et)
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:CASNOS : paiement de la cotisation annuelle (avant le 1er juill
+ et)
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:cnas_m:2028-05-reel-e10-fr@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20280630
+DTEND;VALUE=DATE:20280701
+SUMMARY:CNAS : déclaration et cotisations du mois
+DESCRIPTION:pour mai 2028\nEmployeurs de 10 salariés ou plus : dans les 30
+  jours qui suivent la fin du mois.\nTombe un week-end : aucun texte ne rep
+ orte l’échéance\, déposez avant.\nBase légale : Loi n° 83-14\, art.
+  21 (loi n° 86-15\, art. 118) \; majoration : art. 24\nLoi n° 83-14 du 2
+  juillet 1983 relative aux obligations des assujettis en matière de sécu
+ rité sociale (JO n° 28 de 1983)\, modifiée par la loi n° 86-15 https:/
+ /cnas.dz/fr/employeur/\nCNAS\, espace employeur https://cnas.dz/fr/employe
+ ur/\nVérifié le 22 décembre 2026\nTanbih (Auress Labs) : information ti
+ rée des textes officiels\, pas un conseil fiscal. Vérifiez auprès de vo
+ tre administration ou de votre comptable.
+CATEGORIES:Sécurité sociale
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=fr
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:CNAS : déclaration et cotisations du mois
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:CNAS : déclaration et cotisations du mois
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:irg_g1:2027-reel-e10-fr@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20280630
+DTEND;VALUE=DATE:20280701
+SUMMARY:G1 · Déclaration annuelle des revenus (série G n° 1)
+DESCRIPTION:revenus 2027\nPersonnes soumises à l'IRG\, y compris les salar
+ iés qui ont d'autres revenus.\nTombe un week-end : aucun texte ne reporte
+  l’échéance\, déposez avant.\nBase légale : CIDTA art. 99-1 (LF 2025
+ \, art. 7)\nCode des impôts directs et taxes assimilées\, édition 2026 
+ (DGI) https://www.mfdgi.gov.dz/files/803/2026/3726/CodedesImpotsDirectsetT
+ axesAssimilees2026fr\nCommuniqué DGI du 16 avril 2026 (APS / Radio Algér
+ ienne) : G4\, G11 et G29 au 30 juin 2026\, G1 au 30 juillet 2026 https://n
+ ews.radioalgerie.dz/fr/node/83986\nCommuniqué DGI du 19 juillet 2026 (APS
+  / Radio Algérienne) : G50 de juin au 30 juillet\, G1 au 13 août\, G12 a
+ u 30 septembre 2026 https://news.radioalgerie.dz/fr/node/90750\nVérifié 
+ le 22 décembre 2026\nTanbih (Auress Labs) : information tirée des textes
+  officiels\, pas un conseil fiscal. Vérifiez auprès de votre administrat
+ ion ou de votre comptable.
+CATEGORIES:Impôts (DGI)
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=fr
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:G1 · Déclaration annuelle des revenus (série G n° 1)
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:G1 · Déclaration annuelle des revenus (série G n° 1)
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:g50:2028-06-reel-e10-fr@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20280720
+DTEND;VALUE=DATE:20280721
+SUMMARY:Déclaration mensuelle G50 (TVA et retenues)
+DESCRIPTION:pour juin 2028\nToute personne qui réalise des opérations sou
+ mises à la TVA\, y compris « néant » sans opération \; l'employeur y 
+ verse aussi l'IRG retenu sur les salaires.\nBase légale : CTCA art. 76-1 
+ (LF 2024\, art. 40) et art. 79 \; CIDTA art. 129-1\nCode des taxes sur le 
+ chiffre d'affaires\, édition 2026 (DGI) https://www.mfdgi.gov.dz/files/80
+ 3/2026/3725/CodedesTaxessurle-Chiffred-Affaires2026fr\nCode des impôts di
+ rects et taxes assimilées\, édition 2026 (DGI) https://www.mfdgi.gov.dz/
+ files/803/2026/3726/CodedesImpotsDirectsetTaxesAssimilees2026fr\nVérifié
+  le 22 décembre 2026\nTanbih (Auress Labs) : information tirée des texte
+ s officiels\, pas un conseil fiscal. Vérifiez auprès de votre administra
+ tion ou de votre comptable.
+CATEGORIES:Impôts (DGI)
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=fr
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Déclaration mensuelle G50 (TVA et retenues)
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Déclaration mensuelle G50 (TVA et retenues)
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tfp_ta:2028-2-reel-e10-fr@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20280720
+DTEND;VALUE=DATE:20280721
+SUMMARY:TFP / TA · Taxe de formation et taxe d'apprentissage : déclaratio
+ n du semestre
+DESCRIPTION:semestre écoulé\nEmployeurs qui ne consacrent pas 1 % de la m
+ asse salariale à la formation et 1 % à l'apprentissage. La déclaration 
+ est due même sans montant à payer. La taxe de formation ne vise pas les 
+ employeurs de moins de 20 salariés.\nBase légale : CIDTA art. 196 bis à
+  196 septies (LF 2022\, art. 56 \; LF 2026\, art. 21)\nCode des impôts di
+ rects et taxes assimilées\, édition 2026 (DGI) https://www.mfdgi.gov.dz/
+ files/803/2026/3726/CodedesImpotsDirectsetTaxesAssimilees2026fr\nLoi n° 2
+ 5-17 portant loi de finances pour 2026 (JO n° 88 de 2025) https://www.jor
+ adp.dz/FTP/jo-francais/2025/F2025088.pdf\nVérifié le 22 décembre 2026\n
+ Tanbih (Auress Labs) : information tirée des textes officiels\, pas un co
+ nseil fiscal. Vérifiez auprès de votre administration ou de votre compta
+ ble.
+CATEGORIES:Impôts (DGI)
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=fr
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:TFP / TA · Taxe de formation et taxe d'apprentissage : déclar
+ ation du semestre
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:TFP / TA · Taxe de formation et taxe d'apprentissage : déclar
+ ation du semestre
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:cnas_m:2028-06-reel-e10-fr@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20280730
+DTEND;VALUE=DATE:20280731
+SUMMARY:CNAS : déclaration et cotisations du mois
+DESCRIPTION:pour juin 2028\nEmployeurs de 10 salariés ou plus : dans les 3
+ 0 jours qui suivent la fin du mois.\nBase légale : Loi n° 83-14\, art. 2
+ 1 (loi n° 86-15\, art. 118) \; majoration : art. 24\nLoi n° 83-14 du 2 j
+ uillet 1983 relative aux obligations des assujettis en matière de sécuri
+ té sociale (JO n° 28 de 1983)\, modifiée par la loi n° 86-15 https://c
+ nas.dz/fr/employeur/\nCNAS\, espace employeur https://cnas.dz/fr/employeur
+ /\nVérifié le 22 décembre 2026\nTanbih (Auress Labs) : information tir
+ ée des textes officiels\, pas un conseil fiscal. Vérifiez auprès de vot
+ re administration ou de votre comptable.
+CATEGORIES:Sécurité sociale
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=fr
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:CNAS : déclaration et cotisations du mois
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:CNAS : déclaration et cotisations du mois
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:g50:2028-07-reel-e10-fr@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20280820
+DTEND;VALUE=DATE:20280821
+SUMMARY:Déclaration mensuelle G50 (TVA et retenues)
+DESCRIPTION:pour juillet 2028\nToute personne qui réalise des opérations 
+ soumises à la TVA\, y compris « néant » sans opération \; l'employeur
+  y verse aussi l'IRG retenu sur les salaires.\nBase légale : CTCA art. 76
+ -1 (LF 2024\, art. 40) et art. 79 \; CIDTA art. 129-1\nCode des taxes sur 
+ le chiffre d'affaires\, édition 2026 (DGI) https://www.mfdgi.gov.dz/files
+ /803/2026/3725/CodedesTaxessurle-Chiffred-Affaires2026fr\nCode des impôts
+  directs et taxes assimilées\, édition 2026 (DGI) https://www.mfdgi.gov.
+ dz/files/803/2026/3726/CodedesImpotsDirectsetTaxesAssimilees2026fr\nVérif
+ ié le 22 décembre 2026\nTanbih (Auress Labs) : information tirée des te
+ xtes officiels\, pas un conseil fiscal. Vérifiez auprès de votre adminis
+ tration ou de votre comptable.
+CATEGORIES:Impôts (DGI)
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=fr
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Déclaration mensuelle G50 (TVA et retenues)
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Déclaration mensuelle G50 (TVA et retenues)
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:cnas_m:2028-07-reel-e10-fr@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20280830
+DTEND;VALUE=DATE:20280831
+SUMMARY:CNAS : déclaration et cotisations du mois
+DESCRIPTION:pour juillet 2028\nEmployeurs de 10 salariés ou plus : dans le
+ s 30 jours qui suivent la fin du mois.\nBase légale : Loi n° 83-14\, art
+ . 21 (loi n° 86-15\, art. 118) \; majoration : art. 24\nLoi n° 83-14 du 
+ 2 juillet 1983 relative aux obligations des assujettis en matière de séc
+ urité sociale (JO n° 28 de 1983)\, modifiée par la loi n° 86-15 https:
+ //cnas.dz/fr/employeur/\nCNAS\, espace employeur https://cnas.dz/fr/employ
+ eur/\nVérifié le 22 décembre 2026\nTanbih (Auress Labs) : information t
+ irée des textes officiels\, pas un conseil fiscal. Vérifiez auprès de v
+ otre administration ou de votre comptable.
+CATEGORIES:Sécurité sociale
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=fr
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:CNAS : déclaration et cotisations du mois
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:CNAS : déclaration et cotisations du mois
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:g50:2028-08-reel-e10-fr@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20280920
+DTEND;VALUE=DATE:20280921
+SUMMARY:Déclaration mensuelle G50 (TVA et retenues)
+DESCRIPTION:pour août 2028\nToute personne qui réalise des opérations so
+ umises à la TVA\, y compris « néant » sans opération \; l'employeur y
+  verse aussi l'IRG retenu sur les salaires.\nBase légale : CTCA art. 76-1
+  (LF 2024\, art. 40) et art. 79 \; CIDTA art. 129-1\nCode des taxes sur le
+  chiffre d'affaires\, édition 2026 (DGI) https://www.mfdgi.gov.dz/files/8
+ 03/2026/3725/CodedesTaxessurle-Chiffred-Affaires2026fr\nCode des impôts d
+ irects et taxes assimilées\, édition 2026 (DGI) https://www.mfdgi.gov.dz
+ /files/803/2026/3726/CodedesImpotsDirectsetTaxesAssimilees2026fr\nVérifi
+ é le 22 décembre 2026\nTanbih (Auress Labs) : information tirée des tex
+ tes officiels\, pas un conseil fiscal. Vérifiez auprès de votre administ
+ ration ou de votre comptable.
+CATEGORIES:Impôts (DGI)
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=fr
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Déclaration mensuelle G50 (TVA et retenues)
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Déclaration mensuelle G50 (TVA et retenues)
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:cnas_m:2028-08-reel-e10-fr@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20280930
+DTEND;VALUE=DATE:20281001
+SUMMARY:CNAS : déclaration et cotisations du mois
+DESCRIPTION:pour août 2028\nEmployeurs de 10 salariés ou plus : dans les 
+ 30 jours qui suivent la fin du mois.\nTombe un week-end : aucun texte ne r
+ eporte l’échéance\, déposez avant.\nBase légale : Loi n° 83-14\, ar
+ t. 21 (loi n° 86-15\, art. 118) \; majoration : art. 24\nLoi n° 83-14 du
+  2 juillet 1983 relative aux obligations des assujettis en matière de sé
+ curité sociale (JO n° 28 de 1983)\, modifiée par la loi n° 86-15 https
+ ://cnas.dz/fr/employeur/\nCNAS\, espace employeur https://cnas.dz/fr/emplo
+ yeur/\nVérifié le 22 décembre 2026\nTanbih (Auress Labs) : information 
+ tirée des textes officiels\, pas un conseil fiscal. Vérifiez auprès de 
+ votre administration ou de votre comptable.
+CATEGORIES:Sécurité sociale
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=fr
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:CNAS : déclaration et cotisations du mois
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:CNAS : déclaration et cotisations du mois
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:g50:2028-09-reel-e10-fr@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20281020
+DTEND;VALUE=DATE:20281021
+SUMMARY:Déclaration mensuelle G50 (TVA et retenues)
+DESCRIPTION:pour septembre 2028\nToute personne qui réalise des opération
+ s soumises à la TVA\, y compris « néant » sans opération \; l'employe
+ ur y verse aussi l'IRG retenu sur les salaires.\nTombe un week-end : aucun
+  texte ne reporte l’échéance\, déposez avant.\nBase légale : CTCA ar
+ t. 76-1 (LF 2024\, art. 40) et art. 79 \; CIDTA art. 129-1\nCode des taxes
+  sur le chiffre d'affaires\, édition 2026 (DGI) https://www.mfdgi.gov.dz/
+ files/803/2026/3725/CodedesTaxessurle-Chiffred-Affaires2026fr\nCode des im
+ pôts directs et taxes assimilées\, édition 2026 (DGI) https://www.mfdgi
+ .gov.dz/files/803/2026/3726/CodedesImpotsDirectsetTaxesAssimilees2026fr\nV
+ érifié le 22 décembre 2026\nTanbih (Auress Labs) : information tirée d
+ es textes officiels\, pas un conseil fiscal. Vérifiez auprès de votre ad
+ ministration ou de votre comptable.
+CATEGORIES:Impôts (DGI)
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=fr
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Déclaration mensuelle G50 (TVA et retenues)
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Déclaration mensuelle G50 (TVA et retenues)
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:cnas_m:2028-09-reel-e10-fr@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20281030
+DTEND;VALUE=DATE:20281031
+SUMMARY:CNAS : déclaration et cotisations du mois
+DESCRIPTION:pour septembre 2028\nEmployeurs de 10 salariés ou plus : dans 
+ les 30 jours qui suivent la fin du mois.\nBase légale : Loi n° 83-14\, a
+ rt. 21 (loi n° 86-15\, art. 118) \; majoration : art. 24\nLoi n° 83-14 d
+ u 2 juillet 1983 relative aux obligations des assujettis en matière de s
+ écurité sociale (JO n° 28 de 1983)\, modifiée par la loi n° 86-15 htt
+ ps://cnas.dz/fr/employeur/\nCNAS\, espace employeur https://cnas.dz/fr/emp
+ loyeur/\nVérifié le 22 décembre 2026\nTanbih (Auress Labs) : informatio
+ n tirée des textes officiels\, pas un conseil fiscal. Vérifiez auprès d
+ e votre administration ou de votre comptable.
+CATEGORIES:Sécurité sociale
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=fr
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:CNAS : déclaration et cotisations du mois
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:CNAS : déclaration et cotisations du mois
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:g50:2028-10-reel-e10-fr@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20281120
+DTEND;VALUE=DATE:20281121
+SUMMARY:Déclaration mensuelle G50 (TVA et retenues)
+DESCRIPTION:pour octobre 2028\nToute personne qui réalise des opérations 
+ soumises à la TVA\, y compris « néant » sans opération \; l'employeur
+  y verse aussi l'IRG retenu sur les salaires.\nBase légale : CTCA art. 76
+ -1 (LF 2024\, art. 40) et art. 79 \; CIDTA art. 129-1\nCode des taxes sur 
+ le chiffre d'affaires\, édition 2026 (DGI) https://www.mfdgi.gov.dz/files
+ /803/2026/3725/CodedesTaxessurle-Chiffred-Affaires2026fr\nCode des impôts
+  directs et taxes assimilées\, édition 2026 (DGI) https://www.mfdgi.gov.
+ dz/files/803/2026/3726/CodedesImpotsDirectsetTaxesAssimilees2026fr\nVérif
+ ié le 22 décembre 2026\nTanbih (Auress Labs) : information tirée des te
+ xtes officiels\, pas un conseil fiscal. Vérifiez auprès de votre adminis
+ tration ou de votre comptable.
+CATEGORIES:Impôts (DGI)
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=fr
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Déclaration mensuelle G50 (TVA et retenues)
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Déclaration mensuelle G50 (TVA et retenues)
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:cnas_m:2028-10-reel-e10-fr@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20281130
+DTEND;VALUE=DATE:20281201
+SUMMARY:CNAS : déclaration et cotisations du mois
+DESCRIPTION:pour octobre 2028\nEmployeurs de 10 salariés ou plus : dans le
+ s 30 jours qui suivent la fin du mois.\nBase légale : Loi n° 83-14\, art
+ . 21 (loi n° 86-15\, art. 118) \; majoration : art. 24\nLoi n° 83-14 du 
+ 2 juillet 1983 relative aux obligations des assujettis en matière de séc
+ urité sociale (JO n° 28 de 1983)\, modifiée par la loi n° 86-15 https:
+ //cnas.dz/fr/employeur/\nCNAS\, espace employeur https://cnas.dz/fr/employ
+ eur/\nVérifié le 22 décembre 2026\nTanbih (Auress Labs) : information t
+ irée des textes officiels\, pas un conseil fiscal. Vérifiez auprès de v
+ otre administration ou de votre comptable.
+CATEGORIES:Sécurité sociale
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=fr
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:CNAS : déclaration et cotisations du mois
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:CNAS : déclaration et cotisations du mois
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:g50:2028-11-reel-e10-fr@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20281220
+DTEND;VALUE=DATE:20281221
+SUMMARY:Déclaration mensuelle G50 (TVA et retenues)
+DESCRIPTION:pour novembre 2028\nToute personne qui réalise des opérations
+  soumises à la TVA\, y compris « néant » sans opération \; l'employeu
+ r y verse aussi l'IRG retenu sur les salaires.\nBase légale : CTCA art. 7
+ 6-1 (LF 2024\, art. 40) et art. 79 \; CIDTA art. 129-1\nCode des taxes sur
+  le chiffre d'affaires\, édition 2026 (DGI) https://www.mfdgi.gov.dz/file
+ s/803/2026/3725/CodedesTaxessurle-Chiffred-Affaires2026fr\nCode des impôt
+ s directs et taxes assimilées\, édition 2026 (DGI) https://www.mfdgi.gov
+ .dz/files/803/2026/3726/CodedesImpotsDirectsetTaxesAssimilees2026fr\nVéri
+ fié le 22 décembre 2026\nTanbih (Auress Labs) : information tirée des t
+ extes officiels\, pas un conseil fiscal. Vérifiez auprès de votre admini
+ stration ou de votre comptable.
+CATEGORIES:Impôts (DGI)
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=fr
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Déclaration mensuelle G50 (TVA et retenues)
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Déclaration mensuelle G50 (TVA et retenues)
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:cnas_m:2028-11-reel-e10-fr@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20281230
+DTEND;VALUE=DATE:20281231
+SUMMARY:CNAS : déclaration et cotisations du mois
+DESCRIPTION:pour novembre 2028\nEmployeurs de 10 salariés ou plus : dans l
+ es 30 jours qui suivent la fin du mois.\nTombe un week-end : aucun texte n
+ e reporte l’échéance\, déposez avant.\nBase légale : Loi n° 83-14\,
+  art. 21 (loi n° 86-15\, art. 118) \; majoration : art. 24\nLoi n° 83-14
+  du 2 juillet 1983 relative aux obligations des assujettis en matière de 
+ sécurité sociale (JO n° 28 de 1983)\, modifiée par la loi n° 86-15 ht
+ tps://cnas.dz/fr/employeur/\nCNAS\, espace employeur https://cnas.dz/fr/em
+ ployeur/\nVérifié le 22 décembre 2026\nTanbih (Auress Labs) : informati
+ on tirée des textes officiels\, pas un conseil fiscal. Vérifiez auprès 
+ de votre administration ou de votre comptable.
 CATEGORIES:Sécurité sociale
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED

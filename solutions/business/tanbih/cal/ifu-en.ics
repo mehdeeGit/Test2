@@ -10,7 +10,7 @@ X-WR-CALDESC:Tanbih (Auress Labs): information from the official texts\, no
 REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
-UID:ifu_i3:2026@tanbih.auresslabs.com
+UID:ifu_i3:2026-ifu-en@tanbih.auresslabs.com
 DTSTAMP:20261222T000000Z
 SEQUENCE:0
 DTSTART;VALUE=DATE:20261215
@@ -38,7 +38,7 @@ TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:g12bis:2026@tanbih.auresslabs.com
+UID:g12bis:2026-ifu-en@tanbih.auresslabs.com
 DTSTAMP:20261222T000000Z
 SEQUENCE:0
 DTSTART;VALUE=DATE:20270120
@@ -72,7 +72,7 @@ TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:ifu_opt:2027@tanbih.auresslabs.com
+UID:ifu_opt:2027-ifu-en@tanbih.auresslabs.com
 DTSTAMP:20261222T000000Z
 SEQUENCE:0
 DTSTART;VALUE=DATE:20270131
@@ -102,7 +102,7 @@ TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:casnos_base:2027@tanbih.auresslabs.com
+UID:casnos_base:2027-ifu-en@tanbih.auresslabs.com
 DTSTAMP:20261222T000000Z
 SEQUENCE:0
 DTSTART;VALUE=DATE:20270301
@@ -134,7 +134,7 @@ TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:casnos_pay:2027@tanbih.auresslabs.com
+UID:casnos_pay:2027-ifu-en@tanbih.auresslabs.com
 DTSTAMP:20261222T000000Z
 SEQUENCE:0
 DTSTART;VALUE=DATE:20270630
@@ -166,7 +166,7 @@ TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:g12:2027@tanbih.auresslabs.com
+UID:g12:2027-ifu-en@tanbih.auresslabs.com
 DTSTAMP:20261222T000000Z
 SEQUENCE:0
 DTSTART;VALUE=DATE:20270630
@@ -201,7 +201,7 @@ TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:ifu_i2:2027@tanbih.auresslabs.com
+UID:ifu_i2:2027-ifu-en@tanbih.auresslabs.com
 DTSTAMP:20261222T000000Z
 SEQUENCE:0
 DTSTART;VALUE=DATE:20270915
@@ -230,7 +230,7 @@ TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:ifu_i3:2027@tanbih.auresslabs.com
+UID:ifu_i3:2027-ifu-en@tanbih.auresslabs.com
 DTSTAMP:20261222T000000Z
 SEQUENCE:0
 DTSTART;VALUE=DATE:20271215
@@ -258,7 +258,7 @@ TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:g12bis:2027@tanbih.auresslabs.com
+UID:g12bis:2027-ifu-en@tanbih.auresslabs.com
 DTSTAMP:20261222T000000Z
 SEQUENCE:0
 DTSTART;VALUE=DATE:20280120
@@ -292,7 +292,7 @@ TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:ifu_opt:2028@tanbih.auresslabs.com
+UID:ifu_opt:2028-ifu-en@tanbih.auresslabs.com
 DTSTAMP:20261222T000000Z
 SEQUENCE:0
 DTSTART;VALUE=DATE:20280131
@@ -322,7 +322,7 @@ TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:casnos_base:2028@tanbih.auresslabs.com
+UID:casnos_base:2028-ifu-en@tanbih.auresslabs.com
 DTSTAMP:20261222T000000Z
 SEQUENCE:0
 DTSTART;VALUE=DATE:20280301
@@ -350,6 +350,133 @@ END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:CASNOS: annual contribution base return
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:casnos_pay:2028-ifu-en@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20280630
+DTEND;VALUE=DATE:20280701
+SUMMARY:CASNOS: annual contribution payment (before 1 July)
+DESCRIPTION:2028 contribution\nDue from 1 January\, payable before 1 July (
+ before 1 October for farming only). An auto-entrepreneur may choose the fl
+ at 24\,000 DA a year.\nFalls on a weekend: no text moves the deadline\, fi
+ le before.\nLegal basis : Décret exécutif n° 15-289\, art. 14 et 15 (d
+ écrets 22-121\, 24-49 et 26-257)\nDécret exécutif n° 15-289 (sécurit
+ é sociale des non-salariés)\, art. 14 et 15\, dans la rédaction des dé
+ crets 22-121\, 24-49 et 26-257 (JO n° 53 du 23 juillet 2026) https://jora
+ dp.dz/FTP/jo-francais/2026/F2026053.pdf\nCASNOS https://www.casnos.com.dz/
+ \nChecked on 22 December 2026\nTanbih (Auress Labs): information from the 
+ official texts\, not tax advice. Check with your tax office or accountant.
+CATEGORIES:Social security
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=en
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:CASNOS: annual contribution payment (before 1 July)
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:CASNOS: annual contribution payment (before 1 July)
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:g12:2028-ifu-en@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20280630
+DTEND;VALUE=DATE:20280701
+SUMMARY:G12 · IFU forecast return (series G no. 12)
+DESCRIPTION:year 2028\nIFU taxpayers\, auto-entrepreneurs included. The min
+ imum tax (10\,000 DA for an auto-entrepreneur\, 30\,000 DA otherwise) is d
+ ue by this date\; the tax is paid in full on filing\, or 50 % on filing an
+ d two instalments in September and December.\nFalls on a weekend: no text 
+ moves the deadline\, file before.\nLegal basis : CPF art. 1 (LFC 2020\, ar
+ t. 26 \; LF 2026\, art. 110) \; CIDTA art. 365 et 365 bis\nCode des procé
+ dures fiscales\, édition 2026 (DGI) https://www.mfdgi.gov.dz/files/803/20
+ 26/3723/CodedesProceduresFiscales2026fr\nCode des impôts directs et taxes
+  assimilées\, édition 2026 (DGI) https://www.mfdgi.gov.dz/files/803/2026
+ /3726/CodedesImpotsDirectsetTaxesAssimilees2026fr\nLoi n° 25-17 portant l
+ oi de finances pour 2026 (JO n° 88 de 2025) https://www.joradp.dz/FTP/jo-
+ francais/2025/F2025088.pdf\nChecked on 22 December 2026\nTanbih (Auress La
+ bs): information from the official texts\, not tax advice. Check with your
+  tax office or accountant.
+CATEGORIES:Tax (DGI)
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=en
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:G12 · IFU forecast return (series G no. 12)
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:G12 · IFU forecast return (series G no. 12)
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ifu_i2:2028-ifu-en@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20280915
+DTEND;VALUE=DATE:20280916
+SUMMARY:IFU: second instalment (split payment)
+DESCRIPTION:year 2028\nOnly if you paid 50 % when filing the G12 on time: 2
+ 5 % from 1 to 15 September.\nFalls on a weekend: no text moves the deadlin
+ e\, file before.\nLegal basis : CIDTA art. 365 (LF 2024\, art. 26)\nCode d
+ es impôts directs et taxes assimilées\, édition 2026 (DGI) https://www.
+ mfdgi.gov.dz/files/803/2026/3726/CodedesImpotsDirectsetTaxesAssimilees2026
+ fr\nChecked on 22 December 2026\nTanbih (Auress Labs): information from th
+ e official texts\, not tax advice. Check with your tax office or accountan
+ t.
+CATEGORIES:Tax (DGI)
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=en
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:IFU: second instalment (split payment)
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:IFU: second instalment (split payment)
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ifu_i3:2028-ifu-en@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20281215
+DTEND;VALUE=DATE:20281216
+SUMMARY:IFU: third instalment (split payment)
+DESCRIPTION:year 2028\nSplit payment only: the last 25 % from 1 to 15 Decem
+ ber.\nFalls on a weekend: no text moves the deadline\, file before.\nLegal
+  basis : CIDTA art. 365 (LF 2024\, art. 26)\nCode des impôts directs et t
+ axes assimilées\, édition 2026 (DGI) https://www.mfdgi.gov.dz/files/803/
+ 2026/3726/CodedesImpotsDirectsetTaxesAssimilees2026fr\nChecked on 22 Decem
+ ber 2026\nTanbih (Auress Labs): information from the official texts\, not 
+ tax advice. Check with your tax office or accountant.
+CATEGORIES:Tax (DGI)
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=en
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:IFU: third instalment (split payment)
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:IFU: third instalment (split payment)
 TRIGGER:-P1D
 END:VALARM
 END:VEVENT

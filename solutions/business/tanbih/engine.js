@@ -24,7 +24,7 @@
     if (!hfmt) return null;
     const p = {}; for (const x of hfmt.formatToParts(new Date(ms(s)))) p[x.type] = x.value;
     if (!p.month || !p.day) return null;
-    return { m: parseInt(p.month, 10), d: parseInt(p.day, 10) };
+    return { y: parseInt(p.year, 10), m: parseInt(p.month, 10), d: parseInt(p.day, 10) };
   }
   function holidays(R, year) {
     const k = year + ':' + (R.version || 0); if (hcache[k]) return hcache[k];
@@ -34,10 +34,14 @@
     if ((hol.hijri || []).length) {
       for (let t = Date.UTC(year, 0, 1); t < Date.UTC(year + 1, 0, 1); t += DAY) {
         const s = iso(t), h = hijriParts(s); if (!h) break;
-        for (const e of hol.hijri) if (h.m === e.m && h.d === e.d) for (let i = 0; i < (e.days || 1); i++) { const di = addDays(s, i); if (!H[di]) H[di] = { name: e.name, est: true, day: i + 1, of: e.days || 1 }; }
+        for (const e of hol.hijri) if (h.m === e.m && h.d === e.d && !conf[h.y + '-' + e.m + '-' + e.d]) for (let i = 0; i < (e.days || 1); i++) { const di = addDays(s, i); if (!H[di]) H[di] = { name: e.name, est: true, day: i + 1, of: e.days || 1 }; }
       }
     }
-    for (const v of Object.values(conf)) if (v && v.date && v.date.slice(0, 4) === String(year)) H[v.date] = { name: v.name, est: false };
+    // an announced date replaces the estimate for that feast (all its days); the key is the Hijri date, e.g. "1447-10-1"
+    for (const [key, v] of Object.entries(conf)) {
+      if (!v || !v.date) continue; const [, m, d] = key.split('-').map(Number); const e = (hol.hijri || []).find((x) => x.m === m && x.d === d); const n = (e && e.days) || 1;
+      for (let i = 0; i < n; i++) { const di = addDays(v.date, i); if (di.slice(0, 4) === String(year)) H[di] = { name: (e && e.name) || v.name, est: false, day: i + 1, of: n }; }
+    }
     hcache[k] = H; return H;
   }
   const holidayOn = (R, s) => holidays(R, +s.slice(0, 4))[s] || null;
@@ -79,7 +83,8 @@
     return out.sort((a, b) => (a.due < b.due ? -1 : 1));
   }
 
-  function stale(R, checked, today) { return !checked || diffDays(checked, today) > (R.stale_days || 30); }
+  // each rule has its own window (stale_days): 30 days for deadlines often extended by communiqué, 180 for dates fixed by a code article
+  function stale(R, checked, today, days) { return !checked || diffDays(checked, today) > (days || R.stale_days || 30); }
 
   // ---- every deadline of a profile in [from, to], each with its date after holidays and DGI extensions
   function instances(R, o) {
@@ -90,7 +95,13 @@
       if (o.profile && !applies(ob, o.profile, o.employer)) continue;
       if (o.only && !o.only.includes(ob.id)) continue;
       // look a little earlier so an extension that pushes a deadline into the window is still found
-      for (const r of occurrences(ob.rec, addDays(from, -200), to)) {
+      // a payment that follows a filing (CIDTA art. 355-1 and 356-6): the 20th of the month after that filing's deadline, extensions included
+      let occ;
+      if (ob.rec.type === 'after') {
+        const ref = R.obligations.find((x) => x.id === ob.rec.ref);
+        occ = ref ? occurrences(ref.rec, addDays(from, -260), to).map((r) => { const rv = OV[ref.id + ':' + r.period]; const base = rv ? rv.date : r.due; return Object.assign({}, r, { due: ymd(+base.slice(0, 4), +base.slice(5, 7) + 1, ob.rec.day), follows: rv || null }); }) : [];
+      } else occ = occurrences(ob.rec, addDays(from, -200), to);
+      for (const r of occ) {
         const key = ob.id + ':' + r.period, ov = OV[key];
         let date, sh = null;
         if (ov) date = ov.date; else { sh = shift(R, r.due); date = sh.date; }
@@ -98,7 +109,7 @@
         out.push({
           key, id: ob.id, ob, period: r.period, vars: r.vars, legalDate: r.due, start: r.start || null, date,
           moved: !!(sh && sh.moved), holiday: sh && sh.moved ? sh.holiday : null, estimated: !!(sh && sh.est),
-          weekend: !ov && isWeekend(R, date), override: ov || null, stale: stale(R, ob.checked, today),
+          weekend: !ov && isWeekend(R, date), override: ov || r.follows || null, stale: stale(R, ob.checked, today, ob.stale_days),
           days: diffDays(today, date),
         });
       }
@@ -144,6 +155,9 @@
       if (P.cap_bp != null && bp > P.cap_bp) { bp = P.cap_bp; out.capped = true; }
       // CIDTA art. 402-2: filing and paying late in the same month as the due date -> the two penalties together are 15 %
       if (P.combined_bp && opt.lateFiling && paid.slice(0, 7) === due.slice(0, 7)) { bp = P.combined_bp; out.combined = true; }
+      // CTCA art. 115: otherwise the late-filing penalty (10 %, 25 % after a formal notice) comes on top of the recovery penalty above,
+      // which alone is capped at 25 % (CTCA art. 140)
+      else if (P.file_bp && opt.lateFiling) { const f = opt.notice && P.file_notice_bp ? P.file_notice_bp : P.file_bp; out.parts.push({ k: opt.notice && P.file_notice_bp ? 'file_notice' : 'file_late', bp: f }); out.recovery_bp = bp; bp += f; }
       out.bp = bp;
     }
     out.cents = pct(amount, out.bp);
@@ -152,7 +166,7 @@
   const da = (cents, lang) => { const n = Math.round(cents) / 100; return n.toLocaleString(LOC[lang] || 'fr-DZ', { minimumFractionDigits: cents % 100 ? 2 : 0, maximumFractionDigits: 2 }) + (lang === 'ar' ? ' دج' : ' DA'); };
   // '12 500,50' / '12,500.50' / '١٢٥٠٠' -> centimes, or null
   function parseDA(s) {
-    if (s == null) return null; s = String(s).trim().replace(/[٠-٩]/g, (c) => '٠١٢٣٤٥٦٧٨٩'.indexOf(c)).replace(/[\s\u00a0\u202f']/g, '').replace(/(DA|DZD|دج)$/i, '');
+    if (s == null) return null; s = String(s).trim().replace(/[٠-٩]/g, (c) => '٠١٢٣٤٥٦٧٨٩'.indexOf(c)).replace(/\u066b/g, '.').replace(/[\s\u00a0\u202f'\u066c]/g, '').replace(/(DA|DZD|دج)$/i, '');
     if (!s || /[^0-9.,]/.test(s)) return null;
     const lc = Math.max(s.lastIndexOf(','), s.lastIndexOf('.'));
     let int = s, frac = '';

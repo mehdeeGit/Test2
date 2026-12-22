@@ -357,3 +357,4 @@ footer.app a{color:var(--ink2)}
 .wiz-head .art svg{object-fit:cover}
 @media (max-width:389px){.brand>span{display:none}}
 @media (max-width:599px){.cal-wrap>.card:first-child{padding:12px 8px}.month{gap:3px}.mhead .btn.g{padding:0 8px}}
+.how{margin-top:10px;border-top:1px solid var(--line)}.how summary{min-height:48px;display:flex;align-items:center;gap:8px;font-weight:700;cursor:pointer}.how p{margin:0 0 8px}

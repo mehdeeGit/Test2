@@ -44,6 +44,9 @@
     return null;
   }
   const isPro = () => !!(lic && lic.valid);
+  // how many clients may be kept: FREE without a licence, the licence's n when it sets one (null or 0 = no limit)
+  const cap = () => (isPro() ? (lic.n > 0 ? lic.n : Infinity) : FREE);
+  const capMsg = () => (isPro() ? A().t('lic_limit', { n: cap() }) : A().t('c_limit', { n: FREE }));
   async function activate(code) {
     const p = await verify(code); const { t, toast, fmt } = A();
     if (!p) { toast((self.TANBIH_KEYS || []).length ? t('lic_bad') : t('lic_none')); return false; }
@@ -135,7 +138,7 @@
     const shortD = (s) => fmt(s, { day: 'numeric', month: 'short' });
     const thead = '<thead><tr><th class="cl" scope="col">' + esc(t('c_count', { n: rows.length })) + '</th>' + cols.map((i) => '<th scope="col" title="' + esc(A().pick(i.ob.title) + ' · ' + A().TB.periodText(i, A().lang)) + '"><span class="form">' + esc(i.ob.form) + '</span><small>' + esc(shortD(i.date)) + '</small></th>').join('') + '</tr></thead>';
     const tbody = '<tbody>' + rows.map((c) => '<tr><th class="cl" scope="row"><button class="btn g sm" style="padding:0;min-height:48px;justify-content:flex-start;color:var(--ink);font-weight:700;max-width:100%;display:block;width:100%;text-align:start;white-space:nowrap;overflow:hidden;text-overflow:ellipsis" data-pro="client" data-id="' + esc(c.id) + '">' + esc(c.name) + '</button><small>' + esc(A().pick(R.profiles[c.p]).split(' (')[0]) + (c.w ? ' · ' + esc(wName(wil(c.w))) : '') + '</small></th>' +
-      cols.map((i) => { const s = cellState(c, i); if (s === 'na') return '<td class="c-na" aria-label="' + esc(t('lg_na')) + '">–</td>'; const lab = t('b_mark', { c: c.name, f: i.ob.form, d: fmt(i.date), s: s === 'done' ? t('lg_done') : A().urg(i.days).l }); return '<td><button class="cell c-' + s + '" data-pro="cell" data-id="' + esc(c.id) + '" data-k="' + esc(i.key) + '" aria-label="' + esc(lab) + '" aria-pressed="' + (s === 'done') + '"><i>' + (SYM[s] || (i.days >= 0 ? i.days : '')) + '</i></button></td>'; }).join('') + '</tr>').join('') + '</tbody>';
+      cols.map((i) => { const s = cellState(c, i); if (s === 'na') return '<td class="c-na" aria-label="' + esc(t('lg_na')) + '">–</td>'; const lab = t('b_mark', { c: c.name, f: i.ob.form, d: fmt(i.date), s: s === 'done' ? t('lg_done') : A().urg(i.days).l }); return '<td><button class="cell c-' + s + '" data-pro="cell" data-id="' + esc(c.id) + '" data-k="' + esc(i.key) + '" aria-label="' + esc((!SYM[s] && i.days >= 0 ? i.days + ' · ' : '') + lab) + '" aria-pressed="' + (s === 'done') + '"><i>' + (SYM[s] || (i.days >= 0 ? i.days : '')) + '</i></button></td>'; }).join('') + '</tr>').join('') + '</tbody>';
     return filters + '<p class="tiny" style="margin:12px 0 0">' + esc(t('b_window', { n: winDays() })) + '</p>' + legend + (cols.length ? '<div class="board-wrap"><table class="board">' + thead + tbody + '</table></div>' : '<div class="card empty">' + TA.empty.done + '</div>');
   }
   function timeline() {
@@ -189,7 +192,7 @@
     const { t, esc, TA } = A(); const I = TA.icon;
     return '<div class="grid g2"><section class="card"><h2>' + I('up') + ' ' + esc(t('d_import')) + '</h2><p class="small muted">' + esc(t('d_import_hint')) + '</p><div class="drop"><label class="btn p" for="imp" style="cursor:pointer">' + I('file', 's') + esc(t('d_import')) + '</label><input id="imp" class="vh" type="file" accept=".xlsx,.csv,.txt,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"></div>' +
       '<div class="btns" style="margin-top:12px"><button class="btn sm g" data-pro="model">' + I('down', 's') + esc(t('d_model')) + '</button></div><div class="btns" style="margin-top:12px"><button class="btn" data-pro="exp-x"' + (list0().length ? '' : ' disabled') + '>' + I('down', 's') + esc(t('d_exp_x')) + '</button><button class="btn" data-pro="exp-c"' + (list0().length ? '' : ' disabled') + '>' + I('down', 's') + esc(t('d_exp_c')) + '</button></div></section>' +
-      '<section class="card"><h2>' + I('lock') + ' ' + esc(t('d_backup')) + '</h2><p class="small muted">' + esc(t('d_backup_lead')) + '</p><label class="f" for="bp">' + esc(t('d_pass')) + '</label><input class="in" id="bp" type="password" autocomplete="new-password" minlength="10">' +
+      '<section class="card"><h2>' + I('lock') + ' ' + esc(t('d_backup')) + '</h2><p class="small muted">' + esc(t('d_backup_lead')) + '</p><label class="f" for="bp">' + esc(t('d_pass')) + '</label><input class="in" id="bp" type="password" autocomplete="new-password" minlength="10" aria-describedby="bps"><p class="tiny" id="bps" aria-live="polite">' + esc(t('pw_hint')) + '</p>' +
       '<div class="btns" style="margin-top:12px"><button class="btn p" data-pro="backup"' + (demo || !clients.length ? ' disabled' : '') + '>' + I('lock', 's') + esc(t('d_save')) + '</button><label class="btn" for="rst" style="cursor:pointer">' + I('up', 's') + esc(t('d_restore')) + '</label><input id="rst" class="vh" type="file" accept=".tanbih,application/json"></div></section></div>';
   }
   function settings() {
@@ -218,7 +221,7 @@
       A().$('#cF', d).addEventListener('submit', async (e) => {
         e.preventDefault(); const $ = (s) => A().$(s, d); const name = $('#cn').value.trim();
         if (!name) { $('#cnE').textContent = t('c_name_req'); $('#cn').setAttribute('aria-invalid', 'true'); $('#cn').focus(); return; }
-        if (!c.id && !demo && !isPro() && clients.length >= FREE) { A().toast(t('c_limit', { n: FREE })); return; }
+        if (!c.id && !demo && clients.length >= cap()) { A().toast(capMsg()); return; }
         const n = Object.assign({}, c, { id: c.id || uid(), name, p: $('#cp').value, e: $('#cp').value === 'ae' ? 'none' : $('#ce').value, w: $('#cw').value ? +$('#cw').value : null, lang: $('#cl').value, phone: $('#ct').value.trim(), email: $('#cm').value.trim(), ref: $('#cr').value.trim(), notes: $('#co').value.trim(), done: c.done || {}, created: c.created || A().today() });
         const L = list0(); const k = L.findIndex((x) => x.id === n.id); if (k >= 0) L[k] = n; else L.push(n);
         await saveClient(n); A().closeDialog(); A().toast(t('c_saved')); rerender();
@@ -250,11 +253,12 @@
   // ---------- import / export ----------
   const norm = (s) => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9\u0600-\u06ff]/g, '');
   const HEAD = { name: ['nom', 'name', 'client', 'raisonsociale', 'الاسم', 'التسمية', 'denomination'], p: ['statut', 'status', 'regime', 'profil', 'الوضعية', 'النظام'], e: ['salaries', 'employees', 'effectif', 'staff', 'الأجراء', 'العمال'], w: ['wilaya', 'الولاية'], phone: ['telephone', 'tel', 'phone', 'mobile', 'whatsapp', 'الهاتف'], email: ['email', 'mail', 'courriel', 'البريد'], ref: ['reference', 'ref', 'dossier', 'code', 'المرجع'], notes: ['notes', 'note', 'remarques', 'ملاحظات'], lang: ['langue', 'language', 'اللغة'] };
-  function mapProfile(v) { v = norm(v); if (/auto|^ae$|anae|مقاول/.test(v)) return 'ae'; if (/soci|sarl|eurl|spa|snc|شركة|^ibs/.test(v)) return 'societe'; if (/reel|حقيقي|real|actual/.test(v)) return 'reel'; return 'ifu'; }
+  function mapProfile(v) { v = norm(v); if (/auto|^ae$|anae|مقاول/.test(v)) return 'ae'; if (/soci|sarl|eurl|spa|snc|شركة|^ibs/.test(v)) return 'societe'; if (/simpl|bnc|liberal|libéral|مبسط|حرة/.test(v)) return 'simp'; if (/reel|حقيقي|real|actual/.test(v)) return 'reel'; return 'ifu'; }
   function mapEmp(v) { const s = norm(v); const n = parseInt(s, 10); if (!isNaN(n)) return n <= 0 ? 'none' : n < 10 ? 'small' : 'large'; if (/large|10|plus|أكثر/.test(s)) return 'large'; if (/small|moins|petit|أقل/.test(s)) return 'small'; return 'none'; }
   function mapW(v) { const n = parseInt(v, 10); if (n >= 1 && n <= 69) return n; const k = norm(v); const w = A().DZ.wilayas.find((x) => norm(x[1]) === k || norm(x[2]) === k); return w ? w[0] : null; }
   function rowsToClients(rows) {
     if (!rows.length) return { list: [], skipped: 0 };
+    rows = rows.map((r) => r.map((c) => self.TSHEET.unsafe(c)));
     const h = rows[0].map(norm); const idx = {}; for (const [k, names] of Object.entries(HEAD)) { const i = h.findIndex((x) => names.map(norm).includes(x)); if (i >= 0) idx[k] = i; }
     if (idx.name == null) idx.name = 0;
     let skipped = 0; const out = [];
@@ -272,9 +276,9 @@
       const buf = await f.arrayBuffer(); const head = new Uint8Array(buf.slice(0, 2));
       const rows = head[0] === 0x50 && head[1] === 0x4b ? await self.TSHEET.readXlsx(buf) : self.TSHEET.parseCSV(new TextDecoder().decode(buf));
       const { list, skipped } = rowsToClients(rows); let room = list.length;
-      if (!demo && !isPro()) room = Math.max(0, FREE - clients.length);
+      if (!demo) room = Math.max(0, cap() - clients.length);
       const take = list.slice(0, room); for (const c of take) { list0().push(c); await saveClient(c); }
-      toast(t('d_imported', { n: take.length }) + (skipped ? ' ' + t('d_skipped', { n: skipped }) : '') + (take.length < list.length ? ' ' + t('c_limit', { n: FREE }) : ''));
+      toast(t('d_imported', { n: take.length }) + (skipped ? ' ' + t('d_skipped', { n: skipped }) : '') + (take.length < list.length ? ' ' + capMsg() : ''));
       tab = 'board'; rerender();
     } catch (e) { toast(t('d_bad_file')); }
   }
@@ -287,7 +291,8 @@
   }
 
   // ---------- encrypted backup (AES-GCM, PBKDF2-SHA256) ----------
-  const ITER = 310000;
+  // OWASP 2023 guidance for PBKDF2-HMAC-SHA256. Older backups (310 000) still open: the count is read from the file.
+  const ITER = 600000;
   const b64 = (u) => { let s = ''; for (let i = 0; i < u.length; i += 0x8000) s += String.fromCharCode.apply(null, u.subarray(i, i + 0x8000)); return btoa(s); };
   const unb64 = (s) => { const b = atob(s); const u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; };
   async function keyFrom(pass, salt, iter) { const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(pass), 'PBKDF2', false, ['deriveKey']); return crypto.subtle.deriveKey({ name: 'PBKDF2', salt, iterations: iter, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']); }
@@ -300,7 +305,8 @@
   }
   async function restore(text, pass) {
     const o = JSON.parse(text); if (o.app !== 'tanbih') throw new Error('file');
-    const key = await keyFrom(pass, unb64(o.salt), o.iter || ITER);
+    const it = o.iter || 310000; if (!(it >= 100000 && it <= 5000000)) throw new Error('iter');
+    const key = await keyFrom(pass, unb64(o.salt), it);
     const pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: unb64(o.iv) }, key, unb64(o.data));
     const d = JSON.parse(new TextDecoder().decode(pt));
     await clear('clients'); for (const c of d.clients || []) await put('clients', c);
@@ -316,6 +322,7 @@
     const fp = $('#fp', m); if (fp) fp.addEventListener('change', (e) => { F.prof = e.target.value; rerender(); $('#fp').focus(); });
     const fw = $('#fw', m); if (fw) fw.addEventListener('change', (e) => { F.w = e.target.value; rerender(); $('#fw').focus(); });
     const rk = $('#rk', m); if (rk) rk.addEventListener('change', (e) => { F.key = e.target.value; rerender(); $('#rk').focus(); });
+    const bpi = $('#bp', m); if (bpi) bpi.addEventListener('input', () => { const v = bpi.value, k = [/[a-z]/, /[A-Z]/, /\d/, /[^A-Za-z0-9]/].filter((r) => r.test(v)).length; $('#bps', m).textContent = !v ? t('pw_hint') : v.length >= 14 && k >= 3 ? t('pw_strong') : v.length >= 10 ? t('pw_ok') : t('pw_weak'); });
     const imp = $('#imp', m); if (imp) imp.addEventListener('change', (e) => { const f = e.target.files[0]; e.target.value = ''; if (f) importFile(f); });
     const rst = $('#rst', m); if (rst) rst.addEventListener('change', async (e) => {
       const f = e.target.files[0]; e.target.value = ''; if (!f) return; const pass = $('#bp').value; const { t, toast } = A();
@@ -347,7 +354,7 @@
       const nb = document.querySelector('[data-pro=cell][data-id="' + c.id + '"][data-k="' + k + '"]'); if (nb) nb.focus();
       toast(was ? t('s_open') : t('lg_done'), { label: t('undo'), fn: async () => { if (was) c.done[k] = was; else delete c.done[k]; await saveClient(c); rerender(); } });
     }
-    else if (a === 'add') { if (!demo && !isPro() && clients.length >= FREE) return toast(t('c_limit', { n: FREE })); clientForm(); }
+    else if (a === 'add') { if (!demo && clients.length >= cap()) return toast(capMsg()); clientForm(); }
     else if (a === 'edit') clientForm(find(b.dataset.id));
     else if (a === 'client') clientMenu(find(b.dataset.id));
     else if (a === 'del') { const c = find(b.dataset.id); if (!c || !confirm(t('c_del_q', { n: c.name }))) return; const L = list0(); L.splice(L.indexOf(c), 1); if (!demo) await del('clients', c.id); rerender(); }
@@ -363,5 +370,5 @@
     else if (a === 'lic-go') { const v = $('#lc').value; if (await activate(v)) rerender(); }
   });
   window.addEventListener('hashchange', () => { if (/^#pro=/.test(location.hash)) activateFromHash(); });
-  self.TPRO = { render, activateFromHash, _test: { rowsToClients, verify, backup, restore, sample } };
+  self.TPRO = { render, activateFromHash, _test: { rowsToClients, verify, backup, restore, sample, cap } };
 })();

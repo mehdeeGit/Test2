@@ -16,7 +16,7 @@
   if (!LANGS.includes(lang)) lang = 'fr';
   const ORIGIN = /(^|\.)auresslabs\.com$/.test(location.hostname) ? location.origin : 'https://auresslabs.com';
   const BASE = '/solutions/business/tanbih/';
-  const S = { profile: store.get('profile', null), mine: store.get('mine', []), theme: store.get('theme', null), calView: 'month', calFam: 'all', calMonth: null, calDay: null, chartTable: false, wz: null, pen: null, mapW: null, tiles: store.get('tiles', true) };
+  const S = { profile: store.get('profile', null), mine: store.get('mine', []), theme: store.get('theme', null), calView: 'month', calFam: 'all', calMonth: null, calDay: null, chartTable: false, wz: null, pen: null, mapW: null, tiles: store.get('tiles', false) }; // OpenStreetMap tiles only after the person turns them on (privacy notice)
   const today = () => TB.todayISO();
   const t = (k, v) => { let s = (TW[lang] || TW.fr)[k]; if (s == null) s = TW.fr[k]; if (s == null) { if (self.TANBIH_DEBUG) console.warn('word', k); s = k; } return v ? TB.fill(s, v) : s; };
   const I = TA.icon;
@@ -113,7 +113,7 @@
     const p = S.profile; const r = route();
     const prof = p ? esc(pick(R.profiles[p.p]).split(' (')[0]) + (p.w ? ' · ' + esc(wName(wil(p.w))) : '') : '';
     return '<a class="skip" href="#main">' + esc(t('skip')) + '</a>' +
-      '<header class="top"><a class="brand" href="#/home" aria-label="' + esc(t('name') + ', ' + t('n_home')) + '">' + TA.logo + '<span>' + esc(t('name')) + '<small>' + esc(t('tag')) + '</small></span></a><span class="sp"></span>' +
+      '<header class="top"><a class="brand" href="#/home" aria-label="' + esc(t('name') + ' ' + t('tag') + ', ' + t('n_home')) + '">' + TA.logo + '<span>' + esc(t('name')) + '<small>' + esc(t('tag')) + '</small></span></a><span class="sp"></span>' +
       '<span class="chip offline-pill">' + I('wifi0', 's') + esc(t('offline')) + '</span>' +
       (p ? '<button class="chip prof" data-act="setup" title="' + esc(t('edit_prof')) + '" aria-label="' + esc(t('edit_prof') + ': ' + prof.replace(/&[^;]+;/g, ' ')) + '">' + I('edit', 's') + '<span>' + prof + '</span></button>' : '') +
       '<div class="langs" role="group" aria-label="' + esc(t('lang')) + '">' + LANGS.map((l) => '<button data-act="lang" data-l="' + l + '" lang="' + l + '" aria-pressed="' + (l === lang) + '">' + (l === 'ar' ? 'ع' : l.toUpperCase()) + '</button>').join('') + '</div>' +
@@ -141,7 +141,7 @@
     const steps = '<div class="steps" aria-hidden="true">' + [1, 2, 3].map((n) => '<i class="' + (n <= wz.step ? 'on' : '') + '"></i>').join('') + '</div><p class="tiny">' + esc(t('wz_step', { n: wz.step })) + '</p>';
     let body = '';
     if (wz.step === 1) {
-      body = '<h2 id="q">' + esc(t('wz_q1')) + '</h2><div class="opts" role="group" aria-labelledby="q">' + ['ae', 'ifu', 'reel', 'societe'].map((k) => '<button class="opt" data-act="wz-p" data-v="' + k + '" aria-pressed="' + (wz.p === k) + '"><span class="pic">' + TA.pics[k] + '</span><span><b>' + esc(pick(R.profiles[k])) + '</b><span>' + esc(t(k + '_d')) + '</span></span></button>').join('') + '</div>';
+      body = '<h2 id="q">' + esc(t('wz_q1')) + '</h2><div class="opts" role="group" aria-labelledby="q">' + Object.keys(R.profiles).map((k) => '<button class="opt" data-act="wz-p" data-v="' + k + '" aria-pressed="' + (wz.p === k) + '"><span class="pic">' + TA.pics[k] + '</span><span><b>' + esc(pick(R.profiles[k])) + '</b><span>' + esc(t(k + '_d')) + '</span></span></button>').join('') + '</div>';
     } else if (wz.step === 2) {
       body = '<h2 id="q">' + esc(t('wz_q2')) + '</h2><div class="opts" role="group" aria-labelledby="q">' + [['none', 'emp_none'], ['small', 'emp_small'], ['large', 'emp_large']].map(([k, w]) => '<button class="opt" data-act="wz-e" data-v="' + k + '" aria-pressed="' + (wz.e === k) + '"><span class="pic">' + TA.pics[k] + '</span><span><b>' + esc(t(w)) + '</b><span>' + esc(t(w + '_d')) + '</span></span></button>').join('') + '</div>';
     } else {
@@ -249,7 +249,7 @@
       '<a class="btn" href="' + esc(TB.links.outlookSub(u, name)) + '" target="_blank" rel="noopener"><span class="lg" style="background:#0a64ad">O</span>' + esc(t('o_cal')) + '</a>' +
       '<a class="btn" href="' + esc(TB.links.outlookSub(u, name, true)) + '" target="_blank" rel="noopener"><span class="lg" style="background:#123b6d">365</span>' + esc(t('o365')) + '</a>' +
       '<a class="btn" href="' + esc(TB.links.webcal(u)) + '"><span class="lg" style="background:#3a3a3c">' + I('cal', 's') + '</span>' + esc(t('apple')) + '</a></div>' +
-      '<div class="btns" style="margin-top:10px"><button class="btn sm" data-act="dl-ics">' + I('down', 's') + esc(t('dl_ics')) + '</button><button class="btn sm g" data-act="copy" data-v="' + esc(u) + '">' + esc(t('copy_link')) + '</button></div><p class="tiny" style="margin-top:8px">' + esc(t('sub_note')) + '</p></div></div>';
+      '<div class="btns" style="margin-top:10px"><button class="btn sm" data-act="dl-ics">' + I('down', 's') + esc(t('dl_ics')) + '</button><button class="btn sm g" data-act="copy" data-v="' + esc(u) + '">' + esc(t('copy_link')) + '</button></div><p class="tiny" style="margin-top:8px">' + esc(t('sub_note')) + '</p><details class="how"><summary>' + I('bell', 's') + esc(t('how_t')) + '</summary><p class="small">' + esc(t('how_g')) + '</p><p class="small">' + esc(t('how_i')) + '</p></details></div></div>';
   }
 
   // ---------- detail ----------
@@ -338,18 +338,18 @@
       '</form><section class="card" aria-live="polite" id="penR"></section></div>';
     const upd = () => {
       st.type = $('#pT').value; st.amount = $('#pA').value; st.due = $('#pD').value; st.paid = $('#pP').value; st.lateFiling = $('#pLF').checked; st.nil = $('#pNil').checked; st.notice = $('#pNo').checked;
-      $('#oLF').hidden = st.type !== 'pay_cash'; $('#oNil').hidden = !['ifu_file', 'annual_file'].includes(st.type); $('#oNo').hidden = st.type !== 'annual_file';
+      $('#oLF').hidden = st.type !== 'pay_cash'; $('#oNil').hidden = !['ifu_file', 'annual_file'].includes(st.type); $('#oNo').hidden = !(st.type === 'annual_file' || (st.type === 'pay_cash' && st.lateFiling));
       const out = $('#penR'); const P0 = R.penalties[st.type];
       const cents = st.nil ? 0 : TB.parseDA(st.amount);
       if (!/^\d{4}-\d{2}-\d{2}$/.test(st.due) || !/^\d{4}-\d{2}-\d{2}$/.test(st.paid)) { out.innerHTML = ''; return; }
       if (cents == null && !st.nil) { out.innerHTML = '<p class="muted">' + esc(t('bad_amount')) + '</p><p class="tiny">' + esc(P0.legal) + '</p>'; return; }
-      const r = TB.penalty(R, st.type, cents || 0, st.due, st.paid, { lateFiling: st.lateFiling && st.type === 'pay_cash', nil: st.nil && ['ifu_file', 'annual_file'].includes(st.type), notice: st.notice && st.type === 'annual_file' });
+      const r = TB.penalty(R, st.type, cents || 0, st.due, st.paid, { lateFiling: st.lateFiling && st.type === 'pay_cash', nil: st.nil && ['ifu_file', 'annual_file'].includes(st.type), notice: st.notice && (st.type === 'annual_file' || (st.type === 'pay_cash' && st.lateFiling)) });
       if (r.late <= 0) { out.innerHTML = '<div class="pen-res ok"><h2>' + I('check') + ' ' + esc(t('pen_ontime')) + '</h2></div><p class="tiny" style="margin-top:10px">' + esc(P0.legal) + '</p>'; return; }
       const pct = (bp) => (bp / 100).toLocaleString(lang === 'ar' ? 'ar-DZ' : lang === 'fr' ? 'fr-DZ' : 'en-GB', { maximumFractionDigits: 2 }) + ' %';
       const parts = r.parts.map((p) => p.k === 'monthly' ? '<li>' + esc(t('part_monthly', { p: pct(p.bp), n: p.months })) + '</li>' : p.k === 'fine' ? '<li>' + esc(t('part_fine')) + ' : ' + esc(TB.da(p.da * 100, lang)) + '</li>' : '<li>' + esc(t('part_' + p.k)) + ' : ' + pct(p.bp) + '</li>').join('');
       const cap = P0.cap_bp || P0.tiers ? 2500 : null;
       out.innerHTML = '<div class="pen-res"><p class="lab" style="margin:0;font-weight:800">' + esc(t('pen_res')) + '</p><p class="big">' + esc(TB.da(r.cents, lang)) + '</p><p style="margin:0">' + (r.fine ? '' : esc(t('pen_rate')) + ' <b>' + pct(r.bp) + '</b> · ') + esc(t('pen_late')) + ' <b>' + esc(t('pen_days', { n: r.late })) + '</b></p>' +
-        (cap && !r.fine ? '<div class="meter" role="img" aria-label="' + esc(pct(r.bp) + ' / 25 %') + '"><i style="width:' + Math.min(100, (r.bp / 2500) * 100) + '%"></i></div><p class="tiny" style="margin:0">' + pct(r.bp) + ' / 25 % ' + esc(t('pen_cap')) + '</p>' : '') + '</div>' +
+        (cap && !r.fine && r.recovery_bp == null ? '<div class="meter" role="img" aria-label="' + esc(pct(r.bp) + ' / 25 %') + '"><i style="width:' + Math.min(100, (r.bp / 2500) * 100) + '%"></i></div><p class="tiny" style="margin:0">' + pct(r.bp) + ' / 25 % ' + esc(t('pen_cap')) + '</p>' : '') + '</div>' +
         '<ul class="small" style="margin-top:12px">' + parts + '</ul>' + (r.capped ? '<p class="note">' + esc(t('capped')) + '</p>' : '') + (r.combined ? '<p class="note">' + esc(t('combined')) + '</p>' : '') + (st.type === 'cnas' ? '<p class="note">' + esc(t('cnas_red')) + '</p>' : '') +
         (cents ? '<p>' + esc(t('pen_total')) + ' : <b>' + esc(TB.da(cents + r.cents, lang)) + '</b></p>' : '') + '<p class="tiny">' + esc(t('d_basis')) + ' : ' + esc(P0.legal) + '</p><p class="disc">' + I('info', 's') + '<span>' + esc(t('disclaimer')) + '</span></p>';
     };

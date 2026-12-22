@@ -12,7 +12,7 @@ X-WR-CALDESC:تنبيه (Auress Labs): معلومات من النصوص ا
 REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
-UID:ifu_i3:2026@tanbih.auresslabs.com
+UID:ifu_i3:2026-ifu-e1-ar@tanbih.auresslabs.com
 DTSTAMP:20261222T000000Z
 SEQUENCE:0
 DTSTART;VALUE=DATE:20261215
@@ -45,7 +45,7 @@ TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:g12bis:2026@tanbih.auresslabs.com
+UID:g12bis:2026-ifu-e1-ar@tanbih.auresslabs.com
 DTSTAMP:20261222T000000Z
 SEQUENCE:0
 DTSTART;VALUE=DATE:20270120
@@ -85,7 +85,7 @@ TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:g50ter:2026-Q4@tanbih.auresslabs.com
+UID:g50ter:2026-Q4-ifu-e1-ar@tanbih.auresslabs.com
 DTSTAMP:20261222T000000Z
 SEQUENCE:0
 DTSTART;VALUE=DATE:20270120
@@ -124,7 +124,7 @@ TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:cnas_das:2026@tanbih.auresslabs.com
+UID:cnas_das:2026-ifu-e1-ar@tanbih.auresslabs.com
 DTSTAMP:20261222T000000Z
 SEQUENCE:0
 DTSTART;VALUE=DATE:20270130
@@ -158,7 +158,7 @@ TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:cnas_q:2026-Q4@tanbih.auresslabs.com
+UID:cnas_q:2026-Q4-ifu-e1-ar@tanbih.auresslabs.com
 DTSTAMP:20261222T000000Z
 SEQUENCE:0
 DTSTART;VALUE=DATE:20270130
@@ -195,7 +195,7 @@ TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:ifu_opt:2027@tanbih.auresslabs.com
+UID:ifu_opt:2027-ifu-e1-ar@tanbih.auresslabs.com
 DTSTAMP:20261222T000000Z
 SEQUENCE:0
 DTSTART;VALUE=DATE:20270131
@@ -228,7 +228,7 @@ TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:casnos_base:2027@tanbih.auresslabs.com
+UID:casnos_base:2027-ifu-e1-ar@tanbih.auresslabs.com
 DTSTAMP:20261222T000000Z
 SEQUENCE:0
 DTSTART;VALUE=DATE:20270301
@@ -265,7 +265,7 @@ TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:g50ter:2027-Q1@tanbih.auresslabs.com
+UID:g50ter:2027-Q1-ifu-e1-ar@tanbih.auresslabs.com
 DTSTAMP:20261222T000000Z
 SEQUENCE:0
 DTSTART;VALUE=DATE:20270420
@@ -304,7 +304,7 @@ TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:cnas_q:2027-Q1@tanbih.auresslabs.com
+UID:cnas_q:2027-Q1-ifu-e1-ar@tanbih.auresslabs.com
 DTSTAMP:20261222T000000Z
 SEQUENCE:0
 DTSTART;VALUE=DATE:20270430
@@ -341,7 +341,7 @@ TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:casnos_pay:2027@tanbih.auresslabs.com
+UID:casnos_pay:2027-ifu-e1-ar@tanbih.auresslabs.com
 DTSTAMP:20261222T000000Z
 SEQUENCE:0
 DTSTART;VALUE=DATE:20270630
@@ -378,7 +378,7 @@ TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:g12:2027@tanbih.auresslabs.com
+UID:g12:2027-ifu-e1-ar@tanbih.auresslabs.com
 DTSTAMP:20261222T000000Z
 SEQUENCE:0
 DTSTART;VALUE=DATE:20270630
@@ -419,7 +419,7 @@ TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:g50ter:2027-Q2@tanbih.auresslabs.com
+UID:g50ter:2027-Q2-ifu-e1-ar@tanbih.auresslabs.com
 DTSTAMP:20261222T000000Z
 SEQUENCE:0
 DTSTART;VALUE=DATE:20270720
@@ -458,7 +458,7 @@ TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:cnas_q:2027-Q2@tanbih.auresslabs.com
+UID:cnas_q:2027-Q2-ifu-e1-ar@tanbih.auresslabs.com
 DTSTAMP:20261222T000000Z
 SEQUENCE:0
 DTSTART;VALUE=DATE:20270730
@@ -495,7 +495,7 @@ TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:ifu_i2:2027@tanbih.auresslabs.com
+UID:ifu_i2:2027-ifu-e1-ar@tanbih.auresslabs.com
 DTSTAMP:20261222T000000Z
 SEQUENCE:0
 DTSTART;VALUE=DATE:20270915
@@ -528,7 +528,7 @@ TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:g50ter:2027-Q3@tanbih.auresslabs.com
+UID:g50ter:2027-Q3-ifu-e1-ar@tanbih.auresslabs.com
 DTSTAMP:20261222T000000Z
 SEQUENCE:0
 DTSTART;VALUE=DATE:20271020
@@ -567,7 +567,7 @@ TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:cnas_q:2027-Q3@tanbih.auresslabs.com
+UID:cnas_q:2027-Q3-ifu-e1-ar@tanbih.auresslabs.com
 DTSTAMP:20261222T000000Z
 SEQUENCE:0
 DTSTART;VALUE=DATE:20271030
@@ -604,7 +604,7 @@ TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:ifu_i3:2027@tanbih.auresslabs.com
+UID:ifu_i3:2027-ifu-e1-ar@tanbih.auresslabs.com
 DTSTAMP:20261222T000000Z
 SEQUENCE:0
 DTSTART;VALUE=DATE:20271215
@@ -637,7 +637,7 @@ TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:g12bis:2027@tanbih.auresslabs.com
+UID:g12bis:2027-ifu-e1-ar@tanbih.auresslabs.com
 DTSTAMP:20261222T000000Z
 SEQUENCE:0
 DTSTART;VALUE=DATE:20280120
@@ -677,7 +677,7 @@ TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:g50ter:2027-Q4@tanbih.auresslabs.com
+UID:g50ter:2027-Q4-ifu-e1-ar@tanbih.auresslabs.com
 DTSTAMP:20261222T000000Z
 SEQUENCE:0
 DTSTART;VALUE=DATE:20280120
@@ -716,7 +716,7 @@ TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:cnas_das:2027@tanbih.auresslabs.com
+UID:cnas_das:2027-ifu-e1-ar@tanbih.auresslabs.com
 DTSTAMP:20261222T000000Z
 SEQUENCE:0
 DTSTART;VALUE=DATE:20280130
@@ -749,7 +749,7 @@ TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:cnas_q:2027-Q4@tanbih.auresslabs.com
+UID:cnas_q:2027-Q4-ifu-e1-ar@tanbih.auresslabs.com
 DTSTAMP:20261222T000000Z
 SEQUENCE:0
 DTSTART;VALUE=DATE:20280130
@@ -784,7 +784,7 @@ TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:ifu_opt:2028@tanbih.auresslabs.com
+UID:ifu_opt:2028-ifu-e1-ar@tanbih.auresslabs.com
 DTSTAMP:20261222T000000Z
 SEQUENCE:0
 DTSTART;VALUE=DATE:20280131
@@ -817,7 +817,7 @@ TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:casnos_base:2028@tanbih.auresslabs.com
+UID:casnos_base:2028-ifu-e1-ar@tanbih.auresslabs.com
 DTSTAMP:20261222T000000Z
 SEQUENCE:0
 DTSTART;VALUE=DATE:20280301
@@ -850,6 +850,379 @@ BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:CASNOS · كازنوس: التصريح بوعاء الاشتر
  اك السنوي
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:g50ter:2028-Q1-ifu-e1-ar@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20280420
+DTEND;VALUE=DATE:20280421
+SUMMARY:G50 ter · الدفع الفصلي للاقتطاعات من الأ
+ جور (الضريبة الجزافية الوحيدة)
+DESCRIPTION:عن الفصل الأول 2028\nالمستخدمون الخا
+ ضعون للضريبة الجزافية الوحيدة الذين يقت
+ طعون الضريبة على الدخل من الأجور.\nالسند 
+ القانوني : CIDTA art. 129-1 (versement au plus tard le 20 du mois 
+ qui suit le trimestre)\nCode des impôts directs et taxes assimilées\, é
+ dition 2026 (DGI) https://www.mfdgi.gov.dz/files/803/2026/3726/CodedesImpo
+ tsDirectsetTaxesAssimilees2026fr\nNote DGI n° 04 du 11 janvier 2026 : G12
+  bis et G50 ter au 1er mars 2026 (perturbations Jibayatic\, Legal Doctrine
+ ) https://legal-doctrine.com/en/edition/declarations-fiscales-g12-bis-g50-
+ et-g50-ter-mesures-exceptionnelles-liees-aux-perturbations-du-systeme-jiba
+ yatic-16cd4f36585f9842a1fc7a052be0af32\nتم التحقق في 22 ديسم
+ بر 2026\nتنبيه (Auress Labs): معلومات من النصوص ال
+ رسمية وليست استشارة جبائية. تحققوا لدى إ
+ دارتكم أو محاسبكم.
+CATEGORIES:الضرائب
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=ar
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:G50 ter · الدفع الفصلي للاقتطاعات من ا
+ لأجور (الضريبة الجزافية الوحيدة)
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:G50 ter · الدفع الفصلي للاقتطاعات من ا
+ لأجور (الضريبة الجزافية الوحيدة)
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:cnas_q:2028-Q1-ifu-e1-ar@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20280430
+DTEND;VALUE=DATE:20280501
+SUMMARY:CNAS · الصندوق الوطني للتأمينات الاجتم
+ اعية: تصريح واشتراكات الفصل
+DESCRIPTION:الفصل الأول 2028\nالمستخدمون الذين ي
+ شغلون أقل من 10 أجراء: خلال 30 يوماً من نهاي
+ ة الفصل.\nالسند القانوني : Loi n° 83-14\, art. 21 (loi
+  n° 86-15\, art. 118) \; majoration : art. 24\nLoi n° 83-14 du 2 juillet
+  1983 relative aux obligations des assujettis en matière de sécurité so
+ ciale (JO n° 28 de 1983)\, modifiée par la loi n° 86-15 https://cnas.dz
+ /fr/employeur/\nCNAS\, espace employeur https://cnas.dz/fr/employeur/\nت
+ م التحقق في 22 ديسمبر 2026\nتنبيه (Auress Labs): مع
+ لومات من النصوص الرسمية وليست استشارة جب
+ ائية. تحققوا لدى إدارتكم أو محاسبكم.
+CATEGORIES:الضمان الاجتماعي
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=ar
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:CNAS · الصندوق الوطني للتأمينات الاج
+ تماعية: تصريح واشتراكات الفصل
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:CNAS · الصندوق الوطني للتأمينات الاج
+ تماعية: تصريح واشتراكات الفصل
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:casnos_pay:2028-ifu-e1-ar@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20280630
+DTEND;VALUE=DATE:20280701
+SUMMARY:CASNOS · كازنوس: دفع الاشتراك السنوي (قب
+ ل 1 جويلية)
+DESCRIPTION:اشتراك 2028\nمستحق في 1 جانفي ويُدفع ق
+ بل 1 جويلية (قبل 1 أكتوبر للنشاط الفلاحي و
+ حده). يمكن للمقاول الذاتي اختيار الاشترا
+ ك الجزافي 24 000 دج سنوياً.\nيصادف نهاية الأ
+ سبوع: لا نص يؤجل الأجل، أودعوا قبله.\nالسن
+ د القانوني : Décret exécutif n° 15-289\, art. 14 et 15 (décre
+ ts 22-121\, 24-49 et 26-257)\nDécret exécutif n° 15-289 (sécurité soc
+ iale des non-salariés)\, art. 14 et 15\, dans la rédaction des décrets 
+ 22-121\, 24-49 et 26-257 (JO n° 53 du 23 juillet 2026) https://joradp.dz/
+ FTP/jo-francais/2026/F2026053.pdf\nCASNOS https://www.casnos.com.dz/\nتم
+  التحقق في 22 ديسمبر 2026\nتنبيه (Auress Labs): معل
+ ومات من النصوص الرسمية وليست استشارة جبا
+ ئية. تحققوا لدى إدارتكم أو محاسبكم.
+CATEGORIES:الضمان الاجتماعي
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=ar
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:CASNOS · كازنوس: دفع الاشتراك السنوي (
+ قبل 1 جويلية)
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:CASNOS · كازنوس: دفع الاشتراك السنوي (
+ قبل 1 جويلية)
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:g12:2028-ifu-e1-ar@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20280630
+DTEND;VALUE=DATE:20280701
+SUMMARY:التصريح التقديري للضريبة الجزافية ا
+ لوحيدة (G12)
+DESCRIPTION:سنة 2028\nالخاضعون للضريبة الجزافية 
+ الوحيدة بمن فيهم المقاولون الذاتيون. يُد
+ فع الحد الأدنى (10 000 دج للمقاول الذاتي و30 0
+ 00 دج لغيره) في أجل أقصاه هذا التاريخ؛ وتُ
+ دفع الضريبة كاملة عند الإيداع أو 50 % عند ا
+ لإيداع ثم دفعتان في سبتمبر وديسمبر.\nيصاد
+ ف نهاية الأسبوع: لا نص يؤجل الأجل، أودعوا
+  قبله.\nالسند القانوني : CPF art. 1 (LFC 2020\, art. 26 \
+ ; LF 2026\, art. 110) \; CIDTA art. 365 et 365 bis\nCode des procédures f
+ iscales\, édition 2026 (DGI) https://www.mfdgi.gov.dz/files/803/2026/3723
+ /CodedesProceduresFiscales2026fr\nCode des impôts directs et taxes assimi
+ lées\, édition 2026 (DGI) https://www.mfdgi.gov.dz/files/803/2026/3726/C
+ odedesImpotsDirectsetTaxesAssimilees2026fr\nLoi n° 25-17 portant loi de f
+ inances pour 2026 (JO n° 88 de 2025) https://www.joradp.dz/FTP/jo-francai
+ s/2025/F2025088.pdf\nتم التحقق في 22 ديسمبر 2026\nتنبي
+ ه (Auress Labs): معلومات من النصوص الرسمية وليس
+ ت استشارة جبائية. تحققوا لدى إدارتكم أو م
+ حاسبكم.
+CATEGORIES:الضرائب
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=ar
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:التصريح التقديري للضريبة الجزافية
+  الوحيدة (G12)
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:التصريح التقديري للضريبة الجزافية
+  الوحيدة (G12)
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:g50ter:2028-Q2-ifu-e1-ar@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20280720
+DTEND;VALUE=DATE:20280721
+SUMMARY:G50 ter · الدفع الفصلي للاقتطاعات من الأ
+ جور (الضريبة الجزافية الوحيدة)
+DESCRIPTION:عن الفصل الثاني 2028\nالمستخدمون الخ
+ اضعون للضريبة الجزافية الوحيدة الذين يق
+ تطعون الضريبة على الدخل من الأجور.\nالسند
+  القانوني : CIDTA art. 129-1 (versement au plus tard le 20 du mois
+  qui suit le trimestre)\nCode des impôts directs et taxes assimilées\, 
+ édition 2026 (DGI) https://www.mfdgi.gov.dz/files/803/2026/3726/CodedesIm
+ potsDirectsetTaxesAssimilees2026fr\nNote DGI n° 04 du 11 janvier 2026 : G
+ 12 bis et G50 ter au 1er mars 2026 (perturbations Jibayatic\, Legal Doctri
+ ne) https://legal-doctrine.com/en/edition/declarations-fiscales-g12-bis-g5
+ 0-et-g50-ter-mesures-exceptionnelles-liees-aux-perturbations-du-systeme-ji
+ bayatic-16cd4f36585f9842a1fc7a052be0af32\nتم التحقق في 22 ديس
+ مبر 2026\nتنبيه (Auress Labs): معلومات من النصوص ا
+ لرسمية وليست استشارة جبائية. تحققوا لدى 
+ إدارتكم أو محاسبكم.
+CATEGORIES:الضرائب
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=ar
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:G50 ter · الدفع الفصلي للاقتطاعات من ا
+ لأجور (الضريبة الجزافية الوحيدة)
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:G50 ter · الدفع الفصلي للاقتطاعات من ا
+ لأجور (الضريبة الجزافية الوحيدة)
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:cnas_q:2028-Q2-ifu-e1-ar@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20280730
+DTEND;VALUE=DATE:20280731
+SUMMARY:CNAS · الصندوق الوطني للتأمينات الاجتم
+ اعية: تصريح واشتراكات الفصل
+DESCRIPTION:الفصل الثاني 2028\nالمستخدمون الذين 
+ يشغلون أقل من 10 أجراء: خلال 30 يوماً من نها
+ ية الفصل.\nالسند القانوني : Loi n° 83-14\, art. 21 (l
+ oi n° 86-15\, art. 118) \; majoration : art. 24\nLoi n° 83-14 du 2 juill
+ et 1983 relative aux obligations des assujettis en matière de sécurité 
+ sociale (JO n° 28 de 1983)\, modifiée par la loi n° 86-15 https://cnas.
+ dz/fr/employeur/\nCNAS\, espace employeur https://cnas.dz/fr/employeur/\n
+ تم التحقق في 22 ديسمبر 2026\nتنبيه (Auress Labs): م
+ علومات من النصوص الرسمية وليست استشارة ج
+ بائية. تحققوا لدى إدارتكم أو محاسبكم.
+CATEGORIES:الضمان الاجتماعي
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=ar
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:CNAS · الصندوق الوطني للتأمينات الاج
+ تماعية: تصريح واشتراكات الفصل
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:CNAS · الصندوق الوطني للتأمينات الاج
+ تماعية: تصريح واشتراكات الفصل
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ifu_i2:2028-ifu-e1-ar@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20280915
+DTEND;VALUE=DATE:20280916
+SUMMARY:IFU · الضريبة الجزافية الوحيدة: الدفعة
+  الثانية (الدفع المجزأ)
+DESCRIPTION:سنة 2028\nفقط إذا اخترتم دفع 50 % عند إي
+ داع G12 في الأجل: 25 % من 1 إلى 15 سبتمبر.\nيصاد
+ ف نهاية الأسبوع: لا نص يؤجل الأجل، أودعوا
+  قبله.\nالسند القانوني : CIDTA art. 365 (LF 2024\, art. 2
+ 6)\nCode des impôts directs et taxes assimilées\, édition 2026 (DGI) ht
+ tps://www.mfdgi.gov.dz/files/803/2026/3726/CodedesImpotsDirectsetTaxesAssi
+ milees2026fr\nتم التحقق في 22 ديسمبر 2026\nتنبيه (Aur
+ ess Labs): معلومات من النصوص الرسمية وليست اس
+ تشارة جبائية. تحققوا لدى إدارتكم أو محاس
+ بكم.
+CATEGORIES:الضرائب
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=ar
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:IFU · الضريبة الجزافية الوحيدة: الدف
+ عة الثانية (الدفع المجزأ)
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:IFU · الضريبة الجزافية الوحيدة: الدف
+ عة الثانية (الدفع المجزأ)
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:g50ter:2028-Q3-ifu-e1-ar@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20281020
+DTEND;VALUE=DATE:20281021
+SUMMARY:G50 ter · الدفع الفصلي للاقتطاعات من الأ
+ جور (الضريبة الجزافية الوحيدة)
+DESCRIPTION:عن الفصل الثالث 2028\nالمستخدمون الخ
+ اضعون للضريبة الجزافية الوحيدة الذين يق
+ تطعون الضريبة على الدخل من الأجور.\nيصادف
+  نهاية الأسبوع: لا نص يؤجل الأجل، أودعوا 
+ قبله.\nالسند القانوني : CIDTA art. 129-1 (versement au pl
+ us tard le 20 du mois qui suit le trimestre)\nCode des impôts directs et 
+ taxes assimilées\, édition 2026 (DGI) https://www.mfdgi.gov.dz/files/803
+ /2026/3726/CodedesImpotsDirectsetTaxesAssimilees2026fr\nNote DGI n° 04 du
+  11 janvier 2026 : G12 bis et G50 ter au 1er mars 2026 (perturbations Jiba
+ yatic\, Legal Doctrine) https://legal-doctrine.com/en/edition/declarations
+ -fiscales-g12-bis-g50-et-g50-ter-mesures-exceptionnelles-liees-aux-perturb
+ ations-du-systeme-jibayatic-16cd4f36585f9842a1fc7a052be0af32\nتم الت
+ حقق في 22 ديسمبر 2026\nتنبيه (Auress Labs): معلومات
+  من النصوص الرسمية وليست استشارة جبائية. 
+ تحققوا لدى إدارتكم أو محاسبكم.
+CATEGORIES:الضرائب
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=ar
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:G50 ter · الدفع الفصلي للاقتطاعات من ا
+ لأجور (الضريبة الجزافية الوحيدة)
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:G50 ter · الدفع الفصلي للاقتطاعات من ا
+ لأجور (الضريبة الجزافية الوحيدة)
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:cnas_q:2028-Q3-ifu-e1-ar@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20281030
+DTEND;VALUE=DATE:20281031
+SUMMARY:CNAS · الصندوق الوطني للتأمينات الاجتم
+ اعية: تصريح واشتراكات الفصل
+DESCRIPTION:الفصل الثالث 2028\nالمستخدمون الذين 
+ يشغلون أقل من 10 أجراء: خلال 30 يوماً من نها
+ ية الفصل.\nالسند القانوني : Loi n° 83-14\, art. 21 (l
+ oi n° 86-15\, art. 118) \; majoration : art. 24\nLoi n° 83-14 du 2 juill
+ et 1983 relative aux obligations des assujettis en matière de sécurité 
+ sociale (JO n° 28 de 1983)\, modifiée par la loi n° 86-15 https://cnas.
+ dz/fr/employeur/\nCNAS\, espace employeur https://cnas.dz/fr/employeur/\n
+ تم التحقق في 22 ديسمبر 2026\nتنبيه (Auress Labs): م
+ علومات من النصوص الرسمية وليست استشارة ج
+ بائية. تحققوا لدى إدارتكم أو محاسبكم.
+CATEGORIES:الضمان الاجتماعي
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=ar
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:CNAS · الصندوق الوطني للتأمينات الاج
+ تماعية: تصريح واشتراكات الفصل
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:CNAS · الصندوق الوطني للتأمينات الاج
+ تماعية: تصريح واشتراكات الفصل
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ifu_i3:2028-ifu-e1-ar@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20281215
+DTEND;VALUE=DATE:20281216
+SUMMARY:IFU · الضريبة الجزافية الوحيدة: الدفعة
+  الثالثة (الدفع المجزأ)
+DESCRIPTION:سنة 2028\nفي حالة الدفع المجزأ فقط: آخ
+ ر 25 % من 1 إلى 15 ديسمبر.\nيصادف نهاية الأسبو
+ ع: لا نص يؤجل الأجل، أودعوا قبله.\nالسند ا
+ لقانوني : CIDTA art. 365 (LF 2024\, art. 26)\nCode des impôts dire
+ cts et taxes assimilées\, édition 2026 (DGI) https://www.mfdgi.gov.dz/fi
+ les/803/2026/3726/CodedesImpotsDirectsetTaxesAssimilees2026fr\nتم الت
+ حقق في 22 ديسمبر 2026\nتنبيه (Auress Labs): معلومات
+  من النصوص الرسمية وليست استشارة جبائية. 
+ تحققوا لدى إدارتكم أو محاسبكم.
+CATEGORIES:الضرائب
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=ar
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:IFU · الضريبة الجزافية الوحيدة: الدف
+ عة الثالثة (الدفع المجزأ)
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:IFU · الضريبة الجزافية الوحيدة: الدف
+ عة الثالثة (الدفع المجزأ)
 TRIGGER:-P1D
 END:VALARM
 END:VEVENT

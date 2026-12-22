@@ -31,6 +31,11 @@ for (const o of R.obligations) {
 }
 for (const v of R.overrides) { if (!ISO.test(v.date) || !R.sources[v.src] || !ids.has(v.key.split(':')[0])) fail('override ' + v.key); }
 for (const s of Object.values(R.sources)) if (!/^https:\/\//.test(s.url)) fail('source url ' + s.url);
+for (const [k, v] of Object.entries((R.holidays && R.holidays.confirmed) || {})) if (!/^\d{4}-\d{1,2}-\d{1,2}$/.test(k) || !ISO.test(v.date || '') || !R.sources[v.src]) fail('confirmed holiday ' + k);
+for (const o of R.obligations) if (!(o.stale_days > 0 && o.stale_days <= 365)) fail(o.id + ': stale_days');
+for (const o of R.obligations) if (o.rec.type === 'after' && !ids.has(o.rec.ref)) fail(o.id + ': rec.ref');
+// the feeds must always reach at least 12 months past the last check, or subscribers would see the calendar run dry
+if (R.horizon.to < TB.addDays(R.checked, 365)) fail('horizon.to ' + R.horizon.to + ' is less than a year after checked ' + R.checked + ': extend it');
 
 // ---- calendar feeds
 const W = {
@@ -49,7 +54,7 @@ const keep = new Set();
 for (const f of feeds) for (const lang of ['fr', 'ar', 'en']) {
   const list = TB.instances(R, { profile: f.p, employer: f.e, from, to, today: R.checked });
   const name = NAME[lang] + ' · ' + R.profiles[f.p][lang];
-  const body = TB.ics(R, list, { lang, words: W[lang], name, desc: W[lang].disclaimer, url: ORIGIN + BASE + 'app/?lang=' + lang, uidSuffix: '' });
+  const body = TB.ics(R, list, { lang, words: W[lang], name, desc: W[lang].disclaimer, url: ORIGIN + BASE + 'app/?lang=' + lang, uidSuffix: '-' + f.file + '-' + lang });
   const file = f.file + '-' + lang + '.ics'; keep.add(file);
   fs.writeFileSync(path.join(DIR, 'cal', file), body); n++;
 }

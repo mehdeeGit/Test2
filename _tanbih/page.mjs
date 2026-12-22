@@ -23,6 +23,7 @@ const P = {
   shield: '<path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>',
   arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>',
   down: '<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>',
+  case: '<rect x="3" y="7" width="18" height="13" rx="3"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 12h18"/>',
   bell: '<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/>',
 };
 const ic = (n, cls = 'i') => `<svg class="${cls}" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[n]}</svg>`;
@@ -34,7 +35,7 @@ const C = {
     desc: 'G50, G12, IBS, IRG, CNAS, CASNOS and CNRC deadlines worked out from the law, moved when the DGI extends them, and put in Google Calendar or Outlook. Free, in French, Arabic and English.',
     skip: 'Skip to content', crumbT: 'Tanbih', kick: 'Solutions · Business · Tanbih',
     h1: 'Every tax and CNAS deadline, <em>in your calendar.</em>',
-    l1: 'G50, G12, IBS, IRG, CNAS, CASNOS, CNRC: Tanbih works out your dates from the law, follows every DGI extension and puts them in Google Calendar or Outlook, with a reminder 3 days and 1 day before.',
+    l1: 'G50, G12, IBS, IRG, CNAS, CASNOS, CNRC: Tanbih works out your dates from the law, follows every DGI extension and puts them in Google Calendar or Outlook. Subscribe once: when a date moves, your calendar follows.',
     open: 'Open Tanbih', tryB: 'See my deadlines', free: 'Free · No account · Works offline · French, Arabic, English',
     a1: 'Tanbih on a phone, in French: the next deadline, the G50 return, 29 days away, with a WhatsApp share button',
     a2: 'The Tanbih calendar in Arabic, right to left, with the deadlines of the month marked on the days',
@@ -44,7 +45,7 @@ const C = {
     next: 'Your next deadlines', inN: 'in {n} days', in1: 'tomorrow', in0: 'today', moved: 'Extended by the DGI', we: 'Falls on a weekend: file before',
     subH: 'Put them in your calendar', subP: 'Subscribe once. When a date moves, your calendar updates itself.',
     g: 'Google Calendar', o: 'Outlook.com', o365: 'Microsoft 365', ap: 'iPhone and Mac', dl: 'Download .ics',
-    tryNote: 'Nothing you choose here is sent to us.', full: 'Open the full app',
+    tryNote: 'Nothing you choose here is sent to us.', how_t: 'Getting alerts', how_d: 'The .ics file carries alerts 3 days and 1 day before, but does not update. A subscription updates, but Google Calendar and Outlook do not show its alerts: turn on notifications for the Tanbih calendar if its settings offer them, or add key deadlines one by one from the app. On iPhone: Settings › Calendar › Accounts › Subscribed Calendars › Tanbih, turn off “Remove Alerts”.', full: 'Open the full app',
     capK: 'What it does', capH: 'Built for the way <em>Algerian deadlines really work.</em>',
     c1h: 'Your calendar, not ours', c1p: 'Subscribe once in Google Calendar, Outlook or on your iPhone. When the DGI extends a date, your phone updates by itself.',
     c2h: 'The law behind every date', c2p: 'Each deadline shows its article, the official source and the day we last checked it. Not checked for 30 days? It says so.',
@@ -65,7 +66,7 @@ const C = {
     honH: 'Not tax advice', honP: 'Tanbih reads the official texts and shows its sources, but the law and your own situation decide. Check with your tax office or your accountant before you file.',
     srcH: 'Official sources', srcP: 'Rules last checked on {d}. Each deadline in the app lists the articles it rests on.', privL: 'How Tanbih handles your data',
     faqH: 'Questions', fq1: 'Is it free?', fa1: 'Yes. The calendar, the reminders, the penalty estimator and the map are free. Tanbih Pro, for firms that follow many clients, is in early access.',
-    fq2: 'Who is it for?', fa2: 'Auto-entrepreneurs with the ANAE card, traders and craftsmen on the IFU, individuals on the actual-profit regime, and companies (SARL, EURL, SPA), with or without employees.',
+    fq2: 'Who is it for?', fa2: 'Auto-entrepreneurs with the ANAE card, traders and craftsmen on the IFU, individuals on the actual-profit regime, liberal professions on the simplified regime (quarterly G50), and companies (SARL, EURL, SPA), with or without employees.',
     fq3: 'What if a date changes?', fa3: 'We follow the DGI and CNAS communiqués. When a date moves, we update the rules, and subscribed calendars pick it up within about a day.',
     fq4: 'Does Tanbih file for me?', fa4: 'No. It reminds you and shows what to file and where. You file as usual, online or at your tax office, CNAS or CASNOS agency.',
     fq5: 'Is my data safe?', fa5: 'The free app keeps your profile on your phone. Pro keeps client files in your browser; the backup file is encrypted with your password. Nothing reaches our servers.',
@@ -76,7 +77,7 @@ const C = {
     desc: 'G50, G12, IBS, IRG, CNAS, CASNOS et CNRC : vos échéances calculées selon la loi, mises à jour à chaque prorogation de la DGI, dans Google Agenda ou Outlook. Gratuit, en français, arabe et anglais.',
     skip: 'Aller au contenu', crumbT: 'Tanbih', kick: 'Solutions · Entreprises · Tanbih',
     h1: 'Toutes vos échéances fiscales et CNAS, <em>dans votre agenda.</em>',
-    l1: 'G50, G12, IBS, IRG, CNAS, CASNOS, CNRC : Tanbih calcule vos dates selon la loi, suit chaque prorogation de la DGI et les place dans Google Agenda ou Outlook, avec un rappel 3 jours et 1 jour avant.',
+    l1: 'G50, G12, IBS, IRG, CNAS, CASNOS, CNRC : Tanbih calcule vos dates selon la loi, suit chaque prorogation de la DGI et les place dans Google Agenda ou Outlook. Abonnez-vous une fois : quand une date bouge, votre agenda suit.',
     open: 'Ouvrir Tanbih', tryB: 'Voir mes échéances', free: 'Gratuit · Sans compte · Hors ligne · Français, arabe, anglais',
     a1: 'Tanbih sur un téléphone, en français : la prochaine échéance, la G50, dans 29 jours, avec un bouton de partage WhatsApp',
     a2: 'Le calendrier Tanbih en arabe, de droite à gauche, avec les échéances du mois sur les jours',
@@ -86,7 +87,7 @@ const C = {
     next: 'Vos prochaines échéances', inN: 'dans {n} jours', in1: 'demain', in0: 'aujourd’hui', moved: 'Prorogé par la DGI', we: 'Tombe un week-end : déposez avant',
     subH: 'Mettez-les dans votre agenda', subP: 'Abonnez-vous une fois. Quand une date change, votre agenda se met à jour tout seul.',
     g: 'Google Agenda', o: 'Outlook.com', o365: 'Microsoft 365', ap: 'iPhone et Mac', dl: 'Fichier .ics',
-    tryNote: 'Rien de ce que vous choisissez ici ne nous est envoyé.', full: 'Ouvrir l’app complète',
+    tryNote: 'Rien de ce que vous choisissez ici ne nous est envoyé.', how_t: 'Recevoir les alertes', how_d: 'Le fichier .ics porte des alertes 3 jours et 1 jour avant, mais ne se met pas à jour. L’abonnement se met à jour, mais Google Agenda et Outlook n’affichent pas ses alertes : activez les notifications du calendrier Tanbih si ses réglages le proposent, ou ajoutez les échéances clés une par une depuis l’app. Sur iPhone : Réglages › Calendrier › Comptes › Calendriers abonnés › Tanbih, désactivez « Supprimer les alertes ».', full: 'Ouvrir l’app complète',
     capK: 'Ce qu’il fait', capH: 'Pensé pour les échéances <em>telles qu’elles sont en Algérie.</em>',
     c1h: 'Votre agenda, pas le nôtre', c1p: 'Abonnez-vous une fois dans Google Agenda, Outlook ou sur iPhone. Quand la DGI proroge une date, votre téléphone se met à jour seul.',
     c2h: 'La loi derrière chaque date', c2p: 'Chaque échéance affiche son article, la source officielle et la date de notre dernière vérification. Plus de 30 jours ? C’est indiqué.',
@@ -107,7 +108,7 @@ const C = {
     honH: 'Pas un conseil fiscal', honP: 'Tanbih lit les textes officiels et cite ses sources, mais c’est la loi et votre situation qui décident. Vérifiez auprès de votre administration ou de votre comptable avant de déposer.',
     srcH: 'Sources officielles', srcP: 'Règles vérifiées le {d}. Dans l’app, chaque échéance cite les articles sur lesquels elle repose.', privL: 'Comment Tanbih traite vos données',
     faqH: 'Questions', fq1: 'C’est gratuit ?', fa1: 'Oui. Le calendrier, les rappels, l’estimateur de pénalités et la carte sont gratuits. Tanbih Pro, pour les cabinets qui suivent de nombreux clients, est en accès anticipé.',
-    fq2: 'Pour qui ?', fa2: 'Auto-entrepreneurs titulaires de la carte ANAE, commerçants et artisans à l’IFU, personnes physiques au réel, et sociétés (SARL, EURL, SPA), avec ou sans salariés.',
+    fq2: 'Pour qui ?', fa2: 'Auto-entrepreneurs titulaires de la carte ANAE, commerçants et artisans à l’IFU, personnes physiques au réel, professions libérales au régime simplifié (G50 trimestrielle), et sociétés (SARL, EURL, SPA), avec ou sans salariés.',
     fq3: 'Et si une date change ?', fa3: 'Nous suivons les communiqués de la DGI et de la CNAS. Quand une date bouge, nous mettons les règles à jour, et les agendas abonnés la reçoivent en un jour environ.',
     fq4: 'Tanbih dépose-t-il pour moi ?', fa4: 'Non. Il vous prévient et montre quoi déposer et où. Vous déposez comme d’habitude, en ligne ou à votre centre des impôts, à la CNAS ou à la CASNOS.',
     fq5: 'Mes données sont-elles protégées ?', fa5: 'L’app gratuite garde votre profil sur votre téléphone. Pro garde les dossiers clients dans votre navigateur ; le fichier de sauvegarde est chiffré par votre mot de passe. Rien n’arrive sur nos serveurs.',
@@ -118,7 +119,7 @@ const C = {
     desc: 'G50 وG12 والضريبة على أرباح الشركات والدخل الإجمالي وCNAS وCASNOS والسجل التجاري: آجالك محسوبة وفق القانون، ومحدَّثة مع كل تمديد من المديرية العامة للضرائب، في رزنامة Google أو Outlook. مجاني بالعربية والفرنسية والإنجليزية.',
     skip: 'انتقل إلى المحتوى', crumbT: 'تنبيه', kick: 'الحلول · الأعمال · تنبيه',
     h1: 'كل آجال الضرائب والضمان الاجتماعي، <em>في رزنامتك.</em>',
-    l1: 'G50 وG12 وIBS وIRG وCNAS وCASNOS والسجل التجاري: يحسب «تنبيه» تواريخك وفق القانون، ويتابع كل تمديد من المديرية العامة للضرائب، ويضعها في رزنامة Google أو Outlook مع تذكير قبل 3 أيام ويوم واحد.',
+    l1: 'G50 وG12 وIBS وIRG وCNAS وCASNOS والسجل التجاري: يحسب «تنبيه» تواريخك وفق القانون، ويتابع كل تمديد من المديرية العامة للضرائب، ويضعها في رزنامة Google أو Outlook. اشترك مرة واحدة: حين يتغير تاريخ، تتبعه رزنامتك.',
     open: 'افتح تنبيه', tryB: 'اعرض آجالي', free: 'مجاني · بلا حساب · يعمل دون اتصال · بالعربية والفرنسية والإنجليزية',
     a1: 'تنبيه على هاتف بالفرنسية: الأجل القادم، تصريح G50، بعد 29 يوماً، مع زر مشاركة عبر واتساب',
     a2: 'رزنامة تنبيه بالعربية من اليمين إلى اليسار، والآجال معلَّمة على أيام الشهر',
@@ -128,7 +129,7 @@ const C = {
     next: 'آجالك القادمة', inN: 'بعد {n} يوماً', in1: 'غداً', in0: 'اليوم', moved: 'مدَّدته المديرية العامة للضرائب', we: 'يصادف نهاية الأسبوع: أودِع قبله',
     subH: 'ضعها في رزنامتك', subP: 'اشترك مرة واحدة. حين يتغير تاريخ، تتحدّث رزنامتك وحدها.',
     g: 'رزنامة Google', o: 'Outlook.com', o365: 'Microsoft 365', ap: 'آيفون وماك', dl: 'ملف ‎.ics',
-    tryNote: 'لا يُرسَل إلينا شيء مما تختاره هنا.', full: 'افتح التطبيق كاملاً',
+    tryNote: 'لا يُرسَل إلينا شيء مما تختاره هنا.', how_t: 'تلقّي التنبيهات', how_d: 'ملف ‎.ics يحمل تنبيهات قبل 3 أيام وقبل يوم، لكنه لا يتحدث. أما الاشتراك فيتحدث، لكن رزنامة Google وOutlook لا تعرضان تنبيهاته: فعّل إشعارات رزنامة تنبيه إن وفّرتها إعداداتها، أو أضف الآجال المهمة واحداً واحداً من التطبيق. على الآيفون: الإعدادات › التقويم › الحسابات › التقويمات المشترك بها › تنبيه، وأوقف «إزالة التنبيهات».', full: 'افتح التطبيق كاملاً',
     capK: 'ما يقدّمه', capH: 'مصمَّم للآجال <em>كما هي فعلاً في الجزائر.</em>',
     c1h: 'رزنامتك أنت', c1p: 'اشترك مرة في رزنامة Google أو Outlook أو على الآيفون. حين تمدّد المديرية العامة للضرائب أجلاً، يتحدّث هاتفك وحده.',
     c2h: 'القانون وراء كل تاريخ', c2p: 'يعرض كل أجل مادته القانونية ومصدره الرسمي وتاريخ آخر تحقق منه. إن مرّ 30 يوماً دون تحقق، يُشار إلى ذلك.',
@@ -149,7 +150,7 @@ const C = {
     honH: 'ليس استشارة جبائية', honP: 'يقرأ تنبيه النصوص الرسمية ويذكر مصادره، لكن القانون ووضعيتك هما الفيصل. تحقّق لدى إدارتك أو محاسبك قبل الإيداع.',
     srcH: 'المصادر الرسمية', srcP: 'آخر تحقق من القواعد: {d}. في التطبيق، يذكر كل أجل المواد التي يستند إليها.', privL: 'كيف يتعامل تنبيه مع بياناتك',
     faqH: 'أسئلة', fq1: 'هل هو مجاني؟', fa1: 'نعم. الرزنامة والتذكيرات وحاسبة الغرامات والخريطة مجانية. تنبيه برو، للمكاتب التي تتابع زبائن كثيرين، في مرحلة الوصول المبكر.',
-    fq2: 'لمن هو؟', fa2: 'للمقاولين الذاتيين حاملي بطاقة الوكالة الوطنية، وللتجار والحرفيين الخاضعين للضريبة الجزافية الوحيدة، وللأشخاص الطبيعيين في النظام الحقيقي، وللشركات (ش.ذ.م.م، ش.ذ.أ…)، بأجراء أو دونهم.',
+    fq2: 'لمن هو؟', fa2: 'للمقاولين الذاتيين حاملي بطاقة الوكالة الوطنية، وللتجار والحرفيين الخاضعين للضريبة الجزافية الوحيدة، وللأشخاص الطبيعيين في النظام الحقيقي، وللمهن الحرة في النظام المبسط (G50 فصلي)، وللشركات (ش.ذ.م.م، ش.ذ.أ…)، بأجراء أو دونهم.',
     fq3: 'وإن تغيّر تاريخ؟', fa3: 'نتابع بيانات المديرية العامة للضرائب والصندوق الوطني للتأمينات الاجتماعية. حين يتغير تاريخ نحدّث القواعد، وتتلقاه الرزنامات المشترِكة في نحو يوم.',
     fq4: 'هل يودع تنبيه التصريح عني؟', fa4: 'لا. هو يذكّرك ويبيّن ما تودعه وأين. تودع كالمعتاد، عبر الإنترنت أو لدى مركز الضرائب أو وكالة CNAS أو CASNOS.',
     fq5: 'هل بياناتي في أمان؟', fa5: 'التطبيق المجاني يحفظ وضعيتك في هاتفك. وبرو يحفظ ملفات الزبائن في متصفحك، وملف النسخة الاحتياطية مشفّر بكلمة سرك. لا يصل شيء إلى خوادمنا.',
@@ -179,8 +180,8 @@ export function buildPage({ ROOT, DIR, R, TB }) {
   const timeline = steps.map((s, i) => `<li class="${i === steps.length - 1 ? 'now' : 'old'}"><b data-t="tld${i}">${esc(dateL(s.d, 'en'))}</b><span data-t="${s.k}">${esc(t[s.k])}</span>${s.src ? `<a href="${esc(R.sources[s.src].url)}" rel="noopener" target="_blank">${esc(R.sources[s.src].title.split(' : ')[0].split(' (')[0])}</a>` : ''}</li>`).join('');
   const srcs = Object.values(R.sources).filter((s) => !/radioalgerie|aps\.dz/.test(s.url)).map((s) => `<li><a href="${esc(s.url)}" rel="noopener" target="_blank">${esc(s.title)}</a></li>`).join('');
   const profiles = Object.keys(R.profiles);
-  const PIC = { ae: 'bell', ifu: 'calc', reel: 'law', societe: 'board' };
-  const SHORT = { en: { ae: 'Auto-entrepreneur', ifu: 'IFU trader or craftsman', reel: 'Actual-profit regime', societe: 'Company' }, fr: { ae: 'Auto-entrepreneur', ifu: 'Commerçant ou artisan IFU', reel: 'Personne physique au réel', societe: 'Société' }, ar: { ae: 'مقاول ذاتي', ifu: 'تاجر أو حرفي (ضريبة جزافية)', reel: 'شخص طبيعي (نظام حقيقي)', societe: 'شركة' } };
+  const PIC = { ae: 'bell', ifu: 'calc', reel: 'law', simp: 'case', societe: 'board' };
+  const SHORT = { en: { ae: 'Auto-entrepreneur', ifu: 'IFU trader or craftsman', reel: 'Actual-profit regime', simp: 'Liberal profession, simplified', societe: 'Company' }, fr: { ae: 'Auto-entrepreneur', ifu: 'Commerçant ou artisan IFU', reel: 'Personne physique au réel', simp: 'Profession libérale, simplifié', societe: 'Société' }, ar: { ae: 'مقاول ذاتي', ifu: 'تاجر أو حرفي (ضريبة جزافية)', reel: 'شخص طبيعي (نظام حقيقي)', simp: 'مهنة حرة (نظام مبسط)', societe: 'شركة' } };
   for (const l of ['ar', 'fr']) for (const p of profiles) D[l]['pf_' + p] = SHORT[l][p];
   for (const l of ['ar', 'fr']) Object.assign(D[l], { a1: C[l].a1, a2: C[l].a2, a3: C[l].a3 });
   const card = (n, k) => `<div class="c"><div class="ic2" aria-hidden="true">${ic(n)}</div><h3 data-t="${k}h">${esc(t[k + 'h'])}</h3><p data-t="${k}p">${esc(t[k + 'p'])}</p></div>`;
@@ -229,6 +230,7 @@ h1{font-size:clamp(34px,5.2vw,60px)}h2{font-size:clamp(26px,3.4vw,38px)}h1 em,h2
 .days{font-size:13px;font-weight:700;white-space:nowrap}.days.u{color:#B3261E}@media(prefers-color-scheme:dark){.days.u{color:#FF8A80}}
 .subs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}.subs a{justify-content:flex-start;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);padding:10px 14px;font-size:14.5px}
 .lg{display:inline-grid;place-items:center;min-width:26px;height:26px;border-radius:7px;color:#fff;font-size:11px;font-weight:800;padding:0 4px}
+.how{margin-top:12px;border-top:1px solid var(--line)}.how summary{min-height:48px;display:flex;align-items:center;gap:8px;font-weight:700;cursor:pointer}.how summary .i{color:var(--acc)}.how p{margin:0 0 10px;font-size:14px;color:var(--ink2)}
 .note{font-size:13.5px;color:var(--ink2);margin:12px 0 0}
 .tl{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:0;max-width:640px}.tl li{position:relative;padding:0 0 20px;padding-inline-start:30px;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}
 .tl li::before{content:"";position:absolute;inset-inline-start:0;top:4px;width:14px;height:14px;border-radius:50%;border:3px solid var(--acc2);background:var(--bg2)}.tl li.now::before{background:var(--acc2)}
@@ -250,7 +252,7 @@ h1{font-size:clamp(34px,5.2vw,60px)}h2{font-size:clamp(26px,3.4vw,38px)}h1 em,h2
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important;animation:none!important}}
 </style>
 <script type="application/ld+json">${js(jsonld)}</script>
-<script src="${BASE}engine.js?v=1" defer></script><script src="${BASE}app/rules.js?v=1" defer></script>
+<script src="${BASE}engine.js?v=2" defer></script><script src="${BASE}app/rules.js?v=2" defer></script>
 </head><body><a class="skip" href="#main" data-t="skip">Skip to content</a>
 ${HEADER}<main id="main" tabindex="-1">
 <section class="hero"><div class="w"><div class="crumb"><a href="/" data-t="xHome">Home</a> / <a href="/solutions/business/" data-t="xBiz">Business</a> / ${s('crumbT')}</div>
@@ -259,7 +261,7 @@ ${HEADER}<main id="main" tabindex="-1">
 ${s('kick', 'span', 'class="k"')}${h('h1', 'h1')}${s('l1', 'p', 'class="l1"')}
 <div class="cr"><a class="btn bp" href="${BASE}app/" data-t="open" data-app>${esc(t.open)}</a><a class="btn sec" href="#try" data-t="tryB">${esc(t.tryB)}</a></div>
 ${s('free', 'p', 'style="margin-top:14px;font-size:14px;color:var(--ink2)"')}</div>
-<div class="ph"><img src="${BASE}shot1.webp" alt="${esc(t.a1)}" width="390" height="844" data-ta="alt:a1"><img src="${BASE}shot2.webp" alt="${esc(t.a2)}" width="390" height="844" loading="lazy" data-ta="alt:a2"></div></div></div></section>
+<div class="ph"><img src="${BASE}shot1.webp" alt="${esc(t.a1)}" width="390" height="844" data-ta="alt:a1" data-sa="${BASE}shot1-ar.webp"><img src="${BASE}shot2.webp" alt="${esc(t.a2)}" width="390" height="844" loading="lazy" data-ta="alt:a2"></div></div></div></section>
 
 <section id="try" style="padding-top:12px" aria-labelledby="try-h"><div class="w"><div class="sh">${s('tryK', 'span', 'class="k"')}${h('tryH', 'h2', 'id="try-h"')}${s('tryP', 'p')}</div>
 <div class="try"><form id="tf" onsubmit="return false">
@@ -268,7 +270,7 @@ ${s('free', 'p', 'style="margin-top:14px;font-size:14px;color:var(--ink2)"')}</d
 ${s('tryNote', 'p', 'class="note"')}<p><a class="more" href="${BASE}app/" data-app id="full"><span data-t="full">${esc(t.full)}</span>&nbsp;${ic('arrow', 'i flip')}</a></p>
 </form><div aria-live="polite"><h3 data-t="next" style="margin:0 0 12px">${esc(t.next)}</h3><ol class="dl" id="dl"><li><span class="tt"><b>…</b></span></li></ol>
 <h3 data-t="subH" style="margin:22px 0 4px">${esc(t.subH)}</h3>${s('subP', 'p', 'class="note" style="margin:0"')}
-<div class="subs"><a class="btn" id="sg" href="#" target="_blank" rel="noopener"><span class="lg" style="background:#1a73e8">G</span><span data-t="g">${esc(t.g)}</span></a><a class="btn" id="so" href="#" target="_blank" rel="noopener"><span class="lg" style="background:#0a64ad">O</span><span data-t="o">${esc(t.o)}</span></a><a class="btn" id="s3" href="#" target="_blank" rel="noopener"><span class="lg" style="background:#123b6d">365</span><span data-t="o365">${esc(t.o365)}</span></a><a class="btn" id="sa" href="#"><span class="lg" style="background:#3a3a3c">${ic('sync', 'i')}</span><span data-t="ap">${esc(t.ap)}</span></a><a class="btn" id="sd" href="#" download>${ic('down')}<span data-t="dl">${esc(t.dl)}</span></a></div></div></div></div></section>
+<div class="subs"><a class="btn" id="sg" href="#" target="_blank" rel="noopener"><span class="lg" style="background:#1a73e8">G</span><span data-t="g">${esc(t.g)}</span></a><a class="btn" id="so" href="#" target="_blank" rel="noopener"><span class="lg" style="background:#0a64ad">O</span><span data-t="o">${esc(t.o)}</span></a><a class="btn" id="s3" href="#" target="_blank" rel="noopener"><span class="lg" style="background:#123b6d">365</span><span data-t="o365">${esc(t.o365)}</span></a><a class="btn" id="sa" href="#"><span class="lg" style="background:#3a3a3c">${ic('sync', 'i')}</span><span data-t="ap">${esc(t.ap)}</span></a><a class="btn" id="sd" href="#" download>${ic('down')}<span data-t="dl">${esc(t.dl)}</span></a></div><details class="how"><summary>${ic('bell')}<span data-t="how_t">${esc(t.how_t)}</span></summary><p data-t="how_d">${esc(t.how_d)}</p></details></div></div></div></section>
 
 <section style="padding-top:0"><div class="w"><div class="sh">${s('capK', 'span', 'class="k"')}${h('capH', 'h2')}</div><div class="g4">
 ${card('sync', 'c1')}${card('law', 'c2')}${card('holiday', 'c3')}${card('calc', 'c4')}${card('chat', 'c5')}${card('pin', 'c6')}${card('offline', 'c7')}${card('lock', 'c8')}
@@ -282,7 +284,7 @@ ${card('sync', 'c1')}${card('law', 'c2')}${card('holiday', 'c3')}${card('calc', 
 <div class="cr"><a class="btn w1" href="${esc(joinHref('en'))}" data-t="join" data-ta="href:joinHref">${esc(t.join)}</a><a class="btn w2" href="${BASE}app/#/pro" data-t="demo" data-app>${esc(t.demo)}</a></div></div>
 <div class="board" aria-hidden="true">${[['#0aac23', '#dc3c3d', '#fbb315', '#D9DCEB', '#f18a59', '#0aac23'], ['#dc3c3d', '#0aac23', '#0aac23', '#fbb315', '#D9DCEB', '#f18a59'], ['#0aac23', '#f18a59', '#D9DCEB', '#0aac23', '#fbb315', '#0aac23'], ['#fbb315', '#0aac23', '#dc3c3d', '#0aac23', '#0aac23', '#D9DCEB'], ['#0aac23', '#0aac23', '#f18a59', '#D9DCEB', '#0aac23', '#fbb315']].map((r) => `<div><s></s>${r.map((c) => `<i style="background:${c}"></i>`).join('')}</div>`).join('')}</div></div></div></section>
 
-<section style="padding-top:0"><div class="w"><img class="shot" src="${BASE}desk.webp" alt="${esc(t.a3)}" width="1440" height="900" loading="lazy" data-ta="alt:a3"></div></section>
+<section style="padding-top:0"><div class="w"><img class="shot" src="${BASE}desk.webp" alt="${esc(t.a3)}" width="1440" height="900" loading="lazy" data-ta="alt:a3" data-sa="${BASE}desk-ar.webp"></div></section>
 
 <section style="padding-top:0" class="faq-s"><div class="w faq">${s('faqH', 'h2')}
 ${[1, 2, 3, 4, 5].map((i) => `<details><summary data-t="fq${i}">${esc(t['fq' + i])}</summary><p data-t="fa${i}">${esc(t['fa' + i])}</p></details>`).join('\n')}</div></section>
@@ -303,7 +305,7 @@ const LANG=l,TX=Object.assign({},EN,hasL(l)?Object.assign({},N[l],D[l]):{});
 document.querySelectorAll('.langs a').forEach(a=>a.setAttribute('aria-current',a.dataset.l===l?'true':'false'));
 document.querySelectorAll('a[data-app],a[href^="/privacy/"],a[href^="/solutions/business/"],a[href^="/contact/"]').forEach(a=>{if(a.closest('.langs')||l==='en')return;const u=new URL(a.href,location.href);if(!u.searchParams.has('lang'))u.searchParams.set('lang',l);a.href=u.pathname+u.search+u.hash});
 if(hasL(l)){const d=TX;ML.o=d.xOpen;ML.c=d.xClose;bg.setAttribute('aria-label',d.xOpen);
-document.querySelectorAll('[data-ta]').forEach(e=>{const p=e.dataset.ta.split(':'),v=d[p[1]];if(v==null)return;if(p[0]==='href'){const u=new URL(v,location.href);u.searchParams.set('lang',l);e.setAttribute('href',u.pathname+u.search)}else e.setAttribute(p[0],v)});document.documentElement.lang=l;if(l==='ar')document.documentElement.dir='rtl';document.title=d.title;
+document.querySelectorAll('[data-ta]').forEach(e=>{const p=e.dataset.ta.split(':'),v=d[p[1]];if(v==null)return;if(p[0]==='href'){const u=new URL(v,location.href);u.searchParams.set('lang',l);e.setAttribute('href',u.pathname+u.search)}else e.setAttribute(p[0],v)});document.querySelectorAll('[data-sa]').forEach(e=>{if(!e.dataset.s0)e.dataset.s0=e.getAttribute('src');const v=l==='ar'?e.dataset.sa:e.dataset.s0;if(e.getAttribute('src')!==v)e.setAttribute('src',v)});document.documentElement.lang=l;if(l==='ar')document.documentElement.dir='rtl';document.title=d.title;
 const md=document.querySelector('meta[name=description]');if(md)md.setAttribute('content',d.desc);const cn=document.querySelector('link[rel=canonical]');if(cn)cn.href=cn.href.split('?')[0]+'?lang='+l;
 document.querySelectorAll('[data-t]').forEach(e=>{const v=d[e.dataset.t];if(v==null)return;if(e.hasAttribute('data-h'))e.innerHTML=v;else e.textContent=v})}
 // ---- the free calendar, worked out here with the app's engine and rules (nothing leaves the page)

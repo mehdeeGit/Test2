@@ -86,6 +86,8 @@
   }
   // a cell that starts with = + - @ could run as a formula in Excel: prefix it
   const safe = (s) => { s = s == null ? '' : String(s); return /^[=+\-@\t\r]/.test(s) ? "'" + s : s; };
+  // the reverse, on import: our own export put an apostrophe before =, +, -, @; take it off so a round trip does not pile them up
+  const unsafe = (s) => { s = s == null ? '' : String(s); return /^'[=+\-@\t\r]/.test(s) ? s.slice(1) : s; };
   function toCSV(rows) { return '\uFEFF' + rows.map((r) => r.map((c) => { const s = safe(c); return /[;"\n\r,]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; }).join(';')).join('\r\n') + '\r\n'; }
-  self.TSHEET = { zip, unzip, xlsx, readXlsx, parseCSV, toCSV, crc32, safe };
+  self.TSHEET = { zip, unzip, xlsx, readXlsx, parseCSV, toCSV, crc32, safe, unsafe };
 })();
