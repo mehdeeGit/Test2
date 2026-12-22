@@ -19,7 +19,7 @@
       noneM: 'I searched the Auress Labs site for “{q}” and found nothing. What I need: ', intents: 'Try one of these', recent: 'Recent searches', clear: 'Clear', cont: 'Continue where you left off',
       dock: 'Your dock', note: 'Saved on this device only', empty: 'Tap the heart on any app to keep it here.', find: 'Find an app', add: function (n) { return 'Add ' + n + ' to your dock'; }, addS: 'Add to your dock',
       big: 'Bigger text', move: 'Move my dock to another phone', moveP: 'Scan this code with the other phone, or send it the link. Your list travels inside the link: nothing is stored on our side.',
-      copy: 'Copy link', copied: 'Link copied', share: 'Share', reorder: 'Reorder', done: 'Done', up: function (n) { return 'Move ' + n + ' earlier'; }, down: function (n) { return 'Move ' + n + ' later'; },
+      copy: 'Copy link', copied: 'Link copied', share: 'Share', reorder: 'Reorder', done: 'Done', up: function (n) { return 'Move ' + n + ' earlier'; }, down: function (n) { return 'Move ' + n + ' later'; }, moved: function (a) { return a[0] + ' moved to ' + a[1]; },
       rm: function (n) { return 'Remove ' + n + ' from your dock'; }, imp: function (n) { return n === 1 ? 'Add this app to your dock?' : 'Add these ' + n + ' apps to your dock?'; }, impB: 'Add them', impNo: 'No thanks',
       blocked: 'Your browser is blocking storage, so your dock lasts until you close this tab.', free: 'Free', 'new': 'New', early: 'Early access', forever: 'Free forever', foreverL: 'Free forever: no account, no ads, no paid tier',
       all: 'All', allApps: 'All apps', showAll: function (n) { return 'Show all ' + n + ' apps'; }, keys: '↑ ↓ move · Enter opens · Esc closes', faithH: 'Faith and culture apps are free, forever', faithB: 'See Zakati and Wirdna',
@@ -29,7 +29,7 @@
       noneM: 'بحثت في موقع Auress Labs عن «{q}» ولم أجد شيئًا. ما أحتاجه: ', intents: 'جرّب أحد هذه', recent: 'عمليات البحث الأخيرة', clear: 'مسح', cont: 'أكمل من حيث توقفت',
       dock: 'تطبيقاتك المفضّلة', note: 'محفوظة على هذا الجهاز فقط', empty: 'اضغط على القلب في أي تطبيق لتحتفظ به هنا.', find: 'ابحث عن تطبيق', add: function (n) { return 'أضف ' + n + ' إلى المفضّلة'; }, addS: 'أضف إلى المفضّلة',
       big: 'خط أكبر', move: 'انقل المفضّلة إلى هاتف آخر', moveP: 'امسح هذا الرمز بالهاتف الآخر، أو أرسل إليه الرابط. القائمة داخل الرابط نفسه، ولا نحفظ شيئًا عندنا.',
-      copy: 'نسخ الرابط', copied: 'تم نسخ الرابط', share: 'مشاركة', reorder: 'إعادة الترتيب', done: 'تم', up: function (n) { return 'قدّم ' + n; }, down: function (n) { return 'أخّر ' + n; },
+      copy: 'نسخ الرابط', copied: 'تم نسخ الرابط', share: 'مشاركة', reorder: 'إعادة الترتيب', done: 'تم', up: function (n) { return 'قدّم ' + n; }, down: function (n) { return 'أخّر ' + n; }, moved: function (a) { return 'نُقل ' + a[0] + ' إلى الموضع ' + a[1]; },
       rm: function (n) { return 'أزل ' + n + ' من المفضّلة'; }, imp: function (n) { return n === 1 ? 'أتضيف هذا التطبيق إلى مفضّلتك؟' : 'أتضيف هذه التطبيقات (' + n + ') إلى مفضّلتك؟'; }, impB: 'أضفها', impNo: 'لا، شكرًا',
       blocked: 'متصفحك يمنع الحفظ، لذلك تبقى المفضّلة حتى تغلق هذه الصفحة.', free: 'مجاني', 'new': 'جديد', early: 'وصول مبكر', forever: 'مجاني دائمًا', foreverL: 'مجاني دائمًا: بلا حساب، بلا إعلانات، بلا اشتراك مدفوع',
       all: 'الكل', allApps: 'كل التطبيقات', showAll: function (n) { return 'اعرض كل التطبيقات (' + n + ')'; }, keys: '↑ ↓ للتنقل · Enter للفتح · Esc للإغلاق', faithH: 'تطبيقات الإيمان والثقافة مجانية دائمًا', faithB: 'اكتشف زكاتي ووِردنا',
@@ -39,7 +39,7 @@
       noneM: 'J’ai cherché « {q} » sur le site Auress Labs sans rien trouver. Ce qu’il me faut : ', intents: 'Essayez', recent: 'Recherches récentes', clear: 'Effacer', cont: 'Reprendre là où vous en étiez',
       dock: 'Vos favoris', note: 'Enregistrés sur cet appareil uniquement', empty: 'Touchez le cœur d’une app pour la garder ici.', find: 'Trouver une app', add: function (n) { return 'Ajouter ' + n + ' à vos favoris'; }, addS: 'Ajouter à vos favoris',
       big: 'Texte plus grand', move: 'Transférer mes favoris sur un autre téléphone', moveP: 'Scannez ce code avec l’autre téléphone, ou envoyez-lui le lien. Votre liste voyage dans le lien : rien n’est gardé chez nous.',
-      copy: 'Copier le lien', copied: 'Lien copié', share: 'Partager', reorder: 'Réorganiser', done: 'Terminé', up: function (n) { return 'Avancer ' + n; }, down: function (n) { return 'Reculer ' + n; },
+      copy: 'Copier le lien', copied: 'Lien copié', share: 'Partager', reorder: 'Réorganiser', done: 'Terminé', up: function (n) { return 'Avancer ' + n; }, down: function (n) { return 'Reculer ' + n; }, moved: function (a) { return a[0] + ' déplacé en position ' + a[1]; },
       rm: function (n) { return 'Retirer ' + n + ' de vos favoris'; }, imp: function (n) { return n === 1 ? 'Ajouter cette app à vos favoris ?' : 'Ajouter ces ' + n + ' apps à vos favoris ?'; }, impB: 'Les ajouter', impNo: 'Non merci',
       blocked: 'Votre navigateur bloque l’enregistrement : vos favoris restent jusqu’à la fermeture de cet onglet.', free: 'Gratuit', 'new': 'Nouveau', early: 'Accès anticipé', forever: 'Gratuit pour toujours', foreverL: 'Gratuit pour toujours : sans compte, sans publicité, sans offre payante',
       all: 'Toutes', allApps: 'Toutes les apps', showAll: function (n) { return 'Voir les ' + n + ' apps'; }, keys: '↑ ↓ choisir · Entrée ouvre · Échap ferme', faithH: 'Les apps de foi et de culture sont gratuites, pour toujours', faithB: 'Découvrir Zakati et Wirdna',
@@ -91,25 +91,40 @@
     (a.k || []).forEach(function (g) { var parts = g.split('|'); k.push({ g: parts, w: parts.map(words) }); });
     return (a._p = { n: n, k: k, l: l, c: words(catName(a.c, 'en') + ' ' + catName(a.c, 'ar') + ' ' + catName(a.c, 'fr')) });
   }
-  function best(q, list) { var b = 0; for (var i = 0; i < list.length && b < 3; i++) { var h = hit(q, list[i]); if (h > b) b = h; } return b; }
-  // returns [{a, s, also:[...]}] best first. Every word must match something; else entries that match some words.
+  function best(q, list, f) { var b = 0; f = f || hit; for (var i = 0; i < list.length && b < 3; i++) { var h = f(q, list[i]); if (h > b) b = h; } return b; }
+  // in a name, a word inside the name counts too ("padel" in "cuatropadel"), and so does one typo inside it ("padle", "pdel")
+  function nameHit(q, w) {
+    var h = hit(q, w); if (h || q.length < 4 || w.length <= q.length) return h;
+    if (w.indexOf(q) > 0) return 2;
+    for (var L = q.length - 1; L <= q.length + 1; L++) for (var k = 1; k + L <= w.length; k++) if (near(q, w.substr(k, L))) return 1;
+    return 0;
+  }
+  // returns {r: [{a, s, also}], also} best first. Every word must match something; else entries that match some words.
+  // A typo match only counts for a word that nothing matches exactly or by its start ("prayer" is not "player").
+  // The app's own name weighs most.
   function find(query, apps) {
     var qs = words(query); if (!qs.length) return { r: [], also: [] };
     var real = qs.filter(function (w) { return !STOP[w]; }); if (real.length) qs = real;
-    var out = [], alsoAll = [];
+    var rows = [], strong = qs.map(function () { return false; }), alsoAll = [];
     apps.forEach(function (a) {
-      var p = prep(a), s = 0, got = 0, also = [];
-      qs.forEach(function (q) {
-        var sc = 0, h = best(q, p.n); if (h) sc = [0, 5, 9, 12][h];
-        if (q.length < 2) { if (h >= 2) { s += sc; got++; } return; }
+      var p = prep(a), per = [], also = [];
+      qs.forEach(function (q, qi) {
+        var hi = 0, lo = 0, up = function (v, lvl) { if (lvl >= 2) { if (v > hi) hi = v; } if (v > lo) lo = v; };
+        var h = best(q, p.n, nameHit); if (h) up([0, 6, 11, 14][h], h);
+        if (q.length < 2) { per.push(h >= 2 ? [hi, hi] : [0, 0]); return; }
         p.k.forEach(function (g) {
-          g.w.forEach(function (ws, gi) { var x = best(q, ws); if (x) { var v = [0, 4, 7, 9][x]; if (v > sc) sc = v; if (x === 3 && ws.length === 1) g.g.forEach(function (o, oi) { if (oi !== gi && also.indexOf(o) < 0) also.push(o); }); } });
+          g.w.forEach(function (ws, gi) { var x = best(q, ws); if (x) { up([0, 4, 7, 9][x], x); if (x === 3 && ws.length === 1) g.g.forEach(function (o, oi) { if (oi !== gi && also.indexOf(o) < 0) also.push(o); }); } });
         });
-        var hl = best(q, p.l); if (hl && [0, 1, 3, 3][hl] > sc) sc = [0, 1, 3, 3][hl];
-        var hc = best(q, p.c); if (hc >= 2 && sc < 2) sc = 2;
-        if (sc) { s += sc; got++; }
+        var hl = best(q, p.l); if (hl) up([0, 1, 3, 3][hl], hl);
+        var hc = best(q, p.c); if (hc >= 2) up(2, 2);
+        if (hi) strong[qi] = true; per.push([hi, lo]);
       });
-      if (got) out.push({ a: a, s: s + (got === qs.length ? 100 : 0) + (a.y === 'app' ? 1 : 0), full: got === qs.length, also: also });
+      rows.push({ a: a, per: per, also: also });
+    });
+    var out = [];
+    rows.forEach(function (x) {
+      var s = 0, got = 0; x.per.forEach(function (v, qi) { var sc = strong[qi] ? v[0] : v[1]; if (sc) { s += sc; got++; } });
+      if (got) out.push({ a: x.a, s: s + (got === qs.length ? 100 : 0) + (x.a.y === 'app' ? 1 : 0), full: got === qs.length, also: x.also });
     });
     var full = out.filter(function (x) { return x.full; }); if (full.length) out = full;
     out.sort(function (x, y) { return y.s - x.s || x.a.n.en.localeCompare(y.a.n.en); });
@@ -121,6 +136,7 @@
   var IDX = null, waiting = [];
   function catName(c, l) { var x = IDX && IDX.cats[c]; return x ? x[l || lang()] || x.en : ''; }
   function byId(id) { return IDX && IDX.byId[id]; }
+  function dApp(id) { var a = byId(id); return a && a.y === 'app' ? a : null; } // the dock holds apps only (not hubs or pages)
   function ready(fn) { if (IDX) fn(); else { waiting.push(fn); load(); } }
   var loading = false;
   function use(j) { if (!j || !j.apps) return false; j.byId = {}; j.apps.forEach(function (a) { j.byId[a.id] = a; }); IDX = j; var w = waiting; waiting = []; w.forEach(function (f) { f(); }); return true; }
@@ -259,7 +275,7 @@
   /* ---------- continue where you left off ---------- */
   function contLink() {
     var L = get('al-last', null); if (!L || !IDX) return null; var a = byId(L.id); if (!a) return null;
-    var h = typeof L.h === 'string' && /^(\/|https:\/\/beenatna\.pplx\.app\/)/.test(L.h) ? L.h : href(a);
+    var h = typeof L.h === 'string' && /^(\/(?![\/\\])|https:\/\/beenatna\.pplx\.app\/)/.test(L.h) ? L.h : href(a);
     if (h.split('?')[0] === location.pathname) return null;
     return el('a', { 'class': 'srch-cont', href: h }, [icon(a), el('span', {}, [el('b', { text: name(a) }), el('small', { text: (a.l && (a.l[lang()] || a.l.en)) || '' })]), el('span', { 'class': 'srch-arr', 'aria-hidden': 'true', text: H.dir === 'rtl' ? '‹' : '›' })]);
   }
@@ -278,7 +294,7 @@
   var editing = false;
   function renderDock(box) {
     box.textContent = ''; var sheet = box.getAttribute('data-srch-dock') === 'sheet';
-    var apps = dock.map(byId).filter(Boolean);
+    var apps = dock.map(dApp).filter(Boolean);
     if (sheet && !apps.length) return;
     var hid = 'srch-dk-' + (sheet ? 's' : 'p');
     var head = el('div', { 'class': 'srch-dhead' }, [el(sheet ? 'h3' : 'h2', { id: hid, 'class': sheet ? 'srch-sub' : 'srch-dh', text: t('dock') }), el('span', { 'class': 'srch-note' }, [svg(I.star), t('note')])]);
@@ -295,7 +311,7 @@
           li.appendChild(el('span', { 'class': 'srch-dctl' }, [
             el('button', { type: 'button', 'class': 'srch-ib', 'aria-label': t('up', name(a)), title: t('up', name(a)), disabled: i === 0, on: { click: function () { move(a.id, -1); } } }, [svg(H.dir === 'rtl' ? I.down : I.up)]),
             el('button', { type: 'button', 'class': 'srch-ib', 'aria-label': t('down', name(a)), title: t('down', name(a)), disabled: i === apps.length - 1, on: { click: function () { move(a.id, 1); } } }, [svg(H.dir === 'rtl' ? I.up : I.down)]),
-            el('button', { type: 'button', 'class': 'srch-ib', 'aria-label': t('rm', name(a)), title: t('rm', name(a)), on: { click: function () { toggle(a.id); } } }, [svg(I.x)])]));
+            el('button', { type: 'button', 'class': 'srch-ib', 'aria-label': t('rm', name(a)), title: t('rm', name(a)), on: { click: function () { var nx = apps[i + 1] || apps[i - 1]; toggle(a.id); var b = nx && box.querySelector('.srch-dt[data-id="' + nx.id + '"] .srch-dctl .srch-ib:last-child') || box.querySelector('.srch-dtools .srch-btn2,.srch-dempty .srch-btn'); if (b) b.focus(); } } }, [svg(I.x)])]));
           li.addEventListener('dragstart', function (e) { e.dataTransfer.setData('text/plain', a.id); e.dataTransfer.effectAllowed = 'move'; li.classList.add('srch-drag'); });
           li.addEventListener('dragend', function () { li.classList.remove('srch-drag'); });
           li.addEventListener('dragover', function (e) { e.preventDefault(); });
@@ -312,7 +328,16 @@
     }
     if (!sheet) { var c = contLink(); if (c) { box.appendChild(el('h3', { 'class': 'srch-sub', text: t('cont') })); box.appendChild(c); } }
   }
-  function move(id, d) { var i = dock.indexOf(id), j = i + d; if (i < 0 || j < 0 || j >= dock.length) return; var a = dock.slice(); a[i] = a[j]; a[j] = id; setDock(a); var b = D.querySelector('.srch-dt[data-id="' + id + '"] .srch-ib:not([disabled])'); if (b) b.focus(); }
+  // keyboard reorder: focus stays on the button that was pressed (its twin if that one is now disabled), and a polite
+  // message says where the app went
+  function move(id, d) {
+    var i = dock.indexOf(id), j = i + d; if (i < 0 || j < 0 || j >= dock.length) return; var a = dock.slice(); a[i] = a[j]; a[j] = id;
+    var inSheet = D.activeElement && D.activeElement.closest && D.activeElement.closest('[data-srch-dock]'); setDock(a);
+    var box = inSheet && inSheet.isConnected ? inSheet : D.querySelector('[data-srch-dock]:not([data-srch-dock=sheet])') || D;
+    var bs = box.querySelectorAll('.srch-dt[data-id="' + id + '"] .srch-dctl .srch-ib'), want = d < 0 ? 0 : 1, b = bs[want] && !bs[want].disabled ? bs[want] : bs[1 - want];
+    if (b) b.focus(); say(t('moved', [name(byId(id)), j + 1]));
+  }
+  var sayEl; function say(m) { if (!sayEl) { sayEl = el('p', { 'class': 'srch-vh', role: 'status', 'aria-live': 'polite' }); D.body.appendChild(sayEl); } sayEl.textContent = ''; setTimeout(function () { sayEl.textContent = m; }, 60); }
   function bigToggle() {
     var on = !!get('al-big', false);
     return el('button', { type: 'button', 'class': 'srch-btn2 srch-big-b', 'aria-pressed': on ? 'true' : 'false', 'data-srch-big': '', on: { click: function () { put('al-big', !get('al-big', false)); applyBig(); D.querySelectorAll('[data-srch-big]').forEach(function (b) { b.setAttribute('aria-pressed', get('al-big', false) ? 'true' : 'false'); }); } } }, [el('span', { 'aria-hidden': 'true', 'class': 'srch-aa', text: 'A+' }), t('big')]);
@@ -341,7 +366,7 @@
   }
   function importDock() {
     var p = new URLSearchParams(location.search).get('dock'); if (!p) return;
-    var ids = clean(p.split(',')).filter(function (id) { return byId(id) && !inDock(id); });
+    var ids = clean(p.split(',')).filter(function (id) { return dApp(id) && !inDock(id); });
     var u = new URL(location.href); u.searchParams.delete('dock'); try { history.replaceState(null, '', u.pathname + u.search + u.hash); } catch (e) { }
     if (!ids.length) return;
     var box = el('div', { 'class': 'srch-imp', role: 'region', 'aria-label': t('dock') }, [
@@ -354,7 +379,7 @@
   /* ---------- the phone bar: the dock at the bottom of every page ---------- */
   var bar;
   function renderBar() {
-    var apps = dock.map(byId).filter(Boolean).slice(0, 4);
+    var apps = dock.map(dApp).filter(Boolean).slice(0, 4);
     if (!apps.length || !D.querySelector('[data-srch-open]')) { if (bar) bar.hidden = true; H.classList.remove('srch-hasbar'); return; }
     if (!bar) { bar = el('nav', { 'class': 'srch-bar' }); D.body.appendChild(bar); }
     bar.hidden = false; bar.textContent = ''; bar.setAttribute('aria-label', t('bar')); H.classList.add('srch-hasbar');
@@ -398,6 +423,8 @@
   /* ---------- hearts on product pages and on app cards; "Free forever" on faith pages ---------- */
   function decorate() {
     var here = IDX.apps.filter(function (a) { return a.u === location.pathname; })[0];
+    var pre = here && D.querySelector('.srch-hp[data-srch-heart="' + here.id + '"]'); // written into the page by the build
+    if (pre && !pre._on) { pre._on = 1; pre.addEventListener('click', function () { toggle(here.id); }); }
     if (here && here.y === 'app' && !D.querySelector('.srch-hp')) {
       var b = el('button', { type: 'button', 'class': 'srch-hp', 'aria-pressed': inDock(here.id) ? 'true' : 'false', 'data-srch-heart': here.id, on: { click: function () { toggle(here.id); } } }, [svg(I.heart), el('span', { 'data-srch-t': 'addS', text: t('addS') })]);
       var h1 = D.querySelector('main h1'), cr = h1 && h1.parentElement && h1.parentElement.querySelector('.cr');
@@ -427,23 +454,28 @@
   function retext() { D.querySelectorAll('[data-srch-t]').forEach(function (e) { var k = e.getAttribute('data-srch-t'); if (T.en[k] != null) e.textContent = t(k); }); D.querySelectorAll('[data-srch-ta]').forEach(function (e) { var p = e.getAttribute('data-srch-ta').split(':'); e.setAttribute(p[0], t(p[1])); }); }
 
   /* ---------- voice: the browser's own speech recognition, only where it exists and the microphone is allowed ---------- */
-  var rec = null;
+  var rec = null, voiceDead = false;
   function voiceOk() {
     var SR = window.SpeechRecognition || window.webkitSpeechRecognition; if (!SR) return null;
     try { var p = D.permissionsPolicy || D.featurePolicy; if (p && p.allowsFeature && !p.allowsFeature('microphone')) return null; } catch (e) { }
     return SR;
   }
   function setupVoice(btn, done) {
-    var SR = voiceOk(); if (!SR) { btn.hidden = true; return; }
+    var SR = voiceOk(); if (!SR || voiceDead) { btn.hidden = true; return; }
     btn.hidden = false; btn.setAttribute('aria-label', t('voice')); btn.title = t('voice');
     btn.addEventListener('click', function () {
       if (rec) { stopVoice(); return; }
       try { rec = new SR(); } catch (e) { btn.hidden = true; return; }
       rec.lang = { ar: 'ar-QA', fr: 'fr-FR', en: 'en-GB' }[lang()]; rec.interimResults = false; rec.maxAlternatives = 1;
-      btn.setAttribute('aria-pressed', 'true'); btn.classList.add('srch-on'); var h = D.getElementById('srch-hint') || D.getElementById('srch-glive'); if (h) h.textContent = t('listening');
+      var h = btn.closest('.srch-dlg') ? D.getElementById('srch-hint') : D.getElementById('srch-glive'), was = h ? h.textContent : '';
+      btn.setAttribute('aria-pressed', 'true'); btn.classList.add('srch-on'); if (h) h.textContent = t('listening');
+      var reset = function () { btn.removeAttribute('aria-pressed'); btn.classList.remove('srch-on'); rec = null; if (h && h.textContent === t('listening')) h.textContent = was; };
+      // blocked or unavailable (no permission, no speech service, Safari's start failure): the button goes away for this visit
+      var off = function () { reset(); voiceDead = true; D.querySelectorAll('.srch-voice,[data-srch-voice]').forEach(function (b) { b.hidden = true; }); var f = btn.closest('form,.srch-field'), q = f && f.querySelector('input'); if (q) q.focus(); };
       rec.onresult = function (e) { var x = e.results && e.results[0] && e.results[0][0]; if (x) done(x.transcript.slice(0, 80)); };
-      rec.onend = rec.onerror = function () { btn.removeAttribute('aria-pressed'); btn.classList.remove('srch-on'); rec = null; };
-      try { rec.start(); } catch (e) { rec = null; btn.removeAttribute('aria-pressed'); }
+      rec.onend = reset;
+      rec.onerror = function (e) { var c = e && e.error; if (c === 'no-speech' || c === 'aborted') reset(); else off(); };
+      try { rec.start(); } catch (e) { off(); }
     });
   }
   function stopVoice() { if (rec) { try { rec.abort(); } catch (e) { } rec = null; } }
@@ -451,14 +483,15 @@
   /* ---------- keyboard: "/" or Ctrl/Cmd+K opens the search ---------- */
   D.addEventListener('keydown', function (e) {
     var tg = e.target, typing = tg && (tg.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(tg.tagName));
-    if ((e.key === 'k' || e.key === 'K') && (e.ctrlKey || e.metaKey) && !e.altKey) { e.preventDefault(); openOrFocus(); }
+    var ours = typing && tg.closest && tg.closest('.srch-dlg,[data-srch-inline]');
+    if ((e.key === 'k' || e.key === 'K') && (e.ctrlKey || e.metaKey) && !e.altKey && (!typing || ours)) { e.preventDefault(); openOrFocus(); }
     else if (e.key === '/' && !typing && !e.ctrlKey && !e.metaKey && !e.altKey) { e.preventDefault(); openOrFocus(); }
   });
   function openOrFocus() {
     if (dlg && dlg.open) { inp.focus(); inp.select(); return; }
     var q = D.querySelector('[data-srch-inline] input');
     if (q) { var r = q.getBoundingClientRect(); if (r.bottom > 0 && r.top < innerHeight) { q.focus(); q.select(); return; } }
-    open();
+    css(function () { open(); });
   }
 
   /* ---------- wiring ---------- */
@@ -468,15 +501,28 @@
     D.querySelectorAll('[data-srch-dock]').forEach(function (b) { if (b.getAttribute('data-srch-dock') === 'sheet' && !(dlg && dlg.open)) { b.textContent = ''; return; } renderDock(b); });
     renderBar();
   }
+  // search.css: blocking on home and /solutions/; elsewhere only preloaded, so it is added here and nothing of ours is
+  // drawn or opened before it has loaded (or failed, or 4 s went by)
+  var cssOk = false, cssWait = [];
+  function css(fn) { if (cssOk) fn(); else cssWait.push(fn); }
+  function loadCss() {
+    var done = function () { if (cssOk) return; cssOk = true; var w = cssWait; cssWait = []; w.forEach(function (f) { f(); }); };
+    var have = D.querySelector('link[rel=stylesheet][href*="/search/search.css"]'); if (have && have.sheet) return done();
+    var l = have || el('link', { rel: 'stylesheet', href: '/search/search.css?v=' + VER });
+    l.addEventListener('load', done); l.addEventListener('error', done); setTimeout(done, 4000);
+    if (!have) D.head.appendChild(l);
+  }
   function start() {
+    loadCss();
     retext();
     D.querySelectorAll('[data-srch-open]').forEach(function (b) {
-      b.addEventListener('click', function (e) { e.preventDefault(); open(''); });
+      b.addEventListener('click', function (e) { e.preventDefault(); css(function () { open(''); }); });
       b.setAttribute('aria-label', t('open')); var s = b.querySelector('[data-srch-t]'); if (s) s.textContent = t('search');
     });
     setupInline();
     var grid = D.querySelector('[data-srch-grid]'), needNow = grid || dock.length || D.querySelector('[data-srch-dock]') || /[?&]dock=/.test(location.search);
     var run = function () { ready(function () { if (!IDX) { if (grid) { grid.textContent = ''; grid.appendChild(el('p', { 'class': 'srch-warn', text: t('offline') })); } return; } decorate(); renderGrid(); renderAll(); importDock(); track(); }); };
+    var run0 = run; run = function () { css(run0); };
     if (needNow) run(); else (window.requestIdleCallback || function (f) { setTimeout(f, 300); })(run);
     window.addEventListener('storage', function (e) { if (e.key === 'al-dock') { dock = clean(get('al-dock', [])); renderAll(); } if (e.key === 'al-big') applyBig(); });
   }

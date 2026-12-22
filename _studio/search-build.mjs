@@ -2,7 +2,9 @@
 // and script to every page that carries the site header, here (Test2) and in auress-apps site/.
 // Idempotent: run it as often as you like; a page that already has the current version is left alone.
 //   node _studio/search-build.mjs --site ../auress-apps/site        (Test2 and the site/ pages)
-//   node _studio/search-build.mjs                                    (Test2 only)
+//   node _studio/search-build.mjs                                    (Test2 pages only: keeps the committed search-index.json,
+//                                                                     which only a --site run rebuilds, since the tags and some
+//                                                                     pages live in site/)
 //   node _studio/search-build.mjs --check [--site ...]               (changes nothing; exits 1 if anything is out of date)
 // Run it last, after menu-add.mjs, family-menu-add.mjs, _studio/build.mjs and _privacy/build.mjs (they rewrite headers).
 // What it reads from each page: that the page exists, its icon (<link rel="icon">), whether it has the EN/AR/FR switch,
@@ -45,7 +47,7 @@ const APPS = [
   { id: 'tools', u: '/tools/', c: 'sports', i: '', free: 1,
     k: ['team generator|مولد الفرق|générateur d’équipes', 'random teams|فرق عشوائية|équipes au hasard', 'pick teams|اختيار الفرق|faire les équipes', 'americano|أمريكانو|americano', 'widget|ودجت|widget', 'free tools|أدوات مجانية|outils gratuits'] },
   { id: 'mawid', u: '/solutions/business/mawid/', c: 'business', ar: 'موعد', fr: 'Mawid', a: '/solutions/business/mawid/app/',
-    k: ['booking|حجز|réservation', 'appointment|موعد|rendez-vous', 'take bookings|استقبال الحجوزات|prendre des réservations', 'salon|صالون|salon', 'clinic|عيادة|clinique', 'barber|حلاق|coiffeur', 'beauty|تجميل|beauté', 'coach|مدرب|coach', 'calendar|تقويم|agenda', 'whatsapp|واتساب|whatsapp', 'therapy centre|مركز علاج|centre de thérapie', 'reminder|تذكير|rappel'] },
+    k: ['booking|حجز|réservation', 'reservation|حجز موعد|résa', 'rdv|موعد|rdv', 'appointment|موعد|rendez-vous', 'take bookings|استقبال الحجوزات|prendre des réservations', 'salon|صالون|salon', 'clinic|عيادة|clinique', 'barber|حلاق|coiffeur', 'beauty|تجميل|beauté', 'coach|مدرب|coach', 'calendar|تقويم|agenda', 'whatsapp|واتساب|whatsapp', 'therapy centre|مركز علاج|centre de thérapie', 'reminder|تذكير|rappel'] },
   { id: 'souq-link', u: '/solutions/business/souq-link/', c: 'business', ar: 'سوق لينك', fr: 'Souq Link', a: '/solutions/business/souq-link/app/',
     k: ['shop|متجر|boutique', 'online store|متجر إلكتروني|boutique en ligne', 'menu|قائمة الطعام|menu', 'order|طلب|commande', 'take orders|استقبال الطلبات|prendre des commandes', 'restaurant|مطعم|restaurant', 'cafe|مقهى|café', 'sell|بيع|vendre', 'catalogue|كتالوج|catalogue', 'delivery|توصيل|livraison', 'whatsapp|واتساب|whatsapp'] },
   { id: 'fatoora', u: '/solutions/business/fatoora/', c: 'business', ar: 'فاتورة لايت', fr: 'Fatoora Lite', a: '/solutions/business/fatoora/app/',
@@ -127,7 +129,10 @@ const fail = []; const apps = [];
 for (const e of APPS) {
   const f = pageFile(e.u); if (!f && !(e.u.startsWith('/solutions/sports/') || ['/tools/', '/contact/', '/guides/'].includes(e.u)) ) fail.push('no page for ' + e.u);
   const html = f ? rd(f) : '', menu = MENU[e.u] || {};
-  const icon = e.i != null ? e.i : ((/<link rel=["']icon["'][^>]*href=["']([^"']+\.svg)["']/.exec(html) || [])[1] || '');
+  // icons are absolute paths: the index is read from every depth of the site ("../favicon.svg" would break on deeper pages)
+  let icon = e.i != null ? e.i : ((/<link rel=["']icon["'][^>]*href=["']([^"']+\.svg)["']/.exec(html) || [])[1] || '');
+  if (icon && !/^https?:/.test(icon)) icon = new URL(icon, 'https://auresslabs.com' + e.u).pathname;
+  if (icon && !/^\/(?![\/\\])/.test(icon)) fail.push('icon of ' + e.id + ' is not an absolute path: ' + icon);
   const n = e.n || { en: (menu.n && menu.n.en) || e.en, ar: (menu.n && menu.n.ar) || e.ar || (menu.n && menu.n.en), fr: (menu.n && menu.n.fr) || e.fr || (menu.n && menu.n.en) };
   const l = e.l || (menu.l && menu.l.en ? menu.l : FALLBACK_LINES[e.id]);
   if (!l || !l.en || !l.ar || !l.fr) fail.push('no one-line description in three languages for ' + e.id);
@@ -150,12 +155,14 @@ for (const cat of fs.readdirSync(path.join(ROOT, 'solutions'))) {
   if (['omnisports', 'cuatropadel', 'kickabout', 'over-by-over'].includes(cat)) continue;
   for (const p of fs.readdirSync(d)) { if (p === 'admin' || p === 'shared' || p === 'app') continue; if (fs.existsSync(path.join(d, p, 'index.html')) && !known.has('/solutions/' + cat + '/' + p + '/')) fail.push('product page /solutions/' + cat + '/' + p + '/ has no entry in APPS (_studio/search-build.mjs)'); }
 }
-if (fail.length) { console.error('search-build: ' + fail.join('\n  ')); process.exit(1); }
+if (SITE && fail.length) { console.error('search-build: ' + fail.join('\n  ')); process.exit(1); }
 
 const index = { cats: CATS, intents: INTENTS, apps };
-const JSON_TXT = JSON.stringify(index);
-const JS = rd(path.join(ROOT, 'search/search.js')), CSS = rd(path.join(ROOT, 'search/search.css'));
-const V = crypto.createHash('sha256').update(JS).update(CSS).update(JSON_TXT).digest('hex').slice(0, 10);
+// a Test2-only run (no --site) cannot see the home page's tags or the site/ pages, so it keeps the committed index
+const JSON_TXT = SITE ? JSON.stringify(index) : rd(path.join(ROOT, 'search-index.json')).trim();
+for (const a of JSON.parse(JSON_TXT).apps) if (a.i && !/^\/(?![\/\\])/.test(a.i)) { console.error('search-build: relative icon in the index: ' + a.id + ' ' + a.i); process.exit(1); }
+const JS = rd(path.join(ROOT, 'search/search.js')), CSS = rd(path.join(ROOT, 'search/search.css')), HEADCSS = rd(path.join(ROOT, 'search/head.css'));
+const V = crypto.createHash('sha256').update(JS).update(CSS).update(HEADCSS).update(JSON_TXT).digest('hex').slice(0, 10);
 
 // ---------- write the files and the page includes ----------
 let changed = 0, out = [];
@@ -173,7 +180,55 @@ function pages(root) {
   return res;
 }
 const BTN = (q) => `<button class=${q}srch-b${q} type=${q}button${q} data-srch-open aria-label=${q}Search apps${q} aria-keyshortcuts=${q}/ Control+K Meta+K${q}><svg viewBox=${q}0 0 24 24${q} width=${q}22${q} height=${q}22${q} aria-hidden=${q}true${q} focusable=${q}false${q}><path d=${q}M10.5 4a6.5 6.5 0 1 1 0 13 6.5 6.5 0 0 1 0-13zM15.5 15.5 20 20${q} fill=${q}none${q} stroke=${q}currentColor${q} stroke-width=${q}2${q} stroke-linecap=${q}round${q}/></svg><span class=${q}srch-bl${q} data-srch-t=${q}search${q}>Search</span><kbd aria-hidden=${q}true${q}>/</kbd></button>`;
-const CSS_TAG = `<link rel="stylesheet" href="/search/search.css?v=${V}">`, JS_TAG = `<script src="/search/search.js?v=${V}" defer></script>`;
+// Every page: the header button's style inline (head.css, comments and line breaks dropped), then search.css. Home and
+// /solutions/ (<html class="obs">) need search.css for their first screen, so it blocks there; elsewhere it is only
+// preloaded and search.js adds it, so it never holds up the first paint.
+const HEAD_STYLE = '<style id="srch-css0">' + HEADCSS.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\n+/g, '') + '</style>';
+const CSS_TAG = `<link rel="stylesheet" href="/search/search.css?v=${V}">`, CSS_PRE = `<link rel="preload" href="/search/search.css?v=${V}" as="style">`, JS_TAG = `<script src="/search/search.js?v=${V}" defer></script>`;
+// ---------- the first screen of home and /solutions/, written into the HTML (no layout shift while the script loads) ----------
+// Between <!--srch:NAME--> and <!--/srch-->: the intent chips, the empty dock and the first 8 app cards, in English, with the
+// same markup search.js renders (it replaces them as soon as it runs, in the page's language and with the visitor's dock).
+const TSRC = /\n  var T = (\{[\s\S]*?\n  \});\n/.exec(JS); if (!TSRC) throw new Error('search.js: the words (var T) were not found');
+const TE = new Function('return ' + TSRC[1])().en, tx = (k, a) => typeof TE[k] === 'function' ? TE[k](a) : TE[k];
+const esc = (v) => String(v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const IX = JSON.parse(JSON_TXT), SVG = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="${d}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>`;
+const ICONS = Object.fromEntries([...JS.matchAll(/\b(heart|star): '([^']+)'/g)].map(m => [m[1], m[2]]));
+const ssrIcon = (a, cls) => a.i ? `<img class="${cls}" src="${esc(a.i)}" alt="" width="48" height="48" loading="lazy" decoding="async">` : `<span class="${cls} srch-mono" style="--sc:${IX.cats[a.c] ? IX.cats[a.c].c : '#5EEAD4'}" aria-hidden="true">${esc(a.n.en.charAt(0))}</span>`;
+function ssrCard(a) {
+  const tags = (a.t || []).filter(x => !(x === 'free' && a.t.includes('forever'))).map(x => `<span class="srch-tag srch-t-${x}">${esc(tx(x))}</span>`).join('');
+  const alt = a.n.ar && a.n.ar !== a.n.en ? `<span class="srch-alt" lang="ar" dir="rtl">${esc(a.n.ar)}</span>` : '';
+  return `<li class="srch-card${a.c === 'faith' ? ' srch-faith' : ''}"><a class="srch-ca" href="${esc(a.u)}" data-srch-go="${a.id}">${ssrIcon(a, 'srch-ic srch-ic-l')}<span class="srch-rt"><b>${esc(a.n.en)}</b>${alt}</span></a><p>${esc(a.l.en)}</p><span class="srch-tags"><span class="srch-tag">${esc(IX.cats[a.c].en)}</span>${tags}</span><button type="button" class="srch-h" aria-pressed="false" aria-label="${esc(tx('add', a.n.en))}" data-srch-heart="${a.id}" title="${esc(tx('add', a.n.en))}">${SVG(ICONS.heart)}</button></li>`;
+}
+const GAPPS = IX.apps.filter(a => a.y === 'app');
+// product pages: the heart button by the main buttons (or under the title) and, on faith apps, "Free forever" above the
+// title; the faith hub: the gold band under its hero. Wrapped in <!--srch-ssr--> so the next run replaces them.
+const BY_FILE = new Map(); for (const a of GAPPS) { const f = pageFile(a.u); if (f) BY_FILE.set(f, a); }
+const W = (h) => '<!--srch-ssr-->' + h + '<!--/srch-ssr-->';
+function ssrPage(f, s) {
+  s = s.replace(/<!--srch-ssr-->[\s\S]*?<!--\/srch-ssr-->/g, '');
+  const a = BY_FILE.get(f), main = s.indexOf('<main');
+  if (a && main >= 0) {
+    const h1 = s.indexOf('<h1', main); if (h1 < 0) return s;
+    const hp = `<button type="button" class="srch-hp" aria-pressed="false" data-srch-heart="${a.id}">${SVG(ICONS.heart)}<span data-srch-t="addS">${esc(tx('addS'))}</span></button>`;
+    const end = s.indexOf('</section>', h1), cr = s.indexOf('<div class="cr">', h1);
+    const crEnd = cr >= 0 && cr < end ? s.indexOf('</div>', cr) : -1;
+    if (crEnd > 0 && s.slice(cr + 16, crEnd).indexOf('<div') < 0) s = s.slice(0, crEnd) + W(hp) + s.slice(crEnd);
+    else { const e1 = s.indexOf('</h1>', h1) + 5; s = s.slice(0, e1) + W('<div class="srch-hpw">' + hp + '</div>') + s.slice(e1); }
+    if ((a.t || []).includes('forever')) s = s.slice(0, h1) + W(`<p class="srch-forever" data-srch-t="foreverL">${esc(tx('foreverL'))}</p>`) + s.slice(h1);
+  }
+  if (/[\/\\]solutions[\/\\]faith[\/\\]index\.html$/.test(f) && main >= 0) {
+    const e = s.indexOf('</section>', main) + 10;
+    s = s.slice(0, e) + W(`<section class="srch-band"><div class="w srch-bandw"><h2 data-srch-t="faithH">${esc(tx('faithH'))}</h2><p data-srch-t="foreverL">${esc(tx('foreverL'))}</p></div></section>`) + s.slice(e);
+  }
+  return s;
+}
+const SSR = {
+  intents: (IX.intents.en || []).map(x => `<button type="button" class="srch-chip">${esc(x[0])}</button>`).join(''),
+  dock: `<div class="srch-dhead"><h2 id="srch-dk-p" class="srch-dh">${esc(tx('dock'))}</h2><span class="srch-note">${SVG(ICONS.star)}${esc(tx('note'))}</span></div><div class="srch-dempty"><p>${esc(tx('empty'))}</p><button type="button" class="srch-btn">${esc(tx('find'))}</button></div>`,
+  grid: `<div class="srch-ghead"><h2 id="srch-gh" class="srch-dh">${esc(tx('allApps'))}</h2><div class="srch-cats" role="group" aria-label="${esc(tx('allApps'))}">`
+    + ['all'].concat(Object.keys(IX.cats).filter(c => GAPPS.some(a => a.c === c))).map(c => `<button type="button" class="srch-cat" aria-pressed="${c === 'all'}"${c === 'all' ? '' : ` style="--sc:${IX.cats[c].c}"`}>${esc(c === 'all' ? tx('all') : IX.cats[c].en)}</button>`).join('')
+    + `</div></div><ul class="srch-grid">${GAPPS.slice(0, 8).map(ssrCard).join('')}</ul>` + (GAPPS.length > 8 ? `<button type="button" class="srch-btn2 srch-more">${esc(tx('showAll', GAPPS.length))}</button>` : ''),
+};
 let pagesDone = 0;
 for (const f of pages(ROOT).concat(SITE ? pages(SITE) : [])) {
   let s = rd(f); const before = s;
@@ -184,12 +239,15 @@ for (const f of pages(ROOT).concat(SITE ? pages(SITE) : [])) {
   s = s.replace(/<button class=(["'])srch-b\1[^>]*>.*?<\/button>/s, '');
   s = s.replace(hr[0], hr[0] + BTN(q));
   // stylesheet in the head, script at the end of the body (replacing any older version)
-  s = s.replace(/<link rel="stylesheet" href="\/search\/search\.css\?v=[^"]*">/g, '').replace(/<script src="\/search\/search\.js\?v=[^"]*" defer><\/script>/g, '');
+  s = s.replace(/<style id="srch-css0">.*?<\/style>/gs, '').replace(/<link rel="(?:stylesheet|preload)" href="\/search\/search\.css\?v=[^"]*"(?: as="style")?>/g, '').replace(/<script src="\/search\/search\.js\?v=[^"]*" defer><\/script>/g, '');
   // in the head; pages that leave out </head> get it just before the skip link or the header, where the body starts
-  if (/<\/head>/i.test(s)) s = s.replace(/<\/head>/i, CSS_TAG + '</head>');
-  else { const at = [s.indexOf('<a class="skip"'), s.indexOf("<a class='skip'"), s.indexOf('<header')].filter(i => i >= 0).sort((a, b) => a - b)[0]; s = s.slice(0, at) + CSS_TAG + s.slice(at); }
+  const TAGS = HEAD_STYLE + (/<html[^>]*class="[^"]*\bobs\b/.test(s) ? CSS_TAG : CSS_PRE);
+  if (/<\/head>/i.test(s)) s = s.replace(/<\/head>/i, TAGS + '</head>');
+  else { const at = [s.indexOf('<a class="skip"'), s.indexOf("<a class='skip'"), s.indexOf('<header')].filter(i => i >= 0).sort((a, b) => a - b)[0]; s = s.slice(0, at) + TAGS + s.slice(at); }
   const end = s.lastIndexOf('</body>'); s = end >= 0 ? s.slice(0, end) + JS_TAG + s.slice(end) : s + JS_TAG;
   pagesDone++;
+  s = ssrPage(f, s);
+  s = s.replace(/<!--srch:(\w+)-->[\s\S]*?<!--\/srch-->/g, (m, k) => { if (!(k in SSR)) throw new Error(f + ': unknown block srch:' + k); return '<!--srch:' + k + '-->' + SSR[k] + '<!--/srch-->'; });
   if (s !== before) write(f, s);
 }
 console.log(`search-build: version ${V}, ${apps.length} entries, ${pagesDone} pages with the header, ${changed} files ${CHECK ? 'out of date' : 'written'}`);
