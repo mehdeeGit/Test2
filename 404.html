@@ -3,7 +3,7 @@
 <meta name="color-scheme" content="light dark"><link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="/s.css">
-<!-- Copy of auress-apps site/404.html (GitHub Pages serves it with 404 for unknown paths under this repo). The site's "page not found" page, built by tools/site-404-build.py from /contact/ (same header, menu and footer): rebuild it when
+<!-- Copy of auress-apps site/404.html (GitHub Pages serves it with 404 for unknown paths under this repo), written by tools/site-404-build.py: do not edit by hand. The site's "page not found" page, built by a script from /contact/ (same header, menu and footer): rebuild it when
      the menu changes. The Worker serves it with status 404 for any path that is not a file, a redirect or a route, and
      sets <html lang dir> from ?lang=ar|fr before sending. Every URL here is absolute because it answers at any depth. -->
 <style>[dir=rtl] .mm{left:auto;right:0}.langs{display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap}.langs a{min-height:48px;min-width:48px;display:inline-grid;place-items:center;padding:0 14px;border:1px solid var(--line);border-radius:999px;text-decoration:none;font-weight:700;background:var(--bg2)}.langs a[aria-current=true]{background:var(--acc);border-color:var(--acc);color:#fff}@media(prefers-color-scheme:dark){.langs a[aria-current=true]{color:#0B1530}}
@@ -13,7 +13,7 @@
 .nf-c ul{list-style:none;margin:0;padding:0}.nf-c li a{display:flex;flex-direction:column;justify-content:center;min-height:48px;padding:6px 0;text-decoration:none;color:var(--ink)}.nf-c li a:hover b{color:var(--acc)}.nf-c li small{color:var(--ink2);font-size:14px}
 .nf-none{color:var(--ink2)}.nf-h{color:var(--ink2);margin:26px 0 0}.nf-h a{display:inline-flex;align-items:center;min-height:48px}
 @media(max-width:1100px){.nf-g{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.nf-g{grid-template-columns:1fr}}</style>
-</head><body><a class="skip" href="#main" data-t="skip">Skip to content</a>
+<link rel="stylesheet" href="/search/search.css?v=3539ee0b3f"></head><body><a class="skip" href="#main" data-t="skip">Skip to content</a>
 <header><div class="w"><a class="logo" href="/"><img class="l" src="/auress-mark.png" alt="" width="46" height="24"><img class="d" src="/auress-mark-white.png" alt="" width="46" height="24">Auress Labs</a>
 <nav class="m" id="nav" aria-label="Main" data-ta="aria-label:xMain">
 <div class="dd"><button type="button" aria-expanded="false" data-t="xSol">Solutions</button><div class="mm">
@@ -27,7 +27,7 @@
 <div><h4 data-t="xTech">Technology</h4><a href="/company/#tech"><b data-t="xMob">Mobile and web</b><small data-t="xMobS">Android, iPhone and browser</small></a><a href="/company/#tech"><b data-t="xInt">Integrations</b><small>Health Connect, Strava</small></a></div>
 </div></div>
 <a href="/services/" data-t="xServices">Services</a><a href="/work/" data-t="xWork">Our work</a><a href="/guides/" data-t="xGuides">Guides</a><a href="/company/" data-t="xCo">Company</a><a href="/#faq" data-t="xFaq">FAQ</a><a class="btn bp mt" href="/contact/" data-t="xTalk">Talk to us</a></nav>
-<div class="hr"><a class="btn bp" href="/contact/" data-t="xTalk">Talk to us</a><button class="burger" id="bg" type="button" aria-label="Open menu" aria-expanded="false">☰</button></div></div></header><main id="main" tabindex="-1">
+<div class="hr"><button class="srch-b" type="button" data-srch-open aria-label="Search apps" aria-keyshortcuts="/ Control+K Meta+K"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M10.5 4a6.5 6.5 0 1 1 0 13 6.5 6.5 0 0 1 0-13zM15.5 15.5 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="srch-bl" data-srch-t="search">Search</span><kbd aria-hidden="true">/</kbd></button><a class="btn bp" href="/contact/" data-t="xTalk">Talk to us</a><button class="burger" id="bg" type="button" aria-label="Open menu" aria-expanded="false">☰</button></div></div></header><main id="main" tabindex="-1">
 <section class="hero"><div class="w"><div class="langs" role="group" aria-label="Language · اللغة · Langue"><a href="?lang=ar" data-l="ar" lang="ar">العربية</a><a href="?lang=en" data-l="en" lang="en" aria-current="true">English</a><a href="?lang=fr" data-l="fr" lang="fr">Français</a></div>
 <span class="k" data-t="k404">Error 404</span><h1 data-t="h1" data-h>We can’t find <em>that page.</em></h1><p class="l1" data-t="l1">The link may be old or mistyped. Search for the app you want, or pick one from the list below.</p>
 <div class="cr"><a class="btn bp" href="/" data-t="goHome">Go to the home page</a><a class="btn bg" href="/solutions/" data-t="goSol">All solutions</a></div>
@@ -52,12 +52,14 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelect
 const ML={o:'Open menu',c:'Close menu'};const bg=document.getElementById('bg'),nv=document.getElementById('nav');const setM=o=>{nv.classList.toggle('o',o);bg.setAttribute('aria-expanded',o);bg.textContent=o?'✕':'☰';bg.setAttribute('aria-label',o?ML.c:ML.o);document.body.style.overflow=o?'hidden':''};bg.onclick=e=>{e.stopPropagation();setM(!nv.classList.contains('o'))};nv.addEventListener('click',e=>{e.stopPropagation();if(e.target.closest('a'))setM(false)});document.addEventListener('click',()=>setM(false));document.addEventListener('keydown',e=>{if(e.key==='Escape')setM(false)});
 </script>
 <script>
-// the address that was asked for (shown as text, never as HTML), and the app search: it filters the list as you type,
-// in the page's language, ignoring case and Arabic short vowels
+// the address that was asked for (shown as text, never as HTML), and the app search: it filters the list as you type.
+// It uses the site search (/search/search.js and its index: EN, AR and FR names and task words, one typo forgiven) once
+// that has loaded, so "زكاة" finds Zakati on the English page too; until then, plain text matching in the page's language.
 (function(){var p=location.pathname;if(p.length>1){document.getElementById('askedp').textContent=p.length>120?p.slice(0,120)+'…':p;document.getElementById('asked').hidden=false}
 var q=document.getElementById('q'),none=document.getElementById('none'),cats=[].slice.call(document.querySelectorAll('[data-cat]'));
 var norm=function(s){return (s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f\u064b-\u065f\u0670\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي')};
-q.addEventListener('input',function(){var v=norm(q.value.trim()),n=0;cats.forEach(function(c){var k=0;c.querySelectorAll('li').forEach(function(li){var m=!v||norm(li.textContent).indexOf(v)>=0||norm(li.querySelector('a').getAttribute('href')).indexOf(v)>=0;li.hidden=!m;if(m)k++});c.hidden=!k;n+=k});none.textContent=n?'':(window.NF_NONE||'No app matches. Try another word, or see all solutions.')})})();
+var run=function(){var v=norm(q.value.trim()),n=0,S=window.AuressSearch,u=v&&S&&S.urls?S.urls(q.value):null;cats.forEach(function(c){var k=0;c.querySelectorAll('li').forEach(function(li){var h=li.querySelector('a').getAttribute('href');var m=!v||(u?u.indexOf(h.split('#')[0])>=0:false)||norm(li.textContent).indexOf(v)>=0||norm(h).indexOf(v)>=0;li.hidden=!m;if(m)k++});c.hidden=!k;n+=k});none.textContent=n?'':(window.NF_NONE||'No app matches. Try another word, or see all solutions.')};
+q.addEventListener('input',run);q.addEventListener('focus',function(){var S=window.AuressSearch;if(S&&S.ready)S.ready(run)},{once:true})})();
 </script>
 <script>
 // Arabic and French copy of this page (English is in the HTML above). The Worker already set <html lang dir> from ?lang.
@@ -71,4 +73,4 @@ document.querySelectorAll('[data-ta]').forEach(e=>{const p=e.dataset.ta.split(':
 document.querySelectorAll('[data-t]').forEach(e=>{const v=d[e.dataset.t];if(v==null)return;if(e.hasAttribute('data-h'))e.innerHTML=v;else e.textContent=v});
 window.NF_NONE=d.none;const q=document.getElementById('q');q.dispatchEvent(new Event('input'));
 })();
-</script><script src="/assets/acct.js?v=10" defer></script></body></html>
+</script><script src="/assets/acct.js?v=10" defer></script><script src="/search/search.js?v=3539ee0b3f" defer></script></body></html>
