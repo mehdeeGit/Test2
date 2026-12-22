@@ -83,4 +83,11 @@ ok(M.date('300101', 'birth', now) === '1930-01-01' && M.date('300101', 'expiry',
 // Arabic/RTL safety: parse output never carries characters outside the MRZ set
 r = M.parse(TD3.join('\n'), { now }); ok(r.lines.every((l) => /^[A-Z0-9<]+$/.test(l) && l.length === 44), 'rebuilt lines are clean 44-character lines');
 
+// N3: a 0 read as O in the nationality (no check digit there) is fixed but flagged for the person to confirm
+r = M.parse([TD3[0], TD3[1].slice(0, 10) + 'UT0' + TD3[1].slice(13)].join('\n'), { now });
+ok(r.ok && r.nationality === 'UTO' && r.repairedFields.includes('nationality'), 'nationality 0 -> O is flagged in repairedFields', r.repairedFields);
+r = M.parse(['P<UT0' + TD3[0].slice(5), TD3[1]].join('\n'), { now });
+ok(r.ok && r.issuer === 'UTO' && r.repairedFields.includes('issuer'), 'issuer 0 -> O is flagged in repairedFields', r.repairedFields);
+r = M.parse(TD3.join('\n'), { now }); ok(!r.repairedFields.includes('nationality') && !r.repaired, 'a clean specimen flags nothing');
+
 console.log('mrz: ' + pass + ' passed, ' + fail + ' failed'); process.exit(fail ? 1 : 0);

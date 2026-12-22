@@ -13,7 +13,7 @@
   const esc = (Aw.esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])));
   const own = (o, k) => o != null && typeof k === 'string' && Object.prototype.hasOwnProperty.call(o, k);
   Aw.own = own;
-  Aw.VERSION = '1.1';
+  Aw.VERSION = '1.2';
 
   /* ---------- language ---------- */
   const LANGS = ['ar', 'fr', 'en'];
@@ -68,7 +68,7 @@
 
   /* ---------- data: guides and consulates (static files, cached for offline) ---------- */
   let dataP = null;
-  Aw.data = () => dataP || (dataP = Promise.all(['../data/rules.json?v=2', '../data/missions.json?v=2'].map((u) => fetch(u).then((r) => { if (!r.ok) throw new Error(u); return r.json(); }))).then(([rules, missions]) => ({ rules, missions })).catch((e) => { dataP = null; throw e; }));
+  Aw.data = () => dataP || (dataP = Promise.all(['../data/rules.json?v=3', '../data/missions.json?v=3'].map((u) => fetch(u).then((r) => { if (!r.ok) throw new Error(u); return r.json(); }))).then(([rules, missions]) => ({ rules, missions })).catch((e) => { dataP = null; throw e; }));
   Aw.src = (rules, id) => (own(rules.sources, id) ? rules.sources[id] : null);
   Aw.srcChips = (rules, ids) => '<div class="srcs">' + (ids || []).map((id) => { const s = Aw.src(rules, id); return s ? '<a class="chip" href="' + esc(s.url) + '" target="_blank" rel="noopener noreferrer" title="' + esc(t('Checked on {0}', Aw.fdate(s.checked))) + '">' + ic('link') + '<span>' + esc(Aw.L(s.t)) + '</span></a>' : ''; }).join('') + '</div>';
 

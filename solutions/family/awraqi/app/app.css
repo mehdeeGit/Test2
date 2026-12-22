@@ -164,7 +164,8 @@ textarea.in{min-height:96px;resize:vertical}
 .radar{display:grid;gap:16px;align-items:center}
 @media (min-width:700px){.radar{grid-template-columns:240px 1fr}}
 .radar>svg{width:100%;max-width:240px;height:auto;margin:0 auto;display:block}
-.radar .lg li{display:flex;align-items:center;gap:8px;min-height:30px}
+.radar .lg li{display:flex;align-items:center;gap:8px;min-height:48px}
+.radar .lg a{display:inline-flex;align-items:center;min-height:48px;flex:1;min-width:0}
 .dot{width:10px;height:10px;border-radius:50%;display:inline-block;flex:none}
 .wall{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
 .dcard{position:relative;display:block;aspect-ratio:1.586;border-radius:18px;padding:16px 18px;color:#fff;text-decoration:none;overflow:hidden;isolation:isolate;box-shadow:var(--shadow-lg);transition:transform .2s ease,box-shadow .2s ease;min-height:170px}

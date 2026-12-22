@@ -73,8 +73,9 @@
   function normalise(fmt, f) {
     const o = {}; for (const [k, , , , kind] of LAYOUT[fmt]) { const v = f[k];
       o[k] = kind === 'a' ? alpha(v) : kind === 'n' || kind === 'c' ? digits(v) : kind === 's' ? (/^[MF<X]$/.test(v) ? v : '<') : v;
-      // a date, check digit or sex the reader had to change is shown to the person to confirm
-      if ((kind === 'n' || kind === 'c' || kind === 's') && o[k] !== v) (o._norm = o._norm || []).push(k); }
+      // a date, check digit, sex or country code the reader had to change is shown to the person to confirm
+      // (nationality and issuer have no check digit, so a 0 read as O there is never silently trusted)
+      if ((kind === 'n' || kind === 'c' || kind === 's' || k === 'nationality' || k === 'issuer') && o[k] !== v) (o._norm = o._norm || []).push(k); }
     return o;
   }
   function verify(fmt, f) {

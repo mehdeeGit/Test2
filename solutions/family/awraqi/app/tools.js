@@ -19,17 +19,22 @@
   const jpeg = (c, q) => new Promise((res) => c.toBlob((b) => b.arrayBuffer().then((a) => res(new Uint8Array(a))), 'image/jpeg', q || 0.86));
 
   /* ================= camera reading of the MRZ ================= */
-  let engine = null;
+  let engine = null, gen = 0; // gen changes when the sheet closes: a reader still starting up is then thrown away
   async function getEngine(onProgress) {
     if (engine) return engine;
+    const g = gen;
     await Aw.lazy('vendor/ocr7/tesseract.min.js');
+    if (g !== gen) throw new Error('closed');
     const w = await window.Tesseract.createWorker('eng', 1, { workerPath: abs('vendor/ocr7/worker.min.js'), corePath: abs('vendor/ocr7/'), langPath: abs('vendor/ocr7/'), workerBlobURL: false, gzip: true, cacheMethod: 'none',
       logger: (m) => { if (onProgress && m && typeof m.progress === 'number') onProgress(m.status, m.progress); } });
+    if (g !== gen) { try { await w.terminate(); } catch (x) { /* gone */ } throw new Error('closed'); }
     await w.setParameters({ tessedit_char_whitelist: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789<', tessedit_pageseg_mode: '6', preserve_interword_spaces: '0' });
+    if (g !== gen) { try { await w.terminate(); } catch (x) { /* gone */ } throw new Error('closed'); }
+    if (engine) { try { await w.terminate(); } catch (x) { /* gone */ } return engine; } // two callers raced: keep one reader
     engine = w; return w;
   }
   Aw.ocrEngine = getEngine;
-  const dropEngine = async () => { if (engine) { const e = engine; engine = null; try { await e.terminate(); } catch (x) { /* gone */ } } };
+  const dropEngine = async () => { gen++; if (engine) { const e = engine; engine = null; try { await e.terminate(); } catch (x) { /* gone */ } } };
   // grey, contrast stretched, scaled so a character is about 40 px tall: what Tesseract reads best
   function prep(src, sx, sy, sw, sh, target) {
     const c = document.createElement('canvas'), s = Math.max(0.6, Math.min(3, (target || 1500) / sw)); c.width = Math.round(sw * s); c.height = Math.round(sh * s);
@@ -37,7 +42,8 @@
     const out = SC.enhance(toImg(c), 'gray'); g.putImageData(new ImageData(out.data, out.width, out.height), 0, 0); return c;
   }
   const score = (r) => (r && r.ok ? Object.values(r.checks).filter(Boolean).length * 10 - (r.repaired || 0) : -1);
-  async function readCanvas(w, c) { const res = await w.recognize(c); wipe(c); return AwMRZ.parse(res.data.text); }
+  // never post work to a reader that was closed (the sheet shut mid-read): it is refused here instead
+  async function readCanvas(w, c) { if (w !== engine) { wipe(c); throw new Error('closed'); } let res; try { res = await w.recognize(c); } finally { wipe(c); } if (w !== engine) throw new Error('closed'); return AwMRZ.parse(res.data.text); }
 
   Aw.mrzSheet = (onResult) => {
     let alive = true, best = null, tries = 0;
@@ -52,7 +58,7 @@
     const consider = (r) => { tries++; if (r.ok && score(r) > score(best)) best = r; if (r.ok && r.valid) { done(r); return true; } if (best) { const u = $('#muse', sh.el); if (u) u.hidden = false; } return false; };
     const video = $('#mv', sh.el);
     async function loop() {
-      let w; try { w = await getEngine(prog); } catch (e) { st(t('The reader could not start. Type the lines instead.')); return; }
+      let w; try { w = await getEngine(prog); } catch (e) { if (alive) st(t('The reader could not start. Type the lines instead.')); return; }
       $('#mbar', sh.el) && ($('#mbar', sh.el).hidden = true);
       while (alive) {
         if (!video.videoWidth) { await new Promise((r) => setTimeout(r, 250)); continue; }
@@ -174,7 +180,9 @@
       const words = req.filter((k) => !/birth|date|num|plate|serial|account|amount|rc/.test(k)).map((k) => v[k] || '').join(' ');
       if (v.lang === 'fr' && AR.test(words)) out.push(['bad', t('There is Arabic text in a French procuration: one language only.')]);
       if (v.lang === 'ar' && LAT.test(words)) out.push(['warn', t('There are Latin letters in an Arabic procuration. Names may stay as on the passport; write the rest in Arabic.')]);
-      if (req.filter((k) => !/^[mp](name|birth|bplace|num|addr|doc)$|^(place|date)$/.test(k)).some((k) => FORBID.test(String(v[k] || '')))) out.push(['bad', t('A procuration cannot be used to collect a passport, an ID card, a CCR, a residence certificate or a single-status certificate.')]);
+      // strict on purpose: any mention blocks the page, and the person is told which words and why
+      const hit = req.filter((k) => !/^[mp](name|birth|bplace|num|addr|doc)$|^(place|date)$/.test(k)).map((k) => String(v[k] || '').match(FORBID)).find(Boolean);
+      if (hit) out.push(['bad', t('The purpose mentions “{0}”. Consulates do not accept a procuration for this: a passport, an ID card, a change-of-residence certificate (CCR), a residence certificate and a single-status certificate are handed only to the person concerned, in person (for a passport, after the fingerprint check). Take it out of the purpose, or ask your consulate how to proceed.', hit[0].trim())]);
       if (v.purpose === 'vehicle' && !v.noccr) out.push(['bad', t('Confirm the vehicle was not imported under the CCR scheme: those cannot be handled by procuration.')]);
       if (v.purpose === 'bank' && v.amount && !/^\d[\d\s.,]*$/.test(v.amount)) out.push(['bad', t('Write the amount in figures.')]);
       if (fits === false) out.push(['bad', t('Too long for one page: shorten the purpose.')]);

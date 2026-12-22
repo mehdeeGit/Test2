@@ -453,5 +453,11 @@
 "Map of the consulates",
 "Location is not available here.",
 "Sorted by distance, on your phone.",
-"Location was refused. Choose a country instead."
+"Location was refused. Choose a country instead.",
+"(optional)",
+"Awraqi safe",
+"Nobody can recover this passphrase, not even Auress Labs: we never see it. Write it somewhere safe, and keep a backup file (Safe > Export).",
+"Point at the 2 or 3 lines with <<< at the bottom of the photo page. It runs on this phone; the picture is not kept.",
+"Type or paste the 2 or 3 lines at the bottom of the photo page, exactly, with the < signs.",
+"The purpose mentions “{0}”. Consulates do not accept a procuration for this: a passport, an ID card, a change-of-residence certificate (CCR), a residence certificate and a single-status certificate are handed only to the person concerned, in person (for a passport, after the fingerprint check). Take it out of the purpose, or ask your consulate how to proceed."
 ]
