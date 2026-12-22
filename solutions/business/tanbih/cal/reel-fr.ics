@@ -1,0 +1,806 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Auress Labs//Tanbih 1//FR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Tanbih · échéances · Personne physique au régime réel
+X-WR-TIMEZONE:Africa/Algiers
+X-WR-CALDESC:Tanbih (Auress Labs) : information tirée des textes officiels
+ \, pas un conseil fiscal. Vérifiez auprès de votre administration ou de 
+ votre comptable.
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:g50:2026-11@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20261220
+DTEND;VALUE=DATE:20261221
+SUMMARY:Déclaration mensuelle G50 (TVA et retenues)
+DESCRIPTION:pour novembre 2026\nToute personne qui réalise des opérations
+  soumises à la TVA\, y compris « néant » sans opération \; l'employeu
+ r y verse aussi l'IRG retenu sur les salaires.\nBase légale : CTCA art. 7
+ 6-1 (LF 2024\, art. 40) et art. 79 \; CIDTA art. 129-1\nCode des taxes sur
+  le chiffre d'affaires\, édition 2026 (DGI) https://www.mfdgi.gov.dz/file
+ s/803/2026/3725/CodedesTaxessurle-Chiffred-Affaires2026fr\nCode des impôt
+ s directs et taxes assimilées\, édition 2026 (DGI) https://www.mfdgi.gov
+ .dz/files/803/2026/3726/CodedesImpotsDirectsetTaxesAssimilees2026fr\nVéri
+ fié le 22 décembre 2026\nTanbih (Auress Labs) : information tirée des t
+ extes officiels\, pas un conseil fiscal. Vérifiez auprès de votre admini
+ stration ou de votre comptable.
+CATEGORIES:Impôts (DGI)
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=fr
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Déclaration mensuelle G50 (TVA et retenues)
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Déclaration mensuelle G50 (TVA et retenues)
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:g50:2026-12@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20270120
+DTEND;VALUE=DATE:20270121
+SUMMARY:Déclaration mensuelle G50 (TVA et retenues)
+DESCRIPTION:pour décembre 2026\nToute personne qui réalise des opération
+ s soumises à la TVA\, y compris « néant » sans opération \; l'employe
+ ur y verse aussi l'IRG retenu sur les salaires.\nBase légale : CTCA art. 
+ 76-1 (LF 2024\, art. 40) et art. 79 \; CIDTA art. 129-1\nCode des taxes su
+ r le chiffre d'affaires\, édition 2026 (DGI) https://www.mfdgi.gov.dz/fil
+ es/803/2026/3725/CodedesTaxessurle-Chiffred-Affaires2026fr\nCode des impô
+ ts directs et taxes assimilées\, édition 2026 (DGI) https://www.mfdgi.go
+ v.dz/files/803/2026/3726/CodedesImpotsDirectsetTaxesAssimilees2026fr\nVér
+ ifié le 22 décembre 2026\nTanbih (Auress Labs) : information tirée des 
+ textes officiels\, pas un conseil fiscal. Vérifiez auprès de votre admin
+ istration ou de votre comptable.
+CATEGORIES:Impôts (DGI)
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=fr
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Déclaration mensuelle G50 (TVA et retenues)
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Déclaration mensuelle G50 (TVA et retenues)
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:g50:2027-01@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20270220
+DTEND;VALUE=DATE:20270221
+SUMMARY:Déclaration mensuelle G50 (TVA et retenues)
+DESCRIPTION:pour janvier 2027\nToute personne qui réalise des opérations 
+ soumises à la TVA\, y compris « néant » sans opération \; l'employeur
+  y verse aussi l'IRG retenu sur les salaires.\nTombe un week-end : aucun t
+ exte ne reporte l’échéance\, déposez avant.\nBase légale : CTCA art.
+  76-1 (LF 2024\, art. 40) et art. 79 \; CIDTA art. 129-1\nCode des taxes s
+ ur le chiffre d'affaires\, édition 2026 (DGI) https://www.mfdgi.gov.dz/fi
+ les/803/2026/3725/CodedesTaxessurle-Chiffred-Affaires2026fr\nCode des imp
+ ôts directs et taxes assimilées\, édition 2026 (DGI) https://www.mfdgi.
+ gov.dz/files/803/2026/3726/CodedesImpotsDirectsetTaxesAssimilees2026fr\nV
+ érifié le 22 décembre 2026\nTanbih (Auress Labs) : information tirée d
+ es textes officiels\, pas un conseil fiscal. Vérifiez auprès de votre ad
+ ministration ou de votre comptable.
+CATEGORIES:Impôts (DGI)
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=fr
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Déclaration mensuelle G50 (TVA et retenues)
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Déclaration mensuelle G50 (TVA et retenues)
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:casnos_base:2027@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20270301
+DTEND;VALUE=DATE:20270302
+SUMMARY:CASNOS : déclaration de l'assiette annuelle
+DESCRIPTION:cotisation 2027\nNon-salariés (commerçants\, artisans\, profe
+ ssions libérales\, gérants\, auto-entrepreneurs). Sans déclaration\, la
+  CASNOS peut retenir l'assiette de l'année précédente majorée de 5 %.\
+ nBase légale : Décret exécutif n° 15-289\, art. 14 (décrets 22-121\, 
+ 24-49 et 26-257)\nDécret exécutif n° 15-289 (sécurité sociale des non
+ -salariés)\, art. 14 et 15\, dans la rédaction des décrets 22-121\, 24-
+ 49 et 26-257 (JO n° 53 du 23 juillet 2026) https://joradp.dz/FTP/jo-franc
+ ais/2026/F2026053.pdf\nCASNOS https://www.casnos.com.dz/\nVérifié le 22 
+ décembre 2026\nTanbih (Auress Labs) : information tirée des textes offic
+ iels\, pas un conseil fiscal. Vérifiez auprès de votre administration ou
+  de votre comptable.
+CATEGORIES:Sécurité sociale
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=fr
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:CASNOS : déclaration de l'assiette annuelle
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:CASNOS : déclaration de l'assiette annuelle
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:g50:2027-02@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20270320
+DTEND;VALUE=DATE:20270321
+SUMMARY:Déclaration mensuelle G50 (TVA et retenues)
+DESCRIPTION:pour février 2027\nToute personne qui réalise des opérations
+  soumises à la TVA\, y compris « néant » sans opération \; l'employeu
+ r y verse aussi l'IRG retenu sur les salaires.\nTombe un week-end : aucun 
+ texte ne reporte l’échéance\, déposez avant.\nBase légale : CTCA art
+ . 76-1 (LF 2024\, art. 40) et art. 79 \; CIDTA art. 129-1\nCode des taxes 
+ sur le chiffre d'affaires\, édition 2026 (DGI) https://www.mfdgi.gov.dz/f
+ iles/803/2026/3725/CodedesTaxessurle-Chiffred-Affaires2026fr\nCode des imp
+ ôts directs et taxes assimilées\, édition 2026 (DGI) https://www.mfdgi.
+ gov.dz/files/803/2026/3726/CodedesImpotsDirectsetTaxesAssimilees2026fr\nV
+ érifié le 22 décembre 2026\nTanbih (Auress Labs) : information tirée d
+ es textes officiels\, pas un conseil fiscal. Vérifiez auprès de votre ad
+ ministration ou de votre comptable.
+CATEGORIES:Impôts (DGI)
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=fr
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Déclaration mensuelle G50 (TVA et retenues)
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Déclaration mensuelle G50 (TVA et retenues)
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:irg_ac1:2027@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20270320
+DTEND;VALUE=DATE:20270321
+SUMMARY:IRG : 1er acompte provisionnel (30 %)
+DESCRIPTION:année 2027\nBénéfices industriels et commerciaux ou non comm
+ erciaux au réel. Pas d'acompte la première année.\nTombe un week-end : 
+ aucun texte ne reporte l’échéance\, déposez avant.\nBase légale : CI
+ DTA art. 355 (LF 2026\, art. 26)\nCode des impôts directs et taxes assimi
+ lées\, édition 2026 (DGI) https://www.mfdgi.gov.dz/files/803/2026/3726/C
+ odedesImpotsDirectsetTaxesAssimilees2026fr\nLoi n° 25-17 portant loi de f
+ inances pour 2026 (JO n° 88 de 2025) https://www.joradp.dz/FTP/jo-francai
+ s/2025/F2025088.pdf\nVérifié le 22 décembre 2026\nTanbih (Auress Labs) 
+ : information tirée des textes officiels\, pas un conseil fiscal. Vérifi
+ ez auprès de votre administration ou de votre comptable.
+CATEGORIES:Impôts (DGI)
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=fr
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:IRG : 1er acompte provisionnel (30 %)
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:IRG : 1er acompte provisionnel (30 %)
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:g50:2027-03@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20270420
+DTEND;VALUE=DATE:20270421
+SUMMARY:Déclaration mensuelle G50 (TVA et retenues)
+DESCRIPTION:pour mars 2027\nToute personne qui réalise des opérations sou
+ mises à la TVA\, y compris « néant » sans opération \; l'employeur y 
+ verse aussi l'IRG retenu sur les salaires.\nBase légale : CTCA art. 76-1 
+ (LF 2024\, art. 40) et art. 79 \; CIDTA art. 129-1\nCode des taxes sur le 
+ chiffre d'affaires\, édition 2026 (DGI) https://www.mfdgi.gov.dz/files/80
+ 3/2026/3725/CodedesTaxessurle-Chiffred-Affaires2026fr\nCode des impôts di
+ rects et taxes assimilées\, édition 2026 (DGI) https://www.mfdgi.gov.dz/
+ files/803/2026/3726/CodedesImpotsDirectsetTaxesAssimilees2026fr\nVérifié
+  le 22 décembre 2026\nTanbih (Auress Labs) : information tirée des texte
+ s officiels\, pas un conseil fiscal. Vérifiez auprès de votre administra
+ tion ou de votre comptable.
+CATEGORIES:Impôts (DGI)
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=fr
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Déclaration mensuelle G50 (TVA et retenues)
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Déclaration mensuelle G50 (TVA et retenues)
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:irg_spec:2026@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20270430
+DTEND;VALUE=DATE:20270501
+SUMMARY:G11 · Déclaration spéciale du résultat (série G n° 11)
+DESCRIPTION:exercice 2026\nPersonnes physiques aux bénéfices industriels 
+ et commerciaux réels ou aux professions non commerciales (régime simplif
+ ié).\nTombe un week-end : aucun texte ne reporte l’échéance\, dépose
+ z avant.\nBase légale : CIDTA art. 18 (LF 2022\, art. 7) et art. 31 bis\n
+ Code des impôts directs et taxes assimilées\, édition 2026 (DGI) https:
+ //www.mfdgi.gov.dz/files/803/2026/3726/CodedesImpotsDirectsetTaxesAssimile
+ es2026fr\nCommuniqué DGI du 16 avril 2026 (APS / Radio Algérienne) : G4\
+ , G11 et G29 au 30 juin 2026\, G1 au 30 juillet 2026 https://news.radioalg
+ erie.dz/fr/node/83986\nVérifié le 22 décembre 2026\nTanbih (Auress Labs
+ ) : information tirée des textes officiels\, pas un conseil fiscal. Véri
+ fiez auprès de votre administration ou de votre comptable.
+CATEGORIES:Impôts (DGI)
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=fr
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:G11 · Déclaration spéciale du résultat (série G n° 11)
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:G11 · Déclaration spéciale du résultat (série G n° 11)
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:g50:2027-04@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20270520
+DTEND;VALUE=DATE:20270521
+SUMMARY:Déclaration mensuelle G50 (TVA et retenues)
+DESCRIPTION:pour avril 2027\nToute personne qui réalise des opérations so
+ umises à la TVA\, y compris « néant » sans opération \; l'employeur y
+  verse aussi l'IRG retenu sur les salaires.\nBase légale : CTCA art. 76-1
+  (LF 2024\, art. 40) et art. 79 \; CIDTA art. 129-1\nCode des taxes sur le
+  chiffre d'affaires\, édition 2026 (DGI) https://www.mfdgi.gov.dz/files/8
+ 03/2026/3725/CodedesTaxessurle-Chiffred-Affaires2026fr\nCode des impôts d
+ irects et taxes assimilées\, édition 2026 (DGI) https://www.mfdgi.gov.dz
+ /files/803/2026/3726/CodedesImpotsDirectsetTaxesAssimilees2026fr\nVérifi
+ é le 22 décembre 2026\nTanbih (Auress Labs) : information tirée des tex
+ tes officiels\, pas un conseil fiscal. Vérifiez auprès de votre administ
+ ration ou de votre comptable.
+CATEGORIES:Impôts (DGI)
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=fr
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Déclaration mensuelle G50 (TVA et retenues)
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Déclaration mensuelle G50 (TVA et retenues)
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:g50:2027-05@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20270620
+DTEND;VALUE=DATE:20270621
+SUMMARY:Déclaration mensuelle G50 (TVA et retenues)
+DESCRIPTION:pour mai 2027\nToute personne qui réalise des opérations soum
+ ises à la TVA\, y compris « néant » sans opération \; l'employeur y v
+ erse aussi l'IRG retenu sur les salaires.\nBase légale : CTCA art. 76-1 (
+ LF 2024\, art. 40) et art. 79 \; CIDTA art. 129-1\nCode des taxes sur le c
+ hiffre d'affaires\, édition 2026 (DGI) https://www.mfdgi.gov.dz/files/803
+ /2026/3725/CodedesTaxessurle-Chiffred-Affaires2026fr\nCode des impôts dir
+ ects et taxes assimilées\, édition 2026 (DGI) https://www.mfdgi.gov.dz/f
+ iles/803/2026/3726/CodedesImpotsDirectsetTaxesAssimilees2026fr\nVérifié 
+ le 22 décembre 2026\nTanbih (Auress Labs) : information tirée des textes
+  officiels\, pas un conseil fiscal. Vérifiez auprès de votre administrat
+ ion ou de votre comptable.
+CATEGORIES:Impôts (DGI)
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=fr
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Déclaration mensuelle G50 (TVA et retenues)
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Déclaration mensuelle G50 (TVA et retenues)
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:irg_ac2:2027@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20270620
+DTEND;VALUE=DATE:20270621
+SUMMARY:IRG : 2e acompte provisionnel (30 %)
+DESCRIPTION:année 2027\nMêmes contribuables que le 1er acompte.\nBase lé
+ gale : CIDTA art. 355 (LF 2026\, art. 26)\nCode des impôts directs et tax
+ es assimilées\, édition 2026 (DGI) https://www.mfdgi.gov.dz/files/803/20
+ 26/3726/CodedesImpotsDirectsetTaxesAssimilees2026fr\nLoi n° 25-17 portant
+  loi de finances pour 2026 (JO n° 88 de 2025) https://www.joradp.dz/FTP/j
+ o-francais/2025/F2025088.pdf\nVérifié le 22 décembre 2026\nTanbih (Aure
+ ss Labs) : information tirée des textes officiels\, pas un conseil fiscal
+ . Vérifiez auprès de votre administration ou de votre comptable.
+CATEGORIES:Impôts (DGI)
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=fr
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:IRG : 2e acompte provisionnel (30 %)
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:IRG : 2e acompte provisionnel (30 %)
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:casnos_pay:2027@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20270630
+DTEND;VALUE=DATE:20270701
+SUMMARY:CASNOS : paiement de la cotisation annuelle (avant le 1er juillet)
+DESCRIPTION:cotisation 2027\nExigible au 1er janvier\, payable avant le 1er
+  juillet (avant le 1er octobre pour une activité uniquement agricole). L'
+ auto-entrepreneur peut choisir la cotisation forfaitaire de 24 000 DA par 
+ an.\nBase légale : Décret exécutif n° 15-289\, art. 14 et 15 (décrets
+  22-121\, 24-49 et 26-257)\nDécret exécutif n° 15-289 (sécurité socia
+ le des non-salariés)\, art. 14 et 15\, dans la rédaction des décrets 22
+ -121\, 24-49 et 26-257 (JO n° 53 du 23 juillet 2026) https://joradp.dz/FT
+ P/jo-francais/2026/F2026053.pdf\nCASNOS https://www.casnos.com.dz/\nVérif
+ ié le 22 décembre 2026\nTanbih (Auress Labs) : information tirée des te
+ xtes officiels\, pas un conseil fiscal. Vérifiez auprès de votre adminis
+ tration ou de votre comptable.
+CATEGORIES:Sécurité sociale
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=fr
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:CASNOS : paiement de la cotisation annuelle (avant le 1er juill
+ et)
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:CASNOS : paiement de la cotisation annuelle (avant le 1er juill
+ et)
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:irg_g1:2026@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20270630
+DTEND;VALUE=DATE:20270701
+SUMMARY:G1 · Déclaration annuelle des revenus (série G n° 1)
+DESCRIPTION:revenus 2026\nPersonnes soumises à l'IRG\, y compris les salar
+ iés qui ont d'autres revenus.\nBase légale : CIDTA art. 99-1 (LF 2025\, 
+ art. 7)\nCode des impôts directs et taxes assimilées\, édition 2026 (DG
+ I) https://www.mfdgi.gov.dz/files/803/2026/3726/CodedesImpotsDirectsetTaxe
+ sAssimilees2026fr\nCommuniqué DGI du 16 avril 2026 (APS / Radio Algérien
+ ne) : G4\, G11 et G29 au 30 juin 2026\, G1 au 30 juillet 2026 https://news
+ .radioalgerie.dz/fr/node/83986\nCommuniqué DGI du 19 juillet 2026 (APS / 
+ Radio Algérienne) : G50 de juin au 30 juillet\, G1 au 13 août\, G12 au 3
+ 0 septembre 2026 https://news.radioalgerie.dz/fr/node/90750\nVérifié le 
+ 22 décembre 2026\nTanbih (Auress Labs) : information tirée des textes of
+ ficiels\, pas un conseil fiscal. Vérifiez auprès de votre administration
+  ou de votre comptable.
+CATEGORIES:Impôts (DGI)
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=fr
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:G1 · Déclaration annuelle des revenus (série G n° 1)
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:G1 · Déclaration annuelle des revenus (série G n° 1)
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:g50:2027-06@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20270720
+DTEND;VALUE=DATE:20270721
+SUMMARY:Déclaration mensuelle G50 (TVA et retenues)
+DESCRIPTION:pour juin 2027\nToute personne qui réalise des opérations sou
+ mises à la TVA\, y compris « néant » sans opération \; l'employeur y 
+ verse aussi l'IRG retenu sur les salaires.\nBase légale : CTCA art. 76-1 
+ (LF 2024\, art. 40) et art. 79 \; CIDTA art. 129-1\nCode des taxes sur le 
+ chiffre d'affaires\, édition 2026 (DGI) https://www.mfdgi.gov.dz/files/80
+ 3/2026/3725/CodedesTaxessurle-Chiffred-Affaires2026fr\nCode des impôts di
+ rects et taxes assimilées\, édition 2026 (DGI) https://www.mfdgi.gov.dz/
+ files/803/2026/3726/CodedesImpotsDirectsetTaxesAssimilees2026fr\nVérifié
+  le 22 décembre 2026\nTanbih (Auress Labs) : information tirée des texte
+ s officiels\, pas un conseil fiscal. Vérifiez auprès de votre administra
+ tion ou de votre comptable.
+CATEGORIES:Impôts (DGI)
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=fr
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Déclaration mensuelle G50 (TVA et retenues)
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Déclaration mensuelle G50 (TVA et retenues)
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:g50:2027-07@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20270820
+DTEND;VALUE=DATE:20270821
+SUMMARY:Déclaration mensuelle G50 (TVA et retenues)
+DESCRIPTION:pour juillet 2027\nToute personne qui réalise des opérations 
+ soumises à la TVA\, y compris « néant » sans opération \; l'employeur
+  y verse aussi l'IRG retenu sur les salaires.\nTombe un week-end : aucun t
+ exte ne reporte l’échéance\, déposez avant.\nBase légale : CTCA art.
+  76-1 (LF 2024\, art. 40) et art. 79 \; CIDTA art. 129-1\nCode des taxes s
+ ur le chiffre d'affaires\, édition 2026 (DGI) https://www.mfdgi.gov.dz/fi
+ les/803/2026/3725/CodedesTaxessurle-Chiffred-Affaires2026fr\nCode des imp
+ ôts directs et taxes assimilées\, édition 2026 (DGI) https://www.mfdgi.
+ gov.dz/files/803/2026/3726/CodedesImpotsDirectsetTaxesAssimilees2026fr\nV
+ érifié le 22 décembre 2026\nTanbih (Auress Labs) : information tirée d
+ es textes officiels\, pas un conseil fiscal. Vérifiez auprès de votre ad
+ ministration ou de votre comptable.
+CATEGORIES:Impôts (DGI)
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=fr
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Déclaration mensuelle G50 (TVA et retenues)
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Déclaration mensuelle G50 (TVA et retenues)
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:g50:2027-08@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20270920
+DTEND;VALUE=DATE:20270921
+SUMMARY:Déclaration mensuelle G50 (TVA et retenues)
+DESCRIPTION:pour août 2027\nToute personne qui réalise des opérations so
+ umises à la TVA\, y compris « néant » sans opération \; l'employeur y
+  verse aussi l'IRG retenu sur les salaires.\nBase légale : CTCA art. 76-1
+  (LF 2024\, art. 40) et art. 79 \; CIDTA art. 129-1\nCode des taxes sur le
+  chiffre d'affaires\, édition 2026 (DGI) https://www.mfdgi.gov.dz/files/8
+ 03/2026/3725/CodedesTaxessurle-Chiffred-Affaires2026fr\nCode des impôts d
+ irects et taxes assimilées\, édition 2026 (DGI) https://www.mfdgi.gov.dz
+ /files/803/2026/3726/CodedesImpotsDirectsetTaxesAssimilees2026fr\nVérifi
+ é le 22 décembre 2026\nTanbih (Auress Labs) : information tirée des tex
+ tes officiels\, pas un conseil fiscal. Vérifiez auprès de votre administ
+ ration ou de votre comptable.
+CATEGORIES:Impôts (DGI)
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=fr
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Déclaration mensuelle G50 (TVA et retenues)
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Déclaration mensuelle G50 (TVA et retenues)
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:g50:2027-09@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20271020
+DTEND;VALUE=DATE:20271021
+SUMMARY:Déclaration mensuelle G50 (TVA et retenues)
+DESCRIPTION:pour septembre 2027\nToute personne qui réalise des opération
+ s soumises à la TVA\, y compris « néant » sans opération \; l'employe
+ ur y verse aussi l'IRG retenu sur les salaires.\nBase légale : CTCA art. 
+ 76-1 (LF 2024\, art. 40) et art. 79 \; CIDTA art. 129-1\nCode des taxes su
+ r le chiffre d'affaires\, édition 2026 (DGI) https://www.mfdgi.gov.dz/fil
+ es/803/2026/3725/CodedesTaxessurle-Chiffred-Affaires2026fr\nCode des impô
+ ts directs et taxes assimilées\, édition 2026 (DGI) https://www.mfdgi.go
+ v.dz/files/803/2026/3726/CodedesImpotsDirectsetTaxesAssimilees2026fr\nVér
+ ifié le 22 décembre 2026\nTanbih (Auress Labs) : information tirée des 
+ textes officiels\, pas un conseil fiscal. Vérifiez auprès de votre admin
+ istration ou de votre comptable.
+CATEGORIES:Impôts (DGI)
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=fr
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Déclaration mensuelle G50 (TVA et retenues)
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Déclaration mensuelle G50 (TVA et retenues)
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:g50:2027-10@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20271120
+DTEND;VALUE=DATE:20271121
+SUMMARY:Déclaration mensuelle G50 (TVA et retenues)
+DESCRIPTION:pour octobre 2027\nToute personne qui réalise des opérations 
+ soumises à la TVA\, y compris « néant » sans opération \; l'employeur
+  y verse aussi l'IRG retenu sur les salaires.\nTombe un week-end : aucun t
+ exte ne reporte l’échéance\, déposez avant.\nBase légale : CTCA art.
+  76-1 (LF 2024\, art. 40) et art. 79 \; CIDTA art. 129-1\nCode des taxes s
+ ur le chiffre d'affaires\, édition 2026 (DGI) https://www.mfdgi.gov.dz/fi
+ les/803/2026/3725/CodedesTaxessurle-Chiffred-Affaires2026fr\nCode des imp
+ ôts directs et taxes assimilées\, édition 2026 (DGI) https://www.mfdgi.
+ gov.dz/files/803/2026/3726/CodedesImpotsDirectsetTaxesAssimilees2026fr\nV
+ érifié le 22 décembre 2026\nTanbih (Auress Labs) : information tirée d
+ es textes officiels\, pas un conseil fiscal. Vérifiez auprès de votre ad
+ ministration ou de votre comptable.
+CATEGORIES:Impôts (DGI)
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=fr
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Déclaration mensuelle G50 (TVA et retenues)
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Déclaration mensuelle G50 (TVA et retenues)
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:g50:2027-11@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20271220
+DTEND;VALUE=DATE:20271221
+SUMMARY:Déclaration mensuelle G50 (TVA et retenues)
+DESCRIPTION:pour novembre 2027\nToute personne qui réalise des opérations
+  soumises à la TVA\, y compris « néant » sans opération \; l'employeu
+ r y verse aussi l'IRG retenu sur les salaires.\nBase légale : CTCA art. 7
+ 6-1 (LF 2024\, art. 40) et art. 79 \; CIDTA art. 129-1\nCode des taxes sur
+  le chiffre d'affaires\, édition 2026 (DGI) https://www.mfdgi.gov.dz/file
+ s/803/2026/3725/CodedesTaxessurle-Chiffred-Affaires2026fr\nCode des impôt
+ s directs et taxes assimilées\, édition 2026 (DGI) https://www.mfdgi.gov
+ .dz/files/803/2026/3726/CodedesImpotsDirectsetTaxesAssimilees2026fr\nVéri
+ fié le 22 décembre 2026\nTanbih (Auress Labs) : information tirée des t
+ extes officiels\, pas un conseil fiscal. Vérifiez auprès de votre admini
+ stration ou de votre comptable.
+CATEGORIES:Impôts (DGI)
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=fr
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Déclaration mensuelle G50 (TVA et retenues)
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Déclaration mensuelle G50 (TVA et retenues)
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:g50:2027-12@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20280120
+DTEND;VALUE=DATE:20280121
+SUMMARY:Déclaration mensuelle G50 (TVA et retenues)
+DESCRIPTION:pour décembre 2027\nToute personne qui réalise des opération
+ s soumises à la TVA\, y compris « néant » sans opération \; l'employe
+ ur y verse aussi l'IRG retenu sur les salaires.\nBase légale : CTCA art. 
+ 76-1 (LF 2024\, art. 40) et art. 79 \; CIDTA art. 129-1\nCode des taxes su
+ r le chiffre d'affaires\, édition 2026 (DGI) https://www.mfdgi.gov.dz/fil
+ es/803/2026/3725/CodedesTaxessurle-Chiffred-Affaires2026fr\nCode des impô
+ ts directs et taxes assimilées\, édition 2026 (DGI) https://www.mfdgi.go
+ v.dz/files/803/2026/3726/CodedesImpotsDirectsetTaxesAssimilees2026fr\nVér
+ ifié le 22 décembre 2026\nTanbih (Auress Labs) : information tirée des 
+ textes officiels\, pas un conseil fiscal. Vérifiez auprès de votre admin
+ istration ou de votre comptable.
+CATEGORIES:Impôts (DGI)
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=fr
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Déclaration mensuelle G50 (TVA et retenues)
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Déclaration mensuelle G50 (TVA et retenues)
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:g50:2028-01@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20280220
+DTEND;VALUE=DATE:20280221
+SUMMARY:Déclaration mensuelle G50 (TVA et retenues)
+DESCRIPTION:pour janvier 2028\nToute personne qui réalise des opérations 
+ soumises à la TVA\, y compris « néant » sans opération \; l'employeur
+  y verse aussi l'IRG retenu sur les salaires.\nBase légale : CTCA art. 76
+ -1 (LF 2024\, art. 40) et art. 79 \; CIDTA art. 129-1\nCode des taxes sur 
+ le chiffre d'affaires\, édition 2026 (DGI) https://www.mfdgi.gov.dz/files
+ /803/2026/3725/CodedesTaxessurle-Chiffred-Affaires2026fr\nCode des impôts
+  directs et taxes assimilées\, édition 2026 (DGI) https://www.mfdgi.gov.
+ dz/files/803/2026/3726/CodedesImpotsDirectsetTaxesAssimilees2026fr\nVérif
+ ié le 22 décembre 2026\nTanbih (Auress Labs) : information tirée des te
+ xtes officiels\, pas un conseil fiscal. Vérifiez auprès de votre adminis
+ tration ou de votre comptable.
+CATEGORIES:Impôts (DGI)
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=fr
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Déclaration mensuelle G50 (TVA et retenues)
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Déclaration mensuelle G50 (TVA et retenues)
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:casnos_base:2028@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20280301
+DTEND;VALUE=DATE:20280302
+SUMMARY:CASNOS : déclaration de l'assiette annuelle
+DESCRIPTION:cotisation 2028\nNon-salariés (commerçants\, artisans\, profe
+ ssions libérales\, gérants\, auto-entrepreneurs). Sans déclaration\, la
+  CASNOS peut retenir l'assiette de l'année précédente majorée de 5 %.\
+ nBase légale : Décret exécutif n° 15-289\, art. 14 (décrets 22-121\, 
+ 24-49 et 26-257)\nDécret exécutif n° 15-289 (sécurité sociale des non
+ -salariés)\, art. 14 et 15\, dans la rédaction des décrets 22-121\, 24-
+ 49 et 26-257 (JO n° 53 du 23 juillet 2026) https://joradp.dz/FTP/jo-franc
+ ais/2026/F2026053.pdf\nCASNOS https://www.casnos.com.dz/\nVérifié le 22 
+ décembre 2026\nTanbih (Auress Labs) : information tirée des textes offic
+ iels\, pas un conseil fiscal. Vérifiez auprès de votre administration ou
+  de votre comptable.
+CATEGORIES:Sécurité sociale
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=fr
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:CASNOS : déclaration de l'assiette annuelle
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:CASNOS : déclaration de l'assiette annuelle
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:g50:2028-02@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20280320
+DTEND;VALUE=DATE:20280321
+SUMMARY:Déclaration mensuelle G50 (TVA et retenues)
+DESCRIPTION:pour février 2028\nToute personne qui réalise des opérations
+  soumises à la TVA\, y compris « néant » sans opération \; l'employeu
+ r y verse aussi l'IRG retenu sur les salaires.\nBase légale : CTCA art. 7
+ 6-1 (LF 2024\, art. 40) et art. 79 \; CIDTA art. 129-1\nCode des taxes sur
+  le chiffre d'affaires\, édition 2026 (DGI) https://www.mfdgi.gov.dz/file
+ s/803/2026/3725/CodedesTaxessurle-Chiffred-Affaires2026fr\nCode des impôt
+ s directs et taxes assimilées\, édition 2026 (DGI) https://www.mfdgi.gov
+ .dz/files/803/2026/3726/CodedesImpotsDirectsetTaxesAssimilees2026fr\nVéri
+ fié le 22 décembre 2026\nTanbih (Auress Labs) : information tirée des t
+ extes officiels\, pas un conseil fiscal. Vérifiez auprès de votre admini
+ stration ou de votre comptable.
+CATEGORIES:Impôts (DGI)
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=fr
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Déclaration mensuelle G50 (TVA et retenues)
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Déclaration mensuelle G50 (TVA et retenues)
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:irg_ac1:2028@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20280320
+DTEND;VALUE=DATE:20280321
+SUMMARY:IRG : 1er acompte provisionnel (30 %)
+DESCRIPTION:année 2028\nBénéfices industriels et commerciaux ou non comm
+ erciaux au réel. Pas d'acompte la première année.\nBase légale : CIDTA
+  art. 355 (LF 2026\, art. 26)\nCode des impôts directs et taxes assimilé
+ es\, édition 2026 (DGI) https://www.mfdgi.gov.dz/files/803/2026/3726/Code
+ desImpotsDirectsetTaxesAssimilees2026fr\nLoi n° 25-17 portant loi de fina
+ nces pour 2026 (JO n° 88 de 2025) https://www.joradp.dz/FTP/jo-francais/2
+ 025/F2025088.pdf\nVérifié le 22 décembre 2026\nTanbih (Auress Labs) : i
+ nformation tirée des textes officiels\, pas un conseil fiscal. Vérifiez 
+ auprès de votre administration ou de votre comptable.
+CATEGORIES:Impôts (DGI)
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=fr
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:IRG : 1er acompte provisionnel (30 %)
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:IRG : 1er acompte provisionnel (30 %)
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+END:VCALENDAR

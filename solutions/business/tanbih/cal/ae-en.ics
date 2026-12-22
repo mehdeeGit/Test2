@@ -1,0 +1,296 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Auress Labs//Tanbih 1//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Tanbih · deadlines · Auto-entrepreneur (ANAE card)
+X-WR-TIMEZONE:Africa/Algiers
+X-WR-CALDESC:Tanbih (Auress Labs): information from the official texts\, no
+ t tax advice. Check with your tax office or accountant.
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:ifu_i3:2026@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20261215
+DTEND;VALUE=DATE:20261216
+SUMMARY:IFU: third instalment (split payment)
+DESCRIPTION:year 2026\nSplit payment only: the last 25 % from 1 to 15 Decem
+ ber.\nLegal basis : CIDTA art. 365 (LF 2024\, art. 26)\nCode des impôts d
+ irects et taxes assimilées\, édition 2026 (DGI) https://www.mfdgi.gov.dz
+ /files/803/2026/3726/CodedesImpotsDirectsetTaxesAssimilees2026fr\nChecked 
+ on 22 December 2026\nTanbih (Auress Labs): information from the official t
+ exts\, not tax advice. Check with your tax office or accountant.
+CATEGORIES:Tax (DGI)
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=en
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:IFU: third instalment (split payment)
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:IFU: third instalment (split payment)
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:g12bis:2026@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20270120
+DTEND;VALUE=DATE:20270121
+SUMMARY:G12 bis · IFU final return (series G no. 12 bis)
+DESCRIPTION:2026 turnover\nIFU taxpayers: the actual turnover of the past y
+ ear\; any tax above the forecast is paid on filing. New taxpayers file the
+ ir first return on this date.\nLegal basis : CIDTA art. 282 quater \; CPF 
+ art. 3 bis (LF 2026\, art. 70 et 110)\nCode des impôts directs et taxes a
+ ssimilées\, édition 2026 (DGI) https://www.mfdgi.gov.dz/files/803/2026/3
+ 726/CodedesImpotsDirectsetTaxesAssimilees2026fr\nCode des procédures fisc
+ ales\, édition 2026 (DGI) https://www.mfdgi.gov.dz/files/803/2026/3723/Co
+ dedesProceduresFiscales2026fr\nLoi n° 25-17 portant loi de finances pour 
+ 2026 (JO n° 88 de 2025) https://www.joradp.dz/FTP/jo-francais/2025/F20250
+ 88.pdf\nChecked on 22 December 2026\nTanbih (Auress Labs): information fro
+ m the official texts\, not tax advice. Check with your tax office or accou
+ ntant.
+CATEGORIES:Tax (DGI)
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=en
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:G12 bis · IFU final return (series G no. 12 bis)
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:G12 bis · IFU final return (series G no. 12 bis)
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:casnos_base:2027@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20270301
+DTEND;VALUE=DATE:20270302
+SUMMARY:CASNOS: annual contribution base return
+DESCRIPTION:2027 contribution\nSelf-employed people (traders\, craftsmen\, 
+ professionals\, company managers\, auto-entrepreneurs). Without a return\,
+  CASNOS may use last year's base plus 5 %.\nLegal basis : Décret exécuti
+ f n° 15-289\, art. 14 (décrets 22-121\, 24-49 et 26-257)\nDécret exécu
+ tif n° 15-289 (sécurité sociale des non-salariés)\, art. 14 et 15\, da
+ ns la rédaction des décrets 22-121\, 24-49 et 26-257 (JO n° 53 du 23 ju
+ illet 2026) https://joradp.dz/FTP/jo-francais/2026/F2026053.pdf\nCASNOS ht
+ tps://www.casnos.com.dz/\nChecked on 22 December 2026\nTanbih (Auress Labs
+ ): information from the official texts\, not tax advice. Check with your t
+ ax office or accountant.
+CATEGORIES:Social security
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=en
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:CASNOS: annual contribution base return
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:CASNOS: annual contribution base return
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:casnos_pay:2027@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20270630
+DTEND;VALUE=DATE:20270701
+SUMMARY:CASNOS: annual contribution payment (before 1 July)
+DESCRIPTION:2027 contribution\nDue from 1 January\, payable before 1 July (
+ before 1 October for farming only). An auto-entrepreneur may choose the fl
+ at 24\,000 DA a year.\nLegal basis : Décret exécutif n° 15-289\, art. 1
+ 4 et 15 (décrets 22-121\, 24-49 et 26-257)\nDécret exécutif n° 15-289 
+ (sécurité sociale des non-salariés)\, art. 14 et 15\, dans la rédactio
+ n des décrets 22-121\, 24-49 et 26-257 (JO n° 53 du 23 juillet 2026) htt
+ ps://joradp.dz/FTP/jo-francais/2026/F2026053.pdf\nCASNOS https://www.casno
+ s.com.dz/\nChecked on 22 December 2026\nTanbih (Auress Labs): information 
+ from the official texts\, not tax advice. Check with your tax office or ac
+ countant.
+CATEGORIES:Social security
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=en
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:CASNOS: annual contribution payment (before 1 July)
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:CASNOS: annual contribution payment (before 1 July)
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:g12:2027@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20270630
+DTEND;VALUE=DATE:20270701
+SUMMARY:G12 · IFU forecast return (series G no. 12)
+DESCRIPTION:year 2027\nIFU taxpayers\, auto-entrepreneurs included. The min
+ imum tax (10\,000 DA for an auto-entrepreneur\, 30\,000 DA otherwise) is d
+ ue by this date\; the tax is paid in full on filing\, or 50 % on filing an
+ d two instalments in September and December.\nLegal basis : CPF art. 1 (LF
+ C 2020\, art. 26 \; LF 2026\, art. 110) \; CIDTA art. 365 et 365 bis\nCode
+  des procédures fiscales\, édition 2026 (DGI) https://www.mfdgi.gov.dz/f
+ iles/803/2026/3723/CodedesProceduresFiscales2026fr\nCode des impôts direc
+ ts et taxes assimilées\, édition 2026 (DGI) https://www.mfdgi.gov.dz/fil
+ es/803/2026/3726/CodedesImpotsDirectsetTaxesAssimilees2026fr\nLoi n° 25-1
+ 7 portant loi de finances pour 2026 (JO n° 88 de 2025) https://www.joradp
+ .dz/FTP/jo-francais/2025/F2025088.pdf\nChecked on 22 December 2026\nTanbih
+  (Auress Labs): information from the official texts\, not tax advice. Chec
+ k with your tax office or accountant.
+CATEGORIES:Tax (DGI)
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=en
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:G12 · IFU forecast return (series G no. 12)
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:G12 · IFU forecast return (series G no. 12)
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ifu_i2:2027@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20270915
+DTEND;VALUE=DATE:20270916
+SUMMARY:IFU: second instalment (split payment)
+DESCRIPTION:year 2027\nOnly if you paid 50 % when filing the G12 on time: 2
+ 5 % from 1 to 15 September.\nLegal basis : CIDTA art. 365 (LF 2024\, art. 
+ 26)\nCode des impôts directs et taxes assimilées\, édition 2026 (DGI) h
+ ttps://www.mfdgi.gov.dz/files/803/2026/3726/CodedesImpotsDirectsetTaxesAss
+ imilees2026fr\nChecked on 22 December 2026\nTanbih (Auress Labs): informat
+ ion from the official texts\, not tax advice. Check with your tax office o
+ r accountant.
+CATEGORIES:Tax (DGI)
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=en
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:IFU: second instalment (split payment)
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:IFU: second instalment (split payment)
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ifu_i3:2027@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20271215
+DTEND;VALUE=DATE:20271216
+SUMMARY:IFU: third instalment (split payment)
+DESCRIPTION:year 2027\nSplit payment only: the last 25 % from 1 to 15 Decem
+ ber.\nLegal basis : CIDTA art. 365 (LF 2024\, art. 26)\nCode des impôts d
+ irects et taxes assimilées\, édition 2026 (DGI) https://www.mfdgi.gov.dz
+ /files/803/2026/3726/CodedesImpotsDirectsetTaxesAssimilees2026fr\nChecked 
+ on 22 December 2026\nTanbih (Auress Labs): information from the official t
+ exts\, not tax advice. Check with your tax office or accountant.
+CATEGORIES:Tax (DGI)
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=en
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:IFU: third instalment (split payment)
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:IFU: third instalment (split payment)
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:g12bis:2027@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20280120
+DTEND;VALUE=DATE:20280121
+SUMMARY:G12 bis · IFU final return (series G no. 12 bis)
+DESCRIPTION:2027 turnover\nIFU taxpayers: the actual turnover of the past y
+ ear\; any tax above the forecast is paid on filing. New taxpayers file the
+ ir first return on this date.\nLegal basis : CIDTA art. 282 quater \; CPF 
+ art. 3 bis (LF 2026\, art. 70 et 110)\nCode des impôts directs et taxes a
+ ssimilées\, édition 2026 (DGI) https://www.mfdgi.gov.dz/files/803/2026/3
+ 726/CodedesImpotsDirectsetTaxesAssimilees2026fr\nCode des procédures fisc
+ ales\, édition 2026 (DGI) https://www.mfdgi.gov.dz/files/803/2026/3723/Co
+ dedesProceduresFiscales2026fr\nLoi n° 25-17 portant loi de finances pour 
+ 2026 (JO n° 88 de 2025) https://www.joradp.dz/FTP/jo-francais/2025/F20250
+ 88.pdf\nChecked on 22 December 2026\nTanbih (Auress Labs): information fro
+ m the official texts\, not tax advice. Check with your tax office or accou
+ ntant.
+CATEGORIES:Tax (DGI)
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=en
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:G12 bis · IFU final return (series G no. 12 bis)
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:G12 bis · IFU final return (series G no. 12 bis)
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:casnos_base:2028@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20280301
+DTEND;VALUE=DATE:20280302
+SUMMARY:CASNOS: annual contribution base return
+DESCRIPTION:2028 contribution\nSelf-employed people (traders\, craftsmen\, 
+ professionals\, company managers\, auto-entrepreneurs). Without a return\,
+  CASNOS may use last year's base plus 5 %.\nLegal basis : Décret exécuti
+ f n° 15-289\, art. 14 (décrets 22-121\, 24-49 et 26-257)\nDécret exécu
+ tif n° 15-289 (sécurité sociale des non-salariés)\, art. 14 et 15\, da
+ ns la rédaction des décrets 22-121\, 24-49 et 26-257 (JO n° 53 du 23 ju
+ illet 2026) https://joradp.dz/FTP/jo-francais/2026/F2026053.pdf\nCASNOS ht
+ tps://www.casnos.com.dz/\nChecked on 22 December 2026\nTanbih (Auress Labs
+ ): information from the official texts\, not tax advice. Check with your t
+ ax office or accountant.
+CATEGORIES:Social security
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=en
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:CASNOS: annual contribution base return
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:CASNOS: annual contribution base return
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+END:VCALENDAR

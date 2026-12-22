@@ -1,0 +1,1132 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Auress Labs//Tanbih 1//FR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Tanbih · échéances · Commerçant ou artisan à l'IFU
+X-WR-TIMEZONE:Africa/Algiers
+X-WR-CALDESC:Tanbih (Auress Labs) : information tirée des textes officiels
+ \, pas un conseil fiscal. Vérifiez auprès de votre administration ou de 
+ votre comptable.
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:cnas_m:2026-10@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20261130
+DTEND;VALUE=DATE:20261201
+SUMMARY:CNAS : déclaration et cotisations du mois
+DESCRIPTION:pour octobre 2026\nEmployeurs de 10 salariés ou plus : dans le
+ s 30 jours qui suivent la fin du mois.\nBase légale : Loi n° 83-14\, art
+ . 21 (loi n° 86-15\, art. 118) \; majoration : art. 24\nLoi n° 83-14 du 
+ 2 juillet 1983 relative aux obligations des assujettis en matière de séc
+ urité sociale (JO n° 28 de 1983)\, modifiée par la loi n° 86-15 https:
+ //cnas.dz/fr/employeur/\nCNAS\, espace employeur https://cnas.dz/fr/employ
+ eur/\nVérifié le 22 décembre 2026\nTanbih (Auress Labs) : information t
+ irée des textes officiels\, pas un conseil fiscal. Vérifiez auprès de v
+ otre administration ou de votre comptable.
+CATEGORIES:Sécurité sociale
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=fr
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:CNAS : déclaration et cotisations du mois
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:CNAS : déclaration et cotisations du mois
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ifu_i3:2026@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20261215
+DTEND;VALUE=DATE:20261216
+SUMMARY:IFU : 3e versement (paiement fractionné)
+DESCRIPTION:année 2026\nSeulement en paiement fractionné : les derniers 2
+ 5 % du 1er au 15 décembre.\nBase légale : CIDTA art. 365 (LF 2024\, art.
+  26)\nCode des impôts directs et taxes assimilées\, édition 2026 (DGI) 
+ https://www.mfdgi.gov.dz/files/803/2026/3726/CodedesImpotsDirectsetTaxesAs
+ similees2026fr\nVérifié le 22 décembre 2026\nTanbih (Auress Labs) : inf
+ ormation tirée des textes officiels\, pas un conseil fiscal. Vérifiez au
+ près de votre administration ou de votre comptable.
+CATEGORIES:Impôts (DGI)
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=fr
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:IFU : 3e versement (paiement fractionné)
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:IFU : 3e versement (paiement fractionné)
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:cnas_m:2026-11@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20261230
+DTEND;VALUE=DATE:20261231
+SUMMARY:CNAS : déclaration et cotisations du mois
+DESCRIPTION:pour novembre 2026\nEmployeurs de 10 salariés ou plus : dans l
+ es 30 jours qui suivent la fin du mois.\nBase légale : Loi n° 83-14\, ar
+ t. 21 (loi n° 86-15\, art. 118) \; majoration : art. 24\nLoi n° 83-14 du
+  2 juillet 1983 relative aux obligations des assujettis en matière de sé
+ curité sociale (JO n° 28 de 1983)\, modifiée par la loi n° 86-15 https
+ ://cnas.dz/fr/employeur/\nCNAS\, espace employeur https://cnas.dz/fr/emplo
+ yeur/\nVérifié le 22 décembre 2026\nTanbih (Auress Labs) : information 
+ tirée des textes officiels\, pas un conseil fiscal. Vérifiez auprès de 
+ votre administration ou de votre comptable.
+CATEGORIES:Sécurité sociale
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=fr
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:CNAS : déclaration et cotisations du mois
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:CNAS : déclaration et cotisations du mois
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:g12bis:2026@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20270120
+DTEND;VALUE=DATE:20270121
+SUMMARY:G12 bis · Déclaration définitive IFU (série G n° 12 bis)
+DESCRIPTION:chiffre d'affaires 2026\nContribuables à l'IFU : le chiffre d'
+ affaires réel de l'année écoulée \; s'il dépasse le prévisionnel\, l
+ e complément d'impôt se paie au dépôt. Nouveaux contribuables : premi
+ ère déclaration à cette date.\nBase légale : CIDTA art. 282 quater \; 
+ CPF art. 3 bis (LF 2026\, art. 70 et 110)\nCode des impôts directs et tax
+ es assimilées\, édition 2026 (DGI) https://www.mfdgi.gov.dz/files/803/20
+ 26/3726/CodedesImpotsDirectsetTaxesAssimilees2026fr\nCode des procédures 
+ fiscales\, édition 2026 (DGI) https://www.mfdgi.gov.dz/files/803/2026/372
+ 3/CodedesProceduresFiscales2026fr\nLoi n° 25-17 portant loi de finances p
+ our 2026 (JO n° 88 de 2025) https://www.joradp.dz/FTP/jo-francais/2025/F2
+ 025088.pdf\nVérifié le 22 décembre 2026\nTanbih (Auress Labs) : informa
+ tion tirée des textes officiels\, pas un conseil fiscal. Vérifiez auprè
+ s de votre administration ou de votre comptable.
+CATEGORIES:Impôts (DGI)
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=fr
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:G12 bis · Déclaration définitive IFU (série G n° 12 bis)
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:G12 bis · Déclaration définitive IFU (série G n° 12 bis)
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:g50ter:2026-Q4@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20270120
+DTEND;VALUE=DATE:20270121
+SUMMARY:G50 ter · Retenues sur salaires\, versement trimestriel (IFU)
+DESCRIPTION:pour le 4e trimestre 2026\nEmployeurs relevant de l'IFU qui ret
+ iennent l'IRG sur les salaires.\nBase légale : CIDTA art. 129-1 (versemen
+ t au plus tard le 20 du mois qui suit le trimestre)\nCode des impôts dire
+ cts et taxes assimilées\, édition 2026 (DGI) https://www.mfdgi.gov.dz/fi
+ les/803/2026/3726/CodedesImpotsDirectsetTaxesAssimilees2026fr\nNote DGI n
+ ° 04 du 11 janvier 2026 : G12 bis et G50 ter au 1er mars 2026 (perturbati
+ ons Jibayatic\, Legal Doctrine) https://legal-doctrine.com/en/edition/decl
+ arations-fiscales-g12-bis-g50-et-g50-ter-mesures-exceptionnelles-liees-aux
+ -perturbations-du-systeme-jibayatic-16cd4f36585f9842a1fc7a052be0af32\nVér
+ ifié le 22 décembre 2026\nTanbih (Auress Labs) : information tirée des 
+ textes officiels\, pas un conseil fiscal. Vérifiez auprès de votre admin
+ istration ou de votre comptable.
+CATEGORIES:Impôts (DGI)
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=fr
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:G50 ter · Retenues sur salaires\, versement trimestriel (IFU)
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:G50 ter · Retenues sur salaires\, versement trimestriel (IFU)
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:cnas_das:2026@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20270130
+DTEND;VALUE=DATE:20270131
+SUMMARY:CNAS : déclaration annuelle des salaires et des salariés (DAS)
+DESCRIPTION:année 2026\nTous les employeurs : dans les 30 jours qui suiven
+ t la fin de l'année.\nTombe un week-end : aucun texte ne reporte l’éch
+ éance\, déposez avant.\nBase légale : Loi n° 83-14\, art. 14\nLoi n° 
+ 83-14 du 2 juillet 1983 relative aux obligations des assujettis en matièr
+ e de sécurité sociale (JO n° 28 de 1983)\, modifiée par la loi n° 86-
+ 15 https://cnas.dz/fr/employeur/\nCNAS\, espace employeur https://cnas.dz/
+ fr/employeur/\nVérifié le 22 décembre 2026\nTanbih (Auress Labs) : info
+ rmation tirée des textes officiels\, pas un conseil fiscal. Vérifiez aup
+ rès de votre administration ou de votre comptable.
+CATEGORIES:Sécurité sociale
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=fr
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:CNAS : déclaration annuelle des salaires et des salariés (DAS
+ )
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:CNAS : déclaration annuelle des salaires et des salariés (DAS
+ )
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:cnas_m:2026-12@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20270130
+DTEND;VALUE=DATE:20270131
+SUMMARY:CNAS : déclaration et cotisations du mois
+DESCRIPTION:pour décembre 2026\nEmployeurs de 10 salariés ou plus : dans 
+ les 30 jours qui suivent la fin du mois.\nTombe un week-end : aucun texte 
+ ne reporte l’échéance\, déposez avant.\nBase légale : Loi n° 83-14\
+ , art. 21 (loi n° 86-15\, art. 118) \; majoration : art. 24\nLoi n° 83-1
+ 4 du 2 juillet 1983 relative aux obligations des assujettis en matière de
+  sécurité sociale (JO n° 28 de 1983)\, modifiée par la loi n° 86-15 h
+ ttps://cnas.dz/fr/employeur/\nCNAS\, espace employeur https://cnas.dz/fr/e
+ mployeur/\nVérifié le 22 décembre 2026\nTanbih (Auress Labs) : informat
+ ion tirée des textes officiels\, pas un conseil fiscal. Vérifiez auprès
+  de votre administration ou de votre comptable.
+CATEGORIES:Sécurité sociale
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=fr
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:CNAS : déclaration et cotisations du mois
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:CNAS : déclaration et cotisations du mois
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ifu_opt:2027@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20270131
+DTEND;VALUE=DATE:20270201
+SUMMARY:Option pour le régime réel (avant le 1er février)
+DESCRIPTION:pour 2027\nSeulement si vous voulez quitter l'IFU : l'option es
+ t irrévocable.\nBase légale : CPF art. 3 (LFC 2020\, art. 27 \; LF 2023\
+ , art. 33)\nCode des procédures fiscales\, édition 2026 (DGI) https://ww
+ w.mfdgi.gov.dz/files/803/2026/3723/CodedesProceduresFiscales2026fr\nVérif
+ ié le 22 décembre 2026\nTanbih (Auress Labs) : information tirée des te
+ xtes officiels\, pas un conseil fiscal. Vérifiez auprès de votre adminis
+ tration ou de votre comptable.
+CATEGORIES:Impôts (DGI)
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=fr
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Option pour le régime réel (avant le 1er février)
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Option pour le régime réel (avant le 1er février)
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:casnos_base:2027@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20270301
+DTEND;VALUE=DATE:20270302
+SUMMARY:CASNOS : déclaration de l'assiette annuelle
+DESCRIPTION:cotisation 2027\nNon-salariés (commerçants\, artisans\, profe
+ ssions libérales\, gérants\, auto-entrepreneurs). Sans déclaration\, la
+  CASNOS peut retenir l'assiette de l'année précédente majorée de 5 %.\
+ nBase légale : Décret exécutif n° 15-289\, art. 14 (décrets 22-121\, 
+ 24-49 et 26-257)\nDécret exécutif n° 15-289 (sécurité sociale des non
+ -salariés)\, art. 14 et 15\, dans la rédaction des décrets 22-121\, 24-
+ 49 et 26-257 (JO n° 53 du 23 juillet 2026) https://joradp.dz/FTP/jo-franc
+ ais/2026/F2026053.pdf\nCASNOS https://www.casnos.com.dz/\nVérifié le 22 
+ décembre 2026\nTanbih (Auress Labs) : information tirée des textes offic
+ iels\, pas un conseil fiscal. Vérifiez auprès de votre administration ou
+  de votre comptable.
+CATEGORIES:Sécurité sociale
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=fr
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:CASNOS : déclaration de l'assiette annuelle
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:CASNOS : déclaration de l'assiette annuelle
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:cnas_m:2027-01@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20270302
+DTEND;VALUE=DATE:20270303
+SUMMARY:CNAS : déclaration et cotisations du mois
+DESCRIPTION:pour janvier 2027\nEmployeurs de 10 salariés ou plus : dans le
+ s 30 jours qui suivent la fin du mois.\nBase légale : Loi n° 83-14\, art
+ . 21 (loi n° 86-15\, art. 118) \; majoration : art. 24\nLoi n° 83-14 du 
+ 2 juillet 1983 relative aux obligations des assujettis en matière de séc
+ urité sociale (JO n° 28 de 1983)\, modifiée par la loi n° 86-15 https:
+ //cnas.dz/fr/employeur/\nCNAS\, espace employeur https://cnas.dz/fr/employ
+ eur/\nVérifié le 22 décembre 2026\nTanbih (Auress Labs) : information t
+ irée des textes officiels\, pas un conseil fiscal. Vérifiez auprès de v
+ otre administration ou de votre comptable.
+CATEGORIES:Sécurité sociale
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=fr
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:CNAS : déclaration et cotisations du mois
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:CNAS : déclaration et cotisations du mois
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:cnas_m:2027-02@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20270330
+DTEND;VALUE=DATE:20270331
+SUMMARY:CNAS : déclaration et cotisations du mois
+DESCRIPTION:pour février 2027\nEmployeurs de 10 salariés ou plus : dans l
+ es 30 jours qui suivent la fin du mois.\nBase légale : Loi n° 83-14\, ar
+ t. 21 (loi n° 86-15\, art. 118) \; majoration : art. 24\nLoi n° 83-14 du
+  2 juillet 1983 relative aux obligations des assujettis en matière de sé
+ curité sociale (JO n° 28 de 1983)\, modifiée par la loi n° 86-15 https
+ ://cnas.dz/fr/employeur/\nCNAS\, espace employeur https://cnas.dz/fr/emplo
+ yeur/\nVérifié le 22 décembre 2026\nTanbih (Auress Labs) : information 
+ tirée des textes officiels\, pas un conseil fiscal. Vérifiez auprès de 
+ votre administration ou de votre comptable.
+CATEGORIES:Sécurité sociale
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=fr
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:CNAS : déclaration et cotisations du mois
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:CNAS : déclaration et cotisations du mois
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:g50ter:2027-Q1@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20270420
+DTEND;VALUE=DATE:20270421
+SUMMARY:G50 ter · Retenues sur salaires\, versement trimestriel (IFU)
+DESCRIPTION:pour le 1er trimestre 2027\nEmployeurs relevant de l'IFU qui re
+ tiennent l'IRG sur les salaires.\nBase légale : CIDTA art. 129-1 (verseme
+ nt au plus tard le 20 du mois qui suit le trimestre)\nCode des impôts dir
+ ects et taxes assimilées\, édition 2026 (DGI) https://www.mfdgi.gov.dz/f
+ iles/803/2026/3726/CodedesImpotsDirectsetTaxesAssimilees2026fr\nNote DGI n
+ ° 04 du 11 janvier 2026 : G12 bis et G50 ter au 1er mars 2026 (perturbati
+ ons Jibayatic\, Legal Doctrine) https://legal-doctrine.com/en/edition/decl
+ arations-fiscales-g12-bis-g50-et-g50-ter-mesures-exceptionnelles-liees-aux
+ -perturbations-du-systeme-jibayatic-16cd4f36585f9842a1fc7a052be0af32\nVér
+ ifié le 22 décembre 2026\nTanbih (Auress Labs) : information tirée des 
+ textes officiels\, pas un conseil fiscal. Vérifiez auprès de votre admin
+ istration ou de votre comptable.
+CATEGORIES:Impôts (DGI)
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=fr
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:G50 ter · Retenues sur salaires\, versement trimestriel (IFU)
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:G50 ter · Retenues sur salaires\, versement trimestriel (IFU)
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:cnas_m:2027-03@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20270430
+DTEND;VALUE=DATE:20270501
+SUMMARY:CNAS : déclaration et cotisations du mois
+DESCRIPTION:pour mars 2027\nEmployeurs de 10 salariés ou plus : dans les 3
+ 0 jours qui suivent la fin du mois.\nTombe un week-end : aucun texte ne re
+ porte l’échéance\, déposez avant.\nBase légale : Loi n° 83-14\, art
+ . 21 (loi n° 86-15\, art. 118) \; majoration : art. 24\nLoi n° 83-14 du 
+ 2 juillet 1983 relative aux obligations des assujettis en matière de séc
+ urité sociale (JO n° 28 de 1983)\, modifiée par la loi n° 86-15 https:
+ //cnas.dz/fr/employeur/\nCNAS\, espace employeur https://cnas.dz/fr/employ
+ eur/\nVérifié le 22 décembre 2026\nTanbih (Auress Labs) : information t
+ irée des textes officiels\, pas un conseil fiscal. Vérifiez auprès de v
+ otre administration ou de votre comptable.
+CATEGORIES:Sécurité sociale
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=fr
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:CNAS : déclaration et cotisations du mois
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:CNAS : déclaration et cotisations du mois
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:cnas_m:2027-04@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20270530
+DTEND;VALUE=DATE:20270531
+SUMMARY:CNAS : déclaration et cotisations du mois
+DESCRIPTION:pour avril 2027\nEmployeurs de 10 salariés ou plus : dans les 
+ 30 jours qui suivent la fin du mois.\nBase légale : Loi n° 83-14\, art. 
+ 21 (loi n° 86-15\, art. 118) \; majoration : art. 24\nLoi n° 83-14 du 2 
+ juillet 1983 relative aux obligations des assujettis en matière de sécur
+ ité sociale (JO n° 28 de 1983)\, modifiée par la loi n° 86-15 https://
+ cnas.dz/fr/employeur/\nCNAS\, espace employeur https://cnas.dz/fr/employeu
+ r/\nVérifié le 22 décembre 2026\nTanbih (Auress Labs) : information tir
+ ée des textes officiels\, pas un conseil fiscal. Vérifiez auprès de vot
+ re administration ou de votre comptable.
+CATEGORIES:Sécurité sociale
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=fr
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:CNAS : déclaration et cotisations du mois
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:CNAS : déclaration et cotisations du mois
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:casnos_pay:2027@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20270630
+DTEND;VALUE=DATE:20270701
+SUMMARY:CASNOS : paiement de la cotisation annuelle (avant le 1er juillet)
+DESCRIPTION:cotisation 2027\nExigible au 1er janvier\, payable avant le 1er
+  juillet (avant le 1er octobre pour une activité uniquement agricole). L'
+ auto-entrepreneur peut choisir la cotisation forfaitaire de 24 000 DA par 
+ an.\nBase légale : Décret exécutif n° 15-289\, art. 14 et 15 (décrets
+  22-121\, 24-49 et 26-257)\nDécret exécutif n° 15-289 (sécurité socia
+ le des non-salariés)\, art. 14 et 15\, dans la rédaction des décrets 22
+ -121\, 24-49 et 26-257 (JO n° 53 du 23 juillet 2026) https://joradp.dz/FT
+ P/jo-francais/2026/F2026053.pdf\nCASNOS https://www.casnos.com.dz/\nVérif
+ ié le 22 décembre 2026\nTanbih (Auress Labs) : information tirée des te
+ xtes officiels\, pas un conseil fiscal. Vérifiez auprès de votre adminis
+ tration ou de votre comptable.
+CATEGORIES:Sécurité sociale
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=fr
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:CASNOS : paiement de la cotisation annuelle (avant le 1er juill
+ et)
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:CASNOS : paiement de la cotisation annuelle (avant le 1er juill
+ et)
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:cnas_m:2027-05@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20270630
+DTEND;VALUE=DATE:20270701
+SUMMARY:CNAS : déclaration et cotisations du mois
+DESCRIPTION:pour mai 2027\nEmployeurs de 10 salariés ou plus : dans les 30
+  jours qui suivent la fin du mois.\nBase légale : Loi n° 83-14\, art. 21
+  (loi n° 86-15\, art. 118) \; majoration : art. 24\nLoi n° 83-14 du 2 ju
+ illet 1983 relative aux obligations des assujettis en matière de sécurit
+ é sociale (JO n° 28 de 1983)\, modifiée par la loi n° 86-15 https://cn
+ as.dz/fr/employeur/\nCNAS\, espace employeur https://cnas.dz/fr/employeur/
+ \nVérifié le 22 décembre 2026\nTanbih (Auress Labs) : information tiré
+ e des textes officiels\, pas un conseil fiscal. Vérifiez auprès de votre
+  administration ou de votre comptable.
+CATEGORIES:Sécurité sociale
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=fr
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:CNAS : déclaration et cotisations du mois
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:CNAS : déclaration et cotisations du mois
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:g12:2027@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20270630
+DTEND;VALUE=DATE:20270701
+SUMMARY:G12 · Déclaration prévisionnelle IFU (série G n° 12)
+DESCRIPTION:année 2027\nContribuables à l'IFU\, auto-entrepreneurs compri
+ s. Le minimum d'imposition (10 000 DA pour l'auto-entrepreneur\, 30 000 DA
+  sinon) est payé au plus tard à cette date \; l'impôt se paie en entier
+  au dépôt\, ou 50 % au dépôt puis deux versements en septembre et déc
+ embre.\nBase légale : CPF art. 1 (LFC 2020\, art. 26 \; LF 2026\, art. 11
+ 0) \; CIDTA art. 365 et 365 bis\nCode des procédures fiscales\, édition 
+ 2026 (DGI) https://www.mfdgi.gov.dz/files/803/2026/3723/CodedesProceduresF
+ iscales2026fr\nCode des impôts directs et taxes assimilées\, édition 20
+ 26 (DGI) https://www.mfdgi.gov.dz/files/803/2026/3726/CodedesImpotsDirects
+ etTaxesAssimilees2026fr\nLoi n° 25-17 portant loi de finances pour 2026 (
+ JO n° 88 de 2025) https://www.joradp.dz/FTP/jo-francais/2025/F2025088.pdf
+ \nVérifié le 22 décembre 2026\nTanbih (Auress Labs) : information tiré
+ e des textes officiels\, pas un conseil fiscal. Vérifiez auprès de votre
+  administration ou de votre comptable.
+CATEGORIES:Impôts (DGI)
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=fr
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:G12 · Déclaration prévisionnelle IFU (série G n° 12)
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:G12 · Déclaration prévisionnelle IFU (série G n° 12)
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:g50ter:2027-Q2@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20270720
+DTEND;VALUE=DATE:20270721
+SUMMARY:G50 ter · Retenues sur salaires\, versement trimestriel (IFU)
+DESCRIPTION:pour le 2e trimestre 2027\nEmployeurs relevant de l'IFU qui ret
+ iennent l'IRG sur les salaires.\nBase légale : CIDTA art. 129-1 (versemen
+ t au plus tard le 20 du mois qui suit le trimestre)\nCode des impôts dire
+ cts et taxes assimilées\, édition 2026 (DGI) https://www.mfdgi.gov.dz/fi
+ les/803/2026/3726/CodedesImpotsDirectsetTaxesAssimilees2026fr\nNote DGI n
+ ° 04 du 11 janvier 2026 : G12 bis et G50 ter au 1er mars 2026 (perturbati
+ ons Jibayatic\, Legal Doctrine) https://legal-doctrine.com/en/edition/decl
+ arations-fiscales-g12-bis-g50-et-g50-ter-mesures-exceptionnelles-liees-aux
+ -perturbations-du-systeme-jibayatic-16cd4f36585f9842a1fc7a052be0af32\nVér
+ ifié le 22 décembre 2026\nTanbih (Auress Labs) : information tirée des 
+ textes officiels\, pas un conseil fiscal. Vérifiez auprès de votre admin
+ istration ou de votre comptable.
+CATEGORIES:Impôts (DGI)
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=fr
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:G50 ter · Retenues sur salaires\, versement trimestriel (IFU)
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:G50 ter · Retenues sur salaires\, versement trimestriel (IFU)
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:cnas_m:2027-06@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20270730
+DTEND;VALUE=DATE:20270731
+SUMMARY:CNAS : déclaration et cotisations du mois
+DESCRIPTION:pour juin 2027\nEmployeurs de 10 salariés ou plus : dans les 3
+ 0 jours qui suivent la fin du mois.\nTombe un week-end : aucun texte ne re
+ porte l’échéance\, déposez avant.\nBase légale : Loi n° 83-14\, art
+ . 21 (loi n° 86-15\, art. 118) \; majoration : art. 24\nLoi n° 83-14 du 
+ 2 juillet 1983 relative aux obligations des assujettis en matière de séc
+ urité sociale (JO n° 28 de 1983)\, modifiée par la loi n° 86-15 https:
+ //cnas.dz/fr/employeur/\nCNAS\, espace employeur https://cnas.dz/fr/employ
+ eur/\nVérifié le 22 décembre 2026\nTanbih (Auress Labs) : information t
+ irée des textes officiels\, pas un conseil fiscal. Vérifiez auprès de v
+ otre administration ou de votre comptable.
+CATEGORIES:Sécurité sociale
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=fr
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:CNAS : déclaration et cotisations du mois
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:CNAS : déclaration et cotisations du mois
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:cnas_m:2027-07@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20270830
+DTEND;VALUE=DATE:20270831
+SUMMARY:CNAS : déclaration et cotisations du mois
+DESCRIPTION:pour juillet 2027\nEmployeurs de 10 salariés ou plus : dans le
+ s 30 jours qui suivent la fin du mois.\nBase légale : Loi n° 83-14\, art
+ . 21 (loi n° 86-15\, art. 118) \; majoration : art. 24\nLoi n° 83-14 du 
+ 2 juillet 1983 relative aux obligations des assujettis en matière de séc
+ urité sociale (JO n° 28 de 1983)\, modifiée par la loi n° 86-15 https:
+ //cnas.dz/fr/employeur/\nCNAS\, espace employeur https://cnas.dz/fr/employ
+ eur/\nVérifié le 22 décembre 2026\nTanbih (Auress Labs) : information t
+ irée des textes officiels\, pas un conseil fiscal. Vérifiez auprès de v
+ otre administration ou de votre comptable.
+CATEGORIES:Sécurité sociale
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=fr
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:CNAS : déclaration et cotisations du mois
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:CNAS : déclaration et cotisations du mois
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ifu_i2:2027@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20270915
+DTEND;VALUE=DATE:20270916
+SUMMARY:IFU : 2e versement (paiement fractionné)
+DESCRIPTION:année 2027\nSeulement si vous avez choisi de payer 50 % au dé
+ pôt de la G12 dans le délai : 25 % du 1er au 15 septembre.\nBase légale
+  : CIDTA art. 365 (LF 2024\, art. 26)\nCode des impôts directs et taxes a
+ ssimilées\, édition 2026 (DGI) https://www.mfdgi.gov.dz/files/803/2026/3
+ 726/CodedesImpotsDirectsetTaxesAssimilees2026fr\nVérifié le 22 décembre
+  2026\nTanbih (Auress Labs) : information tirée des textes officiels\, pa
+ s un conseil fiscal. Vérifiez auprès de votre administration ou de votre
+  comptable.
+CATEGORIES:Impôts (DGI)
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=fr
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:IFU : 2e versement (paiement fractionné)
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:IFU : 2e versement (paiement fractionné)
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:cnas_m:2027-08@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20270930
+DTEND;VALUE=DATE:20271001
+SUMMARY:CNAS : déclaration et cotisations du mois
+DESCRIPTION:pour août 2027\nEmployeurs de 10 salariés ou plus : dans les 
+ 30 jours qui suivent la fin du mois.\nBase légale : Loi n° 83-14\, art. 
+ 21 (loi n° 86-15\, art. 118) \; majoration : art. 24\nLoi n° 83-14 du 2 
+ juillet 1983 relative aux obligations des assujettis en matière de sécur
+ ité sociale (JO n° 28 de 1983)\, modifiée par la loi n° 86-15 https://
+ cnas.dz/fr/employeur/\nCNAS\, espace employeur https://cnas.dz/fr/employeu
+ r/\nVérifié le 22 décembre 2026\nTanbih (Auress Labs) : information tir
+ ée des textes officiels\, pas un conseil fiscal. Vérifiez auprès de vot
+ re administration ou de votre comptable.
+CATEGORIES:Sécurité sociale
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=fr
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:CNAS : déclaration et cotisations du mois
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:CNAS : déclaration et cotisations du mois
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:g50ter:2027-Q3@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20271020
+DTEND;VALUE=DATE:20271021
+SUMMARY:G50 ter · Retenues sur salaires\, versement trimestriel (IFU)
+DESCRIPTION:pour le 3e trimestre 2027\nEmployeurs relevant de l'IFU qui ret
+ iennent l'IRG sur les salaires.\nBase légale : CIDTA art. 129-1 (versemen
+ t au plus tard le 20 du mois qui suit le trimestre)\nCode des impôts dire
+ cts et taxes assimilées\, édition 2026 (DGI) https://www.mfdgi.gov.dz/fi
+ les/803/2026/3726/CodedesImpotsDirectsetTaxesAssimilees2026fr\nNote DGI n
+ ° 04 du 11 janvier 2026 : G12 bis et G50 ter au 1er mars 2026 (perturbati
+ ons Jibayatic\, Legal Doctrine) https://legal-doctrine.com/en/edition/decl
+ arations-fiscales-g12-bis-g50-et-g50-ter-mesures-exceptionnelles-liees-aux
+ -perturbations-du-systeme-jibayatic-16cd4f36585f9842a1fc7a052be0af32\nVér
+ ifié le 22 décembre 2026\nTanbih (Auress Labs) : information tirée des 
+ textes officiels\, pas un conseil fiscal. Vérifiez auprès de votre admin
+ istration ou de votre comptable.
+CATEGORIES:Impôts (DGI)
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=fr
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:G50 ter · Retenues sur salaires\, versement trimestriel (IFU)
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:G50 ter · Retenues sur salaires\, versement trimestriel (IFU)
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:cnas_m:2027-09@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20271030
+DTEND;VALUE=DATE:20271031
+SUMMARY:CNAS : déclaration et cotisations du mois
+DESCRIPTION:pour septembre 2027\nEmployeurs de 10 salariés ou plus : dans 
+ les 30 jours qui suivent la fin du mois.\nTombe un week-end : aucun texte 
+ ne reporte l’échéance\, déposez avant.\nBase légale : Loi n° 83-14\
+ , art. 21 (loi n° 86-15\, art. 118) \; majoration : art. 24\nLoi n° 83-1
+ 4 du 2 juillet 1983 relative aux obligations des assujettis en matière de
+  sécurité sociale (JO n° 28 de 1983)\, modifiée par la loi n° 86-15 h
+ ttps://cnas.dz/fr/employeur/\nCNAS\, espace employeur https://cnas.dz/fr/e
+ mployeur/\nVérifié le 22 décembre 2026\nTanbih (Auress Labs) : informat
+ ion tirée des textes officiels\, pas un conseil fiscal. Vérifiez auprès
+  de votre administration ou de votre comptable.
+CATEGORIES:Sécurité sociale
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=fr
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:CNAS : déclaration et cotisations du mois
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:CNAS : déclaration et cotisations du mois
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:cnas_m:2027-10@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20271130
+DTEND;VALUE=DATE:20271201
+SUMMARY:CNAS : déclaration et cotisations du mois
+DESCRIPTION:pour octobre 2027\nEmployeurs de 10 salariés ou plus : dans le
+ s 30 jours qui suivent la fin du mois.\nBase légale : Loi n° 83-14\, art
+ . 21 (loi n° 86-15\, art. 118) \; majoration : art. 24\nLoi n° 83-14 du 
+ 2 juillet 1983 relative aux obligations des assujettis en matière de séc
+ urité sociale (JO n° 28 de 1983)\, modifiée par la loi n° 86-15 https:
+ //cnas.dz/fr/employeur/\nCNAS\, espace employeur https://cnas.dz/fr/employ
+ eur/\nVérifié le 22 décembre 2026\nTanbih (Auress Labs) : information t
+ irée des textes officiels\, pas un conseil fiscal. Vérifiez auprès de v
+ otre administration ou de votre comptable.
+CATEGORIES:Sécurité sociale
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=fr
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:CNAS : déclaration et cotisations du mois
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:CNAS : déclaration et cotisations du mois
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ifu_i3:2027@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20271215
+DTEND;VALUE=DATE:20271216
+SUMMARY:IFU : 3e versement (paiement fractionné)
+DESCRIPTION:année 2027\nSeulement en paiement fractionné : les derniers 2
+ 5 % du 1er au 15 décembre.\nBase légale : CIDTA art. 365 (LF 2024\, art.
+  26)\nCode des impôts directs et taxes assimilées\, édition 2026 (DGI) 
+ https://www.mfdgi.gov.dz/files/803/2026/3726/CodedesImpotsDirectsetTaxesAs
+ similees2026fr\nVérifié le 22 décembre 2026\nTanbih (Auress Labs) : inf
+ ormation tirée des textes officiels\, pas un conseil fiscal. Vérifiez au
+ près de votre administration ou de votre comptable.
+CATEGORIES:Impôts (DGI)
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=fr
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:IFU : 3e versement (paiement fractionné)
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:IFU : 3e versement (paiement fractionné)
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:cnas_m:2027-11@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20271230
+DTEND;VALUE=DATE:20271231
+SUMMARY:CNAS : déclaration et cotisations du mois
+DESCRIPTION:pour novembre 2027\nEmployeurs de 10 salariés ou plus : dans l
+ es 30 jours qui suivent la fin du mois.\nBase légale : Loi n° 83-14\, ar
+ t. 21 (loi n° 86-15\, art. 118) \; majoration : art. 24\nLoi n° 83-14 du
+  2 juillet 1983 relative aux obligations des assujettis en matière de sé
+ curité sociale (JO n° 28 de 1983)\, modifiée par la loi n° 86-15 https
+ ://cnas.dz/fr/employeur/\nCNAS\, espace employeur https://cnas.dz/fr/emplo
+ yeur/\nVérifié le 22 décembre 2026\nTanbih (Auress Labs) : information 
+ tirée des textes officiels\, pas un conseil fiscal. Vérifiez auprès de 
+ votre administration ou de votre comptable.
+CATEGORIES:Sécurité sociale
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=fr
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:CNAS : déclaration et cotisations du mois
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:CNAS : déclaration et cotisations du mois
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:g12bis:2027@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20280120
+DTEND;VALUE=DATE:20280121
+SUMMARY:G12 bis · Déclaration définitive IFU (série G n° 12 bis)
+DESCRIPTION:chiffre d'affaires 2027\nContribuables à l'IFU : le chiffre d'
+ affaires réel de l'année écoulée \; s'il dépasse le prévisionnel\, l
+ e complément d'impôt se paie au dépôt. Nouveaux contribuables : premi
+ ère déclaration à cette date.\nBase légale : CIDTA art. 282 quater \; 
+ CPF art. 3 bis (LF 2026\, art. 70 et 110)\nCode des impôts directs et tax
+ es assimilées\, édition 2026 (DGI) https://www.mfdgi.gov.dz/files/803/20
+ 26/3726/CodedesImpotsDirectsetTaxesAssimilees2026fr\nCode des procédures 
+ fiscales\, édition 2026 (DGI) https://www.mfdgi.gov.dz/files/803/2026/372
+ 3/CodedesProceduresFiscales2026fr\nLoi n° 25-17 portant loi de finances p
+ our 2026 (JO n° 88 de 2025) https://www.joradp.dz/FTP/jo-francais/2025/F2
+ 025088.pdf\nVérifié le 22 décembre 2026\nTanbih (Auress Labs) : informa
+ tion tirée des textes officiels\, pas un conseil fiscal. Vérifiez auprè
+ s de votre administration ou de votre comptable.
+CATEGORIES:Impôts (DGI)
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=fr
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:G12 bis · Déclaration définitive IFU (série G n° 12 bis)
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:G12 bis · Déclaration définitive IFU (série G n° 12 bis)
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:g50ter:2027-Q4@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20280120
+DTEND;VALUE=DATE:20280121
+SUMMARY:G50 ter · Retenues sur salaires\, versement trimestriel (IFU)
+DESCRIPTION:pour le 4e trimestre 2027\nEmployeurs relevant de l'IFU qui ret
+ iennent l'IRG sur les salaires.\nBase légale : CIDTA art. 129-1 (versemen
+ t au plus tard le 20 du mois qui suit le trimestre)\nCode des impôts dire
+ cts et taxes assimilées\, édition 2026 (DGI) https://www.mfdgi.gov.dz/fi
+ les/803/2026/3726/CodedesImpotsDirectsetTaxesAssimilees2026fr\nNote DGI n
+ ° 04 du 11 janvier 2026 : G12 bis et G50 ter au 1er mars 2026 (perturbati
+ ons Jibayatic\, Legal Doctrine) https://legal-doctrine.com/en/edition/decl
+ arations-fiscales-g12-bis-g50-et-g50-ter-mesures-exceptionnelles-liees-aux
+ -perturbations-du-systeme-jibayatic-16cd4f36585f9842a1fc7a052be0af32\nVér
+ ifié le 22 décembre 2026\nTanbih (Auress Labs) : information tirée des 
+ textes officiels\, pas un conseil fiscal. Vérifiez auprès de votre admin
+ istration ou de votre comptable.
+CATEGORIES:Impôts (DGI)
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=fr
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:G50 ter · Retenues sur salaires\, versement trimestriel (IFU)
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:G50 ter · Retenues sur salaires\, versement trimestriel (IFU)
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:cnas_das:2027@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20280130
+DTEND;VALUE=DATE:20280131
+SUMMARY:CNAS : déclaration annuelle des salaires et des salariés (DAS)
+DESCRIPTION:année 2027\nTous les employeurs : dans les 30 jours qui suiven
+ t la fin de l'année.\nBase légale : Loi n° 83-14\, art. 14\nLoi n° 83-
+ 14 du 2 juillet 1983 relative aux obligations des assujettis en matière d
+ e sécurité sociale (JO n° 28 de 1983)\, modifiée par la loi n° 86-15 
+ https://cnas.dz/fr/employeur/\nCNAS\, espace employeur https://cnas.dz/fr/
+ employeur/\nVérifié le 22 décembre 2026\nTanbih (Auress Labs) : informa
+ tion tirée des textes officiels\, pas un conseil fiscal. Vérifiez auprè
+ s de votre administration ou de votre comptable.
+CATEGORIES:Sécurité sociale
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=fr
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:CNAS : déclaration annuelle des salaires et des salariés (DAS
+ )
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:CNAS : déclaration annuelle des salaires et des salariés (DAS
+ )
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:cnas_m:2027-12@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20280130
+DTEND;VALUE=DATE:20280131
+SUMMARY:CNAS : déclaration et cotisations du mois
+DESCRIPTION:pour décembre 2027\nEmployeurs de 10 salariés ou plus : dans 
+ les 30 jours qui suivent la fin du mois.\nBase légale : Loi n° 83-14\, a
+ rt. 21 (loi n° 86-15\, art. 118) \; majoration : art. 24\nLoi n° 83-14 d
+ u 2 juillet 1983 relative aux obligations des assujettis en matière de s
+ écurité sociale (JO n° 28 de 1983)\, modifiée par la loi n° 86-15 htt
+ ps://cnas.dz/fr/employeur/\nCNAS\, espace employeur https://cnas.dz/fr/emp
+ loyeur/\nVérifié le 22 décembre 2026\nTanbih (Auress Labs) : informatio
+ n tirée des textes officiels\, pas un conseil fiscal. Vérifiez auprès d
+ e votre administration ou de votre comptable.
+CATEGORIES:Sécurité sociale
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=fr
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:CNAS : déclaration et cotisations du mois
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:CNAS : déclaration et cotisations du mois
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ifu_opt:2028@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20280131
+DTEND;VALUE=DATE:20280201
+SUMMARY:Option pour le régime réel (avant le 1er février)
+DESCRIPTION:pour 2028\nSeulement si vous voulez quitter l'IFU : l'option es
+ t irrévocable.\nBase légale : CPF art. 3 (LFC 2020\, art. 27 \; LF 2023\
+ , art. 33)\nCode des procédures fiscales\, édition 2026 (DGI) https://ww
+ w.mfdgi.gov.dz/files/803/2026/3723/CodedesProceduresFiscales2026fr\nVérif
+ ié le 22 décembre 2026\nTanbih (Auress Labs) : information tirée des te
+ xtes officiels\, pas un conseil fiscal. Vérifiez auprès de votre adminis
+ tration ou de votre comptable.
+CATEGORIES:Impôts (DGI)
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=fr
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Option pour le régime réel (avant le 1er février)
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Option pour le régime réel (avant le 1er février)
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:casnos_base:2028@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20280301
+DTEND;VALUE=DATE:20280302
+SUMMARY:CASNOS : déclaration de l'assiette annuelle
+DESCRIPTION:cotisation 2028\nNon-salariés (commerçants\, artisans\, profe
+ ssions libérales\, gérants\, auto-entrepreneurs). Sans déclaration\, la
+  CASNOS peut retenir l'assiette de l'année précédente majorée de 5 %.\
+ nBase légale : Décret exécutif n° 15-289\, art. 14 (décrets 22-121\, 
+ 24-49 et 26-257)\nDécret exécutif n° 15-289 (sécurité sociale des non
+ -salariés)\, art. 14 et 15\, dans la rédaction des décrets 22-121\, 24-
+ 49 et 26-257 (JO n° 53 du 23 juillet 2026) https://joradp.dz/FTP/jo-franc
+ ais/2026/F2026053.pdf\nCASNOS https://www.casnos.com.dz/\nVérifié le 22 
+ décembre 2026\nTanbih (Auress Labs) : information tirée des textes offic
+ iels\, pas un conseil fiscal. Vérifiez auprès de votre administration ou
+  de votre comptable.
+CATEGORIES:Sécurité sociale
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=fr
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:CASNOS : déclaration de l'assiette annuelle
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:CASNOS : déclaration de l'assiette annuelle
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:cnas_m:2028-01@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20280301
+DTEND;VALUE=DATE:20280302
+SUMMARY:CNAS : déclaration et cotisations du mois
+DESCRIPTION:pour janvier 2028\nEmployeurs de 10 salariés ou plus : dans le
+ s 30 jours qui suivent la fin du mois.\nBase légale : Loi n° 83-14\, art
+ . 21 (loi n° 86-15\, art. 118) \; majoration : art. 24\nLoi n° 83-14 du 
+ 2 juillet 1983 relative aux obligations des assujettis en matière de séc
+ urité sociale (JO n° 28 de 1983)\, modifiée par la loi n° 86-15 https:
+ //cnas.dz/fr/employeur/\nCNAS\, espace employeur https://cnas.dz/fr/employ
+ eur/\nVérifié le 22 décembre 2026\nTanbih (Auress Labs) : information t
+ irée des textes officiels\, pas un conseil fiscal. Vérifiez auprès de v
+ otre administration ou de votre comptable.
+CATEGORIES:Sécurité sociale
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=fr
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:CNAS : déclaration et cotisations du mois
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:CNAS : déclaration et cotisations du mois
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:cnas_m:2028-02@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20280330
+DTEND;VALUE=DATE:20280331
+SUMMARY:CNAS : déclaration et cotisations du mois
+DESCRIPTION:pour février 2028\nEmployeurs de 10 salariés ou plus : dans l
+ es 30 jours qui suivent la fin du mois.\nBase légale : Loi n° 83-14\, ar
+ t. 21 (loi n° 86-15\, art. 118) \; majoration : art. 24\nLoi n° 83-14 du
+  2 juillet 1983 relative aux obligations des assujettis en matière de sé
+ curité sociale (JO n° 28 de 1983)\, modifiée par la loi n° 86-15 https
+ ://cnas.dz/fr/employeur/\nCNAS\, espace employeur https://cnas.dz/fr/emplo
+ yeur/\nVérifié le 22 décembre 2026\nTanbih (Auress Labs) : information 
+ tirée des textes officiels\, pas un conseil fiscal. Vérifiez auprès de 
+ votre administration ou de votre comptable.
+CATEGORIES:Sécurité sociale
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=fr
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:CNAS : déclaration et cotisations du mois
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:CNAS : déclaration et cotisations du mois
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+END:VCALENDAR

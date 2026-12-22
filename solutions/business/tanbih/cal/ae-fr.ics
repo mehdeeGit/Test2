@@ -1,0 +1,308 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Auress Labs//Tanbih 1//FR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Tanbih · échéances · Auto-entrepreneur (carte ANAE)
+X-WR-TIMEZONE:Africa/Algiers
+X-WR-CALDESC:Tanbih (Auress Labs) : information tirée des textes officiels
+ \, pas un conseil fiscal. Vérifiez auprès de votre administration ou de 
+ votre comptable.
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:ifu_i3:2026@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20261215
+DTEND;VALUE=DATE:20261216
+SUMMARY:IFU : 3e versement (paiement fractionné)
+DESCRIPTION:année 2026\nSeulement en paiement fractionné : les derniers 2
+ 5 % du 1er au 15 décembre.\nBase légale : CIDTA art. 365 (LF 2024\, art.
+  26)\nCode des impôts directs et taxes assimilées\, édition 2026 (DGI) 
+ https://www.mfdgi.gov.dz/files/803/2026/3726/CodedesImpotsDirectsetTaxesAs
+ similees2026fr\nVérifié le 22 décembre 2026\nTanbih (Auress Labs) : inf
+ ormation tirée des textes officiels\, pas un conseil fiscal. Vérifiez au
+ près de votre administration ou de votre comptable.
+CATEGORIES:Impôts (DGI)
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=fr
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:IFU : 3e versement (paiement fractionné)
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:IFU : 3e versement (paiement fractionné)
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:g12bis:2026@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20270120
+DTEND;VALUE=DATE:20270121
+SUMMARY:G12 bis · Déclaration définitive IFU (série G n° 12 bis)
+DESCRIPTION:chiffre d'affaires 2026\nContribuables à l'IFU : le chiffre d'
+ affaires réel de l'année écoulée \; s'il dépasse le prévisionnel\, l
+ e complément d'impôt se paie au dépôt. Nouveaux contribuables : premi
+ ère déclaration à cette date.\nBase légale : CIDTA art. 282 quater \; 
+ CPF art. 3 bis (LF 2026\, art. 70 et 110)\nCode des impôts directs et tax
+ es assimilées\, édition 2026 (DGI) https://www.mfdgi.gov.dz/files/803/20
+ 26/3726/CodedesImpotsDirectsetTaxesAssimilees2026fr\nCode des procédures 
+ fiscales\, édition 2026 (DGI) https://www.mfdgi.gov.dz/files/803/2026/372
+ 3/CodedesProceduresFiscales2026fr\nLoi n° 25-17 portant loi de finances p
+ our 2026 (JO n° 88 de 2025) https://www.joradp.dz/FTP/jo-francais/2025/F2
+ 025088.pdf\nVérifié le 22 décembre 2026\nTanbih (Auress Labs) : informa
+ tion tirée des textes officiels\, pas un conseil fiscal. Vérifiez auprè
+ s de votre administration ou de votre comptable.
+CATEGORIES:Impôts (DGI)
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=fr
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:G12 bis · Déclaration définitive IFU (série G n° 12 bis)
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:G12 bis · Déclaration définitive IFU (série G n° 12 bis)
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:casnos_base:2027@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20270301
+DTEND;VALUE=DATE:20270302
+SUMMARY:CASNOS : déclaration de l'assiette annuelle
+DESCRIPTION:cotisation 2027\nNon-salariés (commerçants\, artisans\, profe
+ ssions libérales\, gérants\, auto-entrepreneurs). Sans déclaration\, la
+  CASNOS peut retenir l'assiette de l'année précédente majorée de 5 %.\
+ nBase légale : Décret exécutif n° 15-289\, art. 14 (décrets 22-121\, 
+ 24-49 et 26-257)\nDécret exécutif n° 15-289 (sécurité sociale des non
+ -salariés)\, art. 14 et 15\, dans la rédaction des décrets 22-121\, 24-
+ 49 et 26-257 (JO n° 53 du 23 juillet 2026) https://joradp.dz/FTP/jo-franc
+ ais/2026/F2026053.pdf\nCASNOS https://www.casnos.com.dz/\nVérifié le 22 
+ décembre 2026\nTanbih (Auress Labs) : information tirée des textes offic
+ iels\, pas un conseil fiscal. Vérifiez auprès de votre administration ou
+  de votre comptable.
+CATEGORIES:Sécurité sociale
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=fr
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:CASNOS : déclaration de l'assiette annuelle
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:CASNOS : déclaration de l'assiette annuelle
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:casnos_pay:2027@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20270630
+DTEND;VALUE=DATE:20270701
+SUMMARY:CASNOS : paiement de la cotisation annuelle (avant le 1er juillet)
+DESCRIPTION:cotisation 2027\nExigible au 1er janvier\, payable avant le 1er
+  juillet (avant le 1er octobre pour une activité uniquement agricole). L'
+ auto-entrepreneur peut choisir la cotisation forfaitaire de 24 000 DA par 
+ an.\nBase légale : Décret exécutif n° 15-289\, art. 14 et 15 (décrets
+  22-121\, 24-49 et 26-257)\nDécret exécutif n° 15-289 (sécurité socia
+ le des non-salariés)\, art. 14 et 15\, dans la rédaction des décrets 22
+ -121\, 24-49 et 26-257 (JO n° 53 du 23 juillet 2026) https://joradp.dz/FT
+ P/jo-francais/2026/F2026053.pdf\nCASNOS https://www.casnos.com.dz/\nVérif
+ ié le 22 décembre 2026\nTanbih (Auress Labs) : information tirée des te
+ xtes officiels\, pas un conseil fiscal. Vérifiez auprès de votre adminis
+ tration ou de votre comptable.
+CATEGORIES:Sécurité sociale
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=fr
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:CASNOS : paiement de la cotisation annuelle (avant le 1er juill
+ et)
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:CASNOS : paiement de la cotisation annuelle (avant le 1er juill
+ et)
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:g12:2027@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20270630
+DTEND;VALUE=DATE:20270701
+SUMMARY:G12 · Déclaration prévisionnelle IFU (série G n° 12)
+DESCRIPTION:année 2027\nContribuables à l'IFU\, auto-entrepreneurs compri
+ s. Le minimum d'imposition (10 000 DA pour l'auto-entrepreneur\, 30 000 DA
+  sinon) est payé au plus tard à cette date \; l'impôt se paie en entier
+  au dépôt\, ou 50 % au dépôt puis deux versements en septembre et déc
+ embre.\nBase légale : CPF art. 1 (LFC 2020\, art. 26 \; LF 2026\, art. 11
+ 0) \; CIDTA art. 365 et 365 bis\nCode des procédures fiscales\, édition 
+ 2026 (DGI) https://www.mfdgi.gov.dz/files/803/2026/3723/CodedesProceduresF
+ iscales2026fr\nCode des impôts directs et taxes assimilées\, édition 20
+ 26 (DGI) https://www.mfdgi.gov.dz/files/803/2026/3726/CodedesImpotsDirects
+ etTaxesAssimilees2026fr\nLoi n° 25-17 portant loi de finances pour 2026 (
+ JO n° 88 de 2025) https://www.joradp.dz/FTP/jo-francais/2025/F2025088.pdf
+ \nVérifié le 22 décembre 2026\nTanbih (Auress Labs) : information tiré
+ e des textes officiels\, pas un conseil fiscal. Vérifiez auprès de votre
+  administration ou de votre comptable.
+CATEGORIES:Impôts (DGI)
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=fr
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:G12 · Déclaration prévisionnelle IFU (série G n° 12)
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:G12 · Déclaration prévisionnelle IFU (série G n° 12)
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ifu_i2:2027@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20270915
+DTEND;VALUE=DATE:20270916
+SUMMARY:IFU : 2e versement (paiement fractionné)
+DESCRIPTION:année 2027\nSeulement si vous avez choisi de payer 50 % au dé
+ pôt de la G12 dans le délai : 25 % du 1er au 15 septembre.\nBase légale
+  : CIDTA art. 365 (LF 2024\, art. 26)\nCode des impôts directs et taxes a
+ ssimilées\, édition 2026 (DGI) https://www.mfdgi.gov.dz/files/803/2026/3
+ 726/CodedesImpotsDirectsetTaxesAssimilees2026fr\nVérifié le 22 décembre
+  2026\nTanbih (Auress Labs) : information tirée des textes officiels\, pa
+ s un conseil fiscal. Vérifiez auprès de votre administration ou de votre
+  comptable.
+CATEGORIES:Impôts (DGI)
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=fr
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:IFU : 2e versement (paiement fractionné)
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:IFU : 2e versement (paiement fractionné)
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ifu_i3:2027@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20271215
+DTEND;VALUE=DATE:20271216
+SUMMARY:IFU : 3e versement (paiement fractionné)
+DESCRIPTION:année 2027\nSeulement en paiement fractionné : les derniers 2
+ 5 % du 1er au 15 décembre.\nBase légale : CIDTA art. 365 (LF 2024\, art.
+  26)\nCode des impôts directs et taxes assimilées\, édition 2026 (DGI) 
+ https://www.mfdgi.gov.dz/files/803/2026/3726/CodedesImpotsDirectsetTaxesAs
+ similees2026fr\nVérifié le 22 décembre 2026\nTanbih (Auress Labs) : inf
+ ormation tirée des textes officiels\, pas un conseil fiscal. Vérifiez au
+ près de votre administration ou de votre comptable.
+CATEGORIES:Impôts (DGI)
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=fr
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:IFU : 3e versement (paiement fractionné)
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:IFU : 3e versement (paiement fractionné)
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:g12bis:2027@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20280120
+DTEND;VALUE=DATE:20280121
+SUMMARY:G12 bis · Déclaration définitive IFU (série G n° 12 bis)
+DESCRIPTION:chiffre d'affaires 2027\nContribuables à l'IFU : le chiffre d'
+ affaires réel de l'année écoulée \; s'il dépasse le prévisionnel\, l
+ e complément d'impôt se paie au dépôt. Nouveaux contribuables : premi
+ ère déclaration à cette date.\nBase légale : CIDTA art. 282 quater \; 
+ CPF art. 3 bis (LF 2026\, art. 70 et 110)\nCode des impôts directs et tax
+ es assimilées\, édition 2026 (DGI) https://www.mfdgi.gov.dz/files/803/20
+ 26/3726/CodedesImpotsDirectsetTaxesAssimilees2026fr\nCode des procédures 
+ fiscales\, édition 2026 (DGI) https://www.mfdgi.gov.dz/files/803/2026/372
+ 3/CodedesProceduresFiscales2026fr\nLoi n° 25-17 portant loi de finances p
+ our 2026 (JO n° 88 de 2025) https://www.joradp.dz/FTP/jo-francais/2025/F2
+ 025088.pdf\nVérifié le 22 décembre 2026\nTanbih (Auress Labs) : informa
+ tion tirée des textes officiels\, pas un conseil fiscal. Vérifiez auprè
+ s de votre administration ou de votre comptable.
+CATEGORIES:Impôts (DGI)
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=fr
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:G12 bis · Déclaration définitive IFU (série G n° 12 bis)
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:G12 bis · Déclaration définitive IFU (série G n° 12 bis)
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:casnos_base:2028@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20280301
+DTEND;VALUE=DATE:20280302
+SUMMARY:CASNOS : déclaration de l'assiette annuelle
+DESCRIPTION:cotisation 2028\nNon-salariés (commerçants\, artisans\, profe
+ ssions libérales\, gérants\, auto-entrepreneurs). Sans déclaration\, la
+  CASNOS peut retenir l'assiette de l'année précédente majorée de 5 %.\
+ nBase légale : Décret exécutif n° 15-289\, art. 14 (décrets 22-121\, 
+ 24-49 et 26-257)\nDécret exécutif n° 15-289 (sécurité sociale des non
+ -salariés)\, art. 14 et 15\, dans la rédaction des décrets 22-121\, 24-
+ 49 et 26-257 (JO n° 53 du 23 juillet 2026) https://joradp.dz/FTP/jo-franc
+ ais/2026/F2026053.pdf\nCASNOS https://www.casnos.com.dz/\nVérifié le 22 
+ décembre 2026\nTanbih (Auress Labs) : information tirée des textes offic
+ iels\, pas un conseil fiscal. Vérifiez auprès de votre administration ou
+  de votre comptable.
+CATEGORIES:Sécurité sociale
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=fr
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:CASNOS : déclaration de l'assiette annuelle
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:CASNOS : déclaration de l'assiette annuelle
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+END:VCALENDAR

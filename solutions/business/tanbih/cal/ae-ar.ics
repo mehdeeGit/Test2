@@ -1,0 +1,345 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Auress Labs//Tanbih 1//AR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:تنبيه · الآجال · مقاول ذاتي (بطاقة 
+ الوكالة الوطنية للمقاول الذاتي)
+X-WR-TIMEZONE:Africa/Algiers
+X-WR-CALDESC:تنبيه (Auress Labs): معلومات من النصوص ا
+ لرسمية وليست استشارة جبائية. تحققوا لدى 
+ إدارتكم أو محاسبكم.
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:ifu_i3:2026@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20261215
+DTEND;VALUE=DATE:20261216
+SUMMARY:IFU · الضريبة الجزافية الوحيدة: الدفعة
+  الثالثة (الدفع المجزأ)
+DESCRIPTION:سنة 2026\nفي حالة الدفع المجزأ فقط: آخ
+ ر 25 % من 1 إلى 15 ديسمبر.\nالسند القانوني : CIDT
+ A art. 365 (LF 2024\, art. 26)\nCode des impôts directs et taxes assimil
+ ées\, édition 2026 (DGI) https://www.mfdgi.gov.dz/files/803/2026/3726/Co
+ dedesImpotsDirectsetTaxesAssimilees2026fr\nتم التحقق في 22 دي
+ سمبر 2026\nتنبيه (Auress Labs): معلومات من النصوص 
+ الرسمية وليست استشارة جبائية. تحققوا لدى
+  إدارتكم أو محاسبكم.
+CATEGORIES:الضرائب
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=ar
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:IFU · الضريبة الجزافية الوحيدة: الدف
+ عة الثالثة (الدفع المجزأ)
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:IFU · الضريبة الجزافية الوحيدة: الدف
+ عة الثالثة (الدفع المجزأ)
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:g12bis:2026@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20270120
+DTEND;VALUE=DATE:20270121
+SUMMARY:G12 bis · التصريح النهائي للضريبة الجزا
+ فية الوحيدة (G12 مكرر)
+DESCRIPTION:رقم أعمال 2026\nالخاضعون للضريبة الج
+ زافية الوحيدة: رقم الأعمال المحقق في الس
+ نة الماضية؛ وإذا تجاوز التقديري يُدفع ال
+ فرق عند الإيداع. المكلفون الجدد: أول تصري
+ ح في هذا التاريخ.\nالسند القانوني : CIDTA art. 2
+ 82 quater \; CPF art. 3 bis (LF 2026\, art. 70 et 110)\nCode des impôts d
+ irects et taxes assimilées\, édition 2026 (DGI) https://www.mfdgi.gov.dz
+ /files/803/2026/3726/CodedesImpotsDirectsetTaxesAssimilees2026fr\nCode des
+  procédures fiscales\, édition 2026 (DGI) https://www.mfdgi.gov.dz/files
+ /803/2026/3723/CodedesProceduresFiscales2026fr\nLoi n° 25-17 portant loi 
+ de finances pour 2026 (JO n° 88 de 2025) https://www.joradp.dz/FTP/jo-fra
+ ncais/2025/F2025088.pdf\nتم التحقق في 22 ديسمبر 2026\nتن
+ بيه (Auress Labs): معلومات من النصوص الرسمية ول
+ يست استشارة جبائية. تحققوا لدى إدارتكم أ
+ و محاسبكم.
+CATEGORIES:الضرائب
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=ar
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:G12 bis · التصريح النهائي للضريبة الج
+ زافية الوحيدة (G12 مكرر)
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:G12 bis · التصريح النهائي للضريبة الج
+ زافية الوحيدة (G12 مكرر)
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:casnos_base:2027@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20270301
+DTEND;VALUE=DATE:20270302
+SUMMARY:CASNOS · كازنوس: التصريح بوعاء الاشتراك 
+ السنوي
+DESCRIPTION:اشتراك 2027\nغير الأجراء (التجار، الح
+ رفيون، المهن الحرة، المسيرون، المقاولون
+  الذاتيون). بدون تصريح، يمكن للصندوق اعتم
+ اد وعاء السنة السابقة مع زيادة 5 %.\nالسند 
+ القانوني : Décret exécutif n° 15-289\, art. 14 (décrets 22-121
+ \, 24-49 et 26-257)\nDécret exécutif n° 15-289 (sécurité sociale des 
+ non-salariés)\, art. 14 et 15\, dans la rédaction des décrets 22-121\, 
+ 24-49 et 26-257 (JO n° 53 du 23 juillet 2026) https://joradp.dz/FTP/jo-fr
+ ancais/2026/F2026053.pdf\nCASNOS https://www.casnos.com.dz/\nتم التح
+ قق في 22 ديسمبر 2026\nتنبيه (Auress Labs): معلومات 
+ من النصوص الرسمية وليست استشارة جبائية. 
+ تحققوا لدى إدارتكم أو محاسبكم.
+CATEGORIES:الضمان الاجتماعي
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=ar
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:CASNOS · كازنوس: التصريح بوعاء الاشتر
+ اك السنوي
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:CASNOS · كازنوس: التصريح بوعاء الاشتر
+ اك السنوي
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:casnos_pay:2027@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20270630
+DTEND;VALUE=DATE:20270701
+SUMMARY:CASNOS · كازنوس: دفع الاشتراك السنوي (قب
+ ل 1 جويلية)
+DESCRIPTION:اشتراك 2027\nمستحق في 1 جانفي ويُدفع ق
+ بل 1 جويلية (قبل 1 أكتوبر للنشاط الفلاحي و
+ حده). يمكن للمقاول الذاتي اختيار الاشترا
+ ك الجزافي 24 000 دج سنوياً.\nالسند القانوني :
+  Décret exécutif n° 15-289\, art. 14 et 15 (décrets 22-121\, 24-49 et 
+ 26-257)\nDécret exécutif n° 15-289 (sécurité sociale des non-salarié
+ s)\, art. 14 et 15\, dans la rédaction des décrets 22-121\, 24-49 et 26-
+ 257 (JO n° 53 du 23 juillet 2026) https://joradp.dz/FTP/jo-francais/2026/
+ F2026053.pdf\nCASNOS https://www.casnos.com.dz/\nتم التحقق في 22
+  ديسمبر 2026\nتنبيه (Auress Labs): معلومات من النص
+ وص الرسمية وليست استشارة جبائية. تحققوا 
+ لدى إدارتكم أو محاسبكم.
+CATEGORIES:الضمان الاجتماعي
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=ar
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:CASNOS · كازنوس: دفع الاشتراك السنوي (
+ قبل 1 جويلية)
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:CASNOS · كازنوس: دفع الاشتراك السنوي (
+ قبل 1 جويلية)
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:g12:2027@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20270630
+DTEND;VALUE=DATE:20270701
+SUMMARY:التصريح التقديري للضريبة الجزافية ا
+ لوحيدة (G12)
+DESCRIPTION:سنة 2027\nالخاضعون للضريبة الجزافية 
+ الوحيدة بمن فيهم المقاولون الذاتيون. يُد
+ فع الحد الأدنى (10 000 دج للمقاول الذاتي و30 0
+ 00 دج لغيره) في أجل أقصاه هذا التاريخ؛ وتُ
+ دفع الضريبة كاملة عند الإيداع أو 50 % عند ا
+ لإيداع ثم دفعتان في سبتمبر وديسمبر.\nالسن
+ د القانوني : CPF art. 1 (LFC 2020\, art. 26 \; LF 2026\, art. 110
+ ) \; CIDTA art. 365 et 365 bis\nCode des procédures fiscales\, édition 2
+ 026 (DGI) https://www.mfdgi.gov.dz/files/803/2026/3723/CodedesProceduresFi
+ scales2026fr\nCode des impôts directs et taxes assimilées\, édition 202
+ 6 (DGI) https://www.mfdgi.gov.dz/files/803/2026/3726/CodedesImpotsDirectse
+ tTaxesAssimilees2026fr\nLoi n° 25-17 portant loi de finances pour 2026 (J
+ O n° 88 de 2025) https://www.joradp.dz/FTP/jo-francais/2025/F2025088.pdf\
+ nتم التحقق في 22 ديسمبر 2026\nتنبيه (Auress Labs): م
+ علومات من النصوص الرسمية وليست استشارة ج
+ بائية. تحققوا لدى إدارتكم أو محاسبكم.
+CATEGORIES:الضرائب
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=ar
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:التصريح التقديري للضريبة الجزافية
+  الوحيدة (G12)
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:التصريح التقديري للضريبة الجزافية
+  الوحيدة (G12)
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ifu_i2:2027@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20270915
+DTEND;VALUE=DATE:20270916
+SUMMARY:IFU · الضريبة الجزافية الوحيدة: الدفعة
+  الثانية (الدفع المجزأ)
+DESCRIPTION:سنة 2027\nفقط إذا اخترتم دفع 50 % عند إي
+ داع G12 في الأجل: 25 % من 1 إلى 15 سبتمبر.\nالسن
+ د القانوني : CIDTA art. 365 (LF 2024\, art. 26)\nCode des impôts
+  directs et taxes assimilées\, édition 2026 (DGI) https://www.mfdgi.gov.
+ dz/files/803/2026/3726/CodedesImpotsDirectsetTaxesAssimilees2026fr\nتم 
+ التحقق في 22 ديسمبر 2026\nتنبيه (Auress Labs): معلو
+ مات من النصوص الرسمية وليست استشارة جبائ
+ ية. تحققوا لدى إدارتكم أو محاسبكم.
+CATEGORIES:الضرائب
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=ar
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:IFU · الضريبة الجزافية الوحيدة: الدف
+ عة الثانية (الدفع المجزأ)
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:IFU · الضريبة الجزافية الوحيدة: الدف
+ عة الثانية (الدفع المجزأ)
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ifu_i3:2027@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20271215
+DTEND;VALUE=DATE:20271216
+SUMMARY:IFU · الضريبة الجزافية الوحيدة: الدفعة
+  الثالثة (الدفع المجزأ)
+DESCRIPTION:سنة 2027\nفي حالة الدفع المجزأ فقط: آخ
+ ر 25 % من 1 إلى 15 ديسمبر.\nالسند القانوني : CIDT
+ A art. 365 (LF 2024\, art. 26)\nCode des impôts directs et taxes assimil
+ ées\, édition 2026 (DGI) https://www.mfdgi.gov.dz/files/803/2026/3726/Co
+ dedesImpotsDirectsetTaxesAssimilees2026fr\nتم التحقق في 22 دي
+ سمبر 2026\nتنبيه (Auress Labs): معلومات من النصوص 
+ الرسمية وليست استشارة جبائية. تحققوا لدى
+  إدارتكم أو محاسبكم.
+CATEGORIES:الضرائب
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=ar
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:IFU · الضريبة الجزافية الوحيدة: الدف
+ عة الثالثة (الدفع المجزأ)
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:IFU · الضريبة الجزافية الوحيدة: الدف
+ عة الثالثة (الدفع المجزأ)
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:g12bis:2027@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20280120
+DTEND;VALUE=DATE:20280121
+SUMMARY:G12 bis · التصريح النهائي للضريبة الجزا
+ فية الوحيدة (G12 مكرر)
+DESCRIPTION:رقم أعمال 2027\nالخاضعون للضريبة الج
+ زافية الوحيدة: رقم الأعمال المحقق في الس
+ نة الماضية؛ وإذا تجاوز التقديري يُدفع ال
+ فرق عند الإيداع. المكلفون الجدد: أول تصري
+ ح في هذا التاريخ.\nالسند القانوني : CIDTA art. 2
+ 82 quater \; CPF art. 3 bis (LF 2026\, art. 70 et 110)\nCode des impôts d
+ irects et taxes assimilées\, édition 2026 (DGI) https://www.mfdgi.gov.dz
+ /files/803/2026/3726/CodedesImpotsDirectsetTaxesAssimilees2026fr\nCode des
+  procédures fiscales\, édition 2026 (DGI) https://www.mfdgi.gov.dz/files
+ /803/2026/3723/CodedesProceduresFiscales2026fr\nLoi n° 25-17 portant loi 
+ de finances pour 2026 (JO n° 88 de 2025) https://www.joradp.dz/FTP/jo-fra
+ ncais/2025/F2025088.pdf\nتم التحقق في 22 ديسمبر 2026\nتن
+ بيه (Auress Labs): معلومات من النصوص الرسمية ول
+ يست استشارة جبائية. تحققوا لدى إدارتكم أ
+ و محاسبكم.
+CATEGORIES:الضرائب
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=ar
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:G12 bis · التصريح النهائي للضريبة الج
+ زافية الوحيدة (G12 مكرر)
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:G12 bis · التصريح النهائي للضريبة الج
+ زافية الوحيدة (G12 مكرر)
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:casnos_base:2028@tanbih.auresslabs.com
+DTSTAMP:20261222T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20280301
+DTEND;VALUE=DATE:20280302
+SUMMARY:CASNOS · كازنوس: التصريح بوعاء الاشتراك 
+ السنوي
+DESCRIPTION:اشتراك 2028\nغير الأجراء (التجار، الح
+ رفيون، المهن الحرة، المسيرون، المقاولون
+  الذاتيون). بدون تصريح، يمكن للصندوق اعتم
+ اد وعاء السنة السابقة مع زيادة 5 %.\nالسند 
+ القانوني : Décret exécutif n° 15-289\, art. 14 (décrets 22-121
+ \, 24-49 et 26-257)\nDécret exécutif n° 15-289 (sécurité sociale des 
+ non-salariés)\, art. 14 et 15\, dans la rédaction des décrets 22-121\, 
+ 24-49 et 26-257 (JO n° 53 du 23 juillet 2026) https://joradp.dz/FTP/jo-fr
+ ancais/2026/F2026053.pdf\nCASNOS https://www.casnos.com.dz/\nتم التح
+ قق في 22 ديسمبر 2026\nتنبيه (Auress Labs): معلومات 
+ من النصوص الرسمية وليست استشارة جبائية. 
+ تحققوا لدى إدارتكم أو محاسبكم.
+CATEGORIES:الضمان الاجتماعي
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+URL:https://auresslabs.com/solutions/business/tanbih/app/?lang=ar
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:CASNOS · كازنوس: التصريح بوعاء الاشتر
+ اك السنوي
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:CASNOS · كازنوس: التصريح بوعاء الاشتر
+ اك السنوي
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+END:VCALENDAR
