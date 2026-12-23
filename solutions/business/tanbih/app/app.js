@@ -373,7 +373,7 @@
     for (const w of DZ.wilayas) {
       let sc = null;
       if (/^\d+$/.test(k)) { if (w[0] === +k) sc = 0; else if (String(w[0]).startsWith(String(+k)) && k.length === 1) sc = 3; }
-      else for (const nm of [w[1], w[2], wEn(w), (DZ.alias || {})[w[0]] || '']) { const v = normQ(nm); if (v === k) sc = Math.min(sc == null ? 9 : sc, 0); else if (v.startsWith(k)) sc = Math.min(sc == null ? 9 : sc, 1); else if (v.includes(k)) sc = Math.min(sc == null ? 9 : sc, 2); }
+      else for (const nm of [w[1], w[2], wEn(w)].concat((DZ.alias || {})[w[0]] || [])) { const v = normQ(nm); if (v === k) sc = Math.min(sc == null ? 9 : sc, 0); else if (v.startsWith(k)) sc = Math.min(sc == null ? 9 : sc, 1); else if (v.includes(k)) sc = Math.min(sc == null ? 9 : sc, 2); }
       if (sc != null) res.push([sc, w]);
     }
     return res.sort((a, b) => a[0] - b[0] || a[1][0] - b[1][0]).slice(0, 8).map((x) => x[1]);
