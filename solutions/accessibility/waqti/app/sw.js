@@ -1,8 +1,8 @@
 /* Waqti service worker: the clock works offline after the first visit, and keeps working when the tablet's internet drops.
    It only keeps the app's own files. The family's plan, photos and voices never pass through here: they live in this
    browser's storage on the tablet. */
-const CACHE = 'waqti-4';
-const SHELL = ['./', 'boot.js?v=2', 'app.css?v=1', 'words.js?v=2', 'pt.js?v=2', 'app.js?v=3', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', '../icon.svg', '/solutions/business/shared/gate.css?v=1', '/solutions/business/shared/gate.js?v=1'];
+const CACHE = 'waqti-5';
+const SHELL = ['./', 'boot.js?v=2', 'app.css?v=1', 'words.js?v=2', 'pt.js?v=2', 'app.js?v=3', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', '../icon.svg', '/solutions/business/shared/gate.css?v=2', '/solutions/business/shared/gate.js?v=2'];
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k.startsWith('waqti-') && k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim())); });
 // the page is stored only once every versioned file (?v=) it needs is stored too, so it never opens offline with files missing

@@ -1,7 +1,7 @@
 /* AuressLabs sign-in gate for the apps (Founder decision, 23 Dec 2026): using an app needs an AuressLabs account.
    Load it first in <head>, before the app's own scripts, with its stylesheet:
-     <link rel="stylesheet" href="/solutions/business/shared/gate.css?v=1">
-     <script src="/solutions/business/shared/gate.js?v=1" data-app="jadwali" data-name="Jadwali" data-name-ar="جدولي"></script>
+     <link rel="stylesheet" href="/solutions/business/shared/gate.css?v=2">
+     <script src="/solutions/business/shared/gate.js?v=2" data-app="jadwali" data-name="Jadwali" data-name-ar="جدولي"></script>
    The app's CSP needs connect-src https://rxjxubfigtthbstylqxe.supabase.co (the session check) and nothing else.
 
    What it does
@@ -66,7 +66,7 @@
       title: 'Sign in to use {app}',
       lead: '{app} is free. You use it with your AuressLabs account: one free account for all our apps.',
       why: 'What we keep',
-      keep: 'Your name, country, phone and email. Nothing else.',
+      keep: 'Your name, country, phone and email, your sign-in sessions, roadmap votes and which sports apps you open. Tool data only if you turn on cloud save.',
       local: 'Your {app} data stays on this device. Signing in never uploads it.',
       server: 'Signing in never uploads or copies your {app} data. It stays where it is today.',
       noads: 'No ads. Your data is never sold.',
@@ -82,7 +82,7 @@
       title: 'سجّل الدخول لاستخدام {app}',
       lead: '{app} مجاني. تستخدمه بحسابك في AuressLabs: حساب واحد مجاني لكل تطبيقاتنا.',
       why: 'ما نحتفظ به',
-      keep: 'اسمك وبلدك ورقم هاتفك وبريدك الإلكتروني. لا شيء غير ذلك.',
+      keep: 'اسمك وبلدك ورقم هاتفك وبريدك الإلكتروني، وجلسات الدخول وأصواتك في خارطة الطريق والتطبيقات الرياضية التي تفتحها. بيانات الأدوات فقط إن فعّلت الحفظ السحابي.',
       local: 'تبقى بيانات {app} على هذا الجهاز. تسجيل الدخول لا يرفعها أبدًا.',
       server: 'تسجيل الدخول لا يرفع بيانات {app} ولا ينسخها أبدًا. تبقى حيث هي اليوم.',
       noads: 'بلا إعلانات. لا نبيع بياناتك أبدًا.',
@@ -98,7 +98,7 @@
       title: 'Connectez-vous pour utiliser {app}',
       lead: '{app} est gratuit. Vous l’utilisez avec votre compte AuressLabs : un seul compte gratuit pour toutes nos apps.',
       why: 'Ce que nous gardons',
-      keep: 'Votre nom, votre pays, votre téléphone et votre e-mail. Rien d’autre.',
+      keep: 'Votre nom, votre pays, votre téléphone et votre e-mail, vos sessions de connexion, vos votes sur la feuille de route et les apps de sport que vous ouvrez. Les données des outils seulement si vous activez la sauvegarde en ligne.',
       local: 'Vos données {app} restent sur cet appareil. La connexion ne les envoie jamais.',
       server: 'La connexion n’envoie ni ne copie jamais vos données {app}. Elles restent là où elles sont aujourd’hui.',
       noads: 'Pas de publicité. Vos données ne sont jamais vendues.',
@@ -125,8 +125,11 @@
   // ---------- session ----------
   var token = function () { var v = get('alx_token'); return v && UUID.test(v) ? v : null; };
   var cookie = function (v) { try { document.cookie = v ? 'al_s=' + v + ';path=/;max-age=31536000;secure;samesite=lax' : 'al_s=;path=/;max-age=0;secure;samesite=lax'; } catch (e) { } };
+  // 4 seconds at most: a slow or hanging accounts service counts as unreachable, so the app opens with the cached session
   function rpc(fn, args) {
-    return fetch(RPC + fn, { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: KEY }, body: JSON.stringify(args), cache: 'no-store', credentials: 'omit' })
+    var ac = typeof AbortController === 'function' ? new AbortController() : null, tm = ac ? setTimeout(function () { ac.abort(); }, 4000) : 0;
+    var done = function (x) { clearTimeout(tm); return x; }, fail = function (e) { clearTimeout(tm); throw e; };
+    return fetch(RPC + fn, { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: KEY }, body: JSON.stringify(args), cache: 'no-store', credentials: 'omit', signal: ac ? ac.signal : undefined }).then(done, fail)
       .then(function (r) { return r.ok ? r.json() : r.json().catch(function () { return null; }).then(function (j) { var m = (j && j.message) || ''; if (/AL_SIGNED_OUT/.test(m)) return false; throw new Error('http ' + r.status); }); });
   }
   function forget() { del('alx_token'); del('alx_name'); del('alx_gate_at'); cookie(''); }
@@ -184,7 +187,7 @@
     [[I_ID, t('keep')], [I_PHONE, t(ds.store === 'server' ? 'server' : 'local')]].forEach(function (f) { var li = el('li'); var s = el('span', 'alg-fi'); s.appendChild(icon(f[0])); li.appendChild(s); li.appendChild(el('span', null, f[1])); facts.appendChild(li); });
     var why = el('h2', 'alg-why', t('why'));
     var foot = el('p', 'alg-foot'); foot.appendChild(document.createTextNode(t('noads') + ' '));
-    var pv = el('a', null, t('privacy')); pv.href = '/privacy/' + (L === 'en' ? '' : '?lang=' + L); foot.appendChild(pv);
+    var pv = el('a', null, t('privacy')); pv.href = '/privacy/' + (L === 'en' ? '#account' : '?lang=' + L + '#account-' + L); foot.appendChild(pv);
     // the gate's own language switch: the app's switch is behind the gate
     var ls = el('div', 'alg-langs'); ls.setAttribute('role', 'group'); ls.setAttribute('aria-label', t('lang'));
     [['en', 'English'], ['ar', 'العربية'], ['fr', 'Français']].forEach(function (x) {
@@ -280,7 +283,8 @@
   // decided before the first paint: html.alg-on hides the page under the gate (gate.css) until it is drawn
   var tk0 = token();
   if (tk0) cookie(tk0);
-  var needWait = !!tk0 && !get('alx_gate_at') && navigator.onLine !== false; // a token never confirmed here: check first
+  // a token never confirmed on this device: check first (at most 4 s), except on a screen that must always open at once
+  var needWait = !!tk0 && !get('alx_gate_at') && navigator.onLine !== false && !openHere();
   if (needWait) { state = 'wait'; root.classList.add('alg-on'); }
   else if (!tk0 && !openHere()) { state = 'lock'; root.classList.add('alg-on'); }
   function ready() {
