@@ -22,9 +22,10 @@
   NB.api = async (method, path, body, key) => {
     let r;
     const h = { 'content-type': 'application/json', 'x-nawbah': '1' }; if (key) h['x-nawbah-key'] = key;
+    const at = window.AuressGate && window.AuressGate.token; if (at) h['x-al-token'] = at; // AuressLabs sign-in (the manager app only; the team page has no gate)
     try { r = await fetch('/api/biz/nawbah/' + path, { method, headers: h, body: body === undefined ? undefined : JSON.stringify(body), cache: 'no-store', credentials: 'omit', referrerPolicy: 'no-referrer' }); } catch (e) { const err = new Error('offline'); err.status = 0; throw err; }
     let j = null; try { j = await r.json(); } catch (e) { /* not JSON */ }
-    if (!r.ok) { const err = new Error((j && j.error) || 'server'); err.status = r.status; throw err; }
+    if (!r.ok) { const err = new Error((j && j.error) || 'server'); err.status = r.status; if (err.message === 'signin' && window.AuressGate) window.AuressGate.recheck(); throw err; }
     return j;
   };
   NB.err = (e) => {

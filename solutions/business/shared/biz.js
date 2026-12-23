@@ -103,9 +103,10 @@
   /* ---------- API ---------- */
   B.api = async (method, path, body, key) => {
     const h = { accept: 'application/json' }; if (body) h['content-type'] = 'application/json'; if (key) h['x-owner-key'] = key;
+    const at = window.AuressGate && window.AuressGate.token; if (at) h['x-al-token'] = at; // AuressLabs sign-in (owner requests)
     let r; try { r = await fetch('/api/biz/' + path, { method, headers: h, body: body ? JSON.stringify(body) : undefined, cache: 'no-store' }); } catch (e) { const er = new Error('offline'); er.code = 'offline'; throw er; }
     let j = {}; try { j = await r.json(); } catch (e) { /* empty */ }
-    if (!r.ok) { const er = new Error(j.error || j.reason || 'error'); er.code = j.error || j.reason || 'error'; er.status = r.status; er.data = j; throw er; }
+    if (!r.ok) { const er = new Error(j.error || j.reason || 'error'); er.code = j.error || j.reason || 'error'; er.status = r.status; er.data = j; if (er.code === 'signin' && window.AuressGate) window.AuressGate.recheck(); throw er; }
     return j;
   };
   B.errText = (e) => ({ offline: B.t('No internet connection. Try again.'), taken: B.t('That link name is taken. Try another.'), slug: B.t('Use 3–40 small letters, numbers or dashes.'), name: B.t('Please add the business name.'), phone: B.t('Please add a WhatsApp number.'), customer: B.t('Please add your name and WhatsApp number.'), taken_slot: B.t('Someone just booked that time. Please pick another.'), time: B.t('That time is no longer available.'), full: B.t('Online booking is full this month. Message the business on WhatsApp instead.'), slow_down: B.t('Too many requests. Please wait a few minutes.'), limit_images: B.t('Photo limit reached on the free plan.'), image: B.t('That photo could not be used. Try a JPG or PNG.'), forbidden: B.t('This device is not signed in as the owner.') }[e.code] || B.t('Something went wrong. Please try again.'));

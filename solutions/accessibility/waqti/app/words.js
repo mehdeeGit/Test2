@@ -51,7 +51,7 @@
       wakeH: 'Keep the screen on', wakeOk: 'Waqti keeps the screen on while the clock is showing.', wakeNo: 'This tablet cannot keep the screen on by itself. Keep it plugged in and set the screen to never turn off in the tablet settings.',
       full: 'Full screen', install: 'Add Waqti to the home screen from the browser menu, so it opens like an app, without the address bar.',
       moreH: 'More', pinChange: 'Family PIN', pinNow: 'A PIN is set.', pinNone: 'No PIN. Anyone who holds the Family button opens these settings.', pinSave: 'Save the PIN', pinDel: 'Remove the PIN', pinSaved: 'PIN saved.', pinRemoved: 'PIN removed.',
-      nameNow: 'Greeting name', redo: 'Run the set-up again', privacyH: 'Privacy', privacyP: 'Everything stays on this tablet: the plan, photos and voices. Waqti has no account and sends nothing to us.', privacyLink: 'Read the Waqti privacy notice',
+      nameNow: 'Greeting name', redo: 'Run the set-up again', privacyH: 'Privacy', privacyP: 'Everything stays on this tablet: the plan, photos and voices. Waqti sends nothing to us. Your AuressLabs account is only for setting it up; the clock works without it.', privacyLink: 'Read the Waqti privacy notice',
       notMed: 'Waqti helps a person know the day and what is happening. It is not a medical device and does not treat or diagnose anything.',
       delAll: 'Delete everything on this tablet', delAllQ: 'Delete all of Waqti’s settings, photos and voices from this tablet? This cannot be undone.', deleted: 'Everything is deleted.',
       saved: 'Saved', close: 'Close', yes: 'Yes, delete', no: 'Cancel', storeFull: 'There is no more space on this tablet for Waqti.', photoErr: 'That photo could not be opened.'
@@ -99,7 +99,7 @@
       wakeH: 'إبقاء الشاشة مضاءة', wakeOk: 'يبقي وقتي الشاشة مضاءة ما دامت الساعة ظاهرة.', wakeNo: 'هذا الجهاز لا يستطيع إبقاء الشاشة مضاءة وحده. أبقه على الشاحن واضبط الشاشة حتى لا تنطفئ أبدًا من إعدادات الجهاز.',
       full: 'ملء الشاشة', install: 'أضف وقتي إلى الشاشة الرئيسية من قائمة المتصفح، ليفتح مثل التطبيق بدون شريط العنوان.',
       moreH: 'المزيد', pinChange: 'رمز العائلة', pinNow: 'يوجد رمز.', pinNone: 'لا يوجد رمز. أي شخص يضغط مطولًا على زر العائلة يفتح هذه الإعدادات.', pinSave: 'احفظ الرمز', pinDel: 'احذف الرمز', pinSaved: 'حُفظ الرمز.', pinRemoved: 'حُذف الرمز.',
-      nameNow: 'اسم التحية', redo: 'أعد الإعداد من البداية', privacyH: 'الخصوصية', privacyP: 'كل شيء يبقى على هذا الجهاز: الخطة والصور والأصوات. ليس لوقتي حساب، ولا يرسل إلينا شيئًا.', privacyLink: 'اقرأ إشعار الخصوصية في وقتي',
+      nameNow: 'اسم التحية', redo: 'أعد الإعداد من البداية', privacyH: 'الخصوصية', privacyP: 'كل شيء يبقى على هذا الجهاز: الخطة والصور والأصوات. لا يرسل وقتي إلينا شيئًا.', privacyLink: 'اقرأ إشعار الخصوصية في وقتي',
       notMed: 'يساعد وقتي الشخص على معرفة اليوم وما يحدث فيه. ليس جهازًا طبيًا، ولا يعالج ولا يشخّص أي شيء.',
       delAll: 'احذف كل شيء من هذا الجهاز', delAllQ: 'حذف كل إعدادات وقتي وصوره وأصواته من هذا الجهاز؟ لا يمكن التراجع.', deleted: 'حُذف كل شيء.',
       saved: 'حُفظ', close: 'إغلاق', yes: 'نعم، احذف', no: 'إلغاء', storeFull: 'لا توجد مساحة أخرى لوقتي على هذا الجهاز.', photoErr: 'تعذّر فتح هذه الصورة.'
@@ -147,7 +147,7 @@
       wakeH: 'Garder l’écran allumé', wakeOk: 'Waqti garde l’écran allumé tant que l’horloge est affichée.', wakeNo: 'Cette tablette ne peut pas garder l’écran allumé toute seule. Laissez-la branchée et réglez l’écran pour qu’il ne s’éteigne jamais dans les réglages de la tablette.',
       full: 'Plein écran', install: 'Ajoutez Waqti à l’écran d’accueil depuis le menu du navigateur : il s’ouvre comme une app, sans barre d’adresse.',
       moreH: 'Plus', pinChange: 'Code de la famille', pinNow: 'Un code est défini.', pinNone: 'Pas de code. Quiconque appuie longuement sur Famille ouvre ces réglages.', pinSave: 'Enregistrer le code', pinDel: 'Retirer le code', pinSaved: 'Code enregistré.', pinRemoved: 'Code retiré.',
-      nameNow: 'Nom pour le bonjour', redo: 'Refaire la configuration', privacyH: 'Confidentialité', privacyP: 'Tout reste sur cette tablette : le programme, les photos et les voix. Waqti n’a pas de compte et ne nous envoie rien.', privacyLink: 'Lire la politique de confidentialité de Waqti',
+      nameNow: 'Nom pour le bonjour', redo: 'Refaire la configuration', privacyH: 'Confidentialité', privacyP: 'Tout reste sur cette tablette : le programme, les photos et les voix. Waqti ne nous envoie rien. Votre compte AuressLabs sert seulement à le configurer ; l’horloge marche sans lui.', privacyLink: 'Lire la politique de confidentialité de Waqti',
       notMed: 'Waqti aide une personne à savoir quel jour on est et ce qui se passe. Ce n’est pas un dispositif médical : il ne soigne ni ne diagnostique rien.',
       delAll: 'Tout effacer sur cette tablette', delAllQ: 'Effacer tous les réglages, photos et voix de Waqti sur cette tablette ? C’est définitif.', deleted: 'Tout est effacé.',
       saved: 'Enregistré', close: 'Fermer', yes: 'Oui, effacer', no: 'Annuler', storeFull: 'Il n’y a plus de place pour Waqti sur cette tablette.', photoErr: 'Cette photo n’a pas pu être ouverte.'

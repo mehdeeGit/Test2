@@ -1,6 +1,6 @@
 /* Sawti (صوتي): an Arabic-first talking picture board (AAC).
    Everything stays on this device: settings and boards in localStorage, photos and recorded voices in IndexedDB.
-   No accounts, no server calls, no analytics. Board files from other people are untrusted: they are rebuilt from
+   No server calls for app data, no analytics. The AuressLabs sign-in (shared/gate.js) only checks the session. Board files from other people are untrusted: they are rebuilt from
    known fields only, and their pictures and sounds are checked before anything is stored. */
 (function () {
   'use strict';
@@ -41,7 +41,7 @@
       share: 'Share boards', shareHint: 'Send a board to a family, a school or a therapist as a file. The file holds only words, pictures and voices, never code.',
       whichBoard: 'Board to share', withMedia: 'Include photos and recorded voices', exportOne: 'Save this board as a file', exportAll: 'Save all boards', importB: 'Open a board file',
       impT: 'Open board file', impQ: 'This file has {n} boards: {x}.', impAdd: 'Add to my boards', impRep: 'Replace all my boards', importOk: 'Boards added', importBad: 'This file is not a Sawti board file.', importBig: 'This file is too big, or this device is full.',
-      privacy: 'Privacy', privacyText: 'Sawti has no accounts, no ads and no tracking. Boards, photos, recorded voices and settings are stored only in this browser on this device. Nothing is sent to us or to anyone else. Clearing the browser data deletes them, so save your boards as a file.',
+      privacy: 'Privacy', privacyText: 'Sawti has no ads and no tracking. Your AuressLabs account only opens the app; it never receives your data. Boards, photos, recorded voices and settings are stored only in this browser on this device. Nothing is sent to us or to anyone else. Clearing the browser data deletes them, so save your boards as a file.',
       about: 'About Sawti', notTherapy: 'Sawti is a communication tool. It is not therapy and not a medical device, and it does not diagnose or treat anything. Use it alongside the advice of your speech therapist, doctor or teacher.',
       credits: 'Credits and licences', creditsText: 'All pictograms are original drawings made for Sawti by Auress Labs. No third-party symbol sets are used. Your photos and recordings stay yours and stay on your device.',
       erase: 'Delete everything on this device', eraseQ: 'Delete all boards, photos and recorded voices on this device? This cannot be undone.', erased: 'Everything was deleted',
@@ -77,7 +77,7 @@
       share: 'مشاركة اللوحات', shareHint: 'أرسل لوحة إلى عائلة أو مدرسة أو معالج على شكل ملف. يحتوي الملف على كلمات وصور وأصوات فقط، ولا يحتوي أبدًا على برمجيات.',
       whichBoard: 'اللوحة المراد مشاركتها', withMedia: 'تضمين الصور والأصوات المسجّلة', exportOne: 'حفظ هذه اللوحة كملف', exportAll: 'حفظ كل اللوحات', importB: 'فتح ملف لوحة',
       impT: 'فتح ملف لوحة', impQ: 'يحتوي هذا الملف على {n} لوحات: {x}.', impAdd: 'إضافة إلى لوحاتي', impRep: 'استبدال كل لوحاتي', importOk: 'تمت إضافة اللوحات', importBad: 'هذا الملف ليس ملف لوحات من صوتي.', importBig: 'هذا الملف كبير جدًا، أو أن ذاكرة الجهاز ممتلئة.',
-      privacy: 'الخصوصية', privacyText: 'لا يحتاج صوتي إلى حساب، ولا يعرض إعلانات ولا يتتبّع أحدًا. تُحفظ اللوحات والصور والأصوات المسجّلة والإعدادات في هذا المتصفح على هذا الجهاز فقط، ولا يُرسل أي شيء إلينا أو إلى غيرنا. مسح بيانات المتصفح يحذفها، فاحفظ لوحاتك في ملف.',
+      privacy: 'الخصوصية', privacyText: 'لا يعرض صوتي إعلانات ولا يتتبّع أحدًا. حسابك في AuressLabs يفتح التطبيق فقط، ولا يستلم بياناتك أبدًا. تُحفظ اللوحات والصور والأصوات المسجّلة والإعدادات في هذا المتصفح على هذا الجهاز فقط، ولا يُرسل أي شيء إلينا أو إلى غيرنا. مسح بيانات المتصفح يحذفها، فاحفظ لوحاتك في ملف.',
       about: 'عن صوتي', notTherapy: 'صوتي أداة تواصل. وهو ليس علاجًا ولا جهازًا طبيًا، ولا يشخّص ولا يعالج أي شيء. استخدمه إلى جانب نصيحة أخصائي النطق أو الطبيب أو المعلم.',
       credits: 'الحقوق والتراخيص', creditsText: 'جميع الرموز رسومات أصلية صُمّمت لصوتي من Auress Labs، ولا نستخدم مجموعات رموز من جهات أخرى. صورك وتسجيلاتك ملكك وتبقى على جهازك.',
       erase: 'حذف كل شيء من هذا الجهاز', eraseQ: 'حذف كل اللوحات والصور والأصوات المسجّلة من هذا الجهاز؟ لا يمكن التراجع.', erased: 'تم حذف كل شيء',
@@ -113,7 +113,7 @@
       share: 'Partager des tableaux', shareHint: "Envoyez un tableau à une famille, une école ou un orthophoniste sous forme de fichier. Le fichier ne contient que des mots, des images et des voix, jamais de code.",
       whichBoard: 'Tableau à partager', withMedia: 'Inclure les photos et les voix enregistrées', exportOne: 'Enregistrer ce tableau dans un fichier', exportAll: 'Enregistrer tous les tableaux', importB: 'Ouvrir un fichier de tableau',
       impT: 'Ouvrir un fichier de tableau', impQ: 'Ce fichier contient {n} tableaux : {x}.', impAdd: 'Ajouter à mes tableaux', impRep: 'Remplacer tous mes tableaux', importOk: 'Tableaux ajoutés', importBad: "Ce fichier n'est pas un fichier de tableaux Sawti.", importBig: 'Ce fichier est trop gros, ou cet appareil est plein.',
-      privacy: 'Confidentialité', privacyText: "Sawti n'a ni compte, ni publicité, ni suivi. Les tableaux, photos, voix enregistrées et réglages sont enregistrés uniquement dans ce navigateur, sur cet appareil. Rien n'est envoyé, ni à nous ni à personne. Effacer les données du navigateur les supprime : enregistrez vos tableaux dans un fichier.",
+      privacy: 'Confidentialité', privacyText: "Sawti n'a ni publicité, ni suivi. Votre compte AuressLabs ouvre seulement l'app ; il ne reçoit jamais vos données. Les tableaux, photos, voix enregistrées et réglages sont enregistrés uniquement dans ce navigateur, sur cet appareil. Rien n'est envoyé, ni à nous ni à personne. Effacer les données du navigateur les supprime : enregistrez vos tableaux dans un fichier.",
       about: 'À propos de Sawti', notTherapy: "Sawti est un outil de communication. Ce n'est ni une thérapie ni un dispositif médical, et il ne pose aucun diagnostic et ne soigne rien. Utilisez-le avec les conseils de l'orthophoniste, du médecin ou de l'enseignant.",
       credits: 'Crédits et licences', creditsText: 'Tous les pictogrammes sont des dessins originaux créés pour Sawti par Auress Labs. Aucun jeu de symboles tiers n’est utilisé. Vos photos et enregistrements restent à vous et sur votre appareil.',
       erase: 'Tout effacer sur cet appareil', eraseQ: 'Effacer tous les tableaux, photos et voix enregistrées de cet appareil ? Impossible à annuler.', erased: 'Tout a été effacé',

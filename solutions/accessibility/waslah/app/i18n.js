@@ -37,7 +37,7 @@ window.WaslahI18n = (function () {
   const T = {
     en: {
       dir: 'ltr', title: 'Waslah Check', sub: 'Website accessibility check', back: 'About Waslah Check', langL: 'Language',
-      h1: 'Check a web page for accessibility problems', lede: 'Enter the address of one page. Waslah Check reads its HTML and lists the problems it can find, grouped by WCAG 2.2 success criterion, with how to fix each one. Free, no account.',
+      h1: 'Check a web page for accessibility problems', lede: 'Enter the address of one page. Waslah Check reads its HTML and lists the problems it can find, grouped by WCAG 2.2 success criterion, with how to fix each one. Free with your AuressLabs account.',
       urlL: 'Page address', urlH: 'For example: https://www.example.com/contact', go: 'Check this page', busy: 'Checking…',
       other: 'Other ways to check',
       pasteH: 'Paste the HTML', pasteP: 'For a page that is not public yet, or behind a sign-in. Open the page, view its source (Ctrl+U, or ⌥⌘U on a Mac), copy everything and paste it here. It is checked on this device and never sent.',
@@ -71,7 +71,7 @@ window.WaslahI18n = (function () {
     },
     ar: {
       dir: 'rtl', title: 'وصلة', sub: 'فحص إمكانية الوصول للمواقع', back: 'عن «وصلة»', langL: 'اللغة',
-      h1: 'افحص صفحة ويب بحثًا عن مشكلات إمكانية الوصول', lede: 'أدخل عنوان صفحة واحدة. يقرأ «وصلة» شيفرة HTML الخاصة بها ويعرض المشكلات التي يستطيع اكتشافها، مرتّبة حسب معايير النجاح في WCAG 2.2، مع طريقة إصلاح كل منها. مجاني وبدون حساب.',
+      h1: 'افحص صفحة ويب بحثًا عن مشكلات إمكانية الوصول', lede: 'أدخل عنوان صفحة واحدة. يقرأ «وصلة» شيفرة HTML الخاصة بها ويعرض المشكلات التي يستطيع اكتشافها، مرتّبة حسب معايير النجاح في WCAG 2.2، مع طريقة إصلاح كل منها. مجاني بحسابك في AuressLabs.',
       urlL: 'عنوان الصفحة', urlH: 'مثال: https://www.example.com/contact', go: 'افحص هذه الصفحة', busy: 'جارٍ الفحص…',
       other: 'طرق أخرى للفحص',
       pasteH: 'الصق شيفرة HTML', pasteP: 'لصفحة غير منشورة بعد أو تحتاج إلى تسجيل دخول. افتح الصفحة واعرض مصدرها (Ctrl+U، أو ⌥⌘U على ماك)، وانسخ كل شيء والصقه هنا. يجري الفحص على هذا الجهاز ولا يُرسل شيء.',
@@ -105,7 +105,7 @@ window.WaslahI18n = (function () {
     },
     fr: {
       dir: 'ltr', title: 'Waslah Check', sub: 'Vérifier l’accessibilité d’un site', back: 'À propos de Waslah Check', langL: 'Langue',
-      h1: 'Vérifier l’accessibilité d’une page web', lede: 'Saisissez l’adresse d’une page. Waslah Check lit son HTML et liste les problèmes qu’il peut détecter, classés par critère de succès WCAG 2.2, avec la façon de corriger chacun. Gratuit, sans compte.',
+      h1: 'Vérifier l’accessibilité d’une page web', lede: 'Saisissez l’adresse d’une page. Waslah Check lit son HTML et liste les problèmes qu’il peut détecter, classés par critère de succès WCAG 2.2, avec la façon de corriger chacun. Gratuit avec votre compte AuressLabs.',
       urlL: 'Adresse de la page', urlH: 'Par exemple : https://www.example.com/contact', go: 'Vérifier cette page', busy: 'Vérification…',
       other: 'Autres façons de vérifier',
       pasteH: 'Coller le HTML', pasteP: 'Pour une page pas encore publique ou derrière une connexion. Ouvrez la page, affichez son code source (Ctrl+U, ou ⌥⌘U sur Mac), copiez tout et collez-le ici. La vérification se fait sur cet appareil ; rien n’est envoyé.',

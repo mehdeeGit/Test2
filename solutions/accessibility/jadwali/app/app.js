@@ -1,6 +1,6 @@
 /* Jadwali: picture schedules, first-then boards, a visual timer and a feelings board.
    Everything stays on this device: settings and schedules in localStorage, photos in IndexedDB.
-   No accounts, no server calls, no analytics. */
+   No server calls for app data, no analytics. The AuressLabs sign-in (shared/gate.js) only checks the session. */
 (function () {
   'use strict';
   var KEY = 'jadwali:v1';
@@ -37,7 +37,7 @@
       saved: 'Saved', backup: 'Backup', backupHint: 'Everything is saved only on this device. Save a backup file to keep it safe, move to a new phone or share routines with a teacher.',
       exportB: 'Save backup file', importB: 'Open backup file', importQ: 'Replace everything on this device with this backup?', importOk: 'Backup opened', importBad: 'This file is not a Jadwali backup.', importBig: 'This file is too big for a Jadwali backup, or this device is full.',
       twoLang: 'Print a second language under each word',
-      privacy: 'Privacy', privacyText: 'Jadwali has no accounts, no ads and no tracking. Your schedules, photos and settings are stored only in this browser on this device. Nothing is sent to us or to anyone else. Clearing the browser data deletes them, so keep a backup file.',
+      privacy: 'Privacy', privacyText: 'Jadwali has no ads and no tracking. Your AuressLabs account only opens the app; it never receives your data. Your schedules, photos and settings are stored only in this browser on this device. Nothing is sent to us or to anyone else. Clearing the browser data deletes them, so keep a backup file.',
       about: 'About Jadwali', notTherapy: 'Jadwali is an organising tool that supports routines at home and at school. It is not therapy, a treatment or a medical device, and it does not replace advice from your child’s therapist, doctor or teacher.',
       credits: 'Credits and licences', creditsText: 'All pictograms are original drawings made for Jadwali by Auress Labs. No third-party symbol sets are used. Your photos stay yours and stay on your device.',
       erase: 'Delete everything on this device', eraseQ: 'Delete all schedules, cards and photos on this device? This cannot be undone.', erased: 'Everything was deleted',
@@ -70,7 +70,7 @@
       saved: 'تم الحفظ', backup: 'نسخة احتياطية', backupHint: 'كل شيء محفوظ على هذا الجهاز فقط. احفظ ملف نسخة احتياطية لحمايته أو لنقله إلى هاتف جديد أو لمشاركة الروتين مع المعلمة.',
       exportB: 'حفظ ملف النسخة', importB: 'فتح ملف نسخة', importQ: 'استبدال كل ما على هذا الجهاز بهذه النسخة؟', importOk: 'تم فتح النسخة', importBad: 'هذا الملف ليس نسخة من جدولي.', importBig: 'هذا الملف أكبر من أن يكون نسخة من جدولي، أو أن ذاكرة الجهاز ممتلئة.',
       twoLang: 'طباعة لغة ثانية تحت كل كلمة',
-      privacy: 'الخصوصية', privacyText: 'لا يحتاج جدولي إلى حساب، ولا يعرض إعلانات ولا يتتبّع أحدًا. تُحفظ الجداول والصور والإعدادات في هذا المتصفح على هذا الجهاز فقط، ولا يُرسل أي شيء إلينا أو إلى غيرنا. مسح بيانات المتصفح يحذفها، فاحتفظ بملف نسخة احتياطية.',
+      privacy: 'الخصوصية', privacyText: 'لا يعرض جدولي إعلانات ولا يتتبّع أحدًا. حسابك في AuressLabs يفتح التطبيق فقط، ولا يستلم بياناتك أبدًا. تُحفظ الجداول والصور والإعدادات في هذا المتصفح على هذا الجهاز فقط، ولا يُرسل أي شيء إلينا أو إلى غيرنا. مسح بيانات المتصفح يحذفها، فاحتفظ بملف نسخة احتياطية.',
       about: 'عن جدولي', notTherapy: 'جدولي أداة تنظيم تدعم الروتين في البيت والمدرسة. وهو ليس علاجًا ولا جهازًا طبيًا، ولا يغني عن نصيحة المعالج أو الطبيب أو المعلم.',
       credits: 'الحقوق والتراخيص', creditsText: 'جميع الرموز رسومات أصلية صُمّمت لجدولي من Auress Labs، ولا نستخدم مجموعات رموز من جهات أخرى. صورك ملكك وتبقى على جهازك.',
       erase: 'حذف كل شيء من هذا الجهاز', eraseQ: 'حذف كل الجداول والبطاقات والصور من هذا الجهاز؟ لا يمكن التراجع.', erased: 'تم حذف كل شيء',
@@ -103,7 +103,7 @@
       saved: 'Enregistré', backup: 'Sauvegarde', backupHint: "Tout est enregistré uniquement sur cet appareil. Enregistrez un fichier de sauvegarde pour le garder, changer de téléphone ou partager une routine avec l'enseignant.",
       exportB: 'Enregistrer la sauvegarde', importB: 'Ouvrir une sauvegarde', importQ: 'Remplacer tout le contenu de cet appareil par cette sauvegarde ?', importOk: 'Sauvegarde ouverte', importBad: "Ce fichier n'est pas une sauvegarde Jadwali.", importBig: "Ce fichier est trop gros pour une sauvegarde Jadwali, ou cet appareil est plein.",
       twoLang: 'Imprimer une deuxième langue sous chaque mot',
-      privacy: 'Confidentialité', privacyText: "Jadwali n'a ni compte, ni publicité, ni suivi. Vos plannings, photos et réglages sont enregistrés uniquement dans ce navigateur, sur cet appareil. Rien n'est envoyé, ni à nous ni à personne. Effacer les données du navigateur les supprime : gardez une sauvegarde.",
+      privacy: 'Confidentialité', privacyText: "Jadwali n'a ni publicité, ni suivi. Votre compte AuressLabs ouvre seulement l'app ; il ne reçoit jamais vos données. Vos plannings, photos et réglages sont enregistrés uniquement dans ce navigateur, sur cet appareil. Rien n'est envoyé, ni à nous ni à personne. Effacer les données du navigateur les supprime : gardez une sauvegarde.",
       about: 'À propos de Jadwali', notTherapy: "Jadwali est un outil d'organisation qui soutient les routines à la maison et à l'école. Ce n'est ni une thérapie, ni un traitement, ni un dispositif médical, et il ne remplace pas les conseils du thérapeute, du médecin ou de l'enseignant de votre enfant.",
       credits: 'Crédits et licences', creditsText: 'Tous les pictogrammes sont des dessins originaux créés pour Jadwali par Auress Labs. Aucun jeu de symboles tiers n’est utilisé. Vos photos restent à vous et sur votre appareil.',
       erase: 'Tout effacer sur cet appareil', eraseQ: 'Effacer tous les plannings, cartes et photos de cet appareil ? Impossible à annuler.', erased: 'Tout a été effacé',

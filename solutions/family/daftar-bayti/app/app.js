@@ -1,6 +1,6 @@
 /* Daftar Bayti ("my home notebook"): every family renewal and home job in one private list, with reminders that
    ring through the phone's own calendar (.ics files with alarms). Local-first like DigiSports and Jadwali:
-   everything stays in this browser's localStorage. No account, no server calls, no analytics.
+   everything stays in this browser's localStorage. No server calls for app data, no analytics. The AuressLabs sign-in (shared/gate.js) only checks the session.
    There is deliberately no field for ID, passport, card or plate numbers: only dates, nicknames and short labels. */
 (function () {
   'use strict';
@@ -226,7 +226,7 @@
       '<div class="card"><h2>' + esc(t('Language and country')) + '</h2><label class="f" style="margin-top:12px"><span>' + esc(t('Language')) + '</span><select class="in" id="lang">' + [['en', 'English'], ['ar', 'العربية'], ['fr', 'Français']].map(([v, l]) => '<option value="' + v + '" lang="' + v + '"' + (v === B.lang ? ' selected' : '') + '>' + l + '</option>').join('') + '</select></label>' +
       '<label class="f"><span>' + esc(t('Country')) + '</span><select class="in" id="country">' + COUNTRIES.map((c) => '<option value="' + c + '"' + (c === S.settings.country ? ' selected' : '') + '>' + esc(t('country_' + c)) + '</option>').join('') + '</select></label>' +
       (S.settings.country !== 'QA' ? '<p class="small mute">' + esc(t('The season pack works across the Gulf. The car and document guidance is written for Qatar for now.')) + '</p>' : '') + '</div>' +
-      '<div class="card"><h2>🔒 ' + esc(t('Privacy')) + '</h2><p class="small" style="margin:6px 0 0">' + esc(t('Daftar Bayti keeps your notebook in this browser only. Nothing is sent to Auress Labs or anyone else, there is no account and no tracking. We do not process your personal data.')) + '</p>' +
+      '<div class="card"><h2>🔒 ' + esc(t('Privacy')) + '</h2><p class="small" style="margin:6px 0 0">' + esc(t('Daftar Bayti keeps your notebook in this browser only. Nothing is sent to Auress Labs or anyone else, there is no tracking, and your AuressLabs account never receives your notebook. We do not process your personal data.')) + '</p>' +
       '<div class="rule"><b>' + esc(t('Guidance, not official rules')) + '</b><p class="small">' + esc(t('The tips and checklists come from public guides. Rules, fees and grace periods change: always check with the official source, such as the Metrash app or the Ministry of Interior. Daftar Bayti is not linked to any government body.')) + '</p><p class="small mute">' + esc(t('Last reviewed: {0}', fmt(REVIEWED))) + '</p></div>' +
       '<button type="button" class="btn danger block" style="margin-top:14px" data-act="wipe">' + B.icon('trash') + esc(t('Delete everything on this phone')) + '</button></div></div>' + packCard();
   }
@@ -473,7 +473,7 @@ country_BH|البحرين|Bahreïn
 country_OM|عُمان|Oman
 The season pack works across the Gulf. The car and document guidance is written for Qatar for now.|باقة المواسم تناسب كل دول الخليج. أما إرشادات السيارة والوثائق فمكتوبة لقطر حالياً.|Le pack saisons vaut pour tout le Golfe. Les conseils voiture et papiers sont écrits pour le Qatar pour l'instant.
 Privacy|الخصوصية|Confidentialité
-Daftar Bayti keeps your notebook in this browser only. Nothing is sent to Auress Labs or anyone else, there is no account and no tracking. We do not process your personal data.|يحفظ دفتر بيتي دفترك في هذا المتصفح فقط. لا يُرسل شيء إلى Auress Labs ولا إلى غيرها، ولا يوجد حساب ولا تتبّع. نحن لا نعالج بياناتك الشخصية.|Daftar Bayti garde votre carnet dans ce navigateur uniquement. Rien n'est envoyé à Auress Labs ni à personne, sans compte ni suivi. Nous ne traitons pas vos données personnelles.
+Daftar Bayti keeps your notebook in this browser only. Nothing is sent to Auress Labs or anyone else, there is no tracking, and your AuressLabs account never receives your notebook. We do not process your personal data.|يحفظ دفتر بيتي دفترك في هذا المتصفح فقط. لا يُرسل شيء إلى Auress Labs ولا إلى غيرها، ولا يوجد حساب ولا تتبّع. نحن لا نعالج بياناتك الشخصية.|Daftar Bayti garde votre carnet dans ce navigateur uniquement. Rien n'est envoyé à Auress Labs ni à personne, sans suivi, et votre compte AuressLabs ne reçoit jamais votre carnet. Nous ne traitons pas vos données personnelles.
 Guidance, not official rules|إرشادات، وليست قواعد رسمية|Des conseils, pas des règles officielles
 The tips and checklists come from public guides. Rules, fees and grace periods change: always check with the official source, such as the Metrash app or the Ministry of Interior. Daftar Bayti is not linked to any government body.|النصائح وقوائم التحقق مأخوذة من أدلة عامة. القواعد والرسوم ومهل السماح تتغير: تحقّق دائماً من المصدر الرسمي، مثل تطبيق مطراش أو وزارة الداخلية. دفتر بيتي غير مرتبط بأي جهة حكومية.|Les conseils et listes viennent de guides publics. Règles, frais et délais de grâce changent : vérifiez toujours auprès de la source officielle, comme l'application Metrash ou le ministère de l'Intérieur. Daftar Bayti n'est lié à aucun organisme public.
 Last reviewed: {0}|آخر مراجعة: {0}|Dernière vérification : {0}

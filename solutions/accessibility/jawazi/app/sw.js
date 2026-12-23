@@ -1,9 +1,9 @@
 /* Jawazi service worker: the app and the reader page (v/) work offline after the first visit.
    It only keeps the app's own files. Passports never pass through here: they live in this browser's storage,
    and a QR link carries the passport after the #, which is never part of a request. */
-const CACHE = 'jawazi-2';
+const CACHE = 'jawazi-3';
 const QR = '/solutions/business/shared/qr.js?v=2';
-const SHELL = ['./', 'v/', 'boot.js?v=1', 'app.css?v=2', 'lz.js?v=1', 'jz.js?v=2', 'app.js?v=2', 'v/view.js?v=2', QR, 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', '../icon.svg'];
+const SHELL = ['./', 'v/', 'boot.js?v=1', 'app.css?v=2', 'lz.js?v=1', 'jz.js?v=2', 'app.js?v=2', 'v/view.js?v=2', QR, 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', '../icon.svg', '/solutions/business/shared/gate.css?v=1', '/solutions/business/shared/gate.js?v=1'];
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k.startsWith('jawazi-') && k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim())); });
 // a page is stored only once every versioned file (?v=) it needs is stored too, so it never opens offline with files missing

@@ -1,6 +1,6 @@
 /* Awraqi (أوراقي, "my papers"): a private papers companion for Algerians abroad and their families.
    Everything happens on this phone: the safe is encrypted here (AES-GCM, key from your passphrase or passkey), the camera
-   reading and the scanner run here, the PDFs are built here. No account, no server, no analytics. The only network calls
+   reading and the scanner run here, the PDFs are built here. No server for your papers, no analytics. The AuressLabs sign-in (shared/gate.js) only checks the session. The only network calls
    are the app's own files and, if you open it, the OpenStreetMap map. Guides cite their official source and the day it was
    checked; where a rule is unclear or differs by consulate, Awraqi says "check with your consulate". */
 (function () {
@@ -230,7 +230,7 @@
   function welcome(main) {
     main.innerHTML = '<section class="hero"><div><span class="kicker">' + esc(t('Private by design')) + '</span><h1>' + esc(t('All your papers. One safe. Only on your phone.')) + '</h1>' +
       '<p class="lead">' + esc(t('Awraqi reads your passport with the camera, reminds you before anything expires, scans clean PDFs and walks you through Algerian procedures abroad, with the official source for every step.')) + '</p>' +
-      '<ul class="ticks">' + ['Encrypted on this phone. No account, no server, nothing uploaded.', 'Reads the code at the bottom of your passport or ID card in seconds.', 'Reminders in Google Calendar, Outlook or your phone’s calendar.', 'Every rule links to its official source, checked on a date you can see.'].map((x) => '<li>' + ic('check') + '<span>' + esc(t(x)) + '</span></li>').join('') + '</ul>' +
+      '<ul class="ticks">' + ['Encrypted on this phone. No server, nothing uploaded.', 'Reads the code at the bottom of your passport or ID card in seconds.', 'Reminders in Google Calendar, Outlook or your phone’s calendar.', 'Every rule links to its official source, checked on a date you can see.'].map((x) => '<li>' + ic('check') + '<span>' + esc(t(x)) + '</span></li>').join('') + '</ul>' +
       '<div class="btns"><button class="btn p" type="button" id="mk">' + ic('lock') + esc(t('Create my safe')) + '</button><a class="btn" href="#/guides">' + ic('guide') + esc(t('Just read the guides')) + '</a></div></div>' +
       '<div class="ill">' + ill('hero') + '</div></section>' + quick();
     $('#mk').onclick = createSheet;

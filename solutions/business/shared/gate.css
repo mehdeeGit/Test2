@@ -1,0 +1,66 @@
+/* AuressLabs sign-in gate (gate.js). Same palette as the site search and "Your dock" (search/head.css), scoped to .alg*.
+   A file, not an inline <style>, so it works under the apps' strictest CSP (style-src 'self'). */
+.alg,.alg-acc,.alg-toast{--alg-bg:#F5F7FC;--alg-card:#fff;--alg-field:#EEF2FA;--alg-line:#D3DAEA;--alg-line2:#AEB9D3;--alg-ink:#0A0F1F;--alg-ink2:#434C66;--alg-acc:#0F766E;--alg-on:#fff;--alg-soft:#DDF5F1;--alg-shadow:0 30px 80px -20px rgba(10,15,31,.35)}
+@media(prefers-color-scheme:dark){.alg,.alg-acc,.alg-toast{--alg-bg:#0A0F1F;--alg-card:#121A30;--alg-field:#0E1528;--alg-line:#24304D;--alg-line2:#33406A;--alg-ink:#EEF2FF;--alg-ink2:#A9B4D0;--alg-acc:#5EEAD4;--alg-on:#062A26;--alg-soft:#0F2E2A;--alg-shadow:0 30px 80px -10px rgba(0,0,0,.7)}}
+/* until the gate is drawn, nothing of the app shows (decided in <head>, before the first paint) */
+html.alg-on body>*:not(.alg):not(.alg-toast){visibility:hidden!important}
+html.alg-on,html.alg-on body{overflow:hidden!important}
+.alg{position:fixed;inset:0;z-index:2147483600;overflow:auto;overscroll-behavior:contain;background:var(--alg-bg);color:var(--alg-ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%;text-align:start}
+.alg[lang=ar],.alg-acc[lang=ar]{font-family:"Noto Kufi Arabic","IBM Plex Sans Arabic",system-ui,sans-serif}
+.alg *,.alg-acc *{box-sizing:border-box}
+.alg-box{min-height:100%;display:flex;align-items:center;justify-content:center;padding:max(20px,env(safe-area-inset-top)) 16px max(24px,env(safe-area-inset-bottom));background:radial-gradient(120% 70% at 50% -10%,var(--alg-soft),transparent 60%)}
+.alg-card{position:relative;width:100%;max-width:520px;display:grid;background:var(--alg-card);border:1px solid var(--alg-line2);border-radius:24px;box-shadow:var(--alg-shadow);padding:28px 24px 22px;animation:algIn .28s ease-out}
+@keyframes algIn{from{opacity:0;transform:translateY(10px)}}
+@media(min-width:900px){.alg-card{max-width:900px;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);column-gap:40px;padding:30px 36px 28px}.alg-langs{grid-column:1/-1}.alg-side{align-self:center;padding-inline-start:36px;border-inline-start:1px solid var(--alg-line)}.alg-why{margin-top:0}}
+@media(max-width:480px){.alg-box{padding:12px 10px max(16px,env(safe-area-inset-bottom));align-items:flex-start}.alg-card{padding:20px 18px 16px;border-radius:22px}}
+@media(prefers-reduced-motion:reduce){.alg-card,.alg-spin{animation:none!important}}
+.alg-langs{display:flex;gap:6px;justify-content:flex-end;flex-wrap:wrap;margin:-8px -6px 6px}
+.alg-lb{min-height:48px;min-width:48px;padding:0 12px;border-radius:14px;border:1px solid transparent;background:transparent;color:var(--alg-ink2);font-family:inherit;font-size:15px;font-weight:600;line-height:1;cursor:pointer}
+.alg-lb[lang=ar]{font-family:"Noto Kufi Arabic","IBM Plex Sans Arabic",system-ui,sans-serif}
+.alg-lb[aria-pressed=true]{border-color:var(--alg-line2);background:var(--alg-field);color:var(--alg-ink)}
+.alg-head{position:relative;width:72px;height:72px;margin:0 0 14px}
+.alg-ic{display:block;width:72px;height:72px;border-radius:20px;object-fit:cover;background:var(--alg-field);border:1px solid var(--alg-line)}
+.alg-lock{position:absolute;inset-inline-end:-8px;bottom:-8px;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--alg-acc);color:var(--alg-on);border:3px solid var(--alg-card)}
+.alg-head:not(:has(img)) .alg-lock{position:static;width:56px;height:56px;border:0}
+.alg-lock svg{width:16px;height:16px;fill:currentColor}
+.alg-head:not(:has(img)) .alg-lock svg{width:24px;height:24px}
+.alg-brand{margin:0 0 4px;font-size:15px;font-weight:700;letter-spacing:.02em;color:var(--alg-acc);text-align:start}
+.alg[dir=rtl] .alg-brand{text-align:right}
+.alg .alg-h:focus,.alg .alg-wait .alg-lead:focus{outline:none!important;box-shadow:none!important}
+.alg-h{margin:0 0 8px;font-size:clamp(24px,5.4vw,30px);line-height:1.2;letter-spacing:-.01em;font-weight:800;color:var(--alg-ink);outline:0}
+.alg-lead{margin:0 0 16px;font-size:17px;color:var(--alg-ink2)}
+.alg-msg{margin:0 0 14px;padding:12px 14px;border-radius:14px;background:var(--alg-field);border:1px solid var(--alg-line);font-size:15px;color:var(--alg-ink)}
+.alg-msg[hidden]{display:none}
+.alg-acts{display:grid;gap:10px;margin:0 0 12px}
+@media(min-width:560px) and (max-width:899px){.alg-acts{grid-template-columns:1fr 1fr}}
+.alg-btn{display:flex;align-items:center;justify-content:center;min-height:54px;padding:10px 18px;border-radius:16px;border:1.5px solid var(--alg-line2);background:var(--alg-field);color:var(--alg-ink);font-size:17px;font-weight:700;text-decoration:none;text-align:center}
+.alg-btn.alg-pri{background:var(--alg-acc);border-color:var(--alg-acc);color:var(--alg-on)}
+.alg-btn:hover{border-color:var(--alg-acc)}
+.alg-back{display:flex;align-items:center;justify-content:center;min-height:48px;margin:0 0 8px;border-radius:14px;color:var(--alg-acc);font-size:16px;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.alg-why{margin:14px 0 8px;font-size:15px;font-weight:700;color:var(--alg-ink);text-transform:none}
+.alg-facts{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:8px}
+.alg-facts li{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:16px;background:var(--alg-field);border:1px solid var(--alg-line);font-size:15px;color:var(--alg-ink)}
+.alg-fi{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:10px;background:var(--alg-soft);color:var(--alg-acc)}
+.alg-fi svg{width:18px;height:18px;fill:currentColor}
+.alg-foot{margin:0;padding-top:12px;border-top:1px solid var(--alg-line);font-size:15px;color:var(--alg-ink2);text-align:center}
+.alg-foot a{display:inline-flex;align-items:center;min-height:48px;padding:0 6px;color:var(--alg-acc);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.alg-wait{display:grid;justify-items:center;gap:12px;text-align:center;max-width:360px}
+.alg-wait .alg-lead{margin:0;outline:0}
+.alg-spin{width:28px;height:28px;border-radius:50%;border:3px solid var(--alg-line2);border-top-color:var(--alg-acc);animation:algR .8s linear infinite}
+@keyframes algR{to{transform:rotate(360deg)}}
+.alg a:focus-visible,.alg button:focus-visible,.alg-acc a:focus-visible,.alg-acc button:focus-visible{outline:3px solid var(--alg-acc);outline-offset:3px}
+/* the account button, in the app's header (or floating when the app has none) */
+.alg-acc{position:relative;display:inline-flex;flex:none;margin-inline-start:auto;font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header.top .alg-acc{align-self:center}
+.alg-acc.alg-fab{position:fixed;top:max(8px,env(safe-area-inset-top));inset-inline-end:max(8px,env(safe-area-inset-right));z-index:2147483000}
+.alg-av{display:inline-grid;place-items:center;width:48px;height:48px;padding:0;border:0;border-radius:50%;background:transparent;cursor:pointer}
+.alg-ini{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--alg-acc);color:var(--alg-on);font-size:15px;font-weight:800;letter-spacing:.02em;box-shadow:0 0 0 2px var(--alg-card)}
+.alg-vh{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.alg-menu{position:absolute;top:calc(100% + 6px);inset-inline-end:0;z-index:2147483001;min-width:240px;max-width:calc(100vw - 16px);padding:6px;border-radius:18px;background:var(--alg-card);color:var(--alg-ink);border:1px solid var(--alg-line2);box-shadow:var(--alg-shadow)}
+.alg-menu[hidden]{display:none}
+.alg-who{display:grid;gap:2px;padding:10px 12px 10px;border-bottom:1px solid var(--alg-line);margin-bottom:4px;overflow-wrap:anywhere}
+.alg-who b{font-size:16px}.alg-who span{font-size:15px;color:var(--alg-ink2)}
+.alg-mi{display:flex;align-items:center;width:100%;min-height:48px;padding:0 12px;border:0;border-radius:12px;background:none;color:var(--alg-ink);font:inherit;font-size:16px;text-align:start;text-decoration:none;cursor:pointer}
+.alg-mi:hover{background:var(--alg-field)}
+.alg-toast{position:fixed;left:50%;bottom:max(22px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:2147483601;padding:12px 18px;border-radius:999px;background:var(--alg-ink);color:var(--alg-bg);font:600 15px/1.3 system-ui,sans-serif}
+@media print{.alg-acc,.alg-toast{display:none!important}}

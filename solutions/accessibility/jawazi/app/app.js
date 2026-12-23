@@ -1,6 +1,6 @@
 /* Jawazi: an "about me" communication passport in Arabic, English and French, printed as a wallet card with a QR code.
    Everything stays on this device: passports and settings in localStorage, the photo in IndexedDB.
-   The QR holds the passport after the # of a link (see jz.js); no server ever receives it. No accounts, no analytics. */
+   The QR holds the passport after the # of a link (see jz.js); no server ever receives it. No analytics. The AuressLabs sign-in (shared/gate.js) only checks the session; a saved card opens without it. */
 (function () {
   'use strict';
   var KEY = 'jawazi:v1', JZ = window.JZ, own = JZ.own, esc = JZ.esc, LIM = JZ.LIM, SEC = JZ.SEC, CH = JZ.CH;
@@ -16,7 +16,7 @@
       app: 'Jawazi', skip: 'Skip to content', home: 'My passports', settings: 'Settings', close: 'Close',
       newP: 'Make a passport', welcomeH: 'An “about me” passport for people who communicate differently',
       welcomeP: 'Fill it in once. Jawazi makes a wallet card with a QR code, so a nurse, a teacher or an officer who doesn’t know you can read in 30 seconds how to talk to you and what helps.',
-      prom1: 'It stays on this phone. No account, and nothing is sent to us.', prom2: 'You choose what the QR code shows. Contacts are left out unless you add them.', prom3: 'It is not a medical record or an ID. Only write what you are happy for a stranger to read.',
+      prom1: 'It stays on this phone. Nothing is sent to us.', prom2: 'You choose what the QR code shows. Contacts are left out unless you add them.', prom3: 'It is not a medical record or an ID. Only write what you are happy for a stranger to read.',
       show: 'Show to staff', qrPrint: 'QR and print', edit: 'Edit', del: 'Delete passport', delQ: 'Delete the passport for {n} from this phone? Cards you already printed keep working.', deleted: 'Passport deleted',
       checkBy: 'Check by {d}', checkOld: 'Time to check this passport', untitled: 'No name yet', full: 'You can keep up to 10 passports on this phone.',
       step: 'Step {n} of {t}', back: 'Back', next: 'Next', finish: 'Finish and see it', s1: 'My name and photo', s2: 'Languages I understand', s8: 'Contacts and other things to know',
@@ -46,7 +46,7 @@
       app: 'جوازي', skip: 'انتقل إلى المحتوى', home: 'جوازاتي', settings: 'الإعدادات', close: 'إغلاق',
       newP: 'اصنع جوازًا', welcomeH: 'جواز «عنّي» للأشخاص الذين يتواصلون بطريقة مختلفة',
       welcomeP: 'املأه مرة واحدة. يصنع جوازي بطاقة للمحفظة فيها رمز QR، حتى يعرف الممرض أو المعلم أو الشرطي الذي لا يعرفك خلال 30 ثانية كيف يتكلم معك وما الذي يساعدك.',
-      prom1: 'يبقى على هذا الهاتف. بدون حساب، ولا يُرسل إلينا شيء.', prom2: 'أنت تختار ما يعرضه رمز QR. أرقام التواصل لا تُضاف إلا إذا اخترت ذلك.', prom3: 'ليس سجلًا طبيًا ولا بطاقة هوية. اكتب فقط ما لا تمانع أن يقرأه شخص غريب.',
+      prom1: 'يبقى على هذا الهاتف. ولا يُرسل إلينا شيء.', prom2: 'أنت تختار ما يعرضه رمز QR. أرقام التواصل لا تُضاف إلا إذا اخترت ذلك.', prom3: 'ليس سجلًا طبيًا ولا بطاقة هوية. اكتب فقط ما لا تمانع أن يقرأه شخص غريب.',
       show: 'اعرضه للموظف', qrPrint: 'رمز QR والطباعة', edit: 'تعديل', del: 'حذف الجواز', delQ: 'حذف جواز {n} من هذا الهاتف؟ البطاقات التي طبعتها تبقى صالحة.', deleted: 'حُذف الجواز',
       checkBy: 'يُراجَع قبل {d}', checkOld: 'حان وقت مراجعة هذا الجواز', untitled: 'بدون اسم بعد', full: 'يمكنك حفظ 10 جوازات كحد أقصى على هذا الهاتف.',
       step: 'الخطوة {n} من {t}', back: 'رجوع', next: 'التالي', finish: 'إنهاء وعرض الجواز', s1: 'اسمي وصورتي', s2: 'اللغات التي أفهمها', s8: 'أرقام التواصل ومعلومات أخرى',
@@ -76,7 +76,7 @@
       app: 'Jawazi', skip: 'Aller au contenu', home: 'Mes passeports', settings: 'Réglages', close: 'Fermer',
       newP: 'Créer un passeport', welcomeH: 'Un passeport « à propos de moi » pour les personnes qui communiquent autrement',
       welcomeP: 'Remplissez-le une fois. Jawazi crée une carte de portefeuille avec un QR code : une infirmière, un enseignant ou un agent qui ne vous connaît pas lit en 30 secondes comment vous parler et ce qui vous aide.',
-      prom1: 'Il reste sur ce téléphone. Sans compte, et rien ne nous est envoyé.', prom2: 'Vous choisissez ce que montre le QR code. Les contacts n’y sont que si vous les ajoutez.', prom3: 'Ce n’est ni un dossier médical ni une pièce d’identité. N’écrivez que ce qu’un inconnu peut lire.',
+      prom1: 'Il reste sur ce téléphone. Rien ne nous est envoyé.', prom2: 'Vous choisissez ce que montre le QR code. Les contacts n’y sont que si vous les ajoutez.', prom3: 'Ce n’est ni un dossier médical ni une pièce d’identité. N’écrivez que ce qu’un inconnu peut lire.',
       show: 'Montrer au personnel', qrPrint: 'QR code et impression', edit: 'Modifier', del: 'Supprimer le passeport', delQ: 'Supprimer le passeport de {n} de ce téléphone ? Les cartes déjà imprimées continuent de fonctionner.', deleted: 'Passeport supprimé',
       checkBy: 'À vérifier avant le {d}', checkOld: 'Il est temps de vérifier ce passeport', untitled: 'Sans nom pour l’instant', full: 'Vous pouvez garder jusqu’à 10 passeports sur ce téléphone.',
       step: 'Étape {n} sur {t}', back: 'Retour', next: 'Suivant', finish: 'Terminer et voir', s1: 'Mon nom et ma photo', s2: 'Les langues que je comprends', s8: 'Contacts et autres choses à savoir',

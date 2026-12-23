@@ -510,6 +510,10 @@ footer.app a{color:var(--ink2)}
  .langs button{min-width:44px;padding:0 4px}
  .top .ibtn{width:48px;height:48px}
  .top a.ibtn{display:none}
+ /* signed in, the AuressLabs account button joins the header: the logo stays, its word goes, so every button keeps 48 px */
+ .top:has(.alg-acc) .brand span{display:none}
+ .top:has(.alg-acc)>*{flex-shrink:0}
+ .top:has(.alg-acc) .sp{flex-shrink:1;min-width:0}
  .hero .art{display:none}
  .pro-hero>div[aria-hidden]{display:none}
  .di{grid-template-columns:54px 1fr}

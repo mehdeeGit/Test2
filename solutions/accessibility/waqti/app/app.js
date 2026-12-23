@@ -1,6 +1,6 @@
 /* Waqti: a calm day clock anchored to the prayers, for a person living with memory loss, set up by the family.
    Everything stays on this tablet: settings and the plan in localStorage, photos and voice recordings in IndexedDB.
-   Prayer times and the Hijri date are worked out here (pt.js). No accounts, no server calls, no analytics.
+   Prayer times and the Hijri date are worked out here (pt.js). No server calls for app data, no analytics. The AuressLabs sign-in (shared/gate.js) only checks the session; the set-up clock opens without it.
    Built from Qissati (photos, recorded voice) and Jawazi (settings, offline). */
 (function () {
   'use strict';

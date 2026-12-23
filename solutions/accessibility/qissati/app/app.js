@@ -1,6 +1,6 @@
 /* Qissati: picture stories in Gulf Arabic, English and French that help a child know what will happen.
    Everything stays on this device: settings and story text in localStorage, photos and voice recordings in IndexedDB.
-   No accounts, no server calls, no analytics. Built from Jadwali (pictures, photos, print) and Sawti (voice, safe file import). */
+   No server calls for app data, no analytics. The AuressLabs sign-in (shared/gate.js) only checks the session. Built from Jadwali (pictures, photos, print) and Sawti (voice, safe file import). */
 (function () {
   'use strict';
   var KEY = 'qissati:v1';
@@ -42,7 +42,7 @@
       speech: 'Reading aloud', speak: 'Use the phone voice when a page has no recording', autoRead: 'Read each page aloud when it opens',
       voiceOk: 'A {l} voice is ready on this device.', voiceNo: 'There is no {l} voice on this device. Record your own voice for each page, or add one: open the phone settings, search for “Text-to-speech” and install the {l} voice.',
       noSpeech: 'This browser cannot speak. Record your own voice for each page instead.', tryVoice: 'Try the voice', tryText: 'Hello. This is a picture story.',
-      privacy: 'Privacy', privacyText: 'Qissati has no accounts, no ads and no tracking. Your stories, photos and voice recordings are stored only in this browser on this device. Nothing is sent to us or to anyone else. Clearing the browser data deletes them, so save a story file of the stories you want to keep.',
+      privacy: 'Privacy', privacyText: 'Qissati has no ads and no tracking. Your AuressLabs account only opens the app; it never receives your data. Your stories, photos and voice recordings are stored only in this browser on this device. Nothing is sent to us or to anyone else. Clearing the browser data deletes them, so save a story file of the stories you want to keep.',
       about: 'About Qissati', notTherapy: 'Qissati helps families and teachers make picture stories that help a child know what to expect. It is not therapy, a treatment or a medical device, and it does not replace advice from your child’s therapist, doctor or teacher. The religious stories show simple steps only; for rulings, ask your imam.',
       credits: 'Credits', creditsText: 'All pictures are original drawings by Auress Labs. No third-party symbol sets are used. Your photos and voice stay yours and stay on your device.',
       erase: 'Delete everything on this device', eraseQ: 'Delete all your stories, photos and voice recordings on this device? This cannot be undone.', erased: 'Everything was deleted',
@@ -88,7 +88,7 @@
       speech: 'القراءة بصوت', speak: 'استخدام صوت الهاتف عندما لا يوجد تسجيل للصفحة', autoRead: 'قراءة كل صفحة بصوت عند فتحها',
       voiceOk: 'يوجد صوت {l} جاهز على هذا الجهاز.', voiceNo: 'لا يوجد صوت {l} على هذا الجهاز. سجّل صوتك لكل صفحة، أو أضف صوتًا: افتح إعدادات الهاتف، وابحث عن «تحويل النص إلى كلام»، وثبّت الصوت {l}.',
       noSpeech: 'هذا المتصفح لا يستطيع النطق. سجّل صوتك لكل صفحة بدلًا من ذلك.', tryVoice: 'تجربة الصوت', tryText: 'مرحبًا. هذه قصة مصوّرة.',
-      privacy: 'الخصوصية', privacyText: 'لا يحتاج قصّتي إلى حساب، ولا يعرض إعلانات ولا يتتبّع أحدًا. تُحفظ قصصك وصورك وتسجيلاتك الصوتية في هذا المتصفح على هذا الجهاز فقط، ولا يُرسل أي شيء إلينا أو إلى غيرنا. مسح بيانات المتصفح يحذفها، فاحفظ ملفًا للقصص التي تريد الاحتفاظ بها.',
+      privacy: 'الخصوصية', privacyText: 'لا يعرض قصّتي إعلانات ولا يتتبّع أحدًا. حسابك في AuressLabs يفتح التطبيق فقط، ولا يستلم بياناتك أبدًا. تُحفظ قصصك وصورك وتسجيلاتك الصوتية في هذا المتصفح على هذا الجهاز فقط، ولا يُرسل أي شيء إلينا أو إلى غيرنا. مسح بيانات المتصفح يحذفها، فاحفظ ملفًا للقصص التي تريد الاحتفاظ بها.',
       about: 'عن قصّتي', notTherapy: 'يساعد قصّتي العائلات والمعلمين على صنع قصص مصوّرة تساعد الطفل على معرفة ما ينتظره. وهو ليس علاجًا ولا جهازًا طبيًا، ولا يغني عن نصيحة المعالج أو الطبيب أو المعلم. القصص الدينية تعرض خطوات بسيطة فقط؛ وللأحكام اسأل إمام المسجد.',
       credits: 'الحقوق', creditsText: 'كل الرسومات أصلية من Auress Labs، ولا نستخدم مجموعات رموز من جهات أخرى. صورك وصوتك ملكك وتبقى على جهازك.',
       erase: 'حذف كل شيء من هذا الجهاز', eraseQ: 'حذف كل قصصك وصورك وتسجيلاتك الصوتية من هذا الجهاز؟ لا يمكن التراجع.', erased: 'تم حذف كل شيء',
@@ -134,7 +134,7 @@
       speech: 'Lecture à voix haute', speak: "Utiliser la voix du téléphone quand une page n'a pas d'enregistrement", autoRead: "Lire chaque page à voix haute à l'ouverture",
       voiceOk: 'Une voix {l} est prête sur cet appareil.', voiceNo: "Il n'y a pas de voix {l} sur cet appareil. Enregistrez votre voix pour chaque page, ou ajoutez-en une : ouvrez les réglages, cherchez « Synthèse vocale » et installez la voix {l}.",
       noSpeech: 'Ce navigateur ne sait pas parler. Enregistrez plutôt votre voix pour chaque page.', tryVoice: 'Essayer la voix', tryText: 'Bonjour. Ceci est une histoire en images.',
-      privacy: 'Confidentialité', privacyText: "Qissati n'a ni compte, ni publicité, ni suivi. Vos histoires, photos et enregistrements sont stockés uniquement dans ce navigateur, sur cet appareil. Rien n'est envoyé, ni à nous ni à personne. Effacer les données du navigateur les supprime : enregistrez un fichier des histoires à garder.",
+      privacy: 'Confidentialité', privacyText: "Qissati n'a ni publicité, ni suivi. Votre compte AuressLabs ouvre seulement l'app ; il ne reçoit jamais vos données. Vos histoires, photos et enregistrements sont stockés uniquement dans ce navigateur, sur cet appareil. Rien n'est envoyé, ni à nous ni à personne. Effacer les données du navigateur les supprime : enregistrez un fichier des histoires à garder.",
       about: 'À propos de Qissati', notTherapy: "Qissati aide les familles et les enseignants à créer des histoires en images qui aident un enfant à savoir à quoi s'attendre. Ce n'est ni une thérapie, ni un traitement, ni un dispositif médical, et il ne remplace pas les conseils du thérapeute, du médecin ou de l'enseignant de votre enfant. Les histoires religieuses montrent des étapes simples ; pour les règles, demandez à votre imam.",
       credits: 'Crédits', creditsText: "Tous les dessins sont originaux, faits par Auress Labs. Aucun jeu de symboles tiers n'est utilisé. Vos photos et votre voix restent à vous et sur votre appareil.",
       erase: 'Tout effacer sur cet appareil', eraseQ: 'Effacer toutes vos histoires, photos et enregistrements de cet appareil ? Impossible à annuler.', erased: 'Tout a été effacé',
