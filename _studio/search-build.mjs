@@ -191,6 +191,17 @@ const HEAD_STYLE = '<style id="srch-css0">' + HEADCSS.replace(/\/\*[\s\S]*?\*\//
 if (!SITE) throw new Error('search-build needs --site <auress-apps>/site (the fonts are named in its s.css)');
 const SCSS = rd(path.join(SITE, 's.css')), FONT_URL = (k) => { const m = new RegExp(`url\\((/fonts/readex-pro-${k}-[0-9a-f]{8}\\.woff2)\\)`).exec(SCSS); if (!m) throw new Error('s.css: no Readex Pro ' + k + ' file'); return m[1]; };
 const FONT_LA = FONT_URL('latin'), FONT_AR = FONT_URL('arabic');
+// The type rules, checked on every page with the header (and the shared CSS), so they cannot drift back: no Google Fonts,
+// none of the old families (Inter, Space Grotesk, Plus Jakarta Sans, IBM Plex Sans Arabic, Noto Kufi Arabic), and no weight
+// of 700 to 900 in the pages' own CSS (headings stop at 500 and bold at 600: search/head.css). Fails the build and --check.
+const TYPE_BAD = [];
+function typeGuard(f, html, source) {
+  const where = path.relative(path.join(ROOT, '..'), f) + (source ? ' (as committed)' : '');
+  if (/fonts\.(?:googleapis|gstatic)\.com/.test(html)) TYPE_BAD.push(where + ': Google Fonts');
+  const css = [...html.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/g)].map((m) => m[1]).concat([...html.matchAll(/\sstyle=(["'])(.*?)\1/g)].map((m) => m[2])).join('\n');
+  const fam = /Noto Kufi|Space Grotesk|Plus Jakarta|IBM Plex|(?<![\w-])Inter(?![\w-])/.exec(css); if (fam) TYPE_BAD.push(where + ': old font family ' + fam[0]);
+  const w = /font-weight\s*:\s*(?:[7-9]00|bold(?!er))\b|\bfont\s*:\s*(?:[7-9]00|bold)\s/.exec(css); if (w) TYPE_BAD.push(where + ': ' + w[0].trim() + ' (at most 600)');
+}
 const PRE = (id, u) => `<link id="srch-${id}" rel="preload" href="${u}" as="font" type="font/woff2" crossorigin>`;
 // <html class="srch-js"> before the first paint, so the hearts (hidden without JavaScript, see head.css) never blink in
 // It is the first thing in <head>: a preload written there starts before the stylesheets (a script after them waits for them,
@@ -272,10 +283,13 @@ for (const f of pages(ROOT).concat(SITE ? pages(SITE) : [])) {
   // no Google Fonts: the pages draw Readex Pro from auresslabs.com (above); a link or preconnect left in a page is dropped
   s = s.replace(/<link\b[^>]*\bhref=(["'])https:\/\/fonts\.(?:googleapis|gstatic)\.com[^"']*\1[^>]*>\n?/g, '');
   pagesDone++;
+  typeGuard(f, s); if (CHECK) typeGuard(f, before, true);
   s = ssrPage(f, s);
   const blocks = SSR_BY[pl] || SSR_BY.en;
   s = s.replace(/<!--srch:(\w+)-->[\s\S]*?<!--\/srch-->/g, (m, k) => { if (!(k in blocks)) throw new Error(f + ': unknown block srch:' + k); return '<!--srch:' + k + '-->' + blocks[k] + '<!--/srch-->'; });
   if (s !== before) write(f, s);
 }
+for (const [n, t] of [['search/head.css', HEADCSS], ['search/search.css', rd(path.join(ROOT, 'search', 'search.css'))], ['site/s.css', SCSS]]) typeGuard(n, '<style>' + t + '</style>');
+if (TYPE_BAD.length) { console.error('search-build: the type rules (Readex Pro from auresslabs.com, nothing heavier than 600) are broken:\n  ' + TYPE_BAD.join('\n  ')); process.exit(1); }
 console.log(`search-build: version ${V}, ${apps.length} entries, ${pagesDone} pages with the header, ${changed} files ${CHECK ? 'out of date' : 'written'}`);
 if (CHECK && changed) { console.log('  ' + out.join('\n  ')); process.exit(1); }
