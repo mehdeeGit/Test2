@@ -1,7 +1,7 @@
 /* AuressLabs sign-in gate for the apps (Founder decision, 23 Dec 2026): using an app needs an AuressLabs account.
    Load it first in <head>, before the app's own scripts, with its stylesheet:
      <link rel="stylesheet" href="/solutions/business/shared/gate.css?v=2">
-     <script src="/solutions/business/shared/gate.js?v=2" data-app="jadwali" data-name="Jadwali" data-name-ar="جدولي"></script>
+     <script src="/solutions/business/shared/gate.js?v=3" data-app="jadwali" data-name="Jadwali" data-name-ar="جدولي"></script>
    The app's CSP needs connect-src https://rxjxubfigtthbstylqxe.supabase.co (the session check) and nothing else.
 
    What it does
@@ -127,10 +127,12 @@
   var cookie = function (v) { try { document.cookie = v ? 'al_s=' + v + ';path=/;max-age=31536000;secure;samesite=lax' : 'al_s=;path=/;max-age=0;secure;samesite=lax'; } catch (e) { } };
   // 4 seconds at most: a slow or hanging accounts service counts as unreachable, so the app opens with the cached session
   function rpc(fn, args) {
-    var ac = typeof AbortController === 'function' ? new AbortController() : null, tm = ac ? setTimeout(function () { ac.abort(); }, 4000) : 0;
-    var done = function (x) { clearTimeout(tm); return x; }, fail = function (e) { clearTimeout(tm); throw e; };
-    return fetch(RPC + fn, { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: KEY }, body: JSON.stringify(args), cache: 'no-store', credentials: 'omit', signal: ac ? ac.signal : undefined }).then(done, fail)
+    // the 4 s limit covers the whole call, reading the answer included (the abort also stops a body that never ends)
+    var ac = typeof AbortController === 'function' ? new AbortController() : null, tm = 0;
+    var cap = new Promise(function (_, no) { tm = setTimeout(function () { if (ac) ac.abort(); no(new Error('timeout')); }, 4000); });
+    var call = fetch(RPC + fn, { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: KEY }, body: JSON.stringify(args), cache: 'no-store', credentials: 'omit', signal: ac ? ac.signal : undefined })
       .then(function (r) { return r.ok ? r.json() : r.json().catch(function () { return null; }).then(function (j) { var m = (j && j.message) || ''; if (/AL_SIGNED_OUT/.test(m)) return false; throw new Error('http ' + r.status); }); });
+    return Promise.race([call, cap]).then(function (x) { clearTimeout(tm); return x; }, function (e) { clearTimeout(tm); throw e; });
   }
   function forget() { del('alx_token'); del('alx_name'); del('alx_gate_at'); cookie(''); }
   var reason = ''; // '', 'expired'
