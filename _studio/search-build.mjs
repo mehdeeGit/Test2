@@ -55,7 +55,7 @@ const APPS = [
   { id: 'sandouq', u: '/solutions/business/sandouq/', c: 'business', ar: 'صندوق', fr: 'Sandouq', a: '/solutions/business/sandouq/app/',
     k: ['cash book|دفتر الصندوق|livre de caisse', 'cash|نقد|espèces', 'daily sales|المبيعات اليومية|ventes du jour', 'restaurant|مطعم|restaurant', 'expenses|مصاريف|dépenses', 'till|درج النقود|tiroir-caisse', 'closing|إقفال الصندوق|clôture de caisse', 'cashier|كاشير|caissier'] },
   { id: 'tanbih', u: '/solutions/business/tanbih/', c: 'business', ar: 'تنبيه', fr: 'Tanbih', a: '/solutions/business/tanbih/app/',
-    k: ['tax|ضريبة|impôt', 'taxes|ضرائب|impôts', 'deadline|آجال|échéance', 'tax deadline|آجال الضرائب|échéance fiscale', 'algeria|الجزائر|algérie', 'cnas|cnas|cnas', 'casnos|casnos|casnos', 'g50|g50|g50', 'dgi|dgi|dgi', 'declaration|تصريح|déclaration', 'social security|الضمان الاجتماعي|sécurité sociale', 'tax calendar|رزنامة جبائية|calendrier fiscal', 'accountant|محاسب|comptable', 'ifu|ifu|ifu', 'company|شركة|entreprise', 'reminder|تذكير|rappel'] },
+    k: ['tax|ضريبة|impôt', 'taxes|ضرائب|impôts', 'deadline|آجال|échéance', 'tax deadline|آجال الضرائب|échéance fiscale', 'tax payment|تسديد الضرائب|paiement des impôts', 'due dates|مواعيد التسديد|dates limites', 'tax due|تسديد|paiement fiscal', 'tax payments|تسديدات|paiements fiscaux', 'algeria|الجزائر|algérie', 'cnas|cnas|cnas', 'casnos|casnos|casnos', 'g50|g50|g50', 'dgi|dgi|dgi', 'declaration|تصريح|déclaration', 'social security|الضمان الاجتماعي|sécurité sociale', 'tax calendar|رزنامة جبائية|calendrier fiscal', 'accountant|محاسب|comptable', 'ifu|ifu|ifu', 'company|شركة|entreprise', 'reminder|تذكير|rappel'] },
   { id: 'jadwali', u: '/solutions/accessibility/jadwali/', c: 'access', a: '/solutions/accessibility/jadwali/app/', free: 1,
     k: ['visual schedule|جدول مصور|planning visuel', 'schedule|جدول|planning', 'pictures|صور|images', 'autism|توحد|autisme', 'routine|روتين|routine', 'child|طفل|enfant', 'school|مدرسة|école', 'first then|أولا ثم|d’abord puis'] },
   { id: 'sawti', u: '/solutions/accessibility/sawti/', c: 'access', a: '/solutions/accessibility/sawti/app/', free: 1,
@@ -98,7 +98,7 @@ const APPS = [
 const HUBS = [['sports', '/solutions/sports/'], ['business', '/solutions/business/'], ['access', '/solutions/accessibility/'], ['family', '/solutions/family/'], ['community', '/solutions/communities/'], ['productivity', '/solutions/productivity/'], ['faith', '/solutions/faith/']];
 const INTENTS = {
   en: [['Pay my zakat', 'zakat'], ['Renew a passport', 'passport'], ['Plan a match', 'match'], ['Take bookings', 'booking'], ['Meet my tax deadline', 'tax deadline'], ['Help someone speak', 'speak']],
-  ar: [['أخرج زكاتي', 'زكاة'], ['جدّد جواز السفر', 'جواز'], ['نظّم مباراة', 'مباراة'], ['استقبل الحجوزات', 'حجز'], ['لا تفوّت آجال الضرائب', 'آجال الضرائب'], ['ساعد شخصًا على الكلام', 'كلام']],
+  ar: [['أخرج زكاتي', 'زكاة'], ['جدّد جواز السفر', 'جواز'], ['نظّم مباراة', 'مباراة'], ['استقبل الحجوزات', 'حجز'], ['لا تفوّت مواعيد تسديد الضرائب', 'تسديد الضرائب'], ['ساعد شخصًا على الكلام', 'كلام']],
   fr: [['Payer ma zakat', 'zakat'], ['Renouveler un passeport', 'passeport'], ['Organiser un match', 'match'], ['Prendre des réservations', 'réservation'], ['Tenir mes échéances fiscales', 'échéance fiscale'], ['Aider quelqu’un à parler', 'parler']],
 };
 
@@ -209,8 +209,11 @@ const GAPPS = IX.apps.filter(a => a.y === 'app');
 // product pages: the heart button by the main buttons (or under the title) and, on faith apps, "Free forever" above the
 // title; the faith hub: the gold band under its hero. Wrapped in <!--srch-ssr--> so the next run replaces them.
 const BY_FILE = new Map(); for (const a of GAPPS) { const f = pageFile(a.u); if (f) BY_FILE.set(f, a); }
+// the Arabic and French copies of a product page (the site's l10n/<lang>/<path>, from tools/home-i18n-build.mjs) get them too
+if (SITE) for (const a of GAPPS) for (const l of ['ar', 'fr']) { const f = path.join(SITE, 'l10n', l, a.u, 'index.html'); if (fs.existsSync(f)) BY_FILE.set(f, a); }
 const W = (h) => '<!--srch-ssr-->' + h + '<!--/srch-ssr-->';
-function ssrPage(f, s) {
+function ssrPage(f, s, l) {
+  const tx = (k, x) => txl(l || 'en', k, x); // in the page's language
   s = s.replace(/<!--srch-ssr-->[\s\S]*?<!--\/srch-ssr-->/g, '');
   const a = BY_FILE.get(f), main = s.indexOf('<main');
   if (a && main >= 0) {
@@ -254,7 +257,7 @@ for (const f of pages(ROOT).concat(SITE ? pages(SITE) : [])) {
   else { const at = [s.indexOf('<a class="skip"'), s.indexOf("<a class='skip'"), s.indexOf('<header')].filter(i => i >= 0).sort((a, b) => a - b)[0]; s = s.slice(0, at) + TAGS + s.slice(at); }
   const end = s.lastIndexOf('</body>'); s = end >= 0 ? s.slice(0, end) + JS_TAG + s.slice(end) : s + JS_TAG;
   pagesDone++;
-  s = ssrPage(f, s);
+  s = ssrPage(f, s, TALL[pl] ? pl : 'en');
   const blocks = SSR_BY[pl] || SSR_BY.en;
   s = s.replace(/<!--srch:(\w+)-->[\s\S]*?<!--\/srch-->/g, (m, k) => { if (!(k in blocks)) throw new Error(f + ': unknown block srch:' + k); return '<!--srch:' + k + '-->' + blocks[k] + '<!--/srch-->'; });
   if (s !== before) write(f, s);
