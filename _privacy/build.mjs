@@ -727,18 +727,17 @@ ${P[l].body.map(([h, b]) => `<h2>${esc(h)}</h2>${b}`).join('\n')}
 <title>${esc(en.title)}</title><meta name="description" content="${esc(en.desc)}">
 <link rel="canonical" href="${url}"><link rel="alternate" hreflang="en" href="${url}"><link rel="alternate" hreflang="ar" href="${url}?lang=ar"><link rel="alternate" hreflang="fr" href="${url}?lang=fr"><link rel="alternate" hreflang="x-default" href="${url}">
 <meta property="og:type" content="website"><meta property="og:url" content="${url}"><meta property="og:title" content="${esc(en.title)}"><meta property="og:description" content="${esc(en.desc)}"><meta property="og:site_name" content="Auress Labs">
-<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=optional" rel="stylesheet"><link rel="stylesheet" href="/s.css">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="stylesheet" href="/s.css">
 <style>
 [hidden]{display:none!important}
-[dir=rtl] body,article[lang=ar]{font-family:"IBM Plex Sans Arabic",var(--f)}
+[dir=rtl] body,article[lang=ar]{font-family:"Readex Pro",var(--f)}
 [dir=rtl] .hero::before{right:auto;left:-200px}[dir=rtl] .mm{left:auto;right:0}
 @media(min-width:901px){.dd .mm:not(.two){grid-template-columns:repeat(4,minmax(0,1fr));min-width:780px}}
 @media(min-width:901px) and (max-width:1180px){nav.m{margin-inline-start:4px}.dd>button,nav.m>a{padding:10px 8px;font-size:14px}header .w{gap:12px}}
-.langs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}.langs a{min-height:48px;min-width:48px;display:inline-grid;place-items:center;padding:0 14px;border:1px solid var(--line);border-radius:999px;text-decoration:none;font-weight:700;background:var(--bg2)}.langs a[aria-current=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.langs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}.langs a{min-height:48px;min-width:48px;display:inline-grid;place-items:center;padding:0 14px;border:1px solid var(--line);border-radius:999px;text-decoration:none;font-weight:600;background:var(--bg2)}.langs a[aria-current=true]{background:var(--acc);border-color:var(--acc);color:#fff}
 @media(prefers-color-scheme:dark){.langs a[aria-current=true]{color:#14110F}}
 .fg a,.crumb a,.mm a{min-height:24px}.crumb a{text-decoration:underline;text-underline-offset:3px}.fb{color:var(--ink2)!important}.fg h3{margin:0 0 12px;font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--ink2)}
-.skip{position:absolute;inset-inline-start:12px;top:-200px;z-index:100;display:inline-flex;align-items:center;min-height:48px;padding:0 18px;border-radius:12px;background:var(--ink);color:var(--bg);font-weight:700;text-decoration:none}.skip:focus{top:11px}#main:focus{outline:none}
+.skip{position:absolute;inset-inline-start:12px;top:-200px;z-index:100;display:inline-flex;align-items:center;min-height:48px;padding:0 18px;border-radius:12px;background:var(--ink);color:var(--bg);font-weight:600;text-decoration:none}.skip:focus{top:11px}#main:focus{outline:none}
 .hero{padding:56px 0 72px}h1{font-size:clamp(32px,5vw,54px)}
 .pv{max-width:760px}.pv h2{font-size:clamp(21px,2.6vw,26px);margin:36px 0 8px;letter-spacing:-.01em}.pv p,.pv li{font-size:17px;line-height:1.65;color:var(--ink2)}.pv b{color:var(--ink)}
 .pv ul{padding-inline-start:22px;margin:8px 0}.pv li{margin:6px 0}.pv a{text-decoration:underline;text-underline-offset:3px;font-weight:600}

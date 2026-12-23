@@ -184,8 +184,20 @@ const BTN = (q, l) => `<button class=${q}srch-b${q} type=${q}button${q} data-src
 // /solutions/ (<html class="obs">) need search.css for their first screen, so it blocks there; elsewhere it is only
 // preloaded and search.js adds it, so it never holds up the first paint.
 const HEAD_STYLE = '<style id="srch-css0">' + HEADCSS.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\n+/g, '') + '</style>';
+// Fonts: Readex Pro from auresslabs.com (/s.css names the two files, Latin and Arabic). Both are font-display optional (drawn
+// only if there at first paint, so nothing moves), so the page preloads what it draws: the Latin file everywhere, the Arabic
+// one on <html lang="ar">. Pages that turn Arabic in the browser (?lang=ar, or a phone in Arabic) ask for it in the head's
+// first script, before the body is read. English and French pages never fetch the Arabic file (head.css).
+if (!SITE) throw new Error('search-build needs --site <auress-apps>/site (the fonts are named in its s.css)');
+const SCSS = rd(path.join(SITE, 's.css')), FONT_URL = (k) => { const m = new RegExp(`url\\((/fonts/readex-pro-${k}-[0-9a-f]{8}\\.woff2)\\)`).exec(SCSS); if (!m) throw new Error('s.css: no Readex Pro ' + k + ' file'); return m[1]; };
+const FONT_LA = FONT_URL('latin'), FONT_AR = FONT_URL('arabic');
+const PRE = (id, u) => `<link id="srch-${id}" rel="preload" href="${u}" as="font" type="font/woff2" crossorigin>`;
 // <html class="srch-js"> before the first paint, so the hearts (hidden without JavaScript, see head.css) never blink in
-const HEAD_JS = '<script id="srch-js0">document.documentElement.classList.add("srch-js")</script>';
+// It is the first thing in <head>: a preload written there starts before the stylesheets (a script after them waits for them,
+// and the Arabic file then came too late on a 4G-like link). document.write makes it part of the page as parsed. In a function
+// of its own: the pages' scripts declare their own d, h, l at the top level.
+const HEAD_JS = '<script id="srch-js0">(function(){var d=document,h=d.documentElement,l=new URLSearchParams(location.search).get("lang")||(navigator.language||"").slice(0,2);h.classList.add("srch-js");'
+  + `if(l==="ar"&&h.lang!=="ar")d.write('<link rel="preload" href="${FONT_AR}" as="font" type="font/woff2" crossorigin>')})()</script>`;
 const CSS_TAG = `<link rel="stylesheet" href="/search/search.css?v=${V}">`, CSS_PRE = `<link rel="preload" href="/search/search.css?v=${V}" as="style">`, JS_TAG = `<script src="/search/search.js?v=${V}" defer></script>`;
 // ---------- the first screen of home and /solutions/, written into the HTML (no layout shift while the script loads) ----------
 // Between <!--srch:NAME--> and <!--/srch-->: the intent chips, the empty dock and the first 8 app cards, in the page's
@@ -249,16 +261,16 @@ for (const f of pages(ROOT).concat(SITE ? pages(SITE) : [])) {
   const pl = ((/<html[^>]*\slang="([a-z]{2})/.exec(s) || [])[1] || 'en');
   s = s.replace(hr[0], hr[0] + BTN(q, TALL[pl] ? pl : 'en'));
   // stylesheet in the head, script at the end of the body (replacing any older version)
-  s = s.replace(/<script id="srch-js0">.*?<\/script>/gs, '').replace(/<style id="srch-css0">.*?<\/style>/gs, '').replace(/<link rel="(?:stylesheet|preload)" href="\/search\/search\.css\?v=[^"]*"(?: as="style")?>/g, '').replace(/<script src="\/search\/search\.js\?v=[^"]*" defer><\/script>/g, '');
+  s = s.replace(/<script id="srch-js0">.*?<\/script>/gs, '').replace(/<link id="srch-f[0-9]"[^>]*>/g, '').replace(/<style id="srch-css0">.*?<\/style>/gs, '').replace(/<link rel="(?:stylesheet|preload)" href="\/search\/search\.css\?v=[^"]*"(?: as="style")?>/g, '').replace(/<script src="\/search\/search\.js\?v=[^"]*" defer><\/script>/g, '');
   // in the head; pages that leave out </head> get it just before the skip link or the header, where the body starts
-  const TAGS = HEAD_JS + HEAD_STYLE + (/<html[^>]*class="[^"]*\bobs\b/.test(s) ? CSS_TAG : CSS_PRE);
+  // the head's first script right after <meta charset> (or <head>), the rest at the end of the head
+  { const m = /<meta charset="?utf-8"?>/i.exec(s) || /<head>/i.exec(s); if (!m) throw new Error(f + ': no <head>'); s = s.slice(0, m.index + m[0].length) + HEAD_JS + s.slice(m.index + m[0].length); }
+  const TAGS = PRE('f0', FONT_LA) + (/<html[^>]*\slang="ar"/.test(s) ? PRE('f1', FONT_AR) : '') + HEAD_STYLE + (/<html[^>]*class="[^"]*\bobs\b/.test(s) ? CSS_TAG : CSS_PRE);
   if (/<\/head>/i.test(s)) s = s.replace(/<\/head>/i, TAGS + '</head>');
   else { const at = [s.indexOf('<a class="skip"'), s.indexOf("<a class='skip'"), s.indexOf('<header')].filter(i => i >= 0).sort((a, b) => a - b)[0]; s = s.slice(0, at) + TAGS + s.slice(at); }
   const end = s.lastIndexOf('</body>'); s = end >= 0 ? s.slice(0, end) + JS_TAG + s.slice(end) : s + JS_TAG;
-  // Google Fonts on the site's pages: font-display optional. The face is used only if it is there at first paint, so it never
-  // swaps in later and moves the page (Zakati 0.023 and Awraqi 0.061 layout shift at 390 px on Slow 3G, Beenatna 0.07 with the
-  // metric fallback alone). Until it is cached, /s.css draws Arial or Roboto at Jakarta's size ('Jakarta fallback').
-  s = s.replace(/(<link href=(["'])https:\/\/fonts\.googleapis\.com\/css2\?[^"']*?&display=)swap(?=\2)/g, '$1optional');
+  // no Google Fonts: the pages draw Readex Pro from auresslabs.com (above); a link or preconnect left in a page is dropped
+  s = s.replace(/<link\b[^>]*\bhref=(["'])https:\/\/fonts\.(?:googleapis|gstatic)\.com[^"']*\1[^>]*>\n?/g, '');
   pagesDone++;
   s = ssrPage(f, s);
   const blocks = SSR_BY[pl] || SSR_BY.en;
