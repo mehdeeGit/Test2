@@ -3,6 +3,8 @@
    header is right on first paint while search.css loads without blocking it. Keep it small. */
 :root{--sx-bg:#F5F7FC;--sx-card:#fff;--sx-field:#EEF2FA;--sx-line:#D3DAEA;--sx-line2:#AEB9D3;--sx-ink:#0A0F1F;--sx-ink2:#434C66;--sx-acc:#0F766E;--sx-on-acc:#fff;--sx-acc-soft:#DDF5F1;--sx-gold:#8A5A00;--sx-gold-bg:#FFF4D6;--sx-gold-line:#E9C76B;--sx-heart:#D6204E;--sx-shadow:0 30px 80px -20px rgba(10,15,31,.35)}
 @media(prefers-color-scheme:dark){:root{--sx-bg:#0A0F1F;--sx-card:#121A30;--sx-field:#0E1528;--sx-line:#24304D;--sx-line2:#33406A;--sx-ink:#EEF2FF;--sx-ink2:#A9B4D0;--sx-acc:#5EEAD4;--sx-on-acc:#062A26;--sx-acc-soft:#0F2E2A;--sx-gold:#F2C14E;--sx-gold-bg:#2A230F;--sx-gold-line:#4A3D17;--sx-heart:#FB7185;--sx-shadow:0 30px 80px -10px rgba(0,0,0,.7)}}
+/* hearts only work with JavaScript: hidden (room kept, so nothing moves) until <html> has srch-js, set by the head's first script */
+html:not(.srch-js) [data-srch-heart]{visibility:hidden}
 .srch-h{flex:none;display:inline-grid;place-items:center;width:48px;height:48px;border-radius:14px;border:1px solid var(--sx-line2);background:var(--sx-field);color:var(--sx-ink2);cursor:pointer}
 .srch-h[aria-pressed=true]{color:var(--sx-heart)}.srch-h[aria-pressed=true] path,.srch-hp[aria-pressed=true] path{fill:currentColor}
 .srch-hc{position:relative}

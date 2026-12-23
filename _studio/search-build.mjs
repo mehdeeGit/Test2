@@ -184,6 +184,8 @@ const BTN = (q) => `<button class=${q}srch-b${q} type=${q}button${q} data-srch-o
 // /solutions/ (<html class="obs">) need search.css for their first screen, so it blocks there; elsewhere it is only
 // preloaded and search.js adds it, so it never holds up the first paint.
 const HEAD_STYLE = '<style id="srch-css0">' + HEADCSS.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\n+/g, '') + '</style>';
+// <html class="srch-js"> before the first paint, so the hearts (hidden without JavaScript, see head.css) never blink in
+const HEAD_JS = '<script id="srch-js0">document.documentElement.classList.add("srch-js")</script>';
 const CSS_TAG = `<link rel="stylesheet" href="/search/search.css?v=${V}">`, CSS_PRE = `<link rel="preload" href="/search/search.css?v=${V}" as="style">`, JS_TAG = `<script src="/search/search.js?v=${V}" defer></script>`;
 // ---------- the first screen of home and /solutions/, written into the HTML (no layout shift while the script loads) ----------
 // Between <!--srch:NAME--> and <!--/srch-->: the intent chips, the empty dock and the first 8 app cards, in English, with the
@@ -239,12 +241,16 @@ for (const f of pages(ROOT).concat(SITE ? pages(SITE) : [])) {
   s = s.replace(/<button class=(["'])srch-b\1[^>]*>.*?<\/button>/s, '');
   s = s.replace(hr[0], hr[0] + BTN(q));
   // stylesheet in the head, script at the end of the body (replacing any older version)
-  s = s.replace(/<style id="srch-css0">.*?<\/style>/gs, '').replace(/<link rel="(?:stylesheet|preload)" href="\/search\/search\.css\?v=[^"]*"(?: as="style")?>/g, '').replace(/<script src="\/search\/search\.js\?v=[^"]*" defer><\/script>/g, '');
+  s = s.replace(/<script id="srch-js0">.*?<\/script>/gs, '').replace(/<style id="srch-css0">.*?<\/style>/gs, '').replace(/<link rel="(?:stylesheet|preload)" href="\/search\/search\.css\?v=[^"]*"(?: as="style")?>/g, '').replace(/<script src="\/search\/search\.js\?v=[^"]*" defer><\/script>/g, '');
   // in the head; pages that leave out </head> get it just before the skip link or the header, where the body starts
-  const TAGS = HEAD_STYLE + (/<html[^>]*class="[^"]*\bobs\b/.test(s) ? CSS_TAG : CSS_PRE);
+  const TAGS = HEAD_JS + HEAD_STYLE + (/<html[^>]*class="[^"]*\bobs\b/.test(s) ? CSS_TAG : CSS_PRE);
   if (/<\/head>/i.test(s)) s = s.replace(/<\/head>/i, TAGS + '</head>');
   else { const at = [s.indexOf('<a class="skip"'), s.indexOf("<a class='skip'"), s.indexOf('<header')].filter(i => i >= 0).sort((a, b) => a - b)[0]; s = s.slice(0, at) + TAGS + s.slice(at); }
   const end = s.lastIndexOf('</body>'); s = end >= 0 ? s.slice(0, end) + JS_TAG + s.slice(end) : s + JS_TAG;
+  // Google Fonts on the site's pages: font-display optional. The face is used only if it is there at first paint, so it never
+  // swaps in later and moves the page (Zakati 0.023 and Awraqi 0.061 layout shift at 390 px on Slow 3G, Beenatna 0.07 with the
+  // metric fallback alone). Until it is cached, /s.css draws Arial or Roboto at Jakarta's size ('Jakarta fallback').
+  s = s.replace(/(<link href=(["'])https:\/\/fonts\.googleapis\.com\/css2\?[^"']*?&display=)swap(?=\2)/g, '$1optional');
   pagesDone++;
   s = ssrPage(f, s);
   s = s.replace(/<!--srch:(\w+)-->[\s\S]*?<!--\/srch-->/g, (m, k) => { if (!(k in SSR)) throw new Error(f + ': unknown block srch:' + k); return '<!--srch:' + k + '-->' + SSR[k] + '<!--/srch-->'; });

@@ -10,7 +10,10 @@ html.srch-lock{overflow:hidden}
 .srch-dlg[open]{display:flex;flex-direction:column}
 .srch-dlg::backdrop{background:rgba(5,8,18,.62);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 .srch-dlg *{box-sizing:border-box}
-.srch-dlg[lang=ar],.srch-dlg [lang=ar],.srch-alt[lang=ar]{font-family:"Noto Kufi Arabic","IBM Plex Sans Arabic",var(--f,system-ui),sans-serif}
+/* Arabic: IBM Plex Sans Arabic, which the product pages load; on home and /solutions/ in Arabic, Noto Kufi Arabic (below). An Arabic
+   name on an English or French page uses the phone's own Arabic font, so the English home never downloads an Arabic one. */
+.srch-dlg[lang=ar],.srch-dlg [lang=ar],.srch-alt[lang=ar]{font-family:"IBM Plex Sans Arabic",var(--f,system-ui),sans-serif}
+html.obs[lang=ar] .srch-dlg,html.obs[lang=ar] .srch-dlg [lang=ar],html.obs[lang=ar] .srch-alt[lang=ar]{font-family:"Noto Kufi Arabic",var(--f,system-ui),sans-serif}
 .srch-top{position:sticky;top:0;z-index:2;display:flex;gap:10px;align-items:center;padding:16px;background:var(--sx-bg);border-bottom:1px solid var(--sx-line)}
 .srch-field{flex:1;min-width:0;display:flex;align-items:center;gap:10px;min-height:56px;padding:4px 6px 4px 16px;padding-inline:16px 6px;background:var(--sx-card);border:1.5px solid var(--sx-line2);border-radius:18px;color:var(--sx-acc);transition:box-shadow .2s,border-color .2s}
 .srch-field:focus-within{border-color:var(--sx-acc);box-shadow:0 0 0 5px color-mix(in srgb,var(--sx-acc) 22%,transparent)}
@@ -32,10 +35,10 @@ html.srch-lock{overflow:hidden}
 .srch-ic{flex:none;width:48px;height:48px;border-radius:14px;object-fit:cover}
 .srch-ic-l{width:56px;height:56px;border-radius:16px}
 .srch-ic-s{width:40px;height:40px;border-radius:12px}
-.srch-mono{display:inline-grid;place-items:center;background:var(--sc,#5EEAD4);color:#0A0F1F;font:700 22px "Space Grotesk",var(--f,system-ui),sans-serif}
+.srch-mono{display:inline-grid;place-items:center;background:var(--sc,#5EEAD4);color:#0A0F1F;font:700 22px var(--f,system-ui),sans-serif}
 .srch-rt{min-width:0;display:flex;flex-direction:column;gap:2px}
 .srch-rn{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
-.srch-rt b{font:700 18px/1.3 "Space Grotesk",var(--f,system-ui),sans-serif}
+.srch-rt b{font:700 18px/1.3 var(--f,system-ui),sans-serif}
 .srch-alt{font-size:15px;color:var(--sx-ink2)}
 .srch-rt small{font-size:15px;line-height:1.45;color:var(--sx-ink2)}
 .srch-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
@@ -73,7 +76,7 @@ html.srch-lock{overflow:hidden}
 /* the dock */
 [data-srch-dock]:not(.srch-sdock){display:block}
 .srch-dhead{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 16px;margin-bottom:14px}
-.srch-dh{margin:0;font:700 24px/1.2 "Space Grotesk",var(--f,system-ui),sans-serif;letter-spacing:-.01em;color:inherit}
+.srch-dh{margin:0;font:700 24px/1.2 var(--f,system-ui),sans-serif;letter-spacing:-.01em;color:inherit}
 .srch-note{display:inline-flex;align-items:center;gap:6px;font-size:15px;color:var(--sx-ink2)}.srch-note svg{width:16px;height:16px;color:var(--sx-acc)}
 .srch-warn{margin:0 0 12px;padding:10px 14px;border-radius:14px;border:1px solid var(--sx-gold-line);background:var(--sx-gold-bg);color:var(--sx-ink);font-size:15px}
 .srch-dempty{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;padding:20px;border:1.5px dashed var(--sx-line2);border-radius:20px}
@@ -131,11 +134,23 @@ html.srch-lock{overflow:hidden}
 .srch-field input:focus-visible{outline:0}
 @media(forced-colors:active){.srch-h[aria-pressed=true],.srch-hp[aria-pressed=true],.srch-cat[aria-pressed=true],.srch-btn2[aria-pressed=true]{outline:3px solid Highlight}}
 @media(prefers-reduced-motion:reduce){.srch-dlg *,.srch-card,.srch-field{animation:none!important;transition:none!important}}
+/* "Night observatory" fonts, served by auresslabs.com itself (no request to Google): Inter, one variable file for every weight
+   (latin, which covers English and French), and Noto Kufi Arabic for Arabic text (fetched only when Arabic text uses it: the
+   Arabic home and /solutions/). Both SIL Open Font License 1.1, see /fonts/OFL.txt. The file names carry the first 8 hex digits
+   of their SHA-256, so they are cached for a year (tools/site-worker/entry.mjs). font-display optional: a face that is not there
+   at first paint (the page preloads Inter, so it usually is) is not swapped in later, so nothing moves; it is used from the next
+   page on. Until then Arial or Roboto is drawn at Inter's width and line height ('Inter fallback', the method of /s.css). */
+@font-face{font-family:Inter;font-style:normal;font-weight:100 900;font-display:optional;src:url(/fonts/inter-latin-7607354f.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Noto Kufi Arabic";font-style:normal;font-weight:100 900;font-display:optional;src:url(/fonts/noto-kufi-arabic-01290c72.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
+@font-face{font-family:"Inter fallback";src:local("Arial"),local("ArialMT"),local("Liberation Sans"),local("LiberationSans");font-weight:100 550;size-adjust:106.57%;ascent-override:90.9%;descent-override:22.63%;line-gap-override:0%}
+@font-face{font-family:"Inter fallback";src:local("Arial Bold"),local("Arial-BoldMT"),local("Liberation Sans Bold"),local("LiberationSans-Bold");font-weight:551 1000;size-adjust:101.98%;ascent-override:94.99%;descent-override:23.65%;line-gap-override:0%}
+@font-face{font-family:"Inter fallback R";src:local("Roboto"),local("Roboto-Regular");font-weight:100 550;size-adjust:107.3%;ascent-override:90.29%;descent-override:22.48%;line-gap-override:0%}
+@font-face{font-family:"Inter fallback R";src:local("Roboto Bold"),local("Roboto-Bold");font-weight:551 1000;size-adjust:108.66%;ascent-override:89.16%;descent-override:22.2%;line-gap-override:0%}
 /* "Night observatory" pages (home and /solutions/ carry <html class="obs">): the site's tokens in ink, mint and gold */
-html.obs{--bg:#F5F7FC;--bg2:#fff;--bg3:#E9EDF7;--ink:#0A0F1F;--ink2:#434C66;--ink3:#555F7D;--line:#D3DAEA;--acc:#0F766E;--acc2:#14B8A6;--dark:#0A0F1F;--f:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+html.obs{--bg:#F5F7FC;--bg2:#fff;--bg3:#E9EDF7;--ink:#0A0F1F;--ink2:#434C66;--ink3:#555F7D;--line:#D3DAEA;--acc:#0F766E;--acc2:#14B8A6;--dark:#0A0F1F;--f:Inter,"Inter fallback","Inter fallback R",system-ui,-apple-system,"Segoe UI",sans-serif}
 @media(prefers-color-scheme:dark){html.obs{--bg:#0A0F1F;--bg2:#121A30;--bg3:#18213A;--ink:#EEF2FF;--ink2:#A9B4D0;--ink3:#8D98B6;--line:#24304D;--acc:#5EEAD4;--acc2:#99F6E4;--dark:#121A30}}
 html.obs body{font-size:17px}
-html.obs h1,html.obs h2,html.obs h3,html.obs .logo{font-family:"Space Grotesk",var(--f);letter-spacing:-.02em}
+html.obs h1,html.obs h2,html.obs h3,html.obs .logo{letter-spacing:-.02em}
 html.obs h1{font-weight:700}
 html.obs .k{letter-spacing:.18em}
 html.obs .bp{color:#fff}

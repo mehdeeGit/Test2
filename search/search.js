@@ -8,6 +8,7 @@
   'use strict';
   if (window.__alSearch) return; window.__alSearch = 1;
   var D = document, H = D.documentElement;
+  H.classList.add('srch-js'); // the hearts written into the page work now (the head sets it first; this is the fallback)
   var me = D.currentScript || D.querySelector('script[src*="/search/search.js"]');
   var VER = ((me && me.src) || '').split('v=')[1] || '0';
   var IDX_URL = '/search-index.json?v=' + VER;

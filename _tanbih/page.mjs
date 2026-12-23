@@ -196,7 +196,7 @@ export function buildPage({ ROOT, DIR, R, TB }) {
 <link rel="canonical" href="${url}"><link rel="alternate" hreflang="en" href="${url}"><link rel="alternate" hreflang="ar" href="${url}?lang=ar"><link rel="alternate" hreflang="fr" href="${url}?lang=fr"><link rel="alternate" hreflang="x-default" href="${url}">
 <meta property="og:type" content="website"><meta property="og:url" content="${url}"><meta property="og:title" content="${esc(t.title)}"><meta property="og:description" content="${esc(t.desc)}"><meta property="og:image" content="${url}desk.webp"><meta property="og:site_name" content="Auress Labs">
 <link rel="icon" href="${BASE}icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="${BASE}app/icon-192.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="/s.css">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=optional" rel="stylesheet"><link rel="stylesheet" href="/s.css">
 <style>
 :root{--acc:#2B3CC4;--acc2:#E59A2C;--soft:#E9ECFF}
 @media(prefers-color-scheme:dark){:root{--acc:#9EABFF;--acc2:#E59A2C;--soft:#1D2346}.bp,nav.m .mt{color:#0B1030!important}.cta{color:#0B1030}.cta .btn{background:#0B1030;color:#fff}.langs a[aria-current=true]{color:#0B1030!important}}
