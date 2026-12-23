@@ -370,5 +370,12 @@
     else if (a === 'lic-go') { const v = $('#lc').value; if (await activate(v)) rerender(); }
   });
   window.addEventListener('hashchange', () => { if (/^#pro=/.test(location.hash)) activateFromHash(); });
-  self.TPRO = { render, activateFromHash, _test: { rowsToClients, verify, backup, restore, sample, cap } };
+  // clients per wilaya for the map's heat layer, counted on this device; sample: the sample firm (never saved)
+  async function wilayaCounts(useSample) {
+    if (!loaded) await load();
+    const src = useSample ? sample() : list0(); const c = {};
+    for (const x of src) if (x.w) c[+x.w] = (c[+x.w] || 0) + 1;
+    return { c, total: src.length, licensed: !!lic, sample: !!useSample || demo };
+  }
+  self.TPRO = { render, activateFromHash, wilayaCounts, _test: { rowsToClients, verify, backup, restore, sample, cap } };
 })();
