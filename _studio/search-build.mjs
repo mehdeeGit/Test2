@@ -179,25 +179,31 @@ function pages(root) {
     else if (/^(index|404)\.html$/.test(e.name)) res.push(p); } })(root);
   return res;
 }
-const BTN = (q) => `<button class=${q}srch-b${q} type=${q}button${q} data-srch-open aria-label=${q}Search apps${q} aria-keyshortcuts=${q}/ Control+K Meta+K${q}><svg viewBox=${q}0 0 24 24${q} width=${q}22${q} height=${q}22${q} aria-hidden=${q}true${q} focusable=${q}false${q}><path d=${q}M10.5 4a6.5 6.5 0 1 1 0 13 6.5 6.5 0 0 1 0-13zM15.5 15.5 20 20${q} fill=${q}none${q} stroke=${q}currentColor${q} stroke-width=${q}2${q} stroke-linecap=${q}round${q}/></svg><span class=${q}srch-bl${q} data-srch-t=${q}search${q}>Search</span><kbd aria-hidden=${q}true${q}>/</kbd></button>`;
+const BTN = (q, l) => `<button class=${q}srch-b${q} type=${q}button${q} data-srch-open aria-label=${q}${esc(txl(l, 'open'))}${q} aria-keyshortcuts=${q}/ Control+K Meta+K${q}><svg viewBox=${q}0 0 24 24${q} width=${q}22${q} height=${q}22${q} aria-hidden=${q}true${q} focusable=${q}false${q}><path d=${q}M10.5 4a6.5 6.5 0 1 1 0 13 6.5 6.5 0 0 1 0-13zM15.5 15.5 20 20${q} fill=${q}none${q} stroke=${q}currentColor${q} stroke-width=${q}2${q} stroke-linecap=${q}round${q}/></svg><span class=${q}srch-bl${q} data-srch-t=${q}search${q}>${esc(txl(l, 'search'))}</span><kbd aria-hidden=${q}true${q}>/</kbd></button>`;
 // Every page: the header button's style inline (head.css, comments and line breaks dropped), then search.css. Home and
 // /solutions/ (<html class="obs">) need search.css for their first screen, so it blocks there; elsewhere it is only
 // preloaded and search.js adds it, so it never holds up the first paint.
 const HEAD_STYLE = '<style id="srch-css0">' + HEADCSS.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\n+/g, '') + '</style>';
 const CSS_TAG = `<link rel="stylesheet" href="/search/search.css?v=${V}">`, CSS_PRE = `<link rel="preload" href="/search/search.css?v=${V}" as="style">`, JS_TAG = `<script src="/search/search.js?v=${V}" defer></script>`;
 // ---------- the first screen of home and /solutions/, written into the HTML (no layout shift while the script loads) ----------
-// Between <!--srch:NAME--> and <!--/srch-->: the intent chips, the empty dock and the first 8 app cards, in English, with the
-// same markup search.js renders (it replaces them as soon as it runs, in the page's language and with the visitor's dock).
+// Between <!--srch:NAME--> and <!--/srch-->: the intent chips, the empty dock and the first 8 app cards, in the page's
+// language (<html lang>: en, ar or fr; the Arabic and French copies of home and /solutions/ are built by auress-apps
+// tools/home-i18n-build.mjs), with the same markup search.js renders (it replaces them as soon as it runs, in that same
+// language and with the visitor's dock, so nothing moves).
 const TSRC = /\n  var T = (\{[\s\S]*?\n  \});\n/.exec(JS); if (!TSRC) throw new Error('search.js: the words (var T) were not found');
-const TE = new Function('return ' + TSRC[1])().en, tx = (k, a) => typeof TE[k] === 'function' ? TE[k](a) : TE[k];
+const TALL = new Function('return ' + TSRC[1])(), TE = TALL.en;
+const txl = (l, k, a) => { const v = TALL[l] && TALL[l][k] != null ? TALL[l][k] : TE[k]; return typeof v === 'function' ? v(a) : v; }, tx = (k, a) => txl('en', k, a);
 const esc = (v) => String(v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const IX = JSON.parse(JSON_TXT), SVG = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="${d}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>`;
 const ICONS = Object.fromEntries([...JS.matchAll(/\b(heart|star): '([^']+)'/g)].map(m => [m[1], m[2]]));
-const ssrIcon = (a, cls) => a.i ? `<img class="${cls}" src="${esc(a.i)}" alt="" width="48" height="48" loading="lazy" decoding="async">` : `<span class="${cls} srch-mono" style="--sc:${IX.cats[a.c] ? IX.cats[a.c].c : '#5EEAD4'}" aria-hidden="true">${esc(a.n.en.charAt(0))}</span>`;
-function ssrCard(a) {
-  const tags = (a.t || []).filter(x => !(x === 'free' && a.t.includes('forever'))).map(x => `<span class="srch-tag srch-t-${x}">${esc(tx(x))}</span>`).join('');
-  const alt = a.n.ar && a.n.ar !== a.n.en ? `<span class="srch-alt" lang="ar" dir="rtl">${esc(a.n.ar)}</span>` : '';
-  return `<li class="srch-card${a.c === 'faith' ? ' srch-faith' : ''}"><a class="srch-ca" href="${esc(a.u)}" data-srch-go="${a.id}">${ssrIcon(a, 'srch-ic srch-ic-l')}<span class="srch-rt"><b>${esc(a.n.en)}</b>${alt}</span></a><p>${esc(a.l.en)}</p><span class="srch-tags"><span class="srch-tag">${esc(IX.cats[a.c].en)}</span>${tags}</span><button type="button" class="srch-h" aria-pressed="false" aria-label="${esc(tx('add', a.n.en))}" data-srch-heart="${a.id}" title="${esc(tx('add', a.n.en))}">${SVG(ICONS.heart)}</button></li>`;
+// the same rules as search.js name(), alt(), href() and catName()
+const nm = (a, l) => a.n[l] || a.n.en, cn = (c, l) => (IX.cats[c] && (IX.cats[c][l] || IX.cats[c].en)) || '';
+const ssrIcon = (a, cls, l) => a.i ? `<img class="${cls}" src="${esc(a.i)}" alt="" width="48" height="48" loading="lazy" decoding="async">` : `<span class="${cls} srch-mono" style="--sc:${IX.cats[a.c] ? IX.cats[a.c].c : '#5EEAD4'}" aria-hidden="true">${esc(nm(a, l).charAt(0))}</span>`;
+function ssrCard(a, l) {
+  const tags = (a.t || []).filter(x => !(x === 'free' && a.t.includes('forever'))).map(x => `<span class="srch-tag srch-t-${x}">${esc(txl(l, x))}</span>`).join('');
+  const o = l === 'ar' ? a.n.en : a.n.ar, al = o && o !== nm(a, l) ? `<span class="srch-alt" lang="${l === 'ar' ? 'en' : 'ar'}" dir="${l === 'ar' ? 'ltr' : 'rtl'}">${esc(o)}</span>` : '';
+  const u = a.ml && l !== 'en' ? a.u + (a.u.includes('?') ? '&' : '?') + 'lang=' + l : a.u;
+  return `<li class="srch-card${a.c === 'faith' ? ' srch-faith' : ''}"><a class="srch-ca" href="${esc(u)}" data-srch-go="${a.id}">${ssrIcon(a, 'srch-ic srch-ic-l', l)}<span class="srch-rt"><b>${esc(nm(a, l))}</b>${al}</span></a><p>${esc((a.l && (a.l[l] || a.l.en)) || '')}</p><span class="srch-tags"><span class="srch-tag">${esc(cn(a.c, l))}</span>${tags}</span><button type="button" class="srch-h" aria-pressed="false" aria-label="${esc(txl(l, 'add', nm(a, l)))}" data-srch-heart="${a.id}" title="${esc(txl(l, 'add', nm(a, l)))}">${SVG(ICONS.heart)}</button></li>`;
 }
 const GAPPS = IX.apps.filter(a => a.y === 'app');
 // product pages: the heart button by the main buttons (or under the title) and, on faith apps, "Free forever" above the
@@ -222,13 +228,14 @@ function ssrPage(f, s) {
   }
   return s;
 }
-const SSR = {
-  intents: (IX.intents.en || []).map(x => `<button type="button" class="srch-chip">${esc(x[0])}</button>`).join(''),
-  dock: `<div class="srch-dhead"><h2 id="srch-dk-p" class="srch-dh">${esc(tx('dock'))}</h2><span class="srch-note">${SVG(ICONS.star)}${esc(tx('note'))}</span></div><div class="srch-dempty"><p>${esc(tx('empty'))}</p><button type="button" class="srch-btn">${esc(tx('find'))}</button></div>`,
-  grid: `<div class="srch-ghead"><h2 id="srch-gh" class="srch-dh">${esc(tx('allApps'))}</h2><div class="srch-cats" role="group" aria-label="${esc(tx('allApps'))}">`
-    + ['all'].concat(Object.keys(IX.cats).filter(c => GAPPS.some(a => a.c === c))).map(c => `<button type="button" class="srch-cat" aria-pressed="${c === 'all'}"${c === 'all' ? '' : ` style="--sc:${IX.cats[c].c}"`}>${esc(c === 'all' ? tx('all') : IX.cats[c].en)}</button>`).join('')
-    + `</div></div><ul class="srch-grid">${GAPPS.slice(0, 8).map(ssrCard).join('')}</ul>` + (GAPPS.length > 8 ? `<button type="button" class="srch-btn2 srch-more">${esc(tx('showAll', GAPPS.length))}</button>` : ''),
-};
+const SSR = (l) => ({
+  intents: (IX.intents[l] || IX.intents.en || []).map(x => `<button type="button" class="srch-chip">${esc(x[0])}</button>`).join(''),
+  dock: `<div class="srch-dhead"><h2 id="srch-dk-p" class="srch-dh">${esc(txl(l, 'dock'))}</h2><span class="srch-note">${SVG(ICONS.star)}${esc(txl(l, 'note'))}</span></div><div class="srch-dempty"><p>${esc(txl(l, 'empty'))}</p><button type="button" class="srch-btn">${esc(txl(l, 'find'))}</button></div>`,
+  grid: `<div class="srch-ghead"><h2 id="srch-gh" class="srch-dh">${esc(txl(l, 'allApps'))}</h2><div class="srch-cats" role="group" aria-label="${esc(txl(l, 'allApps'))}">`
+    + ['all'].concat(Object.keys(IX.cats).filter(c => GAPPS.some(a => a.c === c))).map(c => `<button type="button" class="srch-cat" aria-pressed="${c === 'all'}"${c === 'all' ? '' : ` style="--sc:${IX.cats[c].c}"`}>${esc(c === 'all' ? txl(l, 'all') : cn(c, l))}</button>`).join('')
+    + `</div></div><ul class="srch-grid">${GAPPS.slice(0, 8).map(a => ssrCard(a, l)).join('')}</ul>` + (GAPPS.length > 8 ? `<button type="button" class="srch-btn2 srch-more">${esc(txl(l, 'showAll', GAPPS.length))}</button>` : ''),
+});
+const SSR_BY = {}; for (const l of Object.keys(TALL)) SSR_BY[l] = SSR(l);
 let pagesDone = 0;
 for (const f of pages(ROOT).concat(SITE ? pages(SITE) : [])) {
   let s = rd(f); const before = s;
@@ -237,7 +244,8 @@ for (const f of pages(ROOT).concat(SITE ? pages(SITE) : [])) {
   const q = hr[1];
   // button: first thing in the header's right-hand group (before "Talk to us" and the menu button)
   s = s.replace(/<button class=(["'])srch-b\1[^>]*>.*?<\/button>/s, '');
-  s = s.replace(hr[0], hr[0] + BTN(q));
+  const pl = ((/<html[^>]*\slang="([a-z]{2})/.exec(s) || [])[1] || 'en');
+  s = s.replace(hr[0], hr[0] + BTN(q, TALL[pl] ? pl : 'en'));
   // stylesheet in the head, script at the end of the body (replacing any older version)
   s = s.replace(/<style id="srch-css0">.*?<\/style>/gs, '').replace(/<link rel="(?:stylesheet|preload)" href="\/search\/search\.css\?v=[^"]*"(?: as="style")?>/g, '').replace(/<script src="\/search\/search\.js\?v=[^"]*" defer><\/script>/g, '');
   // in the head; pages that leave out </head> get it just before the skip link or the header, where the body starts
@@ -247,7 +255,8 @@ for (const f of pages(ROOT).concat(SITE ? pages(SITE) : [])) {
   const end = s.lastIndexOf('</body>'); s = end >= 0 ? s.slice(0, end) + JS_TAG + s.slice(end) : s + JS_TAG;
   pagesDone++;
   s = ssrPage(f, s);
-  s = s.replace(/<!--srch:(\w+)-->[\s\S]*?<!--\/srch-->/g, (m, k) => { if (!(k in SSR)) throw new Error(f + ': unknown block srch:' + k); return '<!--srch:' + k + '-->' + SSR[k] + '<!--/srch-->'; });
+  const blocks = SSR_BY[pl] || SSR_BY.en;
+  s = s.replace(/<!--srch:(\w+)-->[\s\S]*?<!--\/srch-->/g, (m, k) => { if (!(k in blocks)) throw new Error(f + ': unknown block srch:' + k); return '<!--srch:' + k + '-->' + blocks[k] + '<!--/srch-->'; });
   if (s !== before) write(f, s);
 }
 console.log(`search-build: version ${V}, ${apps.length} entries, ${pagesDone} pages with the header, ${changed} files ${CHECK ? 'out of date' : 'written'}`);
