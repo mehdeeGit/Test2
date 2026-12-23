@@ -1,8 +1,11 @@
 /* Sandouq service worker: the app opens without a connection after the first visit (the same pattern as Sawti and Jadwali).
    It only caches the app's own files. Log-in calls to the account server are never cached, and no sales figures pass through here. */
-const CACHE = 'sandouq-10';
-const SHELL = ['./', 'app.css?v=3', 'app.js?v=10', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', '../icon.svg'];
-self.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting())); });
+const CACHE = 'sandouq-11';
+const SHELL = ['./', 'app.css?v=4', 'app.js?v=10', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', '../icon.svg'];
+// the two Readex Pro files (served for the whole site from /fonts/, named by their content): kept for offline use; a font that
+// cannot be fetched never stops the install, the app then draws in the phone's own font
+const FONTS = ['/fonts/readex-pro-latin-7074eeb9.woff2', '/fonts/readex-pro-arabic-b5815b71.woff2'];
+self.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL).then(() => c.addAll(FONTS).catch(() => {}))).then(() => self.skipWaiting())); });
 self.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k.startsWith('sandouq-') && k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim())); });
 async function keep(r) {
   if (!r || !r.ok || r.type !== 'basic') return;

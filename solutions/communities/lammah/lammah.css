@@ -1,7 +1,7 @@
 /* Lammah: on top of the shared business kit (biz.css). Deep teal accent: white on #0F766E is 5.5:1. */
 :root{--acc:#0F766E}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){--acc:#5EEAD4;--acc-ink:#042F2E}}
-.skip{position:absolute;inset-inline-start:8px;top:-60px;z-index:100;background:var(--ink);color:var(--bg);padding:12px 16px;border-radius:12px;font-weight:700;min-height:48px;display:flex;align-items:center}
+.skip{position:absolute;inset-inline-start:8px;top:-60px;z-index:100;background:var(--ink);color:var(--bg);padding:12px 16px;border-radius:12px;font-weight:600;min-height:48px;display:flex;align-items:center}
 .skip:focus{top:8px}
 :focus-visible{outline:3px solid var(--acc-t);outline-offset:2px}
 .btn:focus-visible,.li:focus-visible,.nav button:focus-visible,.seg button:focus-visible,.chk:focus-within,.tile:focus-visible{outline:3px solid var(--acc-t);outline-offset:2px}
@@ -32,20 +32,20 @@
 .seg{display:flex;flex-wrap:wrap;gap:6px}
 .seg button{min-height:48px}
 .choice{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.choice label{position:relative;display:flex;align-items:center;justify-content:center;gap:6px;min-height:52px;border:1px solid var(--line);border-radius:14px;font-weight:700;cursor:pointer;background:var(--card);padding:0 8px;text-align:center}
+.choice label{position:relative;display:flex;align-items:center;justify-content:center;gap:6px;min-height:52px;border:1px solid var(--line);border-radius:14px;font-weight:600;cursor:pointer;background:var(--card);padding:0 8px;text-align:center}
 .choice input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
 .choice label:has(input:checked){border-color:var(--acc);box-shadow:inset 0 0 0 2px var(--acc);background:color-mix(in srgb,var(--acc) 10%,var(--card))}
 .choice label:has(input:focus-visible){outline:3px solid var(--acc-t);outline-offset:2px}
 .step{display:flex;align-items:center;gap:10px;justify-content:space-between;min-height:56px}
 .step .ctl{display:flex;align-items:center;gap:6px}
-.step .ctl button{width:48px;height:48px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:22px;font-weight:700;cursor:pointer}
-.step output{min-width:36px;text-align:center;font-size:20px;font-weight:800;font-variant-numeric:tabular-nums}
+.step .ctl button{width:48px;height:48px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:22px;font-weight:600;cursor:pointer}
+.step output{min-width:36px;text-align:center;font-size:20px;font-weight:600;font-variant-numeric:tabular-nums}
 .chk{display:flex;align-items:center;gap:12px;min-height:48px;padding:4px 0;cursor:pointer;border-radius:10px}
 .chk input{width:24px;height:24px;margin:0;flex:none;accent-color:var(--acc)}
 .item{display:flex;align-items:center;gap:12px;padding:10px 14px;min-height:64px}
 .item+.item{border-top:1px solid var(--line)}
 .item .who{font-size:13px;color:var(--mute)}
-.item .who bdi{font-weight:650;color:var(--ink)}
+.item .who bdi{font-weight:600;color:var(--ink)}
 .bar{height:6px;border-radius:6px;background:var(--bg2);overflow:hidden;margin-top:6px}
 .bar i{display:block;height:100%;background:var(--acc)}
 .linkbox{display:flex;gap:8px;align-items:center;background:var(--bg2);border-radius:14px;padding:6px 6px 6px 12px;margin-top:10px}
@@ -59,11 +59,11 @@
 .paid select{min-height:48px}
 .money b{font-variant-numeric:tabular-nums}
 .tabs{display:flex;gap:6px;overflow-x:auto;margin:18px 0 6px;padding-bottom:2px;scrollbar-width:none}
-.tabs button{flex:1 0 auto;min-height:48px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+.tabs button{flex:1 0 auto;min-height:48px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:600;cursor:pointer}
 .tabs button[aria-selected=true]{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
 .tabs button:focus-visible{outline:3px solid var(--acc-t);outline-offset:2px}
 fieldset{border:0;margin:0 0 14px;padding:0;min-width:0}
-legend{font-size:13px;font-weight:650;color:var(--mute);margin:0 0 6px;padding:0}
+legend{font-size:13px;font-weight:600;color:var(--mute);margin:0 0 6px;padding:0}
 .sheet h2{outline:none}
 .sheet .btns .btn{min-width:0}
 .foot{margin:28px 0 0;text-align:center;font-size:13px;color:var(--mute)}
@@ -79,10 +79,10 @@ legend{font-size:13px;font-weight:650;color:var(--mute);margin:0 0 6px;padding:0
 @media (min-width:900px){.shell.solo{display:flex}}
 .ans{display:flex;align-items:center;gap:12px;padding:12px 14px;min-height:64px}
 .ans+.ans{border-top:1px solid var(--line)}
-.ans .nm{font-weight:700}
+.ans .nm{font-weight:600}
 .ans .msg{font-size:13px;color:var(--mute);overflow-wrap:anywhere}
-.lbl{display:block;font-size:13px;font-weight:650;color:var(--mute);margin:0 0 6px}
-.h3{font-size:16px;font-weight:750}
+.lbl{display:block;font-size:13px;font-weight:600;color:var(--mute);margin:0 0 6px}
+.h3{font-size:16px;font-weight:600}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .two>div{min-width:0}
 .icon-btn{width:48px;height:48px;padding:0;display:grid;place-items:center;flex:none}

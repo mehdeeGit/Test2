@@ -24,7 +24,7 @@ Close|إغلاق|Fermer
       document.body.prepend(bar);
     }
     const app = p.kind === 'souq' ? 'Souq Link' : 'Mawid';
-    bar.innerHTML = '<div style="max-width:720px;margin:0 auto;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center"><b style="background:#FBBF24;color:#1F2937;border-radius:99px;padding:2px 10px">' + esc(t('Demo')) + '</b><span style="flex:1;min-width:200px">' + esc(t('A made-up business, to try {0}. Nothing you send here is saved or reaches anyone.', app)) + '</span><a href="' + esc(svc()) + '" style="color:#fff;font-weight:700;display:inline-flex;align-items:center;min-height:48px;text-underline-offset:3px">' + esc(t('Get a page like this')) + ' →</a></div>';
+    bar.innerHTML = '<div style="max-width:720px;margin:0 auto;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center"><b style="background:#FBBF24;color:#1F2937;border-radius:99px;padding:2px 10px">' + esc(t('Demo')) + '</b><span style="flex:1;min-width:200px">' + esc(t('A made-up business, to try {0}. Nothing you send here is saved or reaches anyone.', app)) + '</span><a href="' + esc(svc()) + '" style="color:#fff;font-weight:600;display:inline-flex;align-items:center;min-height:48px;text-underline-offset:3px">' + esc(t('Get a page like this')) + ' →</a></div>';
     if (on) return; on = true;
     // WhatsApp buttons (a wa.me link with no number on a demo): explain instead of opening WhatsApp
     document.addEventListener('click', (e) => {

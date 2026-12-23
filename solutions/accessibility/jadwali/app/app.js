@@ -350,7 +350,7 @@
     h += '<div class="presets" role="group" aria-label="' + esc(t('minutes')) + '">' + [1, 2, 3, 5, 10, 15, 20].map(function (m) {
       return '<button type="button" class="chip" data-act="tSet" data-m="' + m + '" data-k="m' + m + '" aria-pressed="' + (S.timer.secs === m * 60) + '"' + (TM.run ? ' disabled' : '') + '>' + esc(t('min', { n: m })) + '</button>';
     }).join('') + '</div><div class="row" style="justify-content:center"><button type="button" class="btn sm" data-act="tAdd" data-m="-1" data-k="tm1"' + (TM.run || S.timer.secs <= 60 ? ' disabled' : '') + '>' + esc(t('minus1')) + '</button><button type="button" class="btn sm" data-act="tAdd" data-m="1" data-k="tp1"' + (TM.run || S.timer.secs >= 3600 ? ' disabled' : '') + '>' + esc(t('plus1')) + '</button></div>';
-    h += '<div class="card next" style="width:100%;max-width:420px"><span class="grow"><span class="n" style="color:var(--mute);font-weight:700">' + esc(t('afterTimer')) + '</span>' + (nx ? '<span class="lbl" style="display:block">' + esc(nx.label) + '</span>' : '<span style="display:block">' + esc(t('none')) + '</span>') + '</span>' + (nx ? nx.pic : '') +
+    h += '<div class="card next" style="width:100%;max-width:420px"><span class="grow"><span class="n" style="color:var(--mute);font-weight:600">' + esc(t('afterTimer')) + '</span>' + (nx ? '<span class="lbl" style="display:block">' + esc(nx.label) + '</span>' : '<span style="display:block">' + esc(t('none')) + '</span>') + '</span>' + (nx ? nx.pic : '') +
       '<button type="button" class="btn ghost" data-act="tPick" data-k="tPick">' + esc(t('change')) + '<span class="sr">: ' + esc(t('afterTimer')) + '</span></button></div></div></div>';
     return h;
   }

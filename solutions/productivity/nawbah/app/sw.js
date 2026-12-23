@@ -1,8 +1,11 @@
 /* Nawbah service worker: the manager app opens at once after the first visit (the same pattern as Daftar Bayti and Sandouq).
    It caches only the app's own files and the shared kit, never an /api/ answer and never the team page. */
-const CACHE = 'nawbah-1';
-const SHELL = ['./', '../nawbah.css?v=1', '../core.js?v=1', 'app.js?v=1', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', '../icon.svg', '/solutions/business/shared/biz.css?v=8', '/solutions/business/shared/biz.js?v=4', '/solutions/business/shared/qr.js?v=2'];
-self.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting())); });
+const CACHE = 'nawbah-2';
+const SHELL = ['./', '../nawbah.css?v=2', '../core.js?v=2', 'app.js?v=1', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', '../icon.svg', '/solutions/business/shared/biz.css?v=9', '/solutions/business/shared/biz.js?v=4', '/solutions/business/shared/qr.js?v=2'];
+// the two Readex Pro files (served for the whole site from /fonts/, named by their content): kept for offline use; a font that
+// cannot be fetched never stops the install, the app then draws in the phone's own font
+const FONTS = ['/fonts/readex-pro-latin-7074eeb9.woff2', '/fonts/readex-pro-arabic-b5815b71.woff2'];
+self.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL).then(() => c.addAll(FONTS).catch(() => {}))).then(() => self.skipWaiting())); });
 self.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k.startsWith('nawbah-') && k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim())); });
 async function keep(r) {
   if (!r || !r.ok || r.type !== 'basic') return;

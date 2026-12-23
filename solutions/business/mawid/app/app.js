@@ -334,7 +334,7 @@
   }
   function printQr() {
     const w = window.open('', '_blank'); if (!w) return;
-    w.document.write('<!doctype html><meta charset="utf-8"><title>' + esc(p.name) + '</title><style>body{font-family:system-ui,sans-serif;text-align:center;padding:40px;color:#111}h1{font-size:40px;margin:0}p{font-size:22px}.q{width:340px;margin:24px auto}.q svg{width:100%;height:auto}.u{font-size:20px;font-weight:700}</style><h1>' + esc(p.name) + '</h1><p>' + esc(t('Book your next appointment')) + '<br>' + esc(t('Scan with your phone camera')) + '</p><div class="q">' + B.qrSvg(link(), { margin: 1 }) + '</div><div class="u">' + esc(link().replace(/^https?:\/\//, '')) + '</div><script>setTimeout(()=>print(),300)<\/script>');
+    w.document.write('<!doctype html><meta charset="utf-8"><title>' + esc(p.name) + '</title><style>body{font-family:system-ui,sans-serif;text-align:center;padding:40px;color:#111}h1{font-size:40px;margin:0}p{font-size:22px}.q{width:340px;margin:24px auto}.q svg{width:100%;height:auto}.u{font-size:20px;font-weight:600}</style><h1>' + esc(p.name) + '</h1><p>' + esc(t('Book your next appointment')) + '<br>' + esc(t('Scan with your phone camera')) + '</p><div class="q">' + B.qrSvg(link(), { margin: 1 }) + '</div><div class="u">' + esc(link().replace(/^https?:\/\//, '')) + '</div><script>setTimeout(()=>print(),300)<\/script>');
     w.document.close();
   }
   function csv() {

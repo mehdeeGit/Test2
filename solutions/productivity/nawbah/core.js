@@ -103,7 +103,7 @@
      to left (ctx.direction), so names and day names join correctly. Always light, high contrast, readable on a phone. ---------- */
   NB.picture = (team, wk) => {
     const iso = (v) => '\u2068' + v + '\u2069'; // first-strong isolate: a Latin name stays whole in an Arabic picture
-    const rtl = B.lang === 'ar', W = 1280, P = 40, NAME = 250, COL = (W - 2 * P - NAME) / 7, FONT = rtl ? '"IBM Plex Sans Arabic","Noto Sans Arabic","Segoe UI",Tahoma,"DejaVu Sans",sans-serif' : '"Plus Jakarta Sans","Segoe UI",Roboto,Helvetica,Arial,"DejaVu Sans",sans-serif';
+    const rtl = B.lang === 'ar', W = 1280, P = 40, NAME = 250, COL = (W - 2 * P - NAME) / 7, FONT = '"Readex Pro","Readex Pro Arabic","Segoe UI",Roboto,Tahoma,"Noto Sans Arabic","DejaVu Sans",sans-serif';
     const g = NB.grid(wk), days = NB.days(wk.start), LH = 25;
     const rowH = g.map((row) => Math.max(72, 22 + Math.max(1, ...row.map((c) => (Array.isArray(c) ? c.length + (c[0].l ? 1 : 0) : 1))) * LH));
     const top = 150 + (wk.ramadan || wk.note ? 44 : 0), headH = 66, H = top + headH + rowH.reduce((a, b) => a + b, 0) + 90;
@@ -115,33 +115,33 @@
     x.fillStyle = '#FFFFFF'; x.fillRect(0, 0, W, H);
     x.fillStyle = '#1D4ED8'; x.fillRect(0, 0, W, 10);
     x.textAlign = rtl ? 'right' : 'left'; const sx = rtl ? W - P : P;
-    x.fillStyle = '#111827'; f(800, 40); x.fillText(iso(fit(team || t('Nawbah'), W - 2 * P)), sx, 62);
+    x.fillStyle = '#111827'; f(600, 40); x.fillText(iso(fit(team || t('Nawbah'), W - 2 * P)), sx, 62);
     x.fillStyle = '#374151'; f(600, 24); x.fillText(NB.weekOf(wk.start) + '  ·  ' + NB.range(wk.start), sx, 108);
     if (wk.ramadan || wk.note) { f(600, 21); x.fillStyle = '#1E3A8A'; x.fillText(fit([wk.ramadan ? '🌙 ' + t('Ramadan hours this week') : '', wk.note ? '\u2068' + wk.note + '\u2069' : ''].filter(Boolean).join('  ·  '), W - 2 * P), sx, 150); }
     // header row
     let y = top; x.fillStyle = '#F3F4F6'; x.fillRect(P, y, W - 2 * P, headH);
     days.forEach((d, i) => { const bx = X(P + NAME + i * COL, COL); if (d.dow === 5) { x.fillStyle = '#E0E7FF'; x.fillRect(bx, y, COL, headH); }
-      x.textAlign = 'center'; x.fillStyle = '#111827'; f(800, 21); x.fillText(NB.dayName(d.iso), bx + COL / 2, y + 22); x.fillStyle = '#4B5563'; f(600, 18); x.fillText(NB.dayDate(d.iso), bx + COL / 2, y + 47); });
-    x.textAlign = rtl ? 'right' : 'left'; x.fillStyle = '#4B5563'; f(700, 18); x.fillText(t('Team'), rtl ? W - P - 16 : P + 16, y + headH / 2);
+      x.textAlign = 'center'; x.fillStyle = '#111827'; f(600, 21); x.fillText(NB.dayName(d.iso), bx + COL / 2, y + 22); x.fillStyle = '#4B5563'; f(600, 18); x.fillText(NB.dayDate(d.iso), bx + COL / 2, y + 47); });
+    x.textAlign = rtl ? 'right' : 'left'; x.fillStyle = '#4B5563'; f(600, 18); x.fillText(t('Team'), rtl ? W - P - 16 : P + 16, y + headH / 2);
     y += headH;
     g.forEach((row, si) => {
       const h = rowH[si], p = wk.staff[si];
       if (si % 2) { x.fillStyle = '#FAFAFA'; x.fillRect(P, y, W - 2 * P, h); }
       days.forEach((d, i) => { if (d.dow === 5) { x.fillStyle = 'rgba(224,231,255,.55)'; x.fillRect(X(P + NAME + i * COL, COL), y, COL, h); } });
       x.fillStyle = p.c || '#0E7490'; x.fillRect(X(P, 8), y + 10, 8, h - 20);
-      x.textAlign = rtl ? 'right' : 'left'; x.fillStyle = '#111827'; f(800, 23); x.fillText(iso(fit(p.n, NAME - 40)), rtl ? W - P - 22 : P + 22, y + h / 2 - 12);
+      x.textAlign = rtl ? 'right' : 'left'; x.fillStyle = '#111827'; f(600, 23); x.fillText(iso(fit(p.n, NAME - 40)), rtl ? W - P - 22 : P + 22, y + h / 2 - 12);
       x.fillStyle = '#4B5563'; f(600, 17); x.fillText(NB.hrs(NB.total(row)), rtl ? W - P - 22 : P + 22, y + h / 2 + 16);
       row.forEach((c, i) => { const cx = X(P + NAME + i * COL, COL) + COL / 2; x.textAlign = 'center';
-        if (c === 'off') { x.fillStyle = '#6B7280'; f(700, 18); x.fillText(t('Off'), cx, y + h / 2); return; }
+        if (c === 'off') { x.fillStyle = '#6B7280'; f(600, 18); x.fillText(t('Off'), cx, y + h / 2); return; }
         if (!Array.isArray(c)) { x.fillStyle = '#9CA3AF'; f(600, 18); x.fillText('—', cx, y + h / 2); return; }
         const lines = (c[0].l ? 1 : 0) + c.length; let ly = y + h / 2 - ((lines - 1) * LH) / 2;
-        if (c[0].l) { x.fillStyle = p.c || '#0E7490'; f(800, 16); x.fillText(iso(fit(c[0].l, COL - 10)), cx, ly); ly += LH; }
-        x.fillStyle = '#111827'; f(700, 19); c.forEach((s) => { x.save(); x.direction = 'ltr'; x.fillText(NB.seg(s.s, s.e), cx, ly); x.restore(); ly += LH; }); });
+        if (c[0].l) { x.fillStyle = p.c || '#0E7490'; f(600, 16); x.fillText(iso(fit(c[0].l, COL - 10)), cx, ly); ly += LH; }
+        x.fillStyle = '#111827'; f(600, 19); c.forEach((s) => { x.save(); x.direction = 'ltr'; x.fillText(NB.seg(s.s, s.e), cx, ly); x.restore(); ly += LH; }); });
       x.fillStyle = '#E5E7EB'; x.fillRect(P, y + h - 1, W - 2 * P, 1);
       y += h;
     });
     x.textAlign = rtl ? 'right' : 'left'; x.fillStyle = '#4B5563'; f(600, 17); x.fillText(fit(t('Hours are shift lengths, breaks included.'), W - 2 * P - 260), sx, y + 40);
-    x.textAlign = rtl ? 'left' : 'right'; x.fillStyle = '#1D4ED8'; f(700, 17); x.fillText(t('Made with Nawbah · auresslabs.com'), rtl ? P : W - P, y + 40);
+    x.textAlign = rtl ? 'left' : 'right'; x.fillStyle = '#1D4ED8'; f(600, 17); x.fillText(t('Made with Nawbah · auresslabs.com'), rtl ? P : W - P, y + 40);
     return cv;
   };
 

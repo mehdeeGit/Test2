@@ -189,8 +189,8 @@
     const draw = () => {
       const bg = x.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, '#0A1A13'); bg.addColorStop(1, '#03080A'); x.fillStyle = bg; x.fillRect(0, 0, W, H);
       // header bar
-      x.fillStyle = '#00C27A'; x.fillRect(0, 0, 10, 96); x.fillStyle = '#fff'; x.font = '800 22px system-ui'; x.globalAlpha = 0.7; x.fillText('MATCHDAY LINE-UP', 30, 38); x.globalAlpha = 1; x.font = '900 40px system-ui'; x.fillText(m.title.length > 26 ? m.title.slice(0, 25) + '…' : m.title, 30, 84);
-      x.textAlign = 'right'; x.font = '700 22px system-ui'; x.globalAlpha = 0.7; x.fillText(OS.fmtDate(m.startsAt) + ' · ' + OS.fmtTime(m.startsAt), W - 30, 38); x.globalAlpha = 1; x.textAlign = 'left';
+      x.fillStyle = '#00C27A'; x.fillRect(0, 0, 10, 96); x.fillStyle = '#fff'; x.font = '600 22px "Readex Pro","Readex Pro Arabic",system-ui'; x.globalAlpha = 0.7; x.fillText('MATCHDAY LINE-UP', 30, 38); x.globalAlpha = 1; x.font = '600 40px "Readex Pro","Readex Pro Arabic",system-ui'; x.fillText(m.title.length > 26 ? m.title.slice(0, 25) + '…' : m.title, 30, 84);
+      x.textAlign = 'right'; x.font = '600 22px "Readex Pro","Readex Pro Arabic",system-ui'; x.globalAlpha = 0.7; x.fillText(OS.fmtDate(m.startsAt) + ' · ' + OS.fmtTime(m.startsAt), W - 30, 38); x.globalAlpha = 1; x.textAlign = 'left';
       // court
       const cg = x.createLinearGradient(0, top, 0, top + ch);
       const isVolley = /volley/.test(act), isBasket = /basket/.test(act), isPadel = /padel|tennis|badminton|squash|pickle/.test(act);
@@ -204,18 +204,18 @@
       else if (isPadel) { x.beginPath(); x.moveTo(W / 2, top + ch * 0.2); x.lineTo(W / 2, top + ch * 0.8); x.moveTo(pad, top + ch * 0.2); x.lineTo(W - pad, top + ch * 0.2); x.moveTo(pad, top + ch * 0.8); x.lineTo(W - pad, top + ch * 0.8); x.stroke(); x.fillStyle = '#fff'; x.fillRect(pad - 14, top + ch / 2 - 4, W - 2 * pad + 28, 8); }
       else { x.beginPath(); x.arc(W / 2, top + ch / 2, 90, 0, Math.PI * 2); x.stroke(); x.beginPath(); x.arc(W / 2, top + ch / 2, 6, 0, Math.PI * 2); x.fillStyle = '#fff'; x.fill(); [0, 1].forEach((i) => { const yy = i ? top + ch - 150 : top; x.strokeRect(W / 2 - 170, yy, 340, 150); x.strokeRect(W / 2 - 75, i ? top + ch - 55 : top, 150, 55); }); }
       // labels kept outside the lines
-      x.font = '900 26px system-ui'; x.fillStyle = '#2BE29A'; x.fillText('TEAM A', pad, top - 12); x.fillStyle = '#FFC83D'; x.textAlign = 'right'; x.fillText('TEAM B', W - pad, top + ch + 34); x.textAlign = 'left';
+      x.font = '600 26px "Readex Pro","Readex Pro Arabic",system-ui'; x.fillStyle = '#2BE29A'; x.fillText('TEAM A', pad, top - 12); x.fillStyle = '#FFC83D'; x.textAlign = 'right'; x.fillText('TEAM B', W - pad, top + ch + 34); x.textAlign = 'left';
       // players
       Object.entries(pos).forEach(([pid, p]) => {
         const { X, Y } = toXY(p); const pl = api.player(+pid); const col = p.side === 'A' ? '#00C27A' : '#FFB020';
         x.beginPath(); x.arc(X, Y + 4, 34, 0, Math.PI * 2); x.fillStyle = 'rgba(0,0,0,.35)'; x.fill();
         x.beginPath(); x.arc(X, Y, 34, 0, Math.PI * 2); x.fillStyle = col; x.fill(); x.lineWidth = 4; x.strokeStyle = '#fff'; x.stroke();
-        x.fillStyle = '#fff'; x.font = '30px system-ui'; x.textAlign = 'center'; x.fillText(pl.emoji || OS.initials(pl.name), X, Y + 11);
-        const nm = pl.name.split(' ')[0]; x.font = '800 22px system-ui'; const tw = x.measureText(nm).width + 18;
+        x.fillStyle = '#fff'; x.font = '30px "Readex Pro","Readex Pro Arabic",system-ui'; x.textAlign = 'center'; x.fillText(pl.emoji || OS.initials(pl.name), X, Y + 11);
+        const nm = pl.name.split(' ')[0]; x.font = '600 22px "Readex Pro","Readex Pro Arabic",system-ui'; const tw = x.measureText(nm).width + 18;
         x.fillStyle = 'rgba(0,0,0,.72)'; x.beginPath(); x.roundRect ? x.roundRect(X - tw / 2, Y + 40, tw, 30, 8) : x.rect(X - tw / 2, Y + 40, tw, 30); x.fill(); x.fillStyle = '#fff'; x.fillText(nm, X, Y + 62); x.textAlign = 'left';
       });
       // bench
-      x.fillStyle = 'rgba(255,255,255,.6)'; x.font = '700 20px system-ui'; x.fillText('BENCH: ' + (L.bench.length ? L.bench.map((p) => api.player(p).name.split(' ')[0]).join(' · ') : '—'), pad, H - 40);
+      x.fillStyle = 'rgba(255,255,255,.6)'; x.font = '600 20px "Readex Pro","Readex Pro Arabic",system-ui'; x.fillText('BENCH: ' + (L.bench.length ? L.bench.map((p) => api.player(p).name.split(' ')[0]).join(' · ') : '—'), pad, H - 40);
       x.textAlign = 'right'; x.fillText('OMNISPORTS', W - pad, H - 40); x.textAlign = 'left';
     };
     draw(); c._pos = pos;
@@ -306,7 +306,7 @@
     return h + '</div>';
   };
   OS.on('predict', (d) => { if (d.a === '' || d.b === '') throw new Error('Enter both scores.'); api.predict(+d.mid, d.a, d.b); OS.refresh(); OS.toast('Prediction locked in 🔮'); });
-  OS.cardsSection = (m) => '<details class="card" style="margin-top:12px"><summary style="cursor:pointer;font-weight:800;min-height:28px">🟨 Fair play & cards (admin)</summary><p class="small muted">2 yellows ban the player from the next match. A red is a direct one-match ban.</p><div class="list">' + api.inList(m).map((a) => { const p = api.player(a.playerId); const mem = api.member(m.groupId, p.id) || {}; return '<div class="li">' + OS.av(p, 'xs') + '<span class="grow ell small">' + esc(p.name) + (mem.yellow ? ' · 🟨×' + mem.yellow : '') + (mem.banPending ? ' · 🚫' : '') + '</span><button class="btn sm ghost" data-a="card" data-v="' + m.id + ':' + p.id + ':fair" aria-label="Fair player">🏅</button><button class="btn sm ghost" data-a="card" data-v="' + m.id + ':' + p.id + ':yellow" aria-label="Yellow">🟨</button><button class="btn sm ghost" data-a="card" data-v="' + m.id + ':' + p.id + ':red" aria-label="Red">🟥</button>' + (mem.yellow || mem.banPending ? '<button class="btn sm ghost" data-a="clearCards" data-v="' + p.id + '" aria-label="Clear">↺</button>' : '') + '</div>'; }).join('') + '</div></details>';
+  OS.cardsSection = (m) => '<details class="card" style="margin-top:12px"><summary style="cursor:pointer;font-weight:600;min-height:28px">🟨 Fair play & cards (admin)</summary><p class="small muted">2 yellows ban the player from the next match. A red is a direct one-match ban.</p><div class="list">' + api.inList(m).map((a) => { const p = api.player(a.playerId); const mem = api.member(m.groupId, p.id) || {}; return '<div class="li">' + OS.av(p, 'xs') + '<span class="grow ell small">' + esc(p.name) + (mem.yellow ? ' · 🟨×' + mem.yellow : '') + (mem.banPending ? ' · 🚫' : '') + '</span><button class="btn sm ghost" data-a="card" data-v="' + m.id + ':' + p.id + ':fair" aria-label="Fair player">🏅</button><button class="btn sm ghost" data-a="card" data-v="' + m.id + ':' + p.id + ':yellow" aria-label="Yellow">🟨</button><button class="btn sm ghost" data-a="card" data-v="' + m.id + ':' + p.id + ':red" aria-label="Red">🟥</button>' + (mem.yellow || mem.banPending ? '<button class="btn sm ghost" data-a="clearCards" data-v="' + p.id + '" aria-label="Clear">↺</button>' : '') + '</div>'; }).join('') + '</div></details>';
   OS.on('card', async (v) => { const [mid, pid, kind] = v.split(':'); const note = await OS.prompt({ fair: '🏅 Fair player award', yellow: '🟨 Yellow card', red: '🟥 Red card' }[kind], 'Note (optional)', ''); if (note === null) return; const m = api.match(mid); api.addCard(m.groupId, +pid, +mid, kind, note); OS.refresh(); });
   OS.on('clearCards', (pid) => { api.clearCards(g().id, +pid); OS.refresh(); OS.toast('Cards cleared / ban lifted'); });
 

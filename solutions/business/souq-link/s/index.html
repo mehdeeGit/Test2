@@ -7,9 +7,8 @@
 <title>Order online · Souq Link</title>
 <meta name="description" content="See the menu or catalogue, add to your cart and send your order on WhatsApp.">
 <link rel="icon" href="/solutions/business/souq-link/icon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/solutions/business/shared/biz.css?v=8">
+<link rel="preload" href="/fonts/readex-pro-latin-7074eeb9.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/solutions/business/shared/biz.css?v=9">
 <style>
 :root{--acc:#0F766E}
 body{background:var(--bg)}
@@ -22,7 +21,7 @@ body{background:var(--bg)}
 .logo img{width:100%;height:100%;object-fit:cover}
 .cats{position:sticky;top:0;z-index:15;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:10px 16px;margin:18px -16px 0;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(12px)}
 .cats::-webkit-scrollbar{display:none}
-.cats button{flex:none;min-height:48px;padding:0 18px;border-radius:24px;border:1px solid var(--line);background:var(--card);color:inherit;font:700 14px inherit;font-family:inherit;cursor:pointer;white-space:nowrap}
+.cats button{flex:none;min-height:48px;padding:0 18px;border-radius:24px;border:1px solid var(--line);background:var(--card);color:inherit;font:600 14px inherit;font-family:inherit;cursor:pointer;white-space:nowrap}
 .cats button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 @media (min-width:700px){.items{grid-template-columns:repeat(3,minmax(0,1fr))}}
@@ -32,8 +31,8 @@ body{background:var(--bg)}
 .it .im{aspect-ratio:1;background:var(--bg2);display:grid;place-items:center;font-size:44px;overflow:hidden}
 .it .im img{width:100%;height:100%;object-fit:cover}
 .it .bd{padding:10px 12px 12px;display:flex;flex-direction:column;gap:2px;flex:1}
-.it .nm{font-weight:700;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.it .pr{margin-top:auto;padding-top:6px;font-weight:800;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.it .nm{font-weight:600;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.it .pr{margin-top:auto;padding-top:6px;font-weight:600;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .was{text-decoration:line-through;color:var(--mute);font-weight:600;font-size:13px}
 .it .add{position:absolute;top:10px;inset-inline-end:10px;width:40px;height:40px;border-radius:50%;background:var(--card);color:var(--acc-t);display:grid;place-items:center;box-shadow:0 4px 14px #0002}
 .it .tag{position:absolute;top:10px;inset-inline-start:10px}
@@ -55,7 +54,7 @@ body{background:var(--bg)}
 .opt{display:flex;align-items:center;gap:12px;min-height:50px;padding:6px 0;border-top:1px solid var(--line);cursor:pointer}
 .opt:first-of-type{border-top:0}.opt input{width:22px;height:22px;accent-color:var(--acc);flex:none}
 .qty{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
-.qty button{width:44px;height:44px;border:0;background:none;color:inherit;font:800 20px inherit;font-family:inherit;cursor:pointer}
+.qty button{width:44px;height:44px;border:0;background:none;color:inherit;font:600 20px inherit;font-family:inherit;cursor:pointer}
 .qty b{min-width:30px;text-align:center;font-variant-numeric:tabular-nums}
 .qty.sm button{width:36px;height:36px;font-size:17px}
 .bigim{margin:-6px -6px 14px;border-radius:18px;overflow:hidden;aspect-ratio:4/3;background:var(--bg2)}
@@ -68,7 +67,7 @@ body{background:var(--bg)}
 <div class="bar" id="bar"></div>
 <script src="/solutions/business/shared/biz.js?v=4"></script>
 <script src="/solutions/business/souq-link/core.js?v=1"></script>
-<script src="/solutions/business/shared/demo.js?v=1"></script>
+<script src="/solutions/business/shared/demo.js?v=2"></script>
 <script src="/solutions/business/souq-link/s/shop.js?v=4"></script>
 </body>
 </html>

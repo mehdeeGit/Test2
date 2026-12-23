@@ -192,7 +192,7 @@
     const draw = () => { const c = $('#pcv'), g = c.getContext('2d'), Wd = 1240, Ht = 1754, M = 120, rtl = v.lang === 'ar', w = W[v.lang];
       const fam = rtl ? '"Noto Naskh Arabic","Noto Sans Arabic","Geeza Pro","Segoe UI",Tahoma,"DejaVu Sans",sans-serif' : '"Times New Roman","Liberation Serif","DejaVu Serif",Georgia,serif';
       g.fillStyle = '#fff'; g.fillRect(0, 0, Wd, Ht); g.fillStyle = '#111'; g.direction = rtl ? 'rtl' : 'ltr';
-      g.font = '700 54px ' + fam; g.textAlign = 'center'; g.fillText(w.title, Wd / 2, M + 60);
+      g.font = '600 54px ' + fam; g.textAlign = 'center'; g.fillText(w.title, Wd / 2, M + 60);
       g.fillRect(Wd / 2 - 90, M + 84, 180, 3);
       const paras = text(); let size = 32, lines, lh;
       const wrap = (s, max) => { const ws = s.split(/\s+/), out = []; let cur = ''; for (const x of ws) { const tryS = cur ? cur + ' ' + x : x; if (g.measureText(tryS).width > max && cur) { out.push(cur); cur = x; } else cur = tryS; } if (cur) out.push(cur); return out; };
