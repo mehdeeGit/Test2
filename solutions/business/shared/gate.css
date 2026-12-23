@@ -63,4 +63,7 @@ header.top .alg-acc{align-self:center}
 .alg-mi{display:flex;align-items:center;width:100%;min-height:48px;padding:0 12px;border:0;border-radius:12px;background:none;color:var(--alg-ink);font:inherit;font-size:16px;text-align:start;text-decoration:none;cursor:pointer}
 .alg-mi:hover{background:var(--alg-field)}
 .alg-toast{position:fixed;left:50%;bottom:max(22px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:2147483601;padding:12px 18px;border-radius:999px;background:var(--alg-ink);color:var(--alg-bg);font:600 15px/1.3 system-ui,sans-serif}
+.alg-toast.alg-busy{width:max-content;max-width:min(92vw,520px);border-radius:18px;padding:6px 18px;font-weight:500;line-height:1.45}
+.alg-busy a{display:inline-flex;align-items:center;min-height:48px;padding:0 6px;color:inherit;text-decoration:underline;text-underline-offset:3px}
+.alg-busy a:focus-visible{outline:3px solid var(--alg-acc);outline-offset:2px;border-radius:8px}
 @media print{.alg-acc,.alg-toast{display:none!important}}

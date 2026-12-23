@@ -76,7 +76,8 @@
       checking: 'Checking your account…',
       cards: 'Show my cards (no sign-in)', talk: 'Back to talking (no sign-in)', feelings: 'Open the feelings board (no sign-in)', clock: 'Back to the clock (no sign-in)',
       lang: 'Language', account: 'Account', menu: 'Account menu', myacc: 'My account', signout: 'Sign out',
-      confirm: 'Sign out of AuressLabs on this device? Your {app} data stays on this device.', bye: 'Signed out.'
+      confirm: 'Sign out of AuressLabs on this device? Your {app} data stays on this device.', bye: 'Signed out.',
+      busy1: 'Too many sign-in checks from this connection.', busy2: 'Sign in again at {acc} or try again in a few minutes.'
     },
     ar: {
       title: 'سجّل الدخول لاستخدام {app}',
@@ -92,7 +93,8 @@
       checking: 'نتحقق من حسابك…',
       cards: 'اعرض بطاقاتي (بلا تسجيل دخول)', talk: 'العودة إلى لوحة الكلام (بلا تسجيل دخول)', feelings: 'افتح لوحة المشاعر (بلا تسجيل دخول)', clock: 'العودة إلى الساعة (بلا تسجيل دخول)',
       lang: 'اللغة', account: 'الحساب', menu: 'قائمة الحساب', myacc: 'حسابي', signout: 'تسجيل الخروج',
-      confirm: 'تسجيل الخروج من AuressLabs على هذا الجهاز؟ تبقى بيانات {app} على هذا الجهاز.', bye: 'تم تسجيل الخروج.'
+      confirm: 'تسجيل الخروج من AuressLabs على هذا الجهاز؟ تبقى بيانات {app} على هذا الجهاز.', bye: 'تم تسجيل الخروج.',
+      busy1: 'طلبات كثيرة للتحقق من الدخول من هذا الاتصال.', busy2: 'سجّل الدخول من جديد في {acc} أو حاول مجددًا بعد بضع دقائق.'
     },
     fr: {
       title: 'Connectez-vous pour utiliser {app}',
@@ -108,7 +110,8 @@
       checking: 'Vérification de votre compte…',
       cards: 'Afficher mes cartes (sans connexion)', talk: 'Revenir à la parole (sans connexion)', feelings: 'Ouvrir le tableau des émotions (sans connexion)', clock: 'Revenir à l’horloge (sans connexion)',
       lang: 'Langue', account: 'Compte', menu: 'Menu du compte', myacc: 'Mon compte', signout: 'Se déconnecter',
-      confirm: 'Se déconnecter d’AuressLabs sur cet appareil ? Vos données {app} restent sur cet appareil.', bye: 'Déconnecté.'
+      confirm: 'Se déconnecter d’AuressLabs sur cet appareil ? Vos données {app} restent sur cet appareil.', bye: 'Déconnecté.',
+      busy1: 'Trop de vérifications de connexion depuis cette connexion.', busy2: 'Reconnectez-vous sur {acc} ou réessayez dans quelques minutes.'
     }
   };
   var pick = null; // a language chosen on the gate itself (the app's own switch is hidden behind it)
@@ -279,6 +282,14 @@
   }
   var placing = 0;
   function watch() { try { new MutationObserver(function () { if (cb && !placing) placing = requestAnimationFrame(function () { placing = 0; place(); }); }).observe(document.body, { childList: true, subtree: true }); } catch (e) { } }
+  // the server refused to check the session for now (429, gate "busy"): say so, with the way out, for 10 seconds
+  function busyNote() {
+    var old = document.querySelector('.alg-toast.alg-busy'); if (old) old.remove();
+    var s = el('div', 'alg-toast alg-busy'); s.setAttribute('role', 'alert'); s.setAttribute('dir', lang() === 'ar' ? 'rtl' : 'ltr'); s.setAttribute('lang', lang());
+    var parts = t('busy2').split('{acc}'), a = el('a', '', '/account/'); a.href = '/account/'; a.setAttribute('dir', 'ltr');
+    s.appendChild(document.createTextNode(t('busy1') + ' ' + parts[0])); s.appendChild(a); s.appendChild(document.createTextNode(parts[1] || ''));
+    document.body.appendChild(s); setTimeout(function () { s.remove(); }, 10000);
+  }
   function say(text) { var s = el('div', 'alg-toast', text); s.setAttribute('role', 'status'); document.body.appendChild(s); setTimeout(function () { s.remove(); }, 2600); }
 
   // ---------- start ----------
@@ -307,8 +318,9 @@
     get signedIn() { return !!token(); },
     // the session token, for the app's own requests to /api/biz/* that send no cookies (header x-al-token)
     get token() { return token(); },
-    // the server answered "signin" (401): check the session now and show the gate if it has ended
-    recheck: function () { return check(true).then(function (ok) { if (!ok) update(); return ok; }); },
+    // the server answered "signin" (401): check the session now and show the gate if it has ended;
+    // "busy" (429 from the sign-in check): tell the person how to get going again, without a network call
+    recheck: function (why) { if (why === 'busy') { busyNote(); return Promise.resolve(!!token()); } return check(true).then(function (ok) { if (!ok) update(); return ok; }); },
     get name() { return get('alx_name') || ''; },
     // for tests and support: what the gate would do on this screen
     get locked() { return state === 'lock'; },

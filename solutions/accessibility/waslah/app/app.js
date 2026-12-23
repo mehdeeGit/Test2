@@ -62,7 +62,7 @@
     try {
       let r; try { r = await fetch('/api/biz/waslah', { method: 'POST', headers: Object.assign({ 'content-type': 'application/json', 'x-waslah': '1' }, window.AuressGate && window.AuressGate.token ? { 'x-al-token': window.AuressGate.token } : {}), body: JSON.stringify({ url: u, lang: L }), credentials: 'omit', cache: 'no-store' }); } catch (e) { throw { code: 'net' }; }
       const ct = r.headers.get('content-type') || '';
-      if (!r.ok || ct.includes('json')) { let j = {}; try { j = await r.json(); } catch (e) { /* not json */ } if (j.error === 'signin' && window.AuressGate) window.AuressGate.recheck(); throw { code: j.error || 'fetch', status: j.status, type: j.type, hop: j.hop }; }
+      if (!r.ok || ct.includes('json')) { let j = {}; try { j = await r.json(); } catch (e) { /* not json */ } if (window.AuressGate && (j.error === 'signin' || j.gate === 'busy')) window.AuressGate.recheck(j.gate); throw { code: j.error || 'fetch', status: j.status, type: j.type, hop: j.hop }; }
       const buf = await r.arrayBuffer();
       const finalUrl = safeDecode(r.headers.get('x-waslah-url')) || u;
       const doc = parse(decode(buf, r.headers.get('x-waslah-charset')));

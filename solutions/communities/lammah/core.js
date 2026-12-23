@@ -31,7 +31,7 @@
       r = await fetch('/api/biz/lammah/' + path, { method, headers: Object.assign({ 'content-type': 'application/json', 'x-lammah': '1' }, at ? { 'x-al-token': at } : {}, headers || {}), body: body === undefined ? undefined : JSON.stringify(body), cache: 'no-store', credentials: 'omit', referrerPolicy: 'no-referrer' });
     } catch (e) { const err = new Error('offline'); err.status = 0; throw err; }
     let j = null; try { j = await r.json(); } catch (e) { /* not JSON */ }
-    if (!r.ok) { const err = new Error((j && j.error) || 'server'); err.status = r.status; if (err.message === 'signin' && window.AuressGate) window.AuressGate.recheck(); throw err; }
+    if (!r.ok) { const err = new Error((j && j.error) || 'server'); err.status = r.status; if (window.AuressGate && (err.message === 'signin' || (j && j.gate === 'busy'))) window.AuressGate.recheck(j && j.gate); throw err; }
     return j;
   };
   L.err = (e) => {
