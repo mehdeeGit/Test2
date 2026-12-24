@@ -20,7 +20,7 @@
   const host = document.createElement('div'); host.id = 'waslah-check-panel';
   const root = host.attachShadow({ mode: 'open' });
   const css = ':host{all:initial}.p{position:fixed;z-index:2147483647;bottom:16px;inset-inline-end:16px;max-width:min(380px,calc(100vw - 32px));background:#fff;color:#141A26;border:2px solid #1D4ED8;border-radius:14px;padding:14px 16px;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Arabic",sans-serif;box-shadow:0 12px 32px rgba(0,0,0,.25)}'
-    + 'b{display:block;margin-bottom:4px}p{margin:0 0 10px}.r{display:flex;gap:8px;flex-wrap:wrap}button{min-height:48px;min-width:48px;padding:0 16px;border-radius:10px;border:2px solid #1D4ED8;background:#fff;color:#1D4ED8;font:inherit;font-weight:700;cursor:pointer}'
+    + 'b{display:block;margin-bottom:4px}p{margin:0 0 10px}.r{display:flex;gap:8px;flex-wrap:wrap}button{min-height:48px;min-width:48px;padding:0 16px;border-radius:10px;border:2px solid #1D4ED8;background:#fff;color:#1D4ED8;font:inherit;font-weight:600;cursor:pointer}'
     + 'button.m{background:#1D4ED8;color:#fff}button:focus-visible{outline:3px solid #B4410C;outline-offset:2px}[hidden]{display:none}';
   try { const sh = new CSSStyleSheet(); sh.replaceSync(css); root.adoptedStyleSheets = [sh]; } catch (e) { const st = document.createElement('style'); st.textContent = css; root.append(st); }
   const p = document.createElement('div'); p.className = 'p'; p.setAttribute('role', 'region'); p.setAttribute('aria-label', W.name); p.lang = L; p.dir = L === 'ar' ? 'rtl' : 'ltr'; p.tabIndex = -1;

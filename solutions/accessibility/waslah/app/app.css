@@ -1,13 +1,30 @@
 /* Waslah Check: one calm column, one blue accent. Severity is always written in words, never shown by colour alone.
    Light and dark follow the device; the report prints cleanly (print styles at the end). */
+/* readex:start (tools/app-fonts.mjs in auress-apps writes these lines from site/s.css: edit there, then run it) */
+@font-face{font-family:'Readex Pro';font-style:normal;font-weight:160 700;font-display:optional;src:url(/fonts/readex-pro-latin-7074eeb9.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Readex Pro Arabic';font-style:normal;font-weight:160 700;font-display:optional;src:url(/fonts/readex-pro-arabic-b5815b71.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
+@font-face{font-family:'Readex fallback';src:local('Arial'),local('ArialMT'),local('Liberation Sans'),local('LiberationSans');font-weight:100 450;size-adjust:107.7%;ascent-override:92.85%;descent-override:23.21%;line-gap-override:0%}
+@font-face{font-family:'Readex fallback';src:local('Arial'),local('ArialMT'),local('Liberation Sans'),local('LiberationSans');font-weight:451 550;size-adjust:109.92%;ascent-override:90.97%;descent-override:22.74%;line-gap-override:0%}
+@font-face{font-family:'Readex fallback';src:local('Arial Bold'),local('Arial-BoldMT'),local('Liberation Sans Bold'),local('LiberationSans-Bold');font-weight:551 1000;size-adjust:104.41%;ascent-override:95.78%;descent-override:23.95%;line-gap-override:0%}
+@font-face{font-family:'Readex fallback R';src:local('Roboto'),local('Roboto-Regular');font-weight:100 450;size-adjust:108.44%;ascent-override:92.22%;descent-override:23.05%;line-gap-override:0%}
+@font-face{font-family:'Readex fallback R';src:local('Roboto Medium'),local('Roboto-Medium'),local('Roboto');font-weight:451 550;size-adjust:109.78%;ascent-override:91.09%;descent-override:22.77%;line-gap-override:0%}
+@font-face{font-family:'Readex fallback R';src:local('Roboto Bold'),local('Roboto-Bold');font-weight:551 1000;size-adjust:111.24%;ascent-override:89.89%;descent-override:22.47%;line-gap-override:0%}
+:root{--rx:'Readex Pro','Readex Pro Arabic','Readex fallback','Readex fallback R'}
+:is(h1,h2,h3,h4,h5,h6){font-weight:500!important;letter-spacing:normal!important}
+:is(button,.btn,[type=submit],[type=button]){font-weight:500!important}
+b,strong,th{font-weight:600}
+:is(:lang(ar),[dir=rtl] *){letter-spacing:0!important}
+:is(:lang(ar),[dir=rtl]) :is(h1,h2,h3,h4,h5,h6){line-height:1.4!important}
+:is(:lang(ar),[dir=rtl]) :is(p,li,dd,blockquote){line-height:1.8}
+/* readex:end */
 :root{--acc:#1D4ED8;--acc-ink:#fff;--acc-soft:#E3EBFD;--bg:#F5F7FB;--card:#fff;--ink:#141A26;--mute:#4A5568;--line:#C9D1DE;--focus:#B4410C;--code:#F0F3F8;
   --crit:#B42318;--crit-bg:#FDECEA;--ser:#B54708;--ser-bg:#FEF0E6;--mod:#7A5A00;--mod-bg:#FFF6D6;--min:#3F4A5C;--min-bg:#EDF0F5;--chk:#5B3FB8;--chk-bg:#EFEAFD;--ok:#05603A;color-scheme:light}
 @media (prefers-color-scheme:dark){:root{--acc:#93B4FF;--acc-ink:#0B1530;--acc-soft:#1B2747;--bg:#0E121A;--card:#161C27;--ink:#E8ECF4;--mute:#AAB4C5;--line:#2E3747;--focus:#FDBA74;--code:#0F1520;
   --crit:#FFA39A;--crit-bg:#3A1A18;--ser:#FDB47C;--ser-bg:#3A2412;--mod:#F5D46B;--mod-bg:#33290C;--min:#C6CFDD;--min-bg:#232B39;--chk:#C4B5FD;--chk-bg:#2A2245;--ok:#7BE0B0;color-scheme:dark}}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Arabic","Noto Sans",sans-serif;min-height:100vh;display:flex;flex-direction:column}
-[dir=rtl] body{font-family:system-ui,-apple-system,"Segoe UI","Noto Sans Arabic","Geeza Pro",Tahoma,sans-serif;line-height:1.7}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 var(--rx),system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Arabic","Noto Sans",sans-serif;min-height:100vh;display:flex;flex-direction:column}
+[dir=rtl] body{line-height:1.7}
 a{color:var(--acc)}
 :focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 main:focus,h2:focus{outline:none}
@@ -36,19 +53,19 @@ code,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font
 main{flex:1;width:100%;max-width:880px;margin:0 auto;padding:16px max(16px,env(safe-area-inset-right)) 40px max(16px,env(safe-area-inset-left))}
 .lede{color:var(--mute);font-size:1.05rem;max-width:62ch}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin:14px 0}
-label{display:block;font-weight:700;margin-bottom:4px}
+label{display:block;font-weight:600;margin-bottom:4px}
 .hint{color:var(--mute);font-size:.92rem;margin:0 0 8px}
 .row{display:flex;gap:10px;flex-wrap:wrap}
 input[type=url],textarea{flex:1 1 260px;min-width:0;width:100%;min-height:52px;padding:12px 14px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:inherit;font-size:1rem}
 textarea{min-height:140px;resize:vertical;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.85rem;margin-bottom:10px}
 input[type=url]:focus,textarea:focus{border-color:var(--acc)}
 input[aria-invalid=true],textarea[aria-invalid=true]{border-color:var(--crit)}
-.b{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;min-width:48px;padding:0 20px;border-radius:12px;border:2px solid var(--acc);background:var(--card);color:var(--acc);font:inherit;font-weight:700;cursor:pointer;text-decoration:none;text-align:center}
+.b{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;min-width:48px;padding:0 20px;border-radius:12px;border:2px solid var(--acc);background:var(--card);color:var(--acc);font:inherit;font-weight:600;cursor:pointer;text-decoration:none;text-align:center}
 .b.p{background:var(--acc);color:var(--acc-ink)}
 .b[disabled]{opacity:.65;cursor:progress}
 @media (max-width:520px){.row .b{width:100%}}
 .err{color:var(--crit);font-weight:600;margin:10px 0 0}
-details.card>summary{cursor:pointer;font-weight:700;font-size:1.05rem;min-height:48px;display:flex;align-items:center;gap:10px;list-style:none;margin:-6px 0}
+details.card>summary{cursor:pointer;font-weight:600;font-size:1.05rem;min-height:48px;display:flex;align-items:center;gap:10px;list-style:none;margin:-6px 0}
 details.card>summary::-webkit-details-marker{display:none}
 details.card>summary::before{content:"";width:10px;height:10px;border:solid currentColor;border-width:0 2.5px 2.5px 0;transform:rotate(-45deg);flex:none;transition:transform .15s}
 [dir=rtl] details.card>summary::before{transform:rotate(135deg)}
@@ -82,14 +99,14 @@ details.card[open]>summary{margin-bottom:10px}
 .sect{margin:26px 0 6px;font-size:1.3rem}
 .grp{margin:14px 0 18px}
 .grp>h4{font-size:1.08rem;margin:0 0 8px;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
-.grp>h4 .lvl{font-size:.82rem;font-weight:700;color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:1px 9px}
+.grp>h4 .lvl{font-size:.82rem;font-weight:600;color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:1px 9px}
 .f{background:var(--card);border:1px solid var(--line);border-inline-start:5px solid var(--min);border-radius:14px;margin:8px 0;overflow:hidden}
 .f.critical{border-inline-start-color:var(--crit)}.f.serious{border-inline-start-color:var(--ser)}.f.moderate{border-inline-start-color:var(--mod)}.f.check{border-inline-start-color:var(--chk)}
 .f>summary{cursor:pointer;list-style:none;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:12px 14px;min-height:52px}
 .f>summary::-webkit-details-marker{display:none}
-.f>summary .tt{font-weight:700;flex:1 1 220px}
+.f>summary .tt{font-weight:600;flex:1 1 220px}
 .f>summary .cnt{color:var(--mute);font-size:.9rem;white-space:nowrap}
-.sev{display:inline-block;font-size:.8rem;font-weight:800;letter-spacing:.02em;border-radius:999px;padding:2px 10px;white-space:nowrap}
+.sev{display:inline-block;font-size:.8rem;font-weight:600;letter-spacing:.02em;border-radius:999px;padding:2px 10px;white-space:nowrap}
 .sev.critical{background:var(--crit-bg);color:var(--crit)}.sev.serious{background:var(--ser-bg);color:var(--ser)}.sev.moderate{background:var(--mod-bg);color:var(--mod)}.sev.minor{background:var(--min-bg);color:var(--min)}.sev.check{background:var(--chk-bg);color:var(--chk)}
 .fb{padding:0 14px 14px}
 .fb h5{font-size:.95rem;margin:10px 0 4px}

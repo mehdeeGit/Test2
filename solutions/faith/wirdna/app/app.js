@@ -232,6 +232,7 @@
   }
   async function pngSheetPic(c) {
     const k = c.khatmas[ki]; const snap = WD.snapshot(c);
+    if (B.fontsReady) await B.fontsReady();
     const cv = WD.picture(c.title + (c.khatmas.length > 1 ? ' · ' + t('Khatma {0}', k.n) : ''), c.split, snap.k[ki], snap.m, [WD.purposeName(c.purpose), c.target ? t('by {0}', WD.dateLong(c.target)) : '', c.dedication].filter(Boolean).join(' · '));
     const blob = await new Promise((r) => cv.toBlob(r, 'image/png')); pic = blob;
     const box = $('#picbox'); if (box) box.innerHTML = '<img class="pic" src="' + cv.toDataURL('image/png') + '" alt="' + esc(t('The board of {0} as a picture', c.title)) + '"><div class="btns"><button type="button" class="btn p" data-act="picshare">' + B.icon('share') + esc(t('Share the picture')) + '</button></div>';

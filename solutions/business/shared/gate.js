@@ -1,6 +1,6 @@
 /* AuressLabs sign-in gate for the apps (Founder decision, 23 Dec 2026): using an app needs an AuressLabs account.
    Load it first in <head>, before the app's own scripts, with its stylesheet:
-     <link rel="stylesheet" href="/solutions/business/shared/gate.css?v=4">
+     <link rel="stylesheet" href="/solutions/business/shared/gate.css?v=5">
      <script src="/solutions/business/shared/gate.js?v=5" data-app="jadwali" data-name="Jadwali" data-name-ar="جدولي"></script>
    The app's CSP needs connect-src https://rxjxubfigtthbstylqxe.supabase.co (the session check) and nothing else.
 

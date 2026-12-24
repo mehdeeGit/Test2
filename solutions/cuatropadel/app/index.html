@@ -1,21 +1,22 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="stylesheet" href="/solutions/business/shared/gate.css?v=4"><script src="/solutions/business/shared/gate.js?v=5" data-app="cuatropadel" data-name="CuatroPadel" data-name-ar="كواترو بادل"></script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="stylesheet" href="/solutions/business/shared/gate.css?v=5"><script src="/solutions/business/shared/gate.js?v=5" data-app="cuatropadel" data-name="CuatroPadel" data-name-ar="كواترو بادل"></script>
 <title>Auress CuatroPadel</title>
 <meta name="description" content="Run padel Americano and Mexicano nights from one phone: rounds, courtside scores, live leaderboard and player levels.">
 <meta name="theme-color" content="#0b0f14">
 <link rel="icon" href="icon.svg">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap">
-<link rel="stylesheet" href="kit.css">
+<link rel="preload" href="/fonts/readex-pro-latin-7074eeb9.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/readex-pro-arabic-b5815b71.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="kit.css?v=3">
 <style>:root{--acc:#00c2ff;--acc-ink:#00131a}
 .court{position:relative;border-radius:18px;padding:10px 12px;margin:0 0 12px;color:#fff;background:linear-gradient(180deg,#1e6fd9,#1559b8);border:3px solid #cfe3ff55;box-shadow:inset 0 0 0 2px #ffffff30,0 14px 30px -18px #1559b8;overflow:hidden}
 .court:before{content:"";position:absolute;inset-inline:0;top:50%;height:3px;background:repeating-linear-gradient(90deg,#fff 0 6px,#ffffff70 6px 10px);transform:translateY(-1px)}
 .court:after{content:"";position:absolute;left:50%;top:12%;bottom:12%;width:2px;background:#ffffff40}
-.court .cn{position:relative;z-index:1;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;opacity:.8}
-.court .vs{position:relative;z-index:1;display:grid;grid-template-columns:1fr 78px;gap:8px;align-items:center;margin:10px 0;font-weight:700}
-.court input{text-align:center;font-size:24px;font-weight:800;padding:4px;background:#fff;color:#0b2a55;border:0;box-shadow:0 6px 14px -8px #000}
-.lvl{font-variant-numeric:tabular-nums;font-weight:700;color:var(--acc)}
+.court .cn{position:relative;z-index:1;font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;opacity:.8}
+.court .vs{position:relative;z-index:1;display:grid;grid-template-columns:1fr 78px;gap:8px;align-items:center;margin:10px 0;font-weight:600}
+.court input{text-align:center;font-size:24px;font-weight:600;padding:4px;background:#fff;color:#0b2a55;border:0;box-shadow:0 6px 14px -8px #000}
+.lvl{font-variant-numeric:tabular-nums;font-weight:600;color:var(--acc)}
 .pick{display:flex;flex-wrap:wrap;gap:8px}.pick label{margin:0;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:999px;color:var(--ink);font-size:14px}
 .pick input{width:auto;min-height:0}
 </style>

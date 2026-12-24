@@ -3,12 +3,14 @@
    header is right on first paint while search.css loads without blocking it. Keep it small. */
 :root{--sx-bg:#F5F7FC;--sx-card:#fff;--sx-field:#EEF2FA;--sx-line:#D3DAEA;--sx-line2:#AEB9D3;--sx-ink:#0A0F1F;--sx-ink2:#434C66;--sx-acc:#0F766E;--sx-on-acc:#fff;--sx-acc-soft:#DDF5F1;--sx-gold:#8A5A00;--sx-gold-bg:#FFF4D6;--sx-gold-line:#E9C76B;--sx-heart:#D6204E;--sx-shadow:0 30px 80px -20px rgba(10,15,31,.35)}
 @media(prefers-color-scheme:dark){:root{--sx-bg:#0A0F1F;--sx-card:#121A30;--sx-field:#0E1528;--sx-line:#24304D;--sx-line2:#33406A;--sx-ink:#EEF2FF;--sx-ink2:#A9B4D0;--sx-acc:#5EEAD4;--sx-on-acc:#062A26;--sx-acc-soft:#0F2E2A;--sx-gold:#F2C14E;--sx-gold-bg:#2A230F;--sx-gold-line:#4A3D17;--sx-heart:#FB7185;--sx-shadow:0 30px 80px -10px rgba(0,0,0,.7)}}
+/* hearts only work with JavaScript: hidden (room kept, so nothing moves) until <html> has srch-js, set by the head's first script */
+html:not(.srch-js) [data-srch-heart]{visibility:hidden}
 .srch-h{flex:none;display:inline-grid;place-items:center;width:48px;height:48px;border-radius:14px;border:1px solid var(--sx-line2);background:var(--sx-field);color:var(--sx-ink2);cursor:pointer}
 .srch-h[aria-pressed=true]{color:var(--sx-heart)}.srch-h[aria-pressed=true] path,.srch-hp[aria-pressed=true] path{fill:currentColor}
 .srch-hc{position:relative}
 .srch-hw{position:relative;display:flex;flex-direction:column}.srch-hw>a{flex:1}
 .srch-hcb{position:absolute;top:14px;inset-inline-end:14px}
-.srch-hp{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 18px;border-radius:999px;border:1.5px solid var(--line,#D3DAEA);background:var(--bg2,#fff);color:var(--ink,#0A0F1F);font:700 15px var(--f,system-ui,sans-serif);cursor:pointer}
+.srch-hp{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 18px;border-radius:999px;border:1.5px solid var(--line,#D3DAEA);background:var(--bg2,#fff);color:var(--ink,#0A0F1F);font:600 15px var(--f,system-ui,sans-serif);cursor:pointer}
 button.srch-hp svg{width:20px;height:20px}
 .srch-hp[aria-pressed=true]{border-color:var(--sx-heart)}.srch-hp[aria-pressed=true] svg{color:var(--sx-heart)}
 .srch-hpw{margin:14px 0 0}
@@ -33,3 +35,12 @@ button.srch-hp svg{width:20px;height:20px}
 @media(min-width:901px) and (max-width:1000px){html[lang=fr] .dd>button,html[lang=fr] nav.m>a{padding:10px 5px;font-size:13px}html[lang=fr] .hr .btn{font-size:13px;padding:8px 10px}}
 .srch-b:focus-visible{outline:3px solid var(--acc,#0F766E);outline-offset:3px}
 .srch-b svg{width:22px;height:22px;flex:none}
+/* Calm type (Readex Pro, /s.css), on every page with the header, after the page's own styles: headings 400 to 500 and never
+   bolder, no tight tracking (the footer's small capitals keep theirs); buttons and chips 500; bold text 600 (prices and labels still read as bold). Arabic: headings 500
+   with room between lines, body at 1.8, never letter-spaced (it breaks the joined letters). */
+h1{font-weight:400!important}h2,h3,h4,h5,h6{font-weight:500!important}:is(h1,h2,h3,h4,h5,h6):not(footer *){letter-spacing:normal!important}
+b,strong{font-weight:600}
+:is(button,.btn,[type=submit],.chip,.srch-chip,.obs-chips a,.langs a){font-weight:500!important}
+:lang(ar){letter-spacing:0!important}
+html[lang=ar] :is(h1,h2,h3,h4,h5,h6),:is(h1,h2,h3,h4,h5,h6):lang(ar){font-weight:500!important;line-height:1.4!important}
+html[lang=ar] :is(p,li,dd,blockquote){line-height:1.8}

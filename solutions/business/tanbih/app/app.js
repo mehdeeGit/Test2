@@ -350,7 +350,7 @@
       const pct = (bp) => (bp / 100).toLocaleString(lang === 'ar' ? 'ar-DZ' : lang === 'fr' ? 'fr-DZ' : 'en-GB', { maximumFractionDigits: 2 }) + ' %';
       const parts = r.parts.map((p) => p.k === 'monthly' ? '<li>' + esc(t('part_monthly', { p: pct(p.bp), n: p.months })) + '</li>' : p.k === 'fine' ? '<li>' + esc(t('part_fine')) + ' : ' + esc(TB.da(p.da * 100, lang)) + '</li>' : '<li>' + esc(t('part_' + p.k)) + ' : ' + pct(p.bp) + '</li>').join('');
       const cap = P0.cap_bp || P0.tiers ? 2500 : null;
-      out.innerHTML = '<div class="pen-res"><p class="lab" style="margin:0;font-weight:800">' + esc(t('pen_res')) + '</p><p class="big">' + esc(TB.da(r.cents, lang)) + '</p><p style="margin:0">' + (r.fine ? '' : esc(t('pen_rate')) + ' <b>' + pct(r.bp) + '</b> · ') + esc(t('pen_late')) + ' <b>' + esc(t('pen_days', { n: r.late })) + '</b></p>' +
+      out.innerHTML = '<div class="pen-res"><p class="lab" style="margin:0;font-weight:600">' + esc(t('pen_res')) + '</p><p class="big">' + esc(TB.da(r.cents, lang)) + '</p><p style="margin:0">' + (r.fine ? '' : esc(t('pen_rate')) + ' <b>' + pct(r.bp) + '</b> · ') + esc(t('pen_late')) + ' <b>' + esc(t('pen_days', { n: r.late })) + '</b></p>' +
         (cap && !r.fine && r.recovery_bp == null ? '<div class="meter" role="img" aria-label="' + esc(pct(r.bp) + ' / 25 %') + '"><i style="width:' + Math.min(100, (r.bp / 2500) * 100) + '%"></i></div><p class="tiny" style="margin:0">' + pct(r.bp) + ' / 25 % ' + esc(t('pen_cap')) + '</p>' : '') + '</div>' +
         '<ul class="small" style="margin-top:12px">' + parts + '</ul>' + (r.capped ? '<p class="note">' + esc(t('capped')) + '</p>' : '') + (r.combined ? '<p class="note">' + esc(t('combined')) + '</p>' : '') + (st.type === 'cnas' ? '<p class="note">' + esc(t('cnas_red')) + '</p>' : '') +
         (cents ? '<p>' + esc(t('pen_total')) + ' : <b>' + esc(TB.da(cents + r.cents, lang)) + '</b></p>' : '') + '<p class="tiny">' + esc(t('d_basis')) + ' : ' + esc(P0.legal) + '</p><p class="disc">' + I('info', 's') + '<span>' + esc(t('disclaimer')) + '</span></p>';
@@ -373,7 +373,7 @@
     for (const w of DZ.wilayas) {
       let sc = null;
       if (/^\d+$/.test(k)) { if (w[0] === +k) sc = 0; else if (String(w[0]).startsWith(String(+k)) && k.length === 1) sc = 3; }
-      else for (const nm of [w[1], w[2], wEn(w), (DZ.alias || {})[w[0]] || '']) { const v = normQ(nm); if (v === k) sc = Math.min(sc == null ? 9 : sc, 0); else if (v.startsWith(k)) sc = Math.min(sc == null ? 9 : sc, 1); else if (v.includes(k)) sc = Math.min(sc == null ? 9 : sc, 2); }
+      else for (const nm of [w[1], w[2], wEn(w)].concat((DZ.alias || {})[w[0]] || [])) { const v = normQ(nm); if (v === k) sc = Math.min(sc == null ? 9 : sc, 0); else if (v.startsWith(k)) sc = Math.min(sc == null ? 9 : sc, 1); else if (v.includes(k)) sc = Math.min(sc == null ? 9 : sc, 2); }
       if (sc != null) res.push([sc, w]);
     }
     return res.sort((a, b) => a[0] - b[0] || a[1][0] - b[1][0]).slice(0, 8).map((x) => x[1]);

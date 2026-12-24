@@ -57,6 +57,11 @@
     return '<div class="row" style="gap:8px"><select class="in" style="width:auto;flex:none" name="' + name + '_cc" aria-label="' + esc(B.t('Country code')) + '">' + B.CODES.map((c) => '<option value="' + c[0] + '"' + (c[0] === cc ? ' selected' : '') + '>' + c[2] + ' +' + c[0] + '</option>').join('') + '</select><input class="in" name="' + name + '" inputmode="tel" autocomplete="tel" dir="ltr" value="' + esc(value) + '" placeholder="5555 1234"></div>'; };
   B.phoneFrom = (form, name) => { const cc = (form[name + '_cc'] || {}).value || ''; let v = String(form[name].value || '').replace(/[٠-٩]/g, (d) => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/\D/g, '').replace(/^0+/, ''); if (!v) return ''; if (v.startsWith(cc) && v.length > cc.length + 6) return v; return cc + v; };
   B.prettyPhone = (p) => (p ? '+' + p : '');
+  // canvas pictures draw with the page's fonts only once they are loaded: wait for both Readex files (1.5 s at most; offline
+  // the service worker serves them, and without them the picture simply uses the phone's font)
+  B.fontsReady = () => (document.fonts && document.fonts.load ? Promise.race([
+    Promise.all([document.fonts.load('600 20px "Readex Pro"', 'Aa'), document.fonts.load('600 20px "Readex Pro Arabic"', '\u0639')]).catch(() => { }),
+    new Promise((r) => setTimeout(r, 1500))]) : Promise.resolve());
   B.wa = (phone, text) => 'https://wa.me/' + String(phone || '').replace(/\D/g, '') + '?text=' + encodeURIComponent(text);
   B.openWa = (phone, text) => { window.open(B.wa(phone, text), '_blank', 'noopener'); };
 

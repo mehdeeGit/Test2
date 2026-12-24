@@ -221,9 +221,9 @@
   OS.on('tourCard', (id) => {
     const x = api.tournament(+id); const st = api.standings(x).slice(0, 8); const c = document.createElement('canvas'); c.width = 1080; c.height = 1350; const k = c.getContext('2d');
     const gd = k.createLinearGradient(0, 0, 1080, 1350); gd.addColorStop(0, '#04150E'); gd.addColorStop(1, '#0B3A28'); k.fillStyle = gd; k.fillRect(0, 0, 1080, 1350);
-    k.fillStyle = '#FFC83D'; k.fillRect(0, 0, 16, 1350); k.fillStyle = '#fff'; k.font = '800 36px system-ui'; k.globalAlpha = 0.7; k.fillText(t(F(x).name).toUpperCase() + ' · ' + t(api.tourStatus(x)), 80, 120); k.globalAlpha = 1; k.font = '900 80px system-ui'; k.fillText(x.name.slice(0, 22), 80, 215);
-    st.forEach((r, i) => { const y = 350 + i * 116; k.fillStyle = 'rgba(255,255,255,' + (i === 0 ? 0.16 : 0.07) + ')'; k.fillRect(80, y - 68, 920, 96); k.fillStyle = r.c; k.fillRect(80, y - 68, 12, 96); k.fillStyle = '#fff'; k.font = '900 50px system-ui'; k.fillText((i < 3 && r.P ? ['🏆', '🥈', '🥉'][i] : i + 1) + '  ' + r.n.slice(0, 20), 120, y); k.textAlign = 'right'; k.fillText(r.Pts + ' ' + t('pts'), 970, y); k.textAlign = 'left'; });
-    k.font = '600 32px system-ui'; k.globalAlpha = 0.6; k.fillText('OmniSports · ' + OS.PUBLISHER, 80, 1290);
+    k.fillStyle = '#FFC83D'; k.fillRect(0, 0, 16, 1350); k.fillStyle = '#fff'; k.font = '600 36px "Readex Pro","Readex Pro Arabic",system-ui'; k.globalAlpha = 0.7; k.fillText(t(F(x).name).toUpperCase() + ' · ' + t(api.tourStatus(x)), 80, 120); k.globalAlpha = 1; k.font = '600 80px "Readex Pro","Readex Pro Arabic",system-ui'; k.fillText(x.name.slice(0, 22), 80, 215);
+    st.forEach((r, i) => { const y = 350 + i * 116; k.fillStyle = 'rgba(255,255,255,' + (i === 0 ? 0.16 : 0.07) + ')'; k.fillRect(80, y - 68, 920, 96); k.fillStyle = r.c; k.fillRect(80, y - 68, 12, 96); k.fillStyle = '#fff'; k.font = '600 50px "Readex Pro","Readex Pro Arabic",system-ui'; k.fillText((i < 3 && r.P ? ['🏆', '🥈', '🥉'][i] : i + 1) + '  ' + r.n.slice(0, 20), 120, y); k.textAlign = 'right'; k.fillText(r.Pts + ' ' + t('pts'), 970, y); k.textAlign = 'left'; });
+    k.font = '600 32px "Readex Pro","Readex Pro Arabic",system-ui'; k.globalAlpha = 0.6; k.fillText('OmniSports · ' + OS.PUBLISHER, 80, 1290);
     OS.shareCanvas(c, 'omnisports-tournament.png');
   });
   let tourTab = 'fixtures';

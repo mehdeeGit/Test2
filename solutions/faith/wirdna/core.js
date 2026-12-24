@@ -181,7 +181,7 @@
   WD.picture = (title, split, parts, names, sub) => { // parts: [[who, done]], names: first names
     const rtl = B.lang === 'ar', N = parts.length, COLS = N > 30 ? 10 : 6, ROWS = Math.ceil(N / COLS), W = 1280, P = 44, G = 10;
     const TW = (W - 2 * P - (COLS - 1) * G) / COLS, TH = N > 30 ? 104 : 124, top = 196, H = top + ROWS * (TH + G) + 96;
-    const FONT = rtl ? '"IBM Plex Sans Arabic","Noto Sans Arabic","Segoe UI",Tahoma,"DejaVu Sans",sans-serif' : '"Plus Jakarta Sans","Segoe UI",Roboto,Helvetica,Arial,"DejaVu Sans",sans-serif';
+    const FONT = '"Readex Pro","Readex Pro Arabic","Segoe UI",Roboto,Tahoma,"Noto Sans Arabic","DejaVu Sans",sans-serif';
     const cv = document.createElement('canvas'); cv.width = W; cv.height = H; const x = cv.getContext('2d');
     x.direction = rtl ? 'rtl' : 'ltr'; x.textBaseline = 'middle';
     const f = (w, s) => { x.font = w + ' ' + s + 'px ' + FONT; };
@@ -189,21 +189,21 @@
     const done = parts.filter((p) => p[1]).length;
     x.fillStyle = '#FFFFFF'; x.fillRect(0, 0, W, H); x.fillStyle = '#166534'; x.fillRect(0, 0, W, 10);
     x.textAlign = rtl ? 'right' : 'left'; const sx = rtl ? W - P : P;
-    x.fillStyle = '#111827'; f(800, 42); x.fillText(iso2(fit(title, W - 2 * P)), sx, 66);
+    x.fillStyle = '#111827'; f(600, 42); x.fillText(iso2(fit(title, W - 2 * P)), sx, 66);
     x.fillStyle = '#374151'; f(600, 24); x.fillText(fit(sub || '', W - 2 * P), sx, 112);
-    x.fillStyle = '#14532D'; f(800, 26); x.fillText(t('{0} of {1} read', done, N), sx, 154);
+    x.fillStyle = '#14532D'; f(600, 26); x.fillText(t('{0} of {1} read', done, N), sx, 154);
     parts.forEach((p, i) => {
       const col = i % COLS, row = Math.floor(i / COLS), bx = rtl ? W - P - (col + 1) * TW - col * G : P + col * (TW + G), by = top + row * (TH + G);
       const isDone = !!p[1], taken = p[0] >= 0;
       x.fillStyle = isDone ? '#DCFCE7' : taken ? '#F3F4F6' : '#FFFFFF'; x.fillRect(bx, by, TW, TH);
       x.strokeStyle = isDone ? '#166534' : '#D1D5DB'; x.lineWidth = isDone ? 3 : 2; x.strokeRect(bx + 1, by + 1, TW - 2, TH - 2);
       x.textAlign = 'center'; const cx = bx + TW / 2;
-      x.fillStyle = '#111827'; f(800, N > 30 ? 28 : 34); x.fillText(String(i + 1) + (isDone ? ' ✓' : ''), cx, by + TH * 0.34);
-      x.fillStyle = taken ? '#111827' : '#6B7280'; f(taken ? 700 : 600, N > 30 ? 17 : 20); x.fillText(iso2(fit(taken ? names[p[0]] : t('free'), TW - 12)), cx, by + TH * 0.72);
+      x.fillStyle = '#111827'; f(600, N > 30 ? 28 : 34); x.fillText(String(i + 1) + (isDone ? ' ✓' : ''), cx, by + TH * 0.34);
+      x.fillStyle = taken ? '#111827' : '#6B7280'; f(600, N > 30 ? 17 : 20); x.fillText(iso2(fit(taken ? names[p[0]] : t('free'), TW - 12)), cx, by + TH * 0.72);
     });
     const y = top + ROWS * (TH + G) + 40;
     x.textAlign = rtl ? 'right' : 'left'; x.fillStyle = '#4B5563'; f(600, 18); x.fillText(fit(t(split === 'hizb' ? 'Numbers are hizbs. Read on quran.com.' : 'Numbers are juz. Read on quran.com.'), W - 2 * P - 330), sx, y);
-    x.textAlign = rtl ? 'left' : 'right'; x.fillStyle = '#166534'; f(700, 18); x.fillText(t('Made with Wirdna · auresslabs.com'), rtl ? P : W - P, y);
+    x.textAlign = rtl ? 'left' : 'right'; x.fillStyle = '#166534'; f(600, 18); x.fillText(t('Made with Wirdna · auresslabs.com'), rtl ? P : W - P, y);
     return cv;
   };
 

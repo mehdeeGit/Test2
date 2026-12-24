@@ -1,25 +1,26 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="stylesheet" href="/solutions/business/shared/gate.css?v=4"><script src="/solutions/business/shared/gate.js?v=5" data-app="over-by-over" data-name="Over-by-Over" data-name-ar="أوفر باي أوفر"></script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="stylesheet" href="/solutions/business/shared/gate.css?v=5"><script src="/solutions/business/shared/gate.js?v=5" data-app="over-by-over" data-name="Over-by-Over" data-name-ar="أوفر باي أوفر"></script>
 <title>Auress Over-by-Over</title>
 <meta name="description" content="Offline ball-by-ball cricket scorer: automatic scorecards, worm and Manhattan charts, and a league table with net run rate.">
 <meta name="theme-color" content="#0b0f14">
 <link rel="icon" href="icon.svg">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap">
-<link rel="stylesheet" href="kit.css">
+<link rel="preload" href="/fonts/readex-pro-latin-7074eeb9.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/readex-pro-arabic-b5815b71.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="kit.css?v=3">
 <style>:root{--acc:#ffb020;--acc-ink:#1d1200}
 .pad{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.pad .btn{min-height:58px;font-size:20px;padding:0}
 .pad .w{background:var(--bad);border-color:var(--bad);color:#fff}.pad .x{font-size:15px}
 .score{display:flex;align-items:baseline;gap:10px}.ov{color:var(--mute)}
-.this{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.this span{min-width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--bg);border:1px solid var(--line);font-size:13px;font-weight:700}
+.this{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.this span{min-width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--bg);border:1px solid var(--line);font-size:13px;font-weight:600}
 .this .b4{background:#2b6cff;color:#fff}.this .b6{background:#8a2be2;color:#fff}.this .bw{background:var(--bad);color:#fff}
 svg text{fill:var(--mute);font-size:10px}
 .field{color:#fff;border:0;background:radial-gradient(ellipse 70% 55% at 50% 60%,#2f9e57 0 60%,#26864a 60.5% 100%);position:relative;overflow:hidden}
 .field:before{content:"";position:absolute;left:50%;top:58%;width:16px;height:70px;background:#d9c08c;border-radius:3px;transform:translate(-50%,-50%);opacity:.55}
 .field>*{position:relative;z-index:1}.field .ov,.field .small{color:#ffffffcc!important}.field .big{font-size:56px;text-shadow:0 4px 18px #0007}
 .field .this span{background:#0b0f14aa;border-color:#ffffff33;color:#fff}.field .this .b4{background:#2b6cff}.field .this .b6{background:#8a2be2}.field .this .bw{background:#ff5a5f}
-.chase{display:inline-block;margin-top:6px;background:#0b0f14b3;padding:6px 12px;border-radius:12px;font-weight:700}
+.chase{display:inline-block;margin-top:6px;background:#0b0f14b3;padding:6px 12px;border-radius:12px;font-weight:600}
 </style>
 </head>
 <body>

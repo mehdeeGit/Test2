@@ -149,10 +149,10 @@
     const side = (k, label, pts) => '<div style="flex:1;min-width:0;text-align:center"><div class="kicker">' + label + '</div><div class="sc tnum" style="font-size:64px;line-height:1.05">' + pts + '</div>' +
       (R.mode === 'tennis' ? '<div class="small" style="opacity:.85">' + t('Games') + ' <b class="tnum">' + (k === 'a' ? st.ga : st.gb) + '</b></div>' : '') +
       (admin && !st.over ? '<button class="btn white block" style="margin-top:10px;min-height:56px;font-size:1.1em" data-a="setPt" data-v="' + m.id + ':' + k + '">＋ ' + t('Point') + '</button>' : '') + '</div>';
-    const setsRow = '<div class="row" style="gap:6px;justify-content:center;flex-wrap:wrap;margin-top:14px">' + st.done.map(([a, b], i) => '<span class="chip' + (a > b ? ' ok' : '') + '" style="font-weight:800">S' + (i + 1) + ' ' + a + '–' + b + '</span>').join('') + (!st.over && (R.mode === 'tennis' ? st.ga + st.gb + st.pa + st.pb : st.pa + st.pb) ? '<span class="chip live">S' + setNo + (R.mode === 'tennis' ? ' ' + st.ga + '–' + st.gb : '') + '</span>' : '') + '</div>';
+    const setsRow = '<div class="row" style="gap:6px;justify-content:center;flex-wrap:wrap;margin-top:14px">' + st.done.map(([a, b], i) => '<span class="chip' + (a > b ? ' ok' : '') + '" style="font-weight:600">S' + (i + 1) + ' ' + a + '–' + b + '</span>').join('') + (!st.over && (R.mode === 'tennis' ? st.ga + st.gb + st.pa + st.pb : st.pa + st.pb) ? '<span class="chip live">S' + setNo + (R.mode === 'tennis' ? ' ' + st.ga + '–' + st.gb : '') + '</span>' : '') + '</div>';
     return '<div class="row between">' + back() + OS.chip(st.over ? t('FINISHED') : 'LIVE', st.over ? 'ok' : 'live') + '</div>' +
       '<div class="hero" style="margin-top:12px;padding:22px 16px"><div class="center kicker">' + esc(m.title) + ' · ' + esc(t(R.name)) + ' · ' + t('Best of {0}').replace('{0}', R.best) + '</div>' +
-      '<div class="center" style="margin-top:10px"><span style="font-size:44px;font-weight:900" class="tnum">' + sw('a') + ' – ' + sw('b') + '</span><div class="tiny" style="opacity:.8">' + t('Sets') + '</div></div>' +
+      '<div class="center" style="margin-top:10px"><span style="font-size:44px;font-weight:600" class="tnum">' + sw('a') + ' – ' + sw('b') + '</span><div class="tiny" style="opacity:.8">' + t('Sets') + '</div></div>' +
       '<div class="center" style="margin-top:8px"><span class="chip">' + esc(unit) + '</span>' + (deuce ? ' <span class="chip warn">' + (R.golden ? '⚡ ' + t('Golden point') : t('Deuce')) + '</span>' : '') + '</div>' +
       '<div class="row" style="gap:12px;margin-top:10px;align-items:flex-start">' + side('a', t('TEAM A'), la) + side('b', t('TEAM B'), lb) + '</div>' + setsRow + '</div>' +
       (admin ? '<div class="btnrow" style="margin-top:12px">' + (st.hist && st.hist.length ? '<button class="btn ghost" data-a="setUndo" data-v="' + m.id + '">↶ ' + t('Undo') + '</button>' : '') + (R0.mode === 'tennis' ? '<label class="switch" style="flex:1;min-width:200px"><span>⚡ ' + t('Golden point at 40–40') + '</span><input type="checkbox" data-a="setGolden" data-v="' + m.id + '"' + (R.golden ? ' checked' : '') + '></label>' : '') + '</div>' +
@@ -239,14 +239,14 @@
   OS.on('awShare', () => {
     const gr = g(); const aw = OS.seasonAwards(gr.id, awPeriod); const c = document.createElement('canvas'); c.width = 1080; c.height = 1350; const k = c.getContext('2d');
     const gd = k.createRadialGradient(540, 0, 50, 540, 300, 1300); gd.addColorStop(0, '#4a3606'); gd.addColorStop(0.5, '#160f03'); gd.addColorStop(1, '#050302'); k.fillStyle = gd; k.fillRect(0, 0, 1080, 1350);
-    k.textAlign = 'center'; k.fillStyle = '#FFC83D'; k.font = '800 38px system-ui'; k.fillText(t('AWARDS NIGHT') + ' · ' + api.seasonLabel(awPeriod), 540, 120);
-    k.fillStyle = '#fff'; k.font = '900 78px system-ui'; k.fillText(gr.name.slice(0, 22), 540, 215);
+    k.textAlign = 'center'; k.fillStyle = '#FFC83D'; k.font = '600 38px "Readex Pro","Readex Pro Arabic",system-ui'; k.fillText(t('AWARDS NIGHT') + ' · ' + api.seasonLabel(awPeriod), 540, 120);
+    k.fillStyle = '#fff'; k.font = '600 78px "Readex Pro","Readex Pro Arabic",system-ui'; k.fillText(gr.name.slice(0, 22), 540, 215);
     aw.slice(0, 7).forEach((a, i) => {
       const y = 320 + i * 138; k.fillStyle = i === 0 ? 'rgba(255,200,61,.18)' : 'rgba(255,255,255,.07)'; k.fillRect(90, y - 62, 900, 118);
-      k.textAlign = 'left'; k.font = '64px system-ui'; k.fillText(a.ic, 116, y + 22); k.fillStyle = '#FFC83D'; k.font = '800 26px system-ui'; k.fillText(t(a.name).toUpperCase(), 220, y - 14);
-      k.fillStyle = '#fff'; k.font = '800 44px system-ui'; k.fillText(a.r.p.name.slice(0, 20), 220, y + 36); k.textAlign = 'right'; k.font = '700 34px system-ui'; k.fillText(a.v, 960, y + 30);
+      k.textAlign = 'left'; k.font = '64px "Readex Pro","Readex Pro Arabic",system-ui'; k.fillText(a.ic, 116, y + 22); k.fillStyle = '#FFC83D'; k.font = '600 26px "Readex Pro","Readex Pro Arabic",system-ui'; k.fillText(t(a.name).toUpperCase(), 220, y - 14);
+      k.fillStyle = '#fff'; k.font = '600 44px "Readex Pro","Readex Pro Arabic",system-ui'; k.fillText(a.r.p.name.slice(0, 20), 220, y + 36); k.textAlign = 'right'; k.font = '600 34px "Readex Pro","Readex Pro Arabic",system-ui'; k.fillText(a.v, 960, y + 30);
     });
-    k.textAlign = 'center'; k.globalAlpha = 0.6; k.fillStyle = '#fff'; k.font = '600 30px system-ui'; k.fillText('OmniSports · ' + OS.PUBLISHER, 540, 1300);
+    k.textAlign = 'center'; k.globalAlpha = 0.6; k.fillStyle = '#fff'; k.font = '600 30px "Readex Pro","Readex Pro Arabic",system-ui'; k.fillText('OmniSports · ' + OS.PUBLISHER, 540, 1300);
     OS.shareCanvas(c, 'omnisports-awards.png');
   });
 

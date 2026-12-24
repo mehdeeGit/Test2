@@ -131,12 +131,12 @@
     const cs = getComputedStyle(document.documentElement);
     const c1 = cs.getPropertyValue('--primary').trim() || '#00A86B', c2 = cs.getPropertyValue('--accent').trim() || '#F2B705', c3 = cs.getPropertyValue('--info').trim() || '#3D6BFF';
     return OS.sec('Season & score', api.seasonLabel('season'), 'go" data-v="#/season') + '<div class="card tap" data-a="go" data-v="#/season"><div class="rings">' +
-      '<div style="position:relative">' + OS.multiRing([{ v: k.att, color: c1 }, { v: k.rel, color: c2 }, { v: k.fair, color: c3 }], 118) + '<div style="position:absolute;inset:0;display:grid;place-items:center;text-align:center"><div><div style="font-size:1.7em;font-weight:900;letter-spacing:-.04em" data-count="' + k.score + '">0</div><div class="tiny muted" style="font-weight:800">OMNISCORE</div></div></div></div>' +
+      '<div style="position:relative">' + OS.multiRing([{ v: k.att, color: c1 }, { v: k.rel, color: c2 }, { v: k.fair, color: c3 }], 118) + '<div style="position:absolute;inset:0;display:grid;place-items:center;text-align:center"><div><div style="font-size:1.7em;font-weight:600;letter-spacing:-.04em" data-count="' + k.score + '">0</div><div class="tiny muted" style="font-weight:600">OMNISCORE</div></div></div></div>' +
       '<div class="kpis"><div class="kpi"><i class="dotc" style="background:' + c1 + '"></i>' + t('Attendance') + '<b>' + k.att + '%</b></div><div class="kpi"><i class="dotc" style="background:' + c2 + '"></i>' + t('Reliability') + '<b>' + k.rel + '%</b></div><div class="kpi"><i class="dotc" style="background:' + c3 + '"></i>' + t('Fair play') + '<b>' + k.fair + '%</b></div><div><span class="tier">' + k.tier.icon + ' ' + k.tier.name + '</span></div></div></div></div>';
   };
   OS.streakCard = (gr) => {
     const s = api.streak(gr.id, me().id); const b = api.badges(gr.id, me().id);
-    return '<div class="card" style="margin-top:12px"><div class="row"><div style="font-size:38px;line-height:1">' + (s >= 3 ? '🔥' : '✨') + '</div><div class="grow"><div style="font-size:1.4em;font-weight:900;letter-spacing:-.03em"><span data-count="' + s + '">0</span> ' + (s === 1 ? 'match' : 'matches') + '</div><div class="small muted">' + t('Streak') + ' · keep showing up</div></div></div>' + (b.length ? '<div class="row wrap" style="gap:6px;margin-top:12px">' + b.map((x) => '<span class="badge-pill">' + x.icon + ' ' + esc(x.name) + '</span>').join('') + '</div>' : '') + '</div>';
+    return '<div class="card" style="margin-top:12px"><div class="row"><div style="font-size:38px;line-height:1">' + (s >= 3 ? '🔥' : '✨') + '</div><div class="grow"><div style="font-size:1.4em;font-weight:600;letter-spacing:-.03em"><span data-count="' + s + '">0</span> ' + (s === 1 ? 'match' : 'matches') + '</div><div class="small muted">' + t('Streak') + ' · keep showing up</div></div></div>' + (b.length ? '<div class="row wrap" style="gap:6px;margin-top:12px">' + b.map((x) => '<span class="badge-pill">' + x.icon + ' ' + esc(x.name) + '</span>').join('') + '</div>' : '') + '</div>';
   };
   OS.moneyCard = (gr) => {
     const owe = api.myDebt(gr.id, me().id); const bal = api.balance(gr.id, me().id);
@@ -153,7 +153,7 @@
     const s = api.motm(m); const lead = s && (s.winners.length ? s.winners : s.leaders)[0];
     const res = OS.hasTeams(m.activity) && m.scoreA != null;
     return OS.sec('Last match', 'Story', 'recap" data-v="' + m.id) + '<div class="card tap" data-a="go" data-v="#/match/' + m.id + '">' +
-      (res ? '<div class="livebig" style="gap:6px"><div><div class="kicker">Team A</div><div class="sc" style="font-size:3em;color:#00C27A">' + m.scoreA + '</div></div><div class="muted" style="font-weight:800">FT</div><div><div class="kicker">Team B</div><div class="sc" style="font-size:3em;color:#FFB020">' + m.scoreB + '</div></div></div>' : '<div class="row"><span style="font-size:32px">' + OS.activity(m.activity).emoji + '</span><div><b>' + api.inList(m).length + ' took part</b><div class="small muted">' + OS.sum(m.att.map((a) => (a.result && +a.result.km) || 0)).toFixed(1) + ' km together</div></div></div>') +
+      (res ? '<div class="livebig" style="gap:6px"><div><div class="kicker">Team A</div><div class="sc" style="font-size:3em;color:#00C27A">' + m.scoreA + '</div></div><div class="muted" style="font-weight:600">FT</div><div><div class="kicker">Team B</div><div class="sc" style="font-size:3em;color:#FFB020">' + m.scoreB + '</div></div></div>' : '<div class="row"><span style="font-size:32px">' + OS.activity(m.activity).emoji + '</span><div><b>' + api.inList(m).length + ' took part</b><div class="small muted">' + OS.sum(m.att.map((a) => (a.result && +a.result.km) || 0)).toFixed(1) + ' km together</div></div></div>') +
       '<div class="row between small muted" style="margin-top:10px"><span class="ell">' + esc(m.title) + ' · ' + OS.fmtDate(m.startsAt) + '</span>' + (lead ? '<span class="row" style="gap:4px">⭐ ' + esc(api.player(lead).name.split(' ')[0]) + (s.closed ? '' : ' (leading)') + '</span>' : '') + '</div></div>';
   };
   OS.kouhhCard = (gr) => {
@@ -263,12 +263,12 @@
     x.fillStyle = '#0D0B1F'; x.fillRect(0, 0, 1080, 1920); x.fillStyle = gd; x.fillRect(0, 0, 1080, 1920);
     gd = x.createRadialGradient(150, 1700, 50, 150, 1700, 1000); gd.addColorStop(0, '#3D6BFF'); gd.addColorStop(1, 'rgba(13,11,31,0)'); x.fillStyle = gd; x.fillRect(0, 0, 1080, 1920);
     x.fillStyle = '#fff'; x.textAlign = 'left';
-    x.font = '800 44px system-ui'; x.fillText('OMNISPORTS WRAPPED ' + w.year, 90, 180);
-    x.font = '900 120px system-ui'; x.fillText(me().name.split(' ')[0], 90, 330);
+    x.font = '600 44px "Readex Pro","Readex Pro Arabic",system-ui'; x.fillText('OMNISPORTS WRAPPED ' + w.year, 90, 180);
+    x.font = '600 120px "Readex Pro","Readex Pro Arabic",system-ui'; x.fillText(me().name.split(' ')[0], 90, 330);
     const rows = [['Matches', w.matches], ['Wins', w.wins], ['MOTM', w.motm], ['OmniScore', k.score + ' ' + k.tier.icon]];
-    rows.forEach(([l, v], i) => { x.font = '700 46px system-ui'; x.globalAlpha = 0.7; x.fillText(l.toUpperCase(), 90, 560 + i * 250); x.globalAlpha = 1; x.font = '900 150px system-ui'; x.fillText(String(v), 90, 700 + i * 250); });
-    x.font = '700 46px system-ui'; x.globalAlpha = 0.7; x.fillText('BEST TEAMMATE', 90, 1580); x.globalAlpha = 1; x.font = '850 70px system-ui'; x.fillText(w.mate ? w.mate.name : '—', 90, 1670);
-    x.font = '600 36px system-ui'; x.globalAlpha = 0.6; x.fillText(gr.name + ' · OmniSports by ' + OS.PUBLISHER, 90, 1840);
+    rows.forEach(([l, v], i) => { x.font = '600 46px "Readex Pro","Readex Pro Arabic",system-ui'; x.globalAlpha = 0.7; x.fillText(l.toUpperCase(), 90, 560 + i * 250); x.globalAlpha = 1; x.font = '600 150px "Readex Pro","Readex Pro Arabic",system-ui'; x.fillText(String(v), 90, 700 + i * 250); });
+    x.font = '600 46px "Readex Pro","Readex Pro Arabic",system-ui'; x.globalAlpha = 0.7; x.fillText('BEST TEAMMATE', 90, 1580); x.globalAlpha = 1; x.font = '600 70px "Readex Pro","Readex Pro Arabic",system-ui'; x.fillText(w.mate ? w.mate.name : '—', 90, 1670);
+    x.font = '600 36px "Readex Pro","Readex Pro Arabic",system-ui'; x.globalAlpha = 0.6; x.fillText(gr.name + ' · OmniSports by ' + OS.PUBLISHER, 90, 1840);
     return c;
   };
 
@@ -278,7 +278,7 @@
     const e = api.elo(gr.id, gr.activity); const cs = getComputedStyle(document.documentElement);
     const bars = [['Attendance', k.att, k.K.attendance + '% target'], ['Reliability', k.rel, k.K.reliability + '% target'], ['Fair play', k.fair, k.yellows + ' 🟨 · ' + k.fairs + ' 🏅'], ['Payments', k.pay, '100% target'], ['Win rate', k.win, k.wins + ' wins']];
     return '<button class="btn sm ghost" data-a="back">' + OS.icon('back', 'sm flip') + t('Back') + '</button><h1 style="margin:14px 0 4px">' + t('Season & score') + '</h1><p class="muted">' + api.seasonLabel('season') + ' · ' + esc(gr.name) + '</p>' +
-      '<div class="card center" style="margin-top:14px">' + OS.ring(k.score, 170, 14, cs.getPropertyValue('--primary').trim(), '<div><div class="big" data-count="' + k.score + '">0</div><div class="tiny muted" style="font-weight:800">OMNISCORE</div></div>') + '<div style="margin-top:10px"><span class="tier">' + k.tier.icon + ' ' + k.tier.name + '</span></div><p class="small muted" style="margin:10px 0 0">25 attendance · 25 reliability · 20 fair play · 15 payments · 10 MOTM · 5 wins</p></div>' +
+      '<div class="card center" style="margin-top:14px">' + OS.ring(k.score, 170, 14, cs.getPropertyValue('--primary').trim(), '<div><div class="big" data-count="' + k.score + '">0</div><div class="tiny muted" style="font-weight:600">OMNISCORE</div></div>') + '<div style="margin-top:10px"><span class="tier">' + k.tier.icon + ' ' + k.tier.name + '</span></div><p class="small muted" style="margin:10px 0 0">25 attendance · 25 reliability · 20 fair play · 15 payments · 10 MOTM · 5 wins</p></div>' +
       '<div class="card">' + bars.map(([l, v, s]) => '<div style="margin:8px 0"><div class="row between small"><b>' + t(l) + '</b><span class="muted">' + s + ' · <b style="color:var(--text)">' + v + '%</b></span></div><div class="wp" style="margin-top:6px;height:8px"><i style="width:' + v + '%;background:linear-gradient(90deg,var(--primary),var(--primary-2))"></i></div></div>').join('') + '</div>' +
       '<div class="statgrid" style="margin-top:12px"><div class="stat"><b>' + (row.P || 0) + '</b><small>Played</small></div><div class="stat"><b>' + (row.motm || 0) + '</b><small>⭐ MOTM</small></div><div class="stat"><b>#' + (row.rank || '–') + '</b><small>Rank</small></div><div class="stat"><b>' + k.warm + '</b><small>Warm-ups</small></div><div class="stat"><b>' + (gr.targets.elo ? e.rating(me().id) : '–') + '</b><small>Elo</small></div><div class="stat"><b>' + api.streak(gr.id, me().id) + '</b><small>🔥 Streak</small></div></div>' +
       (gr.targets.elo ? '<div class="card" style="margin-top:12px"><div class="kicker">Elo · ' + esc(gr.activity) + '</div>' + OS.spark(e.hist(me().id), cs.getPropertyValue('--primary').trim()) + '</div>' : '') +
@@ -305,16 +305,16 @@
     x.fillStyle = gd; x.beginPath(); x.moveTo(60, 0); x.lineTo(540, 0); x.quadraticCurveTo(600, 0, 600, 60); x.lineTo(600, 700); x.lineTo(300, 840); x.lineTo(0, 700); x.lineTo(0, 60); x.quadraticCurveTo(0, 0, 60, 0); x.fill();
     x.globalAlpha = 0.12; x.strokeStyle = '#000'; for (let i = -800; i < 800; i += 28) { x.beginPath(); x.moveTo(i, 0); x.lineTo(i + 840, 840); x.stroke(); } x.globalAlpha = 1;
     x.fillStyle = '#1A1408'; x.textAlign = 'center';
-    x.font = '900 120px system-ui'; x.fillText(String(sk.ovr), 120, 160);
-    x.font = '800 30px system-ui'; x.fillText(OS.activity(gr.activity).emoji + ' ' + t(sk.tier.name).toUpperCase(), 120, 205);
+    x.font = '600 120px "Readex Pro","Readex Pro Arabic",system-ui'; x.fillText(String(sk.ovr), 120, 160);
+    x.font = '600 30px "Readex Pro","Readex Pro Arabic",system-ui'; x.fillText(OS.activity(gr.activity).emoji + ' ' + t(sk.tier.name).toUpperCase(), 120, 205);
     x.beginPath(); x.arc(380, 200, 130, 0, Math.PI * 2); x.fillStyle = 'rgba(255,255,255,.35)'; x.fill();
-    x.font = '150px system-ui'; x.fillText(p.emoji || OS.initials(p.name), 380, 255);
-    x.fillStyle = '#1A1408'; x.font = '900 54px system-ui'; const nm = p.name.toUpperCase(); x.fillText(nm.length > 18 ? nm.slice(0, 17) + '…' : nm, 300, 420);
+    x.font = '150px "Readex Pro","Readex Pro Arabic",system-ui'; x.fillText(p.emoji || OS.initials(p.name), 380, 255);
+    x.fillStyle = '#1A1408'; x.font = '600 54px "Readex Pro","Readex Pro Arabic",system-ui'; const nm = p.name.toUpperCase(); x.fillText(nm.length > 18 ? nm.slice(0, 17) + '…' : nm, 300, 420);
     x.fillRect(120, 445, 360, 3);
-    x.font = '700 26px system-ui'; x.textAlign = 'center'; x.fillText('OmniScore ' + k.score + (k.rel >= 90 ? ' · ' + t('Reliable') : '') + (sk.provisional ? ' · ' + t('Provisional') : ''), 300, 478);
+    x.font = '600 26px "Readex Pro","Readex Pro Arabic",system-ui'; x.textAlign = 'center'; x.fillText('OmniScore ' + k.score + (k.rel >= 90 ? ' · ' + t('Reliable') : '') + (sk.provisional ? ' · ' + t('Provisional') : ''), 300, 478);
     const st = [['ATT', k.att], ['REL', k.rel], ['FAIR', k.fair], ['WIN', k.win], ['ELO', elo], ['MOTM', row.motm || 0]];
-    st.forEach(([l, v], i) => { const col = i % 2, r = Math.floor(i / 2); const cx = col ? 390 : 170, cy = 545 + r * 62; x.textAlign = 'right'; x.font = '900 46px system-ui'; x.fillText(String(v), cx, cy); x.textAlign = 'left'; x.font = '700 32px system-ui'; x.fillText(l, cx + 14, cy); });
-    x.textAlign = 'center'; x.font = '700 24px system-ui'; x.globalAlpha = 0.75; x.fillText(gr.name.toUpperCase() + ' · OMNISPORTS', 300, 760); x.globalAlpha = 1;
+    st.forEach(([l, v], i) => { const col = i % 2, r = Math.floor(i / 2); const cx = col ? 390 : 170, cy = 545 + r * 62; x.textAlign = 'right'; x.font = '600 46px "Readex Pro","Readex Pro Arabic",system-ui'; x.fillText(String(v), cx, cy); x.textAlign = 'left'; x.font = '600 32px "Readex Pro","Readex Pro Arabic",system-ui'; x.fillText(l, cx + 14, cy); });
+    x.textAlign = 'center'; x.font = '600 24px "Readex Pro","Readex Pro Arabic",system-ui'; x.globalAlpha = 0.75; x.fillText(gr.name.toUpperCase() + ' · OMNISPORTS', 300, 760); x.globalAlpha = 1;
   };
 
   /* ======================= notifications & group switcher ======================= */

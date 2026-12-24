@@ -355,7 +355,8 @@
     else if (x === 'print') printQr();
     else if (x === 'pic') {
       if (pic && pic.wk === cur && pic.lang === B.lang) { pic.cv.toBlob((b) => { if (b) NB.giveFile(b, NB.slug(S.team.name) + '-' + cur + '.png', 'image/png'); }, 'image/png'); return; }
-      const cv = NB.picture(S.team.name, pubWeek(cur)); pic = { wk: cur, lang: B.lang, cv, url: cv.toDataURL('image/png') }; render(); const b = $('[data-act=pic]'); if (b) b.focus();
+      const team = S.team.name, wk = pubWeek(cur), at = cur, lang = B.lang;
+      (B.fontsReady ? B.fontsReady() : Promise.resolve()).then(() => { const cv = NB.picture(team, wk); pic = { wk: at, lang, cv, url: cv.toDataURL('image/png') }; render(); const b = $('[data-act=pic]'); if (b) b.focus(); });
     }
     else if (x === 'csv') csv();
     else if (x === 'unpub') { if (await B.confirm(t('Take this week down?'), t('Your team will no longer see this week on the team link.'), t('Take it down'), true)) act(async () => { const d = await NB.api('DELETE', 'r/' + S.link.id + '/w/' + cur, undefined, S.link.key); delete S.pubs[cur]; if (d.deleted) { S.link = null; S.pubs = {}; } else syncFrom(d); save(); render(); B.toast(t('Taken down')); }); }
