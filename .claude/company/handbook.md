@@ -41,7 +41,7 @@ Other products, live on auresslabs.com in English, Arabic and French:
   - **Souq Link** (WhatsApp shop, `/s/<name>`)
   - **Fatoora Lite** (quotes and invoices)
 - **Sports:**
-  - **DigiSports** (free scoreboard, interval timer and training log; no account, data stays on the device)
+  - **DigiSports** (free scoreboard, interval timer and training log; free with an AuressLabs account, data stays on the device)
   - **OmniSports / Kickabout** (football groups and leagues)
   - **CuatroPadel** (padel social nights)
   - **Over-by-Over** (cricket scoring and tournaments)
