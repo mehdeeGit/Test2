@@ -6,7 +6,7 @@
 import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const APPS = [
-  { slug: 'tanbih', name: 'Tanbih', key: 'xTanS', en: 'Algerian tax and CNAS deadlines', fr: 'Échéances fiscales et CNAS, Algérie', ar: 'آجال الضرائب والضمان الاجتماعي، الجزائر' },
+  { slug: 'tanbih', name: 'Tanbih', key: 'xTanS', en: 'Algerian tax and CNAS deadlines', fr: 'Échéances fiscales et CNAS, Algérie', ar: 'مواعيد التصريح والتسديد، الجزائر' },
 ];
 const skip = new Set(['node_modules', '.git', '_studio', '_privacy', '_tanbih']);
 const files = [];
