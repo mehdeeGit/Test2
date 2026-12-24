@@ -1,7 +1,7 @@
 /* AuressLabs sign-in gate for the apps (Founder decision, 23 Dec 2026): using an app needs an AuressLabs account.
    Load it first in <head>, before the app's own scripts, with its stylesheet:
-     <link rel="stylesheet" href="/solutions/business/shared/gate.css?v=2">
-     <script src="/solutions/business/shared/gate.js?v=3" data-app="jadwali" data-name="Jadwali" data-name-ar="جدولي"></script>
+     <link rel="stylesheet" href="/solutions/business/shared/gate.css?v=4">
+     <script src="/solutions/business/shared/gate.js?v=5" data-app="jadwali" data-name="Jadwali" data-name-ar="جدولي"></script>
    The app's CSP needs connect-src https://rxjxubfigtthbstylqxe.supabase.co (the session check) and nothing else.
 
    What it does
@@ -77,7 +77,7 @@
       cards: 'Show my cards (no sign-in)', talk: 'Back to talking (no sign-in)', feelings: 'Open the feelings board (no sign-in)', clock: 'Back to the clock (no sign-in)',
       lang: 'Language', account: 'Account', menu: 'Account menu', myacc: 'My account', signout: 'Sign out',
       confirm: 'Sign out of AuressLabs on this device? Your {app} data stays on this device.', bye: 'Signed out.',
-      busy1: 'Too many sign-in checks from this connection.', busy2: 'Sign in again at {acc} or try again in a few minutes.'
+      busy1: 'Too many sign-in checks from this connection.', busy2: 'Sign in again at {acc} or try again in a few minutes.', close: 'Close'
     },
     ar: {
       title: 'سجّل الدخول لاستخدام {app}',
@@ -94,7 +94,7 @@
       cards: 'اعرض بطاقاتي (بلا تسجيل دخول)', talk: 'العودة إلى لوحة الكلام (بلا تسجيل دخول)', feelings: 'افتح لوحة المشاعر (بلا تسجيل دخول)', clock: 'العودة إلى الساعة (بلا تسجيل دخول)',
       lang: 'اللغة', account: 'الحساب', menu: 'قائمة الحساب', myacc: 'حسابي', signout: 'تسجيل الخروج',
       confirm: 'تسجيل الخروج من AuressLabs على هذا الجهاز؟ تبقى بيانات {app} على هذا الجهاز.', bye: 'تم تسجيل الخروج.',
-      busy1: 'طلبات كثيرة للتحقق من الدخول من هذا الاتصال.', busy2: 'سجّل الدخول من جديد في {acc} أو حاول مجددًا بعد بضع دقائق.'
+      busy1: 'طلبات كثيرة للتحقق من الدخول من هذا الاتصال.', busy2: 'سجّل الدخول من جديد في {acc} أو حاول مجددًا بعد بضع دقائق.', close: 'إغلاق'
     },
     fr: {
       title: 'Connectez-vous pour utiliser {app}',
@@ -111,7 +111,7 @@
       cards: 'Afficher mes cartes (sans connexion)', talk: 'Revenir à la parole (sans connexion)', feelings: 'Ouvrir le tableau des émotions (sans connexion)', clock: 'Revenir à l’horloge (sans connexion)',
       lang: 'Langue', account: 'Compte', menu: 'Menu du compte', myacc: 'Mon compte', signout: 'Se déconnecter',
       confirm: 'Se déconnecter d’AuressLabs sur cet appareil ? Vos données {app} restent sur cet appareil.', bye: 'Déconnecté.',
-      busy1: 'Trop de vérifications de connexion depuis cette connexion.', busy2: 'Reconnectez-vous sur {acc} ou réessayez dans quelques minutes.'
+      busy1: 'Trop de vérifications de connexion depuis cette connexion.', busy2: 'Reconnectez-vous sur {acc} ou réessayez dans quelques minutes.', close: 'Fermer'
     }
   };
   var pick = null; // a language chosen on the gate itself (the app's own switch is hidden behind it)
@@ -282,13 +282,18 @@
   }
   var placing = 0;
   function watch() { try { new MutationObserver(function () { if (cb && !placing) placing = requestAnimationFrame(function () { placing = 0; place(); }); }).observe(document.body, { childList: true, subtree: true }); } catch (e) { } }
-  // the server refused to check the session for now (429, gate "busy"): say so, with the way out, for 10 seconds
+  // the server refused to check the session for now (429, gate "busy"): say so, with the way out. It stays until the person
+  // closes it (the button or Escape), so there is time to read it and reach the link.
   function busyNote() {
     var old = document.querySelector('.alg-toast.alg-busy'); if (old) old.remove();
     var s = el('div', 'alg-toast alg-busy'); s.setAttribute('role', 'alert'); s.setAttribute('dir', lang() === 'ar' ? 'rtl' : 'ltr'); s.setAttribute('lang', lang());
-    var parts = t('busy2').split('{acc}'), a = el('a', '', '/account/'); a.href = '/account/'; a.setAttribute('dir', 'ltr');
-    s.appendChild(document.createTextNode(t('busy1') + ' ' + parts[0])); s.appendChild(a); s.appendChild(document.createTextNode(parts[1] || ''));
-    document.body.appendChild(s); setTimeout(function () { s.remove(); }, 10000);
+    var p = el('p', 'alg-busy-t'), parts = t('busy2').split('{acc}'), a = el('a', '', '/account/'); a.href = '/account/'; a.setAttribute('dir', 'ltr');
+    p.appendChild(document.createTextNode(t('busy1') + ' ' + parts[0])); p.appendChild(a); p.appendChild(document.createTextNode(parts[1] || ''));
+    var x = el('button', 'alg-busy-x'); x.type = 'button'; x.setAttribute('aria-label', t('close')); x.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M6.4 5 5 6.4 10.6 12 5 17.6 6.4 19l5.6-5.6 5.6 5.6 1.4-1.4-5.6-5.6L19 6.4 17.6 5 12 10.6z"/></svg>';
+    var close = function () { s.remove(); document.removeEventListener('keydown', esc, true); };
+    var esc = function (e) { if (e.key === 'Escape' && document.body.contains(s)) close(); };
+    x.addEventListener('click', close); document.addEventListener('keydown', esc, true);
+    s.appendChild(p); s.appendChild(x); document.body.appendChild(s);
   }
   function say(text) { var s = el('div', 'alg-toast', text); s.setAttribute('role', 'status'); document.body.appendChild(s); setTimeout(function () { s.remove(); }, 2600); }
 

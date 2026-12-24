@@ -1,8 +1,8 @@
 /* Awraqi service worker: the app opens without a connection after the first visit. It caches the app's own files and
    the guides data. The camera reader (about 7 MB) and the map library are cached the first time you use them.
    It never sees your safe: that lives encrypted in IndexedDB, and map pictures from OpenStreetMap are not cached here. */
-const CACHE = 'awraqi-8';
-const SHELL = ['./', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', '../icon.svg', '../data/rules.json?v=3', '../data/missions.json?v=3', '/solutions/business/shared/gate.css?v=3', '/solutions/business/shared/gate.js?v=4'];
+const CACHE = 'awraqi-9';
+const SHELL = ['./', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', '../icon.svg', '../data/rules.json?v=3', '../data/missions.json?v=3', '/solutions/business/shared/gate.css?v=4', '/solutions/business/shared/gate.js?v=5'];
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k.startsWith('awraqi-') && k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim())); });
 async function keep(r) {
