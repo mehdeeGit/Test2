@@ -25,6 +25,7 @@ const CATS = {
   access: { en: 'Accessibility', ar: 'إمكانية الوصول', fr: 'Accessibilité', c: '#86EFAC' },
   community: { en: 'Communities', ar: 'المجتمعات', fr: 'Communautés', c: '#F9A8D4' },
   productivity: { en: 'Productivity', ar: 'الإنتاجية', fr: 'Productivité', c: '#C4B5FD' },
+  education: { en: 'Education', ar: 'التعليم', fr: 'Éducation', c: '#5EEAD4' },
   page: { en: 'Auress Labs', ar: 'Auress Labs', fr: 'Auress Labs', c: '#CBD5E1' },
 };
 // id, url, category, Arabic and French names (used when the menu has none), the app's own address (for "Continue where you
@@ -82,6 +83,10 @@ const APPS = [
     k: ['quran|القرآن|coran', 'khatma|ختمة|khatma', 'juz|جزء|juz', 'hizb|حزب|hizb', 'read together|نقرأ معا|lire ensemble', 'family|عائلة|famille', 'ramadan|رمضان|ramadan', 'wird|ورد|wird', 'group reading|قراءة جماعية|lecture en groupe'] },
   { id: 'zakati', u: '/solutions/faith/zakati/', c: 'faith', en: 'Zakati', ar: 'زكاتي', fr: 'Zakati', a: '/solutions/faith/zakati/app/', free: 1, forever: 1,
     k: ['zakat|زكاة|zakat', 'pay my zakat|إخراج الزكاة|payer ma zakat', 'nisab|نصاب|nisab', 'gold|ذهب|or', 'silver|فضة|argent', 'cash|نقود|liquidités', 'savings|مدخرات|épargne', 'shares|أسهم|actions', 'livestock|أنعام|bétail', 'harvest|زروع|récolte', 'charity|صدقة|aumône', 'hawl|حول|hawl', 'calculator|حاسبة|calculatrice', 'zakat al fitr|زكاة الفطر|zakat al-fitr'] },
+  // Himma: the page is /solutions/education/ (Test2), the app the himma Worker. The Arabic name is always «همّة».
+  { id: 'himma', u: '/solutions/education/', c: 'education', ar: 'همّة', fr: 'Himma', en: 'Himma', i: '/solutions/education/icon.svg', a: '/solutions/education/himma/', free: 1,
+    l: { en: 'Exam revision for students in Algeria', ar: 'مراجعة الامتحانات لتلاميذ الجزائر', fr: 'Réviser ses examens en Algérie' },
+    k: ['bac|بكالوريا|bac', 'baccalaureate|البكالوريا|baccalauréat', 'bem|شهادة التعليم المتوسط|bem', 'exam|امتحان|examen', 'past papers|مواضيع السنوات الماضية|annales', 'revision|مراجعة|révision', 'revise|راجع|réviser', 'study plan|خطة مراجعة|plan de révision', 'student|تلميذ|élève', 'teacher|أستاذ|professeur', 'class|قسم|classe', 'school|مدرسة|école', 'education|تعليم|éducation', 'maths|رياضيات|maths', 'algeria|الجزائر|algérie', 'himma|همة|himma'] },
   // pages (shown after the apps, no heart)
   { id: 'start', u: '/start/', c: 'page', y: 'page', n: { en: 'Start a project', ar: 'ابدأ مشروعًا', fr: 'Démarrer un projet' }, l: { en: 'Ask us to build an app or a website for you', ar: 'اطلب منا بناء تطبيق أو موقع لك', fr: 'Demandez-nous de créer une app ou un site' },
     k: ['build an app|بناء تطبيق|créer une app', 'project|مشروع|projet', 'custom software|برمجيات مخصصة|logiciel sur mesure', 'website|موقع|site web', 'quote|عرض سعر|devis', 'hire|توظيف|embaucher'] },
