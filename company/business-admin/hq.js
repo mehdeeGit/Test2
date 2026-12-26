@@ -3,6 +3,7 @@
 (() => {
   'use strict';
   const API = '/api/biz/hq/';
+  const alToken = () => { try { const v = localStorage.getItem('alx_token') || ''; return /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(v) ? v : ''; } catch (e) { return ''; } };
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -53,11 +54,15 @@
   let resetRid = ''; // links a reset to the set-up that follows on this device
   let D = null; let AUD = null; let signedIn = false; let expTimer = 0;
   async function call(method, path, body, headers) {
-    const h = Object.assign({ accept: 'application/json' }, headers || {}); if (method !== 'GET') h['x-hq'] = '1'; if (body) h['content-type'] = 'application/json';
+    const h = Object.assign({ accept: 'application/json' }, headers || {}); if (method !== 'GET') h['x-hq'] = '1';
+    const at = alToken(); if (at) h['x-al-token'] = at; // step 1: the Worker checks this AuressLabs session is the owner's, on every call if (body) h['content-type'] = 'application/json';
     let r; try { r = await fetch(API + path, { method, headers: h, body: body ? JSON.stringify(body) : undefined, credentials: 'same-origin', cache: 'no-store' }); }
     catch (e) { const er = new Error('offline'); er.code = 'offline'; throw er; }
     let j = {}; try { j = await r.json(); } catch (e) { /* empty body */ }
-    if (!r.ok) { const e = new Error(j.error || 'error'); e.code = j.error || 'error'; e.status = r.status; e.data = j; if (r.status === 401 && j.error === 'signin' && signedIn) signedOut('Your session ended. Sign in again.'); throw e; }
+    if (!r.ok) { const e = new Error(j.error || 'error'); e.code = j.error || 'error'; e.status = r.status; e.data = j; if (r.status === 401 && j.error === 'signin' && signedIn) signedOut('Your session ended. Sign in again.');
+      if (r.status === 401 && j.error === 'al_signin') { const was = signedIn; signedIn = false; D = null; AUD = null; clearTimeout(expTimer); acctView(was ? 'Your AuressLabs session ended. Sign in again.' : ''); }
+      if (r.status === 403 && j.error === 'not_owner') { signedIn = false; D = null; AUD = null; clearTimeout(expTimer); notOwnerView(); }
+      throw e; }
     return j;
   }
   let toastT = 0;
@@ -67,17 +72,32 @@
   /* ---------- boot ---------- */
   async function boot() {
     app.setAttribute('aria-busy', 'true');
-    let st; try { st = await call('GET', 'status'); } catch (e) { return authShell('<h1>Can’t reach the server</h1><p class="mute">Check your connection, then reload the page.</p><button class="btn p block" data-act="reload">Try again</button>'); }
+    if (!alToken()) return acctView();
+    let st; try { st = await call('GET', 'status'); } catch (e) { if (e.code === 'al_signin' || e.code === 'not_owner') return; if (e.code === 'busy') return authShell('<h1>Too many checks</h1><p class="mute">Wait a few minutes, then reload the page.</p><button class="btn p block" data-act="reload">Try again</button>'); return authShell('<h1>Can’t reach the server</h1><p class="mute">Check your connection, then reload the page.</p><button class="btn p block" data-act="reload">Try again</button>'); }
     if (!st.setup) return adminKey() ? setupView() : notSetView();
     if (!st.signedIn) return signInView();
     await enter();
   }
   async function enter() {
-    try { D = await call('GET', 'data'); } catch (e) { if (e.status === 401) return signInView(); return authShell('<h1>Something went wrong</h1><p class="mute">Reload the page to try again.</p><button class="btn p block" data-act="reload">Reload</button>'); }
+    try { D = await call('GET', 'data'); } catch (e) { if (e.code === 'al_signin' || e.code === 'not_owner') return; if (e.status === 401) return signInView(); return authShell('<h1>Something went wrong</h1><p class="mute">Reload the page to try again.</p><button class="btn p block" data-act="reload">Reload</button>'); }
     signedIn = true; shell(); route();
     clearTimeout(expTimer); const left = D.me.exp - Date.now(); if (left > 0 && left < 2 ** 31) expTimer = setTimeout(() => signedOut('Your 12-hour session ended. Sign in again.'), left + 1000);
   }
   function signedOut(msg) { signedIn = false; D = null; AUD = null; clearTimeout(expTimer); signInView(msg); }
+
+  /* ---------- step 1: the AuressLabs account (signed in on /account/, where the security check runs) ---------- */
+  function acctView(msg) {
+    const next = encodeURIComponent('/company/business-admin/');
+    authShell(`<p class="step">Step 1 of 2</p><h1>Sign in with your AuressLabs account</h1><p class="mute">Business admin is for the company owner. First sign in with your AuressLabs account; then enter your mobile number and PIN.</p>
+      ${msg ? `<p class="lockbar" role="status">${esc(msg)}</p>` : ''}
+      <a class="btn p block" href="/account/?do=signin&amp;next=${next}">Sign in to AuressLabs</a>`);
+  }
+  function notOwnerView() {
+    authShell(`<h1>This account can’t open Business admin</h1><p class="mute">You are signed in to AuressLabs, but not with the owner’s account. Sign out on your account page, then sign in with the owner’s account.</p>
+      <a class="btn p block" href="/account/?next=${encodeURIComponent('/company/business-admin/')}">Open my account</a>`);
+  }
+  // signing out of AuressLabs (in this tab or another) ends the admin view at once; the server ends the admin session too
+  window.addEventListener('storage', (e) => { if (e.key === 'alx_token' || e.key === null) { if (!alToken()) { signedIn = false; D = null; AUD = null; clearTimeout(expTimer); acctView('You signed out of AuressLabs, so Business admin closed.'); } else if (signedIn) location.reload(); } });
 
   /* ---------- sign-in, set-up, reset ---------- */
   const brandBlock = '<div class="auth-brand"><span class="mk" aria-hidden="true">A</span><div><b>AuressLabs</b><span>Business admin</span></div></div>';
@@ -85,7 +105,7 @@
   const honest = '<p class="auth-note">Your mobile number works like a username. No text messages or codes are sent (that would cost money), so your PIN is the key: keep it to yourself. After 5 wrong tries, sign-in pauses for 15 minutes, then longer.</p>';
   function signInView(msg) {
     const ak = adminKey();
-    authShell(`<h1>Sign in</h1><p class="mute">The company’s private dashboard: clients, money, the team’s journal and the audit trail.</p>
+    authShell(`<p class="step">Step 2 of 2</p><h1>Sign in</h1><p class="mute">The company’s private dashboard: clients, money, the team’s journal and the audit trail.</p>
       ${msg ? `<p class="lockbar" role="status">${esc(msg)}</p>` : ''}
       <form id="f-login" novalidate>
         <label class="f" for="ph">Mobile number</label><input id="ph" name="phone" type="tel" inputmode="tel" autocomplete="username" placeholder="+974 …" required>
