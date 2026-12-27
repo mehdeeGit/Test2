@@ -3,6 +3,7 @@
 (() => {
   'use strict';
   const API = '/api/biz/hq/';
+  const alToken = () => { try { const v = localStorage.getItem('alx_token') || ''; return /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(v) ? v : ''; } catch (e) { return ''; } };
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -14,8 +15,8 @@
   const STAGES = [['new', 'To contact'], ['messaged', 'Messaged'], ['replied', 'Replied'], ['interested', 'Interested'], ['paid', 'Ready to pay'], ['won', 'Paying'], ['no', 'Not now']];
   const SL = Object.fromEntries(STAGES);
   const FUNNEL = ['new', 'messaged', 'replied', 'interested', 'paid', 'won'];
-  const APPS = [['beenatna', 'Beenatna'], ['mawid', 'Mawid'], ['souq', 'Souq Link'], ['fatoora', 'Fatoora Lite'], ['padel', 'CuatroPadel'], ['football', 'Kickabout · OmniSports'], ['cricket', 'Over-by-Over'], ['digisports', 'DigiSports'], ['buyer', 'Buyers']];
-  const PAY_APPS = [['beenatna', 'Beenatna for Clubs'], ['mawid', 'Mawid'], ['souq', 'Souq Link'], ['fatoora', 'Fatoora Lite'], ['padel', 'CuatroPadel'], ['football', 'Kickabout · OmniSports'], ['cricket', 'Over-by-Over'], ['digisports', 'DigiSports'], ['sale', 'App sale']];
+  const APPS = [['beenatna', 'Beenatna'], ['mawid', 'Mawid'], ['souq', 'Souq Link'], ['fatoora', 'Fatoora Lite'], ['padel', 'CuatroPadel'], ['football', 'Kickabout · OmniSports'], ['cricket', 'Over-by-Over'], ['digisports', 'DigiSports'], ['sandouq', 'Sandouq'], ['tanbih', 'Tanbih'], ['himma', 'Himma · Education'], ['services', 'Custom build · Services'], ['buyer', 'Buyers']];
+  const PAY_APPS = [['beenatna', 'Beenatna for Clubs'], ['mawid', 'Mawid'], ['souq', 'Souq Link'], ['fatoora', 'Fatoora Lite'], ['padel', 'CuatroPadel'], ['football', 'Kickabout · OmniSports'], ['cricket', 'Over-by-Over'], ['digisports', 'DigiSports'], ['sandouq', 'Sandouq'], ['tanbih', 'Tanbih'], ['himma', 'Himma · Education'], ['services', 'Custom build · Services'], ['sale', 'App sale']];
   const AL = Object.assign(Object.fromEntries(APPS), { sale: 'App sale' });
   const appName = (k) => AL[k] || k || '—';
   const METHODS = [['fawran', 'Fawran'], ['bank', 'Bank transfer'], ['skipcash', 'SkipCash'], ['cash', 'Cash']];
@@ -53,11 +54,16 @@
   let resetRid = ''; // links a reset to the set-up that follows on this device
   let D = null; let AUD = null; let signedIn = false; let expTimer = 0;
   async function call(method, path, body, headers) {
-    const h = Object.assign({ accept: 'application/json' }, headers || {}); if (method !== 'GET') h['x-hq'] = '1'; if (body) h['content-type'] = 'application/json';
+    const h = Object.assign({ accept: 'application/json' }, headers || {}); if (method !== 'GET') h['x-hq'] = '1';
+    const at = alToken(); if (at) h['x-al-token'] = at; // step 1: the Worker checks this AuressLabs session is the owner's, on every call
+    if (body) h['content-type'] = 'application/json';
     let r; try { r = await fetch(API + path, { method, headers: h, body: body ? JSON.stringify(body) : undefined, credentials: 'same-origin', cache: 'no-store' }); }
     catch (e) { const er = new Error('offline'); er.code = 'offline'; throw er; }
     let j = {}; try { j = await r.json(); } catch (e) { /* empty body */ }
-    if (!r.ok) { const e = new Error(j.error || 'error'); e.code = j.error || 'error'; e.status = r.status; e.data = j; if (r.status === 401 && j.error === 'signin' && signedIn) signedOut('Your session ended. Sign in again.'); throw e; }
+    if (!r.ok) { const e = new Error(j.error || 'error'); e.code = j.error || 'error'; e.status = r.status; e.data = j; if (r.status === 401 && j.error === 'signin' && signedIn) signedOut('Your session ended. Sign in again.');
+      if (r.status === 401 && j.error === 'al_signin') { const was = signedIn; signedIn = false; D = null; AUD = null; clearTimeout(expTimer); acctView(was ? 'Your AuressLabs session ended. Sign in again.' : ''); }
+      if (r.status === 403 && j.error === 'not_owner') { signedIn = false; D = null; AUD = null; clearTimeout(expTimer); notOwnerView(); }
+      throw e; }
     return j;
   }
   let toastT = 0;
@@ -67,17 +73,32 @@
   /* ---------- boot ---------- */
   async function boot() {
     app.setAttribute('aria-busy', 'true');
-    let st; try { st = await call('GET', 'status'); } catch (e) { return authShell('<h1>Can’t reach the server</h1><p class="mute">Check your connection, then reload the page.</p><button class="btn p block" data-act="reload">Try again</button>'); }
+    if (!alToken()) return acctView();
+    let st; try { st = await call('GET', 'status'); } catch (e) { if (e.code === 'al_signin' || e.code === 'not_owner') return; if (e.code === 'busy') return authShell('<h1>Too many checks</h1><p class="mute">Wait a few minutes, then reload the page.</p><button class="btn p block" data-act="reload">Try again</button>'); return authShell('<h1>Can’t reach the server</h1><p class="mute">Check your connection, then reload the page.</p><button class="btn p block" data-act="reload">Try again</button>'); }
     if (!st.setup) return adminKey() ? setupView() : notSetView();
     if (!st.signedIn) return signInView();
     await enter();
   }
   async function enter() {
-    try { D = await call('GET', 'data'); } catch (e) { if (e.status === 401) return signInView(); return authShell('<h1>Something went wrong</h1><p class="mute">Reload the page to try again.</p><button class="btn p block" data-act="reload">Reload</button>'); }
+    try { D = await call('GET', 'data'); } catch (e) { if (e.code === 'al_signin' || e.code === 'not_owner') return; if (e.status === 401) return signInView(); return authShell('<h1>Something went wrong</h1><p class="mute">Reload the page to try again.</p><button class="btn p block" data-act="reload">Reload</button>'); }
     signedIn = true; shell(); route();
     clearTimeout(expTimer); const left = D.me.exp - Date.now(); if (left > 0 && left < 2 ** 31) expTimer = setTimeout(() => signedOut('Your 12-hour session ended. Sign in again.'), left + 1000);
   }
   function signedOut(msg) { signedIn = false; D = null; AUD = null; clearTimeout(expTimer); signInView(msg); }
+
+  /* ---------- step 1: the AuressLabs account (signed in on /account/, where the security check runs) ---------- */
+  function acctView(msg) {
+    const next = encodeURIComponent('/company/business-admin/');
+    authShell(`<p class="step">Step 1 of 2</p><h1>Sign in with your AuressLabs account</h1><p class="mute">Business admin is for the company owner. First sign in with your AuressLabs account; then enter your mobile number and PIN.</p>
+      ${msg ? `<p class="lockbar" role="status">${esc(msg)}</p>` : ''}
+      <a class="btn p block" href="/account/?do=signin&amp;next=${next}">Sign in to AuressLabs</a>`);
+  }
+  function notOwnerView() {
+    authShell(`<h1>This account can’t open Business admin</h1><p class="mute">You are signed in to AuressLabs, but not with the owner’s account. Sign out on your account page, then sign in with the owner’s account.</p>
+      <a class="btn p block" href="/account/?next=${encodeURIComponent('/company/business-admin/')}">Open my account</a>`);
+  }
+  // signing out of AuressLabs (in this tab or another) ends the admin view at once; the server ends the admin session too
+  window.addEventListener('storage', (e) => { if (e.key === 'alx_token' || e.key === null) { if (!alToken()) { signedIn = false; D = null; AUD = null; clearTimeout(expTimer); acctView('You signed out of AuressLabs, so Business admin closed.'); } else if (signedIn) location.reload(); } });
 
   /* ---------- sign-in, set-up, reset ---------- */
   const brandBlock = '<div class="auth-brand"><span class="mk" aria-hidden="true">A</span><div><b>AuressLabs</b><span>Business admin</span></div></div>';
@@ -85,7 +106,7 @@
   const honest = '<p class="auth-note">Your mobile number works like a username. No text messages or codes are sent (that would cost money), so your PIN is the key: keep it to yourself. After 5 wrong tries, sign-in pauses for 15 minutes, then longer.</p>';
   function signInView(msg) {
     const ak = adminKey();
-    authShell(`<h1>Sign in</h1><p class="mute">The company’s private dashboard: clients, money, the team’s journal and the audit trail.</p>
+    authShell(`<p class="step">Step 2 of 2</p><h1>Sign in</h1><p class="mute">The company’s private dashboard: clients, money, the team’s journal and the audit trail.</p>
       ${msg ? `<p class="lockbar" role="status">${esc(msg)}</p>` : ''}
       <form id="f-login" novalidate>
         <label class="f" for="ph">Mobile number</label><input id="ph" name="phone" type="tel" inputmode="tel" autocomplete="username" placeholder="+974 …" required>
@@ -158,12 +179,84 @@
 
   /* ---------- shell and routing ---------- */
   const ICONS = {
+    products: '<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><path d="M16.5 13v7M13 16.5h7"/>',
     overview: '<path d="M4 13h6V4H4zm10 7h6V11h-6zM4 20h6v-4H4zm10-11h6V4h-6z"/>', pipeline: '<path d="M3 5h18l-7 8v6l-4 2v-8z"/>', money: '<rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/>',
     team: '<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16 11a3 3 0 1 0 0-6M21 20c0-2.6-1.6-4.8-4-5.6"/>', ideas: '<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>', audit: '<path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>',
     access: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="7.2" r="1.3"/><path d="M7.5 9.8l4.5 1 4.5-1M12 10.8v3.4l-2.2 4M12 14.2l2.2 4"/>',
   };
   const ico = (k) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[k]}</svg>`;
-  const VIEWS = [['overview', 'Overview'], ['pipeline', 'Pipeline'], ['money', 'Money'], ['team', 'Team & journal'], ['ideas', 'Ideas'], ['access', 'Accessibility apps'], ['audit', 'Audit']];
+    /* ---------- Products: every product on auresslabs.com, with its sales numbers (hq-sync, Dec 2026) ----------
+     Names, taglines, categories and links come from the site's own catalogue (/search-index.json, public), so a new product
+     shows here as soon as it is on the site. PRODUCTS adds its status and date (public facts too); a product the catalogue
+     has and PRODUCTS does not is shown as "Not in Business admin yet". Leads, paying clients and money come from this
+     page's private data (never from this file). This view has its own language switch (EN, AR right to left, FR). */
+  const PRODUCTS = {
+    beenatna: { s: 'live', by: 'perplexity', k: 'beenatna' }, clubs: { s: 'building', by: 'perplexity', k: 'beenatna' }, digisports: { s: 'live', k: 'digisports' },
+    omnisports: { s: 'live', d: '2026-12-03', k: 'football' }, cuatropadel: { s: 'live', d: '2026-12-03', k: 'padel' }, kickabout: { s: 'live', d: '2026-12-03', k: 'football' }, 'over-by-over': { s: 'live', d: '2026-12-03', k: 'cricket' },
+    tools: { s: 'live', cat: 'tools' },
+    mawid: { s: 'live', d: '2026-12-04', k: 'mawid' }, 'souq-link': { s: 'live', d: '2026-12-04', k: 'souq' }, fatoora: { s: 'live', d: '2026-12-04', k: 'fatoora' },
+    sandouq: { s: 'early', d: '2026-12-06', k: 'sandouq' }, tanbih: { s: 'live', d: '2026-12-22', k: 'tanbih' },
+    himma: { s: 'live', d: '2026-12-24', k: 'himma' },
+    wirdna: { s: 'live', d: '2026-12-15' }, zakati: { s: 'live', d: '2026-12-21' },
+    jadwali: { s: 'live', d: '2026-12-05' }, sawti: { s: 'live', d: '2026-12-06' }, 'counter-talk': { s: 'live', d: '2026-12-10' }, waslah: { s: 'live', d: '2026-12-13' },
+    qissati: { s: 'live', d: '2026-12-15' }, jawazi: { s: 'live', d: '2026-12-15' }, waqti: { s: 'live', d: '2026-12-16' },
+    'daftar-bayti': { s: 'live', d: '2026-12-14' }, awraqi: { s: 'live', d: '2026-12-22' }, lammah: { s: 'live', d: '2026-12-14' }, nawbah: { s: 'live', d: '2026-12-15' } };
+  const PCATS = ['sports', 'business', 'education', 'faith', 'access', 'family', 'community', 'productivity', 'tools'];
+  const PCATX = { tools: { en: 'Tools', ar: 'الأدوات', fr: 'Outils' } };
+  const PRT = {
+    en: { title: 'Products', sub: '{n} products on auresslabs.com, from the site’s own catalogue, with what each one brings in.', lang: 'Language', all: 'All', live: 'Live', early: 'Early access', building: 'Building', byp: 'by Perplexity', check: 'Not in Business admin yet',
+      since: 'On the site since {d}', earlier: 'On the site before December 2026', leads: 'Leads', paying: 'Paying', cash: 'Money in', free: 'Free for everyone: no sales here', freeF: 'Free forever: never sold', page: 'Page', app: 'Open app', pipe: 'Leads',
+      kAll: 'Products', kSell: 'Products we sell', kLeads: 'Open leads', kPay: 'Paying clients', loading: 'Loading the site catalogue…', err: 'The site catalogue could not load. Use Refresh to try again.', checkNote: 'New on the site: add it to PRODUCTS in company/business-admin/hq.js.', cat: 'Category' },
+    ar: { title: 'المنتجات', sub: '{n} منتجًا على auresslabs.com، من فهرس الموقع نفسه، مع ما يجلبه كل منتج.', lang: 'اللغة', all: 'الكل', live: 'منشور', early: 'وصول مبكر', building: 'قيد البناء', byp: 'تبنيه Perplexity', check: 'غير مسجّل في لوحة الأعمال',
+      since: 'على الموقع منذ {d}', earlier: 'على الموقع قبل ديسمبر 2026', leads: 'العملاء المحتملون', paying: 'يدفعون', cash: 'المبالغ المحصّلة', free: 'مجاني للجميع: لا مبيعات هنا', freeF: 'مجاني دائمًا: لا يُباع أبدًا', page: 'الصفحة', app: 'فتح التطبيق', pipe: 'العملاء',
+      kAll: 'المنتجات', kSell: 'منتجات نبيعها', kLeads: 'عملاء محتملون مفتوحون', kPay: 'عملاء يدفعون', loading: 'جارٍ تحميل فهرس الموقع…', err: 'تعذّر تحميل فهرس الموقع. اضغط تحديث للمحاولة مجددًا.', checkNote: 'جديد على الموقع: أضفه إلى PRODUCTS في company/business-admin/hq.js.', cat: 'الفئة' },
+    fr: { title: 'Produits', sub: '{n} produits sur auresslabs.com, tirés du catalogue du site, avec ce que chacun rapporte.', lang: 'Langue', all: 'Tous', live: 'En ligne', early: 'Accès anticipé', building: 'En construction', byp: 'par Perplexity', check: 'Absent de Business admin',
+      since: 'Sur le site depuis le {d}', earlier: 'Sur le site avant décembre 2026', leads: 'Prospects', paying: 'Payants', cash: 'Encaissé', free: 'Gratuit pour tous : rien à vendre', freeF: 'Gratuit pour toujours : jamais vendu', page: 'Page', app: 'Ouvrir l’app', pipe: 'Prospects',
+      kAll: 'Produits', kSell: 'Produits que nous vendons', kLeads: 'Prospects ouverts', kPay: 'Clients payants', loading: 'Chargement du catalogue du site…', err: 'Le catalogue du site n’a pas pu se charger. Touchez Actualiser pour réessayer.', checkNote: 'Nouveau sur le site : ajoutez-le à PRODUCTS dans company/business-admin/hq.js.', cat: 'Catégorie' } };
+  const PRL = { lang: ['en', 'ar', 'fr'].includes(ls.get('hq.prlang', 'en')) ? ls.get('hq.prlang', 'en') : 'en', cat: 'all' };
+  let CAT = null, CATP = null;
+  const prT = (k, o) => String((PRT[PRL.lang] || PRT.en)[k] ?? PRT.en[k] ?? k).replace(/\{(\w+)\}/g, (_, x) => (o && o[x] != null ? o[x] : ''));
+  const PLOC = { en: 'en-GB', ar: 'ar-u-nu-latn', fr: 'fr-FR' };
+  const prNum = (n) => new Intl.NumberFormat(PLOC[PRL.lang]).format(n || 0);
+  const prDate = (d) => new Date(d + 'T12:00:00').toLocaleDateString(PLOC[PRL.lang], { day: 'numeric', month: 'short', year: 'numeric' });
+  function catalogue() {
+    if (!CATP) CATP = fetch('/search-index.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).then((j) => { CAT = j && Array.isArray(j.apps) ? j : false; if (view === 'products') render(); }).catch(() => { CAT = false; if (view === 'products') render(); });
+    return CAT;
+  }
+  // catalogue links: only https:// or a same-site path, never javascript: or data: (the catalogue is data, not code)
+  const safeU = (u) => { u = String(u || ''); return /^(https:\/\/|\/(?![\/\\]))/i.test(u) ? u : '#'; };
+  const prCat = (c) => ((CAT && CAT.cats && CAT.cats[c]) || PCATX[c] || {})[PRL.lang] || c;
+  function productsHTML() {
+    const head = `<div class="ph"><div><h1>${esc(prT('title'))}</h1><p>${CAT ? esc(prT('sub', { n: prNum(CAT.apps.filter((a) => a.y === 'app').length) })) : ''}</p></div>
+      <div class="acts"><div class="seg" role="group" aria-label="${esc(prT('lang'))}">${[['en', 'English'], ['ar', 'العربية'], ['fr', 'Français']].map(([k, l]) => `<button type="button" data-pr="lang|${k}" lang="${k}" aria-pressed="${PRL.lang === k}">${l}</button>`).join('')}</div></div></div>`;
+    const c = catalogue();
+    if (c === null) return head + `<div class="empty">${esc(prT('loading'))}</div>`;
+    if (c === false) return head + `<div class="empty">${esc(prT('err'))}</div>`;
+    const all = c.apps.filter((a) => a.y === 'app').map((a) => { const m = PRODUCTS[a.id]; return { a, m, cat: (m && m.cat) || a.c, s: m ? m.s : 'check', k: m && m.k }; })
+      .sort((x, y) => (PCATS.indexOf(x.cat) + 1 || 99) - (PCATS.indexOf(y.cat) + 1 || 99));
+    const sales = (k) => { const ls2 = D.leads.filter((l) => l.app === k); return { leads: ls2.filter((l) => l.status !== 'won' && l.status !== 'no').length, paying: ls2.filter((l) => l.status === 'won').length, cash: D.ledger.filter((p) => p.app === k).reduce((s, p) => s + (p.amount || 0), 0) }; };
+    const keys = [...new Set(all.filter((p) => p.k).map((p) => p.k))], tot = keys.map(sales);
+    const cats = PCATS.filter((x) => all.some((p) => p.cat === x)).concat([...new Set(all.map((p) => p.cat))].filter((x) => !PCATS.includes(x)));
+    if (PRL.cat !== 'all' && !cats.includes(PRL.cat)) PRL.cat = 'all';
+    const list = all.filter((p) => PRL.cat === 'all' || p.cat === PRL.cat);
+    const pill = (p) => `<span class="pill${p.s === 'live' ? ' good' : p.s === 'check' ? ' bad' : ' warn'}">${esc(prT(p.s))}${p.m && p.m.by === 'perplexity' && p.s === 'building' ? ' · ' + esc(prT('byp')) : ''}</span>`;
+    return head + `
+      <div class="mini"><div class="kpi"><span class="l">${esc(prT('kAll'))}</span><span class="v">${prNum(all.length)}</span></div><div class="kpi"><span class="l">${esc(prT('kSell'))}</span><span class="v">${prNum(all.filter((p) => p.k).length)}</span></div>
+        <div class="kpi"><span class="l">${esc(prT('kLeads'))}</span><span class="v">${prNum(tot.reduce((s, x) => s + x.leads, 0))}</span></div><div class="kpi"><span class="l">${esc(prT('kPay'))}</span><span class="v">${prNum(tot.reduce((s, x) => s + x.paying, 0))}</span></div></div>
+      <div class="filters"><div class="chips" role="group" aria-label="${esc(prT('cat'))}">${[['all', prT('all'), all.length]].concat(cats.map((x) => [x, prCat(x), all.filter((p) => p.cat === x).length])).map(([k, l, n]) => `<button type="button" class="chip" data-pr="cat|${esc(k)}" aria-pressed="${PRL.cat === k}">${esc(l)} <span class="n">${prNum(n)}</span></button>`).join('')}</div></div>
+      <div class="prgrid">${list.map((p) => { const a = p.a, nm = a.n[PRL.lang] || a.n.en, tl = (a.l && (a.l[PRL.lang] || a.l.en)) || '', x = p.k ? sales(p.k) : null, forever = (a.t || []).includes('forever');
+        return `<article class="card prc${p.s === 'check' ? ' check' : ''}"><header><h2><bdi>${esc(nm)}</bdi></h2>${pill(p)}</header><p class="small mute">${esc(tl)}</p>
+          <p class="tiny mute">${esc(prCat(p.cat))} · ${esc(p.s === 'check' ? prT('checkNote') : p.m.d ? prT('since', { d: prDate(p.m.d) }) : prT('earlier'))}</p>
+          ${x ? `<dl class="prs"><div><dt>${esc(prT('leads'))}</dt><dd>${prNum(x.leads)}</dd></div><div><dt>${esc(prT('paying'))}</dt><dd>${prNum(x.paying)}</dd></div><div><dt>${esc(prT('cash'))}</dt><dd class="num" dir="ltr">${esc(qar(x.cash))}</dd></div></dl>` : `<p class="small prfree">${esc(prT(forever ? 'freeF' : 'free'))}</p>`}
+          <div class="acts">${x ? `<a class="btn sm p" href="#pipeline" data-goapp="${esc(p.k)}">${esc(prT('pipe'))}</a>` : ''}<a class="btn sm" href="${esc(safeU(a.u))}" target="_blank" rel="noopener noreferrer">${esc(prT('page'))}</a>${a.a ? `<a class="btn sm" href="${esc(safeU(a.a))}" target="_blank" rel="noopener noreferrer">${esc(prT('app'))}</a>` : ''}</div></article>`; }).join('')}</div>`;
+  }
+  document.addEventListener('click', (e) => {
+    const t = e.target.closest && e.target.closest('[data-pr]'); if (!t || !D) return;
+    const [k, v] = t.dataset.pr.split('|');
+    if (k === 'lang') { PRL.lang = v; ls.set('hq.prlang', v); render(); const b = $(`[data-pr="lang|${v}"]`); if (b) b.focus(); return; }
+    if (k === 'cat') { PRL.cat = v; render(); const b = $(`[data-pr="cat|${CSS.escape(v)}"]`); if (b) b.focus(); }
+  });
+  const VIEWS = [['overview', 'Overview'], ['pipeline', 'Pipeline'], ['products', 'Products'], ['money', 'Money'], ['team', 'Team & journal'], ['ideas', 'Ideas'], ['access', 'Accessibility apps'], ['audit', 'Audit']];
   let view = 'overview';
   function shell() {
     app.removeAttribute('aria-busy');
@@ -189,8 +282,8 @@
   window.addEventListener('hashchange', () => { if (signedIn && D) { route(); const v = $('#view'); if (v) v.focus({ preventScroll: true }); scrollTo(0, 0); } });
   function render(animate) {
     const v = $('#view'); if (!v || !D) return;
-    v.innerHTML = ({ overview: overviewHTML, pipeline: pipelineHTML, money: moneyHTML, team: teamHTML, ideas: ideasHTML, access: accessHTML, audit: auditHTML })[view]();
-    if (view === 'access') { v.setAttribute('dir', AXL.lang === 'ar' ? 'rtl' : 'ltr'); v.setAttribute('lang', AXL.lang); } else { v.removeAttribute('dir'); v.removeAttribute('lang'); }
+    v.innerHTML = ({ overview: overviewHTML, pipeline: pipelineHTML, products: productsHTML, money: moneyHTML, team: teamHTML, ideas: ideasHTML, access: accessHTML, audit: auditHTML })[view]();
+    if (view === 'access' || view === 'products') { const lg = view === 'access' ? AXL.lang : PRL.lang; v.setAttribute('dir', lg === 'ar' ? 'rtl' : 'ltr'); v.setAttribute('lang', lg); } else { v.removeAttribute('dir'); v.removeAttribute('lang'); }
     if (animate) { v.classList.remove('view-in'); void v.offsetWidth; v.classList.add('view-in'); }
     after(v);
   }

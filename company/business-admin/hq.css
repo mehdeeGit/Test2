@@ -484,3 +484,12 @@ details.axsrc summary{min-height:48px;display:flex;align-items:center;cursor:poi
 .axdlg .dlg{max-height:calc(100vh - 32px);overflow:auto}
 .axdlg .dlg-h{position:sticky;top:-20px;background:var(--card);z-index:2;padding:6px 0;margin-top:-6px}
 [dir=rtl] .axsrc ol,[dir=rtl] .axsl{padding-inline-start:22px}
+.step{margin:0 0 4px;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mute,#5b6474)}
+
+/* Products view (hq-sync, Dec 2026) */
+.prgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px;margin-top:14px}
+.prc{display:flex;flex-direction:column;gap:8px;min-width:0}.prc header{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:10px}.prc h2{font-size:17px;margin:0}
+.prc.check{border-style:dashed;border-color:var(--bad)}.prc .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:6px}
+.prs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:4px 0 0}.prs div{background:var(--bg2);border-radius:12px;padding:8px 10px;min-width:0}
+.prs dt{font-size:12.5px;color:var(--mute);font-weight:600}.prs dd{margin:2px 0 0;font-size:17px;font-weight:600;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.prfree{color:var(--mute);background:var(--bg2);border-radius:12px;padding:10px 12px;margin:4px 0 0}
