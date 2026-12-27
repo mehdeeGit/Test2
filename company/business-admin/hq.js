@@ -55,7 +55,8 @@
   let D = null; let AUD = null; let signedIn = false; let expTimer = 0;
   async function call(method, path, body, headers) {
     const h = Object.assign({ accept: 'application/json' }, headers || {}); if (method !== 'GET') h['x-hq'] = '1';
-    const at = alToken(); if (at) h['x-al-token'] = at; // step 1: the Worker checks this AuressLabs session is the owner's, on every call if (body) h['content-type'] = 'application/json';
+    const at = alToken(); if (at) h['x-al-token'] = at; // step 1: the Worker checks this AuressLabs session is the owner's, on every call
+    if (body) h['content-type'] = 'application/json';
     let r; try { r = await fetch(API + path, { method, headers: h, body: body ? JSON.stringify(body) : undefined, credentials: 'same-origin', cache: 'no-store' }); }
     catch (e) { const er = new Error('offline'); er.code = 'offline'; throw er; }
     let j = {}; try { j = await r.json(); } catch (e) { /* empty body */ }
@@ -222,6 +223,8 @@
     if (!CATP) CATP = fetch('/search-index.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).then((j) => { CAT = j && Array.isArray(j.apps) ? j : false; if (view === 'products') render(); }).catch(() => { CAT = false; if (view === 'products') render(); });
     return CAT;
   }
+  // catalogue links: only https:// or a same-site path, never javascript: or data: (the catalogue is data, not code)
+  const safeU = (u) => { u = String(u || ''); return /^(https:\/\/|\/(?![\/\\]))/i.test(u) ? u : '#'; };
   const prCat = (c) => ((CAT && CAT.cats && CAT.cats[c]) || PCATX[c] || {})[PRL.lang] || c;
   function productsHTML() {
     const head = `<div class="ph"><div><h1>${esc(prT('title'))}</h1><p>${CAT ? esc(prT('sub', { n: prNum(CAT.apps.filter((a) => a.y === 'app').length) })) : ''}</p></div>
@@ -245,7 +248,7 @@
         return `<article class="card prc${p.s === 'check' ? ' check' : ''}"><header><h2><bdi>${esc(nm)}</bdi></h2>${pill(p)}</header><p class="small mute">${esc(tl)}</p>
           <p class="tiny mute">${esc(prCat(p.cat))} · ${esc(p.s === 'check' ? prT('checkNote') : p.m.d ? prT('since', { d: prDate(p.m.d) }) : prT('earlier'))}</p>
           ${x ? `<dl class="prs"><div><dt>${esc(prT('leads'))}</dt><dd>${prNum(x.leads)}</dd></div><div><dt>${esc(prT('paying'))}</dt><dd>${prNum(x.paying)}</dd></div><div><dt>${esc(prT('cash'))}</dt><dd class="num" dir="ltr">${esc(qar(x.cash))}</dd></div></dl>` : `<p class="small prfree">${esc(prT(forever ? 'freeF' : 'free'))}</p>`}
-          <div class="acts">${x ? `<a class="btn sm p" href="#pipeline" data-goapp="${esc(p.k)}">${esc(prT('pipe'))}</a>` : ''}<a class="btn sm" href="${esc(a.u)}" target="_blank" rel="noopener noreferrer">${esc(prT('page'))}</a>${a.a ? `<a class="btn sm" href="${esc(a.a)}" target="_blank" rel="noopener noreferrer">${esc(prT('app'))}</a>` : ''}</div></article>`; }).join('')}</div>`;
+          <div class="acts">${x ? `<a class="btn sm p" href="#pipeline" data-goapp="${esc(p.k)}">${esc(prT('pipe'))}</a>` : ''}<a class="btn sm" href="${esc(safeU(a.u))}" target="_blank" rel="noopener noreferrer">${esc(prT('page'))}</a>${a.a ? `<a class="btn sm" href="${esc(safeU(a.a))}" target="_blank" rel="noopener noreferrer">${esc(prT('app'))}</a>` : ''}</div></article>`; }).join('')}</div>`;
   }
   document.addEventListener('click', (e) => {
     const t = e.target.closest && e.target.closest('[data-pr]'); if (!t || !D) return;
