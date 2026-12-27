@@ -16,7 +16,7 @@ const C = {
     desc: 'Himma (همّة) helps students in Algeria revise for the BEM and the Bac: find past papers on their official sources, plan your revision, get reminders and join your teacher\'s class. Free, with a free AuressLabs account.',
     skip: 'Skip to content', xEdu: 'Education', crumbT: 'Himma',
     kick: 'Education · Algeria', h1: 'Revise with <em>Himma</em>', l1: 'Find past BEM and Bac papers in seconds, plan your revision day by day, and work with your teacher\'s class. In Arabic, French and English.',
-    open: 'Open Himma', free: 'Free. Sign in with your free AuressLabs account to start.',
+    open: 'Open Himma', browse: 'Browse papers without an account', free: 'Free. Sign in with your free AuressLabs account to start.',
     whatH: 'What Himma does',
     c1h: 'Find past papers fast', c1p: 'Search by subject, topic or year, in Arabic, French, English or Darija. Each paper opens on its official source.',
     c2h: 'A plan for your exam date', c2p: 'Pick your exam and the days you can study. Himma suggests a pace and you can add it to your calendar.',
@@ -27,7 +27,7 @@ const C = {
     faqH: 'Questions',
     fq1: 'Is Himma free?', fa1: 'Yes. Himma is free, with no adverts. You need a free AuressLabs account to use it.',
     fq2: 'Why do I need to sign in?', fa2: 'Your plan, your progress and your class are kept on your account, so you can switch phones without losing them. Himma keeps only what it needs: see the privacy notice.',
-    fq3: 'I am under 18. Can I use it?', fa3: 'Himma asks only your year of birth. Under 18, it keeps no study profile for you.',
+    fq3: 'Is there an age limit?', fa3: 'No. Himma asks no age. Every student gets the same protective settings: a nickname only, rankings off unless you turn them on, no private messages, a filter, and report and block.',
     fq4: 'Where do the papers come from?', fa4: 'From their official publishers. Himma links to them and never changes them.',
     privL: 'Himma privacy notice',
     ctaH: 'Your exam, one day at a time', ctaP: 'Free. Algeria now, Morocco and Tunisia next.',
@@ -37,7 +37,7 @@ const C = {
     desc: 'همّة يساعد التلاميذ في الجزائر على التحضير لشهادة التعليم المتوسط والبكالوريا: ابحث عن مواضيع السنوات الماضية في مصادرها الرسمية، ونظّم مراجعتك، واحصل على تذكيرات، وانضم إلى قسم أستاذك. مجاني، بحساب AuressLabs مجاني.',
     skip: 'انتقل إلى المحتوى', xEdu: 'التعليم', crumbT: 'همّة',
     kick: 'التعليم · الجزائر', h1: 'راجع مع <em>همّة</em>', l1: 'اعثر على مواضيع شهادة التعليم المتوسط والبكالوريا في ثوانٍ، ونظّم مراجعتك يومًا بيوم، واعمل مع قسم أستاذك. بالعربية والفرنسية والإنجليزية.',
-    open: 'افتح همّة', free: 'مجاني. سجّل الدخول بحساب AuressLabs المجاني لتبدأ.',
+    open: 'افتح همّة', browse: 'تصفّح المواضيع بدون حساب', free: 'مجاني. سجّل الدخول بحساب AuressLabs المجاني لتبدأ.',
     whatH: 'ماذا يفعل همّة',
     c1h: 'اعثر على المواضيع بسرعة', c1p: 'ابحث حسب المادة أو المحور أو السنة، بالعربية أو الفرنسية أو الإنجليزية أو الدارجة. كل موضوع يُفتح في مصدره الرسمي.',
     c2h: 'خطة حتى يوم امتحانك', c2p: 'اختر امتحانك والأيام التي تستطيع فيها المراجعة. يقترح همّة وتيرة، ويمكنك إضافتها إلى تقويمك.',
@@ -48,7 +48,7 @@ const C = {
     faqH: 'أسئلة',
     fq1: 'هل همّة مجاني؟', fa1: 'نعم. همّة مجاني وبلا إعلانات. تحتاج إلى حساب AuressLabs مجاني لاستعماله.',
     fq2: 'لماذا يجب أن أسجّل الدخول؟', fa2: 'خطتك وتقدّمك وقسمك محفوظة في حسابك، فلا تضيع إذا غيّرت هاتفك. يحتفظ همّة فقط بما يحتاجه: راجع إشعار الخصوصية.',
-    fq3: 'عمري أقل من 18 سنة. هل يمكنني استعماله؟', fa3: 'يسأل همّة عن سنة ميلادك فقط. إذا كان عمرك أقل من 18 سنة، لا يحتفظ لك بأي ملف دراسي.',
+    fq3: 'هل هناك حد للعمر؟', fa3: 'لا. لا يسأل همّة عن العمر. لكل تلميذ الإعدادات الحامية نفسها: اسم مستعار فقط، والترتيب مُطفأ إلا إذا شغّلته، ولا رسائل خاصة، وفلتر، وزرّا الإبلاغ والحظر.',
     fq4: 'من أين تأتي المواضيع؟', fa4: 'من ناشريها الرسميين. همّة يضع روابطها ولا يغيّرها أبدًا.',
     privL: 'إشعار الخصوصية في همّة',
     ctaH: 'امتحانك، يومًا بيوم', ctaP: 'مجاني. الجزائر الآن، والمغرب وتونس قريبًا.',
@@ -58,7 +58,7 @@ const C = {
     desc: 'Himma (همّة) aide les élèves en Algérie à réviser le BEM et le Bac : trouvez les sujets des années passées sur leurs sources officielles, planifiez vos révisions, recevez des rappels et rejoignez la classe de votre professeur. Gratuit, avec un compte AuressLabs gratuit.',
     skip: 'Aller au contenu', xEdu: 'Éducation', crumbT: 'Himma',
     kick: 'Éducation · Algérie', h1: 'Révisez avec <em>Himma</em>', l1: 'Trouvez les sujets du BEM et du Bac en quelques secondes, planifiez vos révisions jour après jour et travaillez avec la classe de votre professeur. En arabe, en français et en anglais.',
-    open: 'Ouvrir Himma', free: 'Gratuit. Connectez-vous avec votre compte AuressLabs gratuit pour commencer.',
+    open: 'Ouvrir Himma', browse: 'Voir les sujets sans compte', free: 'Gratuit. Connectez-vous avec votre compte AuressLabs gratuit pour commencer.',
     whatH: 'Ce que fait Himma',
     c1h: 'Trouver les sujets vite', c1p: 'Cherchez par matière, chapitre ou année, en arabe, en français, en anglais ou en darija. Chaque sujet s’ouvre sur sa source officielle.',
     c2h: 'Un plan jusqu’à l’examen', c2p: 'Choisissez votre examen et vos jours de révision. Himma propose un rythme, que vous pouvez ajouter à votre agenda.',
@@ -69,7 +69,7 @@ const C = {
     faqH: 'Questions',
     fq1: 'Himma est-il gratuit ?', fa1: 'Oui. Himma est gratuit et sans publicité. Il faut un compte AuressLabs gratuit pour l’utiliser.',
     fq2: 'Pourquoi faut-il se connecter ?', fa2: 'Votre plan, vos progrès et votre classe sont liés à votre compte : vous les retrouvez si vous changez de téléphone. Himma ne garde que le nécessaire : voir la politique de confidentialité.',
-    fq3: 'J’ai moins de 18 ans. Puis-je l’utiliser ?', fa3: 'Himma demande seulement votre année de naissance. Avant 18 ans, il ne garde aucun profil d’étude pour vous.',
+    fq3: 'Y a-t-il une limite d’âge ?', fa3: 'Non. Himma ne demande pas l’âge. Chaque élève a les mêmes réglages protecteurs : un pseudo seulement, le classement éteint sauf si vous l’activez, pas de messages privés, un filtre, et signaler et bloquer.',
     fq4: 'D’où viennent les sujets ?', fa4: 'De leurs éditeurs officiels. Himma renvoie vers eux et ne les modifie jamais.',
     privL: 'Politique de confidentialité de Himma',
     ctaH: 'Votre examen, un jour à la fois', ctaP: 'Gratuit. L’Algérie aujourd’hui, le Maroc et la Tunisie ensuite.',
@@ -139,7 +139,7 @@ ${HEADER}<main id="main" tabindex="-1">
 <section class="hero"><div class="w"><div class="crumb"><a href="/" data-t="xHome">Home</a> / <a href="/solutions/" data-t="xSol">Solutions</a> / ${s('xEdu')}</div>
 <div class="langs" role="group" aria-label="Language · اللغة · Langue"><a href="?lang=ar" data-l="ar" lang="ar" hreflang="ar">العربية</a><a href="?lang=en" data-l="en" lang="en" hreflang="en" aria-current="true">English</a><a href="?lang=fr" data-l="fr" lang="fr" hreflang="fr">Français</a></div>
 ${s('kick', 'span', 'class="k"')}${h('h1', 'h1')}${s('l1', 'p', 'class="l1"')}
-<div class="cr"><a class="btn bp" href="${APP}" data-t="open" data-app>${esc(t.open)}</a></div>
+<div class="cr"><a class="btn bp" href="${APP}" data-t="open" data-app>${esc(t.open)}</a><a class="btn" href="${APP}dz/" data-t="browse">${esc(t.browse)}</a></div>
 ${s('free', 'p', 'style="margin-top:14px;font-size:14px;color:var(--ink2)"')}</div></section>
 
 <section style="padding-top:12px" aria-labelledby="what-h"><div class="w">${s('whatH', 'h2', 'id="what-h" style="margin:0 0 20px"')}

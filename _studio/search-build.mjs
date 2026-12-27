@@ -86,8 +86,18 @@ const APPS = [
   // Himma: the page is /solutions/education/ (Test2), the app the himma Worker. The Arabic name is always «همّة».
   { id: 'himma', u: '/solutions/education/', c: 'education', ar: 'همّة', fr: 'Himma', en: 'Himma', i: '/solutions/education/icon.svg', a: '/solutions/education/himma/', free: 1,
     l: { en: 'Exam revision for students in Algeria', ar: 'مراجعة الامتحانات لتلاميذ الجزائر', fr: 'Réviser ses examens en Algérie' },
-    k: ['bac|بكالوريا|bac', 'baccalaureate|البكالوريا|baccalauréat', 'bem|شهادة التعليم المتوسط|bem', 'exam|امتحان|examen', 'past papers|مواضيع السنوات الماضية|annales', 'revision|مراجعة|révision', 'revise|راجع|réviser', 'study plan|خطة مراجعة|plan de révision', 'student|تلميذ|élève', 'teacher|أستاذ|professeur', 'class|قسم|classe', 'school|مدرسة|école', 'education|تعليم|éducation', 'maths|رياضيات|maths', 'algeria|الجزائر|algérie', 'himma|همة|himma'] },
+    k: ['bac|بكالوريا|bac', 'baccalaureate|البكالوريا|baccalauréat', 'bem|شهادة التعليم المتوسط|bem', 'exam|امتحان|examen', 'past papers|مواضيع السنوات الماضية|annales', 'revision|مراجعة|révision', 'revise|راجع|réviser', 'study plan|خطة مراجعة|plan de révision', 'student|تلميذ|élève', 'teacher|أستاذ|professeur', 'class|قسم|classe', 'school|مدرسة|école', 'education|تعليم|éducation', 'maths|رياضيات|maths', 'algeria|الجزائر|algérie', 'himma|همة|himma', 'past papers with solutions|مواضيع مع الحل|sujets corrigés', 'tests and exams|فروض واختبارات|devoirs et compositions', 'chapter summary|ملخص الدرس|résumé de cours'] },
   // pages (shown after the apps, no heart)
+  // Himma's public catalogue (server-rendered by the himma Worker, no file in this repo): the pages people search for
+  { id: 'himma-bac', u: '/solutions/education/himma/dz/3as/', c: 'education', y: 'page', i: '/solutions/education/icon.svg', free: 1,
+    n: { en: 'BAC past papers with solutions', ar: 'مواضيع البكالوريا مع الحل', fr: 'Sujets du BAC avec corrigés' }, l: { en: 'Every stream and subject, free, no account needed', ar: 'كل الشعب والمواد، مجانًا وبدون حساب', fr: 'Toutes les filières et matières, gratuit, sans compte' },
+    k: ['bac 2024|بكالوريا 2024|bac 2024', 'bac papers|مواضيع بكالوريا|sujets bac', 'with solution|مع الحل|avec corrigé', 'maths|رياضيات|maths', 'experimental sciences|علوم تجريبية|sciences expérimentales', 'physics|فيزياء|physique', 'philosophy|فلسفة|philosophie', 'mock exam|امتحان تجريبي|examen blanc', 'third year secondary|السنة الثالثة ثانوي|3e année secondaire'] },
+  { id: 'himma-bem', u: '/solutions/education/himma/dz/4am/', c: 'education', y: 'page', i: '/solutions/education/icon.svg', free: 1,
+    n: { en: 'BEM past papers', ar: 'مواضيع شهادة التعليم المتوسط', fr: 'Sujets du BEM' }, l: { en: 'BEM papers, class tests and term exams by subject', ar: 'مواضيع الشهادة والفروض والاختبارات حسب المادة', fr: 'Sujets du BEM, devoirs et compositions par matière' },
+    k: ['bem|شهادة التعليم المتوسط|bem', 'class tests|فروض|devoirs', 'term exams|اختبارات|compositions', 'tests and exams|فروض واختبارات|devoirs et compositions', 'fourth year middle|السنة الرابعة متوسط|4e année moyenne'] },
+  { id: 'himma-map', u: '/solutions/education/himma/dz/map/', c: 'education', y: 'page', i: '/solutions/education/icon.svg', free: 1,
+    n: { en: 'BAC and BEM results by wilaya', ar: 'نتائج البكالوريا والشهادة حسب الولاية', fr: 'Résultats BAC et BEM par wilaya' }, l: { en: 'Papers and published pass rates for every wilaya', ar: 'المواضيع ونسب النجاح المنشورة لكل ولاية', fr: 'Sujets et taux de réussite publiés par wilaya' },
+    k: ['pass rate|نسبة النجاح|taux de réussite', 'wilaya|ولاية|wilaya', 'results|نتائج|résultats', 'mock exams by wilaya|امتحانات تجريبية حسب الولاية|examens blancs par wilaya'] },
   { id: 'start', u: '/start/', c: 'page', y: 'page', n: { en: 'Start a project', ar: 'ابدأ مشروعًا', fr: 'Démarrer un projet' }, l: { en: 'Ask us to build an app or a website for you', ar: 'اطلب منا بناء تطبيق أو موقع لك', fr: 'Demandez-nous de créer une app ou un site' },
     k: ['build an app|بناء تطبيق|créer une app', 'project|مشروع|projet', 'custom software|برمجيات مخصصة|logiciel sur mesure', 'website|موقع|site web', 'quote|عرض سعر|devis', 'hire|توظيف|embaucher'] },
   { id: 'services', u: '/services/', c: 'page', y: 'page', n: { en: 'Services', ar: 'الخدمات', fr: 'Services' }, l: { en: 'What we build for businesses and groups', ar: 'ما نبنيه للأعمال والمجموعات', fr: 'Ce que nous créons pour les entreprises et les groupes' },
@@ -132,7 +142,7 @@ const FALLBACK_LINES = { // only for entries the shared menu does not carry yet
 };
 const fail = []; const apps = [];
 for (const e of APPS) {
-  const f = pageFile(e.u); if (!f && !(e.u.startsWith('/solutions/sports/') || ['/tools/', '/contact/', '/guides/'].includes(e.u)) ) fail.push('no page for ' + e.u);
+  const f = pageFile(e.u); if (!f && !(e.u.startsWith('/solutions/sports/') || e.u.startsWith('/solutions/education/himma/') || ['/tools/', '/contact/', '/guides/'].includes(e.u)) ) fail.push('no page for ' + e.u);
   const html = f ? rd(f) : '', menu = MENU[e.u] || {};
   // icons are absolute paths: the index is read from every depth of the site ("../favicon.svg" would break on deeper pages)
   let icon = e.i != null ? e.i : ((/<link rel=["']icon["'][^>]*href=["']([^"']+\.svg)["']/.exec(html) || [])[1] || '');
