@@ -1,0 +1,40 @@
+# Uptime check for auresslabs.com and Himma (tools/uptime/check.mjs). Free: Actions minutes are unlimited on this public repo.
+# A confirmed failure opens an issue labelled "outage" (GitHub emails the repo owner); it closes itself on recovery.
+# GitHub often starts scheduled runs late or skips some, so there are two schedules 5 minutes apart: even with a late
+# or missing run, a check normally runs at least every 10 minutes. Run it by hand from the Actions tab (Run workflow).
+# Note: GitHub turns schedules off in a repo with no activity for 60 days; a push to main turns them back on.
+name: Uptime
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+    - cron: '5-55/10 * * * *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Only print what it would do (no issue opened, commented or closed)'
+        type: boolean
+        default: false
+permissions:
+  contents: read
+  issues: write
+concurrency:
+  group: uptime
+  cancel-in-progress: false
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: tools/uptime
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - name: Test the check itself
+        run: node --test tools/uptime/check.test.mjs
+      - name: Check the site
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          DRY_RUN: ${{ inputs.dry_run && '1' || '' }}
+        run: node tools/uptime/check.mjs
