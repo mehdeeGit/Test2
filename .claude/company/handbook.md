@@ -49,7 +49,7 @@ Other products, live on auresslabs.com in English, Arabic and French:
 Beenatna and DigiSports are free for players and groups. Paid offers for Beenatna for Clubs (set-up, support, club plans) have no price yet: AuressAM proposes, the Founder decides. Other prices are on the product pages and in the private pipeline. Players and end customers never pay. There is no commission on bookings or orders.
 
 ## Where company memory lives (private)
-The Founder's private **Client Pipeline** artifact is the company database: https://claude.ai/artifact/B6gUde3gtycKCviZvFEQVv. Read and write it with the `ArtifactData` tool.
+The Founder's private **Client Pipeline** artifact is the company database. Its link is kept out of this public repo: find it by title with `list_artifacts` (title "Client Pipeline"), then read and write it with the `ArtifactData` tool.
 
 | Collection | Holds | Main owner |
 |---|---|---|

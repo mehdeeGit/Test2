@@ -1656,6 +1656,9 @@ pts|نقاط|pts|pts
     } catch (e) { /* fall through to download */ }
     const a = document.createElement('a'); a.href = dataUrl; a.download = name || 'omnisports.png'; a.click();
   };
+  // one CSV cell (security audit M3): a text that a spreadsheet could run as a formula (= + - @, tab, return) gets a leading ',
+  // then any cell with a quote, comma or line break is quoted; real numbers stay numbers
+  OS.csvCell = (v) => { let s = v == null ? '' : String(v); if (typeof v !== 'number' && /^[=+\-@\t\r]/.test(s)) s = "'" + s; return /[",\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
   OS.download = (filename, mime, content) => {
     if (window.OSNative && OSNative.saveFile) return OSNative.saveFile(filename, mime, btoa(unescape(encodeURIComponent(content))));
     const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([content], { type: mime })); a.download = filename; a.click();
@@ -2556,7 +2559,7 @@ pts|نقاط|pts|pts
   OS.predTable = (gr) => { const pt = api.predictionTable(gr.id); return pt.length ? '<div class="list">' + pt.map((r, i) => '<div class="li"><b style="width:22px">' + (i + 1) + '</b>' + OS.av(api.player(r.pid), 'sm') + '<span class="grow ttl">' + esc(api.player(r.pid).name) + '</span><span class="small muted">' + r.n + ' guesses</span><b>' + r.pts + ' pts</b></div>').join('') + '</div>' : '<p class="muted small">No predictions scored yet.</p>'; };
   OS.on('period', (v) => { period = v; OS.render(false); });
   OS.on('sortBy', (v) => { sortKey = v === 'pts' ? 'rank' : v; OS.render(false); });
-  OS.on('exportCsv', () => { const gr = g(); const rows = api.table(gr.id, period); const csv = ['Rank,Player,P,W,D,L,Win%,MOTM,Fair,Yellow,Red,NoShow,Pts'].concat(rows.map((r) => [r.rank, '"' + r.p.name + '"', r.P, r.W, r.D, r.L, r.winPct, r.motm, r.fair, r.y, r.r, r.ns, r.pts].join(','))).join('\n'); OS.download(gr.name.replace(/\W+/g, '-') + '-table.csv', 'text/csv', csv); });
+  OS.on('exportCsv', () => { const gr = g(); const rows = api.table(gr.id, period); const csv = ['Rank,Player,P,W,D,L,Win%,MOTM,Fair,Yellow,Red,NoShow,Pts'].concat(rows.map((r) => [r.rank, r.p.name, r.P, r.W, r.D, r.L, r.winPct, r.motm, r.fair, r.y, r.r, r.ns, r.pts].map(OS.csvCell).join(','))).join('\r\n'); OS.download(gr.name.replace(/\W+/g, '-') + '-table.csv', 'text/csv', csv); });
 })(window.OS);
 
 ;
@@ -2692,7 +2695,7 @@ pts|نقاط|pts|pts
   OS.on('hideAdmin', (_, el) => setTimeout(() => { api.setAdminHidden(g().id, el.checked); OS.synced(); }, 0));
   OS.on('publicOn', (_, el) => setTimeout(() => { const gr = g(); gr.publicOn = el.checked; OS.save(); OS.synced(); }, 0));
   OS.on('delGroup', async () => { if (await OS.confirm('Delete this group?', 'This hides the group for everyone. Data is kept.', t('Delete'), true)) { api.deleteGroup(g().id); OS.lsDel('omnisports.gid'); OS.go('#/home'); } });
-  OS.on('exportPlayers', () => { const gr = g(); const lines = ['Player,Phone,Played,Points,Owes']; api.table(gr.id, 'all').forEach((r) => lines.push(['"' + r.p.name + '"', r.p.phone || '', r.P, r.pts, (api.myDebt(gr.id, r.pid) / 100).toFixed(2)].join(','))); OS.download(gr.name.replace(/\W+/g, '-') + '-players.csv', 'text/csv', lines.join('\n')); });
+  OS.on('exportPlayers', () => { const gr = g(); const lines = ['Player,Phone,Played,Points,Owes']; api.table(gr.id, 'all').forEach((r) => lines.push([r.p.name, r.p.phone || '', r.P, r.pts, +(api.myDebt(gr.id, r.pid) / 100).toFixed(2)].map(OS.csvCell).join(','))); OS.download(gr.name.replace(/\W+/g, '-') + '-players.csv', 'text/csv', lines.join('\r\n')); });
   OS.on('kpiSettings', () => {
     const gr = g(); const P = gr.targets.pts; const K = gr.targets.kpi || OS.KDEF;
     const num = (n, v, l) => '<div class="field"><label>' + l + '</label><input class="input tnum" type="number" name="' + n + '" value="' + v + '"></div>';
