@@ -69,7 +69,7 @@ No results|لا نتائج|Aucun résultat
 
   const load = async () => {
     try { p = await B.api('GET', 'p/' + slug); }
-    catch (e) { p = null; if (e.status === 404) return notFound(); pg.innerHTML = '<div class="empty" style="padding-top:80px"><div class="e">📶</div><h3>' + esc(B.errText(e)) + '</h3><button class="btn p" onclick="location.reload()">' + esc(t('Try again')) + '</button></div>'; return; }
+    catch (e) { p = null; if (e.status === 404) return notFound(); pg.innerHTML = '<div class="empty" style="padding-top:80px"><div class="e">📶</div><h3>' + esc(B.errText(e)) + '</h3><button class="btn p" data-act="reload">' + esc(t('Try again')) + '</button></div>'; return; }
     if (p.kind !== 'souq') return notFound();
     if (!B.get('auress.biz.lang', null) && !new URLSearchParams(location.search).get('lang') && p.lang !== B.lang) B.setLang(p.lang, true);
     document.documentElement.style.setProperty('--acc', p.color); $('meta[name=theme-color]').content = p.color;
@@ -150,7 +150,7 @@ No results|لا نتائج|Aucun résultat
     const cc = (B.CODES.find((c) => p.phone.startsWith(c[0])) || ['974'])[0];
     const s = B.sheet('<h2>' + esc(t('Your order')) + '</h2><div id="lines" style="margin-top:8px"></div>' +
       (hows.length > 1 ? '<div class="small b" style="margin:16px 0 8px">' + esc(t('How do you want it?')) + '</div><div class="seg" id="how">' + hows.map(([k, , e]) => '<button data-h="' + k + '">' + e + ' ' + esc(t(S.HOW[k])) + '</button>').join('') + '</div>' : '') +
-      '<form id="co" onsubmit="return false" style="margin-top:14px"><div id="hx"></div><div class="grid g2 st"><label class="f"><span>' + esc(t('Your name')) + '</span><input class="in" name="name" autocomplete="name" value="' + esc(me.name) + '"></label><label class="f"><span>' + esc(t('WhatsApp number')) + '</span>' + B.phoneInput('phone', me.phone, cc) + '</label></div>' +
+      '<form id="co" data-nosubmit style="margin-top:14px"><div id="hx"></div><div class="grid g2 st"><label class="f"><span>' + esc(t('Your name')) + '</span><input class="in" name="name" autocomplete="name" value="' + esc(me.name) + '"></label><label class="f"><span>' + esc(t('WhatsApp number')) + '</span>' + B.phoneInput('phone', me.phone, cc) + '</label></div>' +
       '<label class="f"><span>' + esc(t('Note for the shop (optional)')) + '</span><input class="in" name="note" maxlength="200"></label></form><div id="tot"></div><p class="hint">🔒 ' + esc(t('Your details are shared only with {0}.', p.name)) + '</p><button class="btn p block" id="send" style="min-height:56px;margin-top:6px"></button>', { wide: true });
     const draw = () => {
       $('#lines', s).innerHTML = cart.map((l, i) => { const it = item(l.id); const pk = S.pickNames(it, l.picks); return '<div class="row" style="padding:10px 0;border-top:1px solid var(--line);align-items:center"><div class="thumb" style="width:52px;height:52px;font-size:22px">' + (it.img ? '<img src="' + img(it.img) + '" alt="">' : emo()) + '</div><div class="grow"><div class="b ell">' + esc(t(it.name)) + '</div>' + (pk.length ? '<div class="small mute ell">' + esc(pk.map(t).join(', ')) + '</div>' : '') + (l.note ? '<div class="small mute ell">💬 ' + esc(l.note) + '</div>' : '') + '<div class="small b">' + esc(m(lineTotal(l))) + '</div></div><div class="qty sm"><button data-l="' + i + '" data-d="-1" aria-label="-">' + (l.qty === 1 ? '×' : '−') + '</button><b>' + l.qty + '</b><button data-l="' + i + '" data-d="1" aria-label="+">+</button></div></div>'; }).join('');

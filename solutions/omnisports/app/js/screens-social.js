@@ -129,7 +129,7 @@
   OS.on('hideAdmin', (_, el) => setTimeout(() => { api.setAdminHidden(g().id, el.checked); OS.synced(); }, 0));
   OS.on('publicOn', (_, el) => setTimeout(() => { const gr = g(); gr.publicOn = el.checked; OS.save(); OS.synced(); }, 0));
   OS.on('delGroup', async () => { if (await OS.confirm('Delete this group?', 'This hides the group for everyone. Data is kept.', t('Delete'), true)) { api.deleteGroup(g().id); OS.lsDel('omnisports.gid'); OS.go('#/home'); } });
-  OS.on('exportPlayers', () => { const gr = g(); const lines = ['Player,Phone,Played,Points,Owes']; api.table(gr.id, 'all').forEach((r) => lines.push(['"' + r.p.name + '"', r.p.phone || '', r.P, r.pts, (api.myDebt(gr.id, r.pid) / 100).toFixed(2)].join(','))); OS.download(gr.name.replace(/\W+/g, '-') + '-players.csv', 'text/csv', lines.join('\n')); });
+  OS.on('exportPlayers', () => { const gr = g(); const lines = ['Player,Phone,Played,Points,Owes']; api.table(gr.id, 'all').forEach((r) => lines.push([r.p.name, r.p.phone || '', r.P, r.pts, +(api.myDebt(gr.id, r.pid) / 100).toFixed(2)].map(OS.csvCell).join(','))); OS.download(gr.name.replace(/\W+/g, '-') + '-players.csv', 'text/csv', lines.join('\r\n')); });
   OS.on('kpiSettings', () => {
     const gr = g(); const P = gr.targets.pts; const K = gr.targets.kpi || OS.KDEF;
     const num = (n, v, l) => '<div class="field"><label>' + l + '</label><input class="input tnum" type="number" name="' + n + '" value="' + v + '"></div>';

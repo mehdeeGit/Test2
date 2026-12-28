@@ -3,8 +3,8 @@
      version numbers, so an old copy is never used by mistake.
    - The page itself: the phone's copy opens at once and the latest one is fetched in the background,
      so the next visit gets any new release. Without a saved copy it comes from the network as before. */
-const CACHE = 'omnisports-web-125';
-const SHELL = ['./', 'index.html', 'app.css?v=120', 'js/app.js?v=120', 't.html', 'manifest.webmanifest', 'icons/icon.svg', '/solutions/business/shared/gate.css?v=5', '/solutions/business/shared/gate.js?v=5'];
+const CACHE = 'omnisports-web-126';
+const SHELL = ['./', 'index.html', 'app.css?v=120', 'js/app.js?v=121', 't.html', 'manifest.webmanifest', 'icons/icon.svg', '/solutions/business/shared/gate.css?v=5', '/solutions/business/shared/gate.js?v=5'];
 // the two Readex Pro files (served for the whole site from /fonts/, named by their content): kept for offline use; a font that
 // cannot be fetched never stops the install, the app then draws in the phone's own font
 const FONTS = ['/fonts/readex-pro-latin-7074eeb9.woff2', '/fonts/readex-pro-arabic-b5815b71.woff2'];
