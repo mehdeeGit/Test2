@@ -129,6 +129,9 @@ const P = { // 24px line icons, drawn for this page
 };
 const ic = (n, c = 'i') => `<svg class="${c}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${P[n]}</svg>`;
 const s = (k, tag = 'span', attrs = '') => `<${tag}${attrs ? ' ' + attrs : ''} data-t="${k}">${esc(t[k])}</${tag}>`;
+// the Sources and disclaimer page in the app, linked under the privacy notice (each language opens its own page)
+const SRC = { en: ['?lang=en', 'Where Himma’s papers come from: sources and disclaimer'], ar: ['', 'من أين تأتي مواضيع همّة: المصادر وإخلاء المسؤولية'], fr: ['?lang=fr', 'D’où viennent les sujets de Himma : sources et avertissement'] };
+for (const L of ['en', 'ar', 'fr']) C[L].srcL = `<a class="more" href="/solutions/education/himma/sources/${SRC[L][0]}">${esc(SRC[L][1])}${ic('arrow', 'flip')}</a>`;
 const h = (k, tag, attrs = '') => `<${tag}${attrs ? ' ' + attrs : ''} data-t="${k}" data-h>${t[k]}</${tag}>`;
 const card = (n, k) => `<div class="c"><div class="ic2" aria-hidden="true">${ic(n)}</div><h3 data-t="${k}h">${esc(t[k + 'h'])}</h3><p data-t="${k}p">${esc(t[k + 'p'])}</p></div>`;
 const jsonld = { '@context': 'https://schema.org', '@graph': [
@@ -207,7 +210,7 @@ ${s('andS4', 'p', 'style="margin:16px 0 0"')}
 
 <section style="padding-top:0"><div class="w faq">${s('faqH', 'h2')}
 ${[1, 2, 3, 4].map((i) => `<details><summary data-t="fq${i}">${esc(t['fq' + i])}</summary><p data-t="fa${i}">${esc(t['fa' + i])}</p></details>`).join('\n')}
-<p><a class="more" href="/privacy/himma/"><span data-t="privL">${esc(t.privL)}</span>${ic('arrow', 'flip')}</a></p></div></section>
+<p><a class="more" href="/privacy/himma/"><span data-t="privL">${esc(t.privL)}</span>${ic('arrow', 'flip')}</a></p>${h('srcL', 'p')}</div></section>
 
 <section style="padding-top:0"><div class="w"><div class="cta"><div>${s('ctaH', 'h2', 'style="margin:0"')}${s('ctaP', 'p', 'style="margin:8px 0 0"')}</div><a class="btn" href="${APP}" data-t="open" data-app>${esc(t.open)}</a></div></div></section>
 </main>${FOOTER}
