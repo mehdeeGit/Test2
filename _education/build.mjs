@@ -40,7 +40,7 @@ const C = {
     andBtn: 'Download for Android', andMeta: `APK · version ${APK.version} · ${KB} KB · Android 7.0 or newer`,
     andHowH: 'How to install',
     andS1: 'Tap Download for Android. If your browser warns you about this type of file, choose Download anyway.',
-    andS2: 'Open the downloaded file. If Android asks, turn on “Allow from this source” for your browser, then go back.',
+    andS2: 'Open the downloaded file. If Android asks, turn on “Allow from this source” for your browser, then go back. On Android 7, turn on Settings\u00a0> Security\u00a0> Unknown sources instead.',
     andS3: 'Tap Install, then Open, and sign in with your AuressLabs account.',
     andS4: 'Optional check: the file’s SHA-256 must be exactly this.', andCopy: 'Copy', andCopied: 'Copied',
     andNote: 'Google Play: coming later. On iPhone or a computer, use Himma on the web.',
@@ -70,10 +70,10 @@ const C = {
     andBtn: 'تحميل لأندرويد', andMeta: `ملف APK · الإصدار ${APK.version} · ${KB} كيلوبايت · أندرويد 7.0 أو أحدث`,
     andHowH: 'طريقة التثبيت',
     andS1: 'اضغط «تحميل لأندرويد». إذا نبّهك المتصفح إلى نوع الملف، فاختر «تحميل على أي حال».',
-    andS2: 'افتح الملف الذي نزّلته. إذا طلب أندرويد ذلك، ففعّل «السماح من هذا المصدر» لمتصفحك، ثم ارجع.',
+    andS2: 'افتح الملف الذي نزّلته. إذا طلب أندرويد ذلك، ففعّل «السماح من هذا المصدر» لمتصفحك، ثم ارجع. على أندرويد 7، فعّل بدلًا من ذلك: الإعدادات\u00a0← الأمان\u00a0← مصادر غير معروفة.',
     andS3: 'اضغط «تثبيت» ثم «فتح»، وسجّل الدخول بحساب AuressLabs.',
     andS4: 'للتحقق (اختياري): يجب أن تكون بصمة SHA-256 للملف هذه تمامًا.', andCopy: 'نسخ', andCopied: 'تم النسخ',
-    andNote: 'Google Play: لاحقًا. على آيفون أو الحاسوب، استعمل همّة على الويب.',
+    andNote: 'متجر Google Play لاحقًا. على آيفون أو الحاسوب، استعمل همّة على الويب.',
   },
   fr: {
     title: 'Himma : réviser ses examens gratuitement en Algérie | Auress Labs',
@@ -100,7 +100,7 @@ const C = {
     andBtn: 'Télécharger pour Android', andMeta: `APK · version ${APK.version} · ${KB} Ko · Android 7.0 ou plus récent`,
     andHowH: 'Comment l’installer',
     andS1: 'Touchez «\u00a0Télécharger pour Android\u00a0». Si le navigateur vous avertit sur ce type de fichier, choisissez «\u00a0Télécharger quand même\u00a0».',
-    andS2: 'Ouvrez le fichier téléchargé. Si Android le demande, activez «\u00a0Autoriser cette source\u00a0» pour votre navigateur, puis revenez.',
+    andS2: 'Ouvrez le fichier téléchargé. Si Android le demande, activez «\u00a0Autoriser cette source\u00a0» pour votre navigateur, puis revenez. Sur Android 7, activez plutôt Paramètres\u00a0> Sécurité\u00a0> Sources inconnues.',
     andS3: 'Touchez «\u00a0Installer\u00a0», puis «\u00a0Ouvrir\u00a0», et connectez-vous avec votre compte AuressLabs.',
     andS4: 'Vérification (facultative) : l’empreinte SHA-256 du fichier doit être exactement celle-ci.', andCopy: 'Copier', andCopied: 'Copié',
     andNote: 'Google Play : plus tard. Sur iPhone ou sur ordinateur, utilisez Himma sur le web.',
@@ -223,7 +223,7 @@ document.querySelectorAll('a[data-app],a[href^="/privacy/"],a[href^="/solutions/
 if(hasL(l)){const d=Object.assign({},N[l],D[l]);ML.o=d.xOpen;ML.c=d.xClose;bg.setAttribute('aria-label',d.xOpen);document.documentElement.lang=l;if(l==='ar')document.documentElement.dir='rtl';document.title=d.title;
 const md=document.querySelector('meta[name=description]');if(md)md.setAttribute('content',d.desc);const cn=document.querySelector('link[rel=canonical]');if(cn)cn.href=cn.href.split('?')[0]+'?lang='+l;
 document.querySelectorAll('[data-t]').forEach(e=>{const v=d[e.dataset.t];if(v==null)return;if(e.hasAttribute('data-h'))e.innerHTML=v;else e.textContent=v})}
-const cp=document.getElementById('apk-copy');if(cp)cp.addEventListener('click',()=>{const d=hasL(l)?D[l]:${js({ andCopy: C.en.andCopy, andCopied: C.en.andCopied })},sha=document.getElementById('apk-sha').textContent;const done=()=>{cp.textContent=d.andCopied;document.getElementById('apk-copied').textContent=d.andCopied;setTimeout(()=>{cp.textContent=d.andCopy;document.getElementById('apk-copied').textContent=''},2000)};if(navigator.clipboard)navigator.clipboard.writeText(sha).then(done,()=>{});else{const r=document.createRange();r.selectNodeContents(document.getElementById('apk-sha'));const x=getSelection();x.removeAllRanges();x.addRange(r)}});
+const cp=document.getElementById('apk-copy');if(cp)cp.addEventListener('click',()=>{const d=hasL(l)?D[l]:${js({ andCopy: C.en.andCopy, andCopied: C.en.andCopied })},el=document.getElementById('apk-sha'),st=document.getElementById('apk-copied');const sel=()=>{const r=document.createRange();r.selectNodeContents(el);const x=getSelection();x.removeAllRanges();x.addRange(r)};const done=()=>{cp.textContent=d.andCopied;st.textContent=d.andCopied;setTimeout(()=>{cp.textContent=d.andCopy;st.textContent=''},2000)};if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(el.textContent).then(done,sel);else sel()});
 </script></body></html>
 `;
 const ICON = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#0F766E"/><path d="M18 44V20m28 24V20M18 32h28" stroke="#fff" stroke-width="5" stroke-linecap="round"/><circle cx="46" cy="14" r="4" fill="#FDBA74"/></svg>\n';
