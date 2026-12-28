@@ -48,7 +48,7 @@ Ref|المرجع|Réf.
 
   const load = async () => {
     try { p = await B.api('GET', 'p/' + slug); }
-    catch (e) { p = null; if (e.status === 404 || e.code === 'slug') return notFound(); pg.innerHTML = '<div class="empty" style="padding-top:80px"><div class="e">📶</div><h3>' + esc(B.errText(e)) + '</h3><button class="btn p" onclick="location.reload()">' + esc(t('Try again')) + '</button></div>'; return; }
+    catch (e) { p = null; if (e.status === 404 || e.code === 'slug') return notFound(); pg.innerHTML = '<div class="empty" style="padding-top:80px"><div class="e">📶</div><h3>' + esc(B.errText(e)) + '</h3><button class="btn p" data-act="reload">' + esc(t('Try again')) + '</button></div>'; return; }
     if (!B.get('auress.biz.lang', null) && !new URLSearchParams(location.search).get('lang') && p.lang !== B.lang) B.setLang(p.lang, true);
     document.documentElement.style.setProperty('--acc', p.color);
     $('meta[name=theme-color]').content = p.color;
@@ -89,7 +89,7 @@ Ref|المرجع|Réf.
       else ['Morning', 'Afternoon', 'Evening'].forEach((g) => { const xs = sl.filter((s) => group(s.at) === g); if (xs.length) h += '<div class="small mute b" style="margin:12px 0 8px">' + esc(t(g)) + '</div><div class="times">' + xs.map((s) => '<button class="tm' + (sel.slot && sel.slot.at === s.at ? ' on' : '') + '" data-at="' + s.at + '" data-st="' + s.staff + '">' + esc(B.fmtTime(s.at, p.tz)) + '</button>').join('') + '</div>'; });
       if (sel.slot) {
         const cc = (B.CODES.find((c) => p.phone.startsWith(c[0])) || ['974'])[0];
-        h += '<div class="stepT"><i>' + n++ + '</i><h2>' + esc(t('Your details')) + '</h2></div><form id="who" class="card" style="margin-top:10px" onsubmit="return false"><label class="f"><span>' + esc(t('Your name')) + '</span><input class="in" name="name" autocomplete="name" value="' + esc(me.name) + '" required></label><label class="f"><span>' + esc(t('WhatsApp number')) + '</span>' + B.phoneInput('phone', me.phone, cc) + '</label><label class="f" style="margin:0"><span>' + esc(t('Anything we should know? (optional)')) + '</span><input class="in" name="note" maxlength="200"></label><p class="hint">🔒 ' + esc(t('Your details are shared only with {0}.', p.name)) + '</p></form>';
+        h += '<div class="stepT"><i>' + n++ + '</i><h2>' + esc(t('Your details')) + '</h2></div><form id="who" class="card" style="margin-top:10px" data-nosubmit><label class="f"><span>' + esc(t('Your name')) + '</span><input class="in" name="name" autocomplete="name" value="' + esc(me.name) + '" required></label><label class="f"><span>' + esc(t('WhatsApp number')) + '</span>' + B.phoneInput('phone', me.phone, cc) + '</label><label class="f" style="margin:0"><span>' + esc(t('Anything we should know? (optional)')) + '</span><input class="in" name="note" maxlength="200"></label><p class="hint">🔒 ' + esc(t('Your details are shared only with {0}.', p.name)) + '</p></form>';
       }
     }
     const s = svc();

@@ -21,7 +21,7 @@
   B.inLang = (l, fn) => { const o = B.lang; B.lang = LANGS.includes(l) ? l : o; try { return fn(); } finally { B.lang = o; } }; // write a message in another language (e.g. the family's)
   B.applyLang = () => { document.documentElement.lang = B.lang; document.documentElement.dir = B.lang === 'ar' ? 'rtl' : 'ltr'; };
   B.setLang = (l, keep) => { B.lang = l; if (!keep) B.set('auress.biz.lang', l); B.applyLang(); if (B.onLang) B.onLang(); };
-  B.langSelect = () => '<select class="lang" aria-label="Language · اللغة · Langue" onchange="B.setLang(this.value)">' + [['en', 'English'], ['ar', 'العربية'], ['fr', 'Français']].map(([v, l]) => '<option value="' + v + '"' + (v === B.lang ? ' selected' : '') + '>' + l + '</option>').join('') + '</select>';
+  B.langSelect = () => '<select class="lang" aria-label="Language · اللغة · Langue" data-act="lang">' + [['en', 'English'], ['ar', 'العربية'], ['fr', 'Français']].map(([v, l]) => '<option value="' + v + '"' + (v === B.lang ? ' selected' : '') + '>' + l + '</option>').join('') + '</select>';
   const loc = () => ({ en: 'en-GB', ar: 'ar-QA-u-nu-latn', fr: 'fr-FR' }[B.lang]);
 
   /* ---------- money: integer cents only ---------- */
@@ -77,6 +77,12 @@
     return bg.firstElementChild;
   };
   B.close = () => { const s = B.$('#sheet'); if (s) s.remove(); document.body.style.overflow = ''; };
+  // No inline handlers (the pages' CSP allows no inline script): markup says what it wants with data-act / data-nosubmit,
+  // and these three listeners do it, for anything rendered now or later.
+  document.addEventListener('click', (e) => { const a = e.target.closest && e.target.closest('[data-act]'); if (!a) return;
+    if (a.dataset.act === 'reload') location.reload(); else if (a.dataset.act === 'close') B.close(); });
+  document.addEventListener('change', (e) => { const a = e.target; if (a && a.dataset && a.dataset.act === 'lang') B.setLang(a.value); });
+  document.addEventListener('submit', (e) => { if (e.target && e.target.hasAttribute && e.target.hasAttribute('data-nosubmit')) e.preventDefault(); }, true);
   addEventListener('keydown', (e) => { if (e.key === 'Escape') B.close(); });
   B.confirm = (title, text, ok, danger) => new Promise((res) => {
     const s = B.sheet('<h2>' + esc(title) + '</h2><p class="mute">' + esc(text || '') + '</p><div class="btns"><button class="btn" data-x="0">' + esc(B.t('Cancel')) + '</button><button class="btn p" data-x="1"' + (danger ? ' style="background:var(--bad);border-color:var(--bad)"' : '') + '>' + esc(ok || B.t('OK')) + '</button></div>');
@@ -137,14 +143,14 @@
   B.ctCard = (p, pro) => { const ct = p.ct || {};
     return '<div class="card" id="ctCard"><div class="row between"><h2>' + esc(B.t('Counter Talk')) + '</h2><span class="chip ok">' + esc(B.t('Free')) + '</span></div><p class="small mute" style="margin:6px 0 12px">' + esc(B.t('A big two-way typing screen for a deaf or hard-of-hearing customer at your counter. Nothing is saved or sent.')) + '</p>' +
       '<a class="btn block" href="' + esc(B.ctUrl(p)) + '" target="_blank" rel="noopener">' + B.icon('kbd') + esc(B.t('Open Counter Talk')) + '</a>' +
-      '<form id="ctf" onsubmit="return false" style="margin-top:14px"><label class="f"><span>' + esc(B.t('Your own quick phrases (one per line, up to 12)')) + '</span><textarea class="in" name="phrases" rows="4" maxlength="1100" placeholder="' + esc(B.t('e.g. Your order is ready')) + '">' + esc((ct.phrases || []).join('\n')) + '</textarea></label>' +
+      '<form id="ctf" data-nosubmit style="margin-top:14px"><label class="f"><span>' + esc(B.t('Your own quick phrases (one per line, up to 12)')) + '</span><textarea class="in" name="phrases" rows="4" maxlength="1100" placeholder="' + esc(B.t('e.g. Your order is ready')) + '">' + esc((ct.phrases || []).join('\n')) + '</textarea></label>' +
       '<label class="sw"><input type="checkbox" name="badge"' + (ct.badge && pro ? ' checked' : '') + (pro ? '' : ' disabled') + '><span>' + esc(B.t('Show "Counter Talk available" on my public page')) + (pro ? '' : ' <span class="chip pro">★ Pro</span>') + '</span></label>' +
       '<button class="btn p block" style="margin-top:10px" data-act="ctSave">' + esc(B.t('Save Counter Talk')) + '</button></form></div>'; };
   B.ctRead = () => { const f = B.$('#ctf'); return { badge: !!(f.badge && f.badge.checked), phrases: f.phrases.value.split('\n').map((x) => x.trim()).filter(Boolean).slice(0, 12) }; };
   B.ctBadge = (p) => (p && p.ct && p.ct.badge ? '<a class="ctb" href="' + esc(B.ctUrl(p)) + '" target="_blank" rel="noopener"><span class="ctb-i" aria-hidden="true">' + B.icon('kbd') + '</span><span><b>' + esc(B.t('Counter Talk available')) + '</b><small>' + esc(B.t('Deaf or hard of hearing? We can type with you at the counter.')) + '</small></span></a>' : '');
 
   // a CSV cell that a spreadsheet will never run as a formula (=, +, -, @, tab or return at the start get a leading ')
-  B.csvCell = (v) => { let x = String(v == null ? '' : v); if (/^[=+\-@\t\r]/.test(x)) x = "'" + x; return '"' + x.replace(/"/g, '""') + '"'; };
+  B.csvCell = (v) => { let x = String(v == null ? '' : v); if (/^[=+\-@\t\r]/.test(x) && !/^\+[\d ]+$/.test(x)) x = "'" + x; /* a phone number (+213 555 12 34) stays as typed */ return '"' + x.replace(/"/g, '""') + '"'; };
   /* ---------- Pro ---------- */
   let cfgP = null;
   B.config = () => cfgP || (cfgP = B.api('GET', 'config').catch(() => ({ trial: false, payments: false })));
@@ -158,7 +164,7 @@
         : (opt.trial != null ? opt.trial : c.trial) ? '<div class="banner"><span>🎁</span><div><b>' + esc(B.t('Launch offer')) + '</b><div class="small mute">' + esc(B.t('Payments are not switched on yet. Try Pro free for 30 days, no card needed.')) + '</div></div></div><button class="btn p block" style="margin-top:12px" data-k="TRIAL">' + esc(B.t('Start 30 days free')) + '</button>'
         : '<p class="hint">' + esc(B.t('Payments open soon.')) + '</p>') +
       '<details style="margin-top:14px"><summary class="small mute" style="cursor:pointer;min-height:40px;display:flex;align-items:center">' + esc(B.t('I have a license key')) + '</summary><div class="row" style="margin-top:8px"><input class="in" id="lk" placeholder="XXXX-XXXX-XXXX" dir="ltr" autocomplete="off"><button class="btn" id="lkGo">' + esc(B.t('Activate')) + '</button></div></details>' +
-      '<button class="btn ghost block" style="margin-top:12px" onclick="B.close()">' + esc(B.t('Not now')) + '</button>');
+      '<button class="btn ghost block" style="margin-top:12px" data-act="close">' + esc(B.t('Not now')) + '</button>');
     const go = async (k) => { try { await opt.onKey(k); B.close(); B.toast('★ ' + B.t('Pro is on. Thank you!')); } catch (e) { B.toast(e.code === 'payments_off' ? B.t('Payments open soon.') : e.code === 'trial_used' ? B.t('This page has already used its free trial.') : B.t('That key did not work. Check it and try again.'), true); } };
     s.querySelectorAll('[data-k]').forEach((b) => { b.onclick = () => go(b.dataset.k); });
     B.$('#lkGo', s).onclick = () => { const k = B.$('#lk', s).value.trim(); if (k) go(k); };

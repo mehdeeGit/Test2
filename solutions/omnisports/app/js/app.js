@@ -1658,7 +1658,7 @@ pts|نقاط|pts|pts
   };
   // one CSV cell (security audit M3): a text that a spreadsheet could run as a formula (= + - @, tab, return) gets a leading ',
   // then any cell with a quote, comma or line break is quoted; real numbers stay numbers
-  OS.csvCell = (v) => { let s = v == null ? '' : String(v); if (typeof v !== 'number' && /^[=+\-@\t\r]/.test(s)) s = "'" + s; return /[",\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
+  OS.csvCell = (v) => { let s = v == null ? '' : String(v); if (typeof v !== 'number' && /^[=+\-@\t\r]/.test(s) && !/^\+[\d ]+$/.test(s)) s = "'" + s; return /[",\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
   OS.download = (filename, mime, content) => {
     if (window.OSNative && OSNative.saveFile) return OSNative.saveFile(filename, mime, btoa(unescape(encodeURIComponent(content))));
     const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([content], { type: mime })); a.download = filename; a.click();
