@@ -262,7 +262,8 @@
     var back = document.activeElement, o = document.createElement('div');
     o.className = 'bigsay'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-modal', 'true'); o.setAttribute('aria-label', text);
     o.innerHTML = '<div>' + (pic || '') + '<p class="lbl">' + esc(text) + '</p><button class="btn pri" type="button">' + esc(t('ok')) + '</button></div>';
-    var shut = function () { o.remove(); document.removeEventListener('keydown', key); if (back && back.focus) back.focus(); };
+    var bk = back && back.getAttribute ? back.getAttribute('data-k') : null;
+    var shut = function () { o.remove(); document.removeEventListener('keydown', key); var to = back && back.isConnected ? back : (bk && document.querySelector('[data-k="' + bk + '"]')); if (to && to.focus) to.focus(); };
     var key = function (e) { if (e.key === 'Escape' || e.key === 'Tab') { e.preventDefault(); if (e.key === 'Escape') shut(); } };
     o.addEventListener('click', shut); document.addEventListener('keydown', key);
     document.body.appendChild(o); hydrate(o); o.querySelector('button').focus();
