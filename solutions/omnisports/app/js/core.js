@@ -29,7 +29,7 @@ window.OS = window.OS || {};
   };
   OS.toCents = (str) => Math.round(parseFloat(String(str).replace(',', '.')) * 100) || 0;
 
-  OS.locale = () => ({ en: 'en-GB', ar: 'ar', fr: 'fr-FR', es: 'es-ES' }[OS.lang || 'en']);
+  OS.locale = () => ({ en: 'en-GB', ar: 'ar-u-nu-latn', fr: 'fr-FR', es: 'es-ES' }[OS.lang || 'en']); // western digits in Arabic on every phone (Android Chrome otherwise mixes ٠-٩ with the app's 0-9)
   OS.fmtDate = (ms, opt) => new Date(ms).toLocaleDateString(OS.locale(), opt || { weekday: 'short', day: 'numeric', month: 'short' });
   OS.fmtTime = (ms) => new Date(ms).toLocaleTimeString(OS.locale(), { hour: '2-digit', minute: '2-digit' });
   OS.fmtWhen = (ms) => OS.fmtDate(ms) + ' · ' + OS.fmtTime(ms);

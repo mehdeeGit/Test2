@@ -544,3 +544,61 @@ fieldset.vpick, .accform fieldset { border: 0; margin: 0 0 14px; padding: 0; min
 .accform .sharefs { border: 0; padding: 0; margin: 0 0 6px; }
 .accform .sharefs legend { padding: 0; margin-bottom: 4px; }
 .acc-ask { border-inline-start: 4px solid var(--primary); }
+
+/* ---- v121 premium pass: real groups (18+ players, long Latin and Arabic names, big tournaments) on 320-412px phones ---- */
+/* amounts and scores never break inside a number */
+.tnum, .pl .tnum { white-space: nowrap; }
+/* names: the right end is cut in every language (an Arabic name in an English screen lost its first word), aligned with the screen */
+.ell, .pl .nm { unicode-bidi: plaintext; }
+[dir="ltr"] :is(.ell, .pl .nm) { text-align: left; }
+[dir="rtl"] :is(.ell, .pl .nm) { text-align: right; }
+/* roster rows: a long name takes two lines instead of becoming "Konstantin…" (team columns keep one line) */
+.pl .nm:not(.teamcol *) { white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-height: 1.25; overflow-wrap: normal; }
+/* payment rows on phones: name on its own line, then amount, status and button. Before, the name vanished and "QAR 53.09" broke in two */
+@media (max-width: 559px) {
+  .pl:has(> [data-a=confirmPay], > [data-a=resetPay]) { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; column-gap: 10px; row-gap: 4px; align-items: center; }
+  .pl:has(> [data-a=confirmPay], > [data-a=resetPay]) > .av { grid-row: span 2; }
+  .pl:has(> [data-a=confirmPay], > [data-a=resetPay]) > .nm { grid-column: 2; grid-row: 1; }
+  .pl:has(> [data-a=confirmPay], > [data-a=resetPay]) > .tnum { grid-column: 3; grid-row: 1; justify-self: end; }
+  .pl:has(> [data-a=confirmPay], > [data-a=resetPay]) > .chip { grid-column: 2; grid-row: 2; justify-self: start; }
+  .pl:has(> [data-a=confirmPay], > [data-a=resetPay]) > .btn { grid-column: 3; grid-row: 2; justify-self: end; }
+}
+/* tournament fixtures: team names stay in their half (they ran under the score boxes), two lines at most */
+.li > .grow > .row { display: flex !important; max-width: 100%; }
+.li > .grow:last-child > .row { justify-content: flex-end; }
+.li > .grow .ell { white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-height: 1.25; overflow-wrap: normal; }
+.li > .grow:last-child .ell { text-align: end; }
+.li input[data-tg] { min-height: 48px !important; flex: none; }
+.bracket .g div > .ell { min-width: 0; }
+.bracket .g div > b { flex: none; font-variant-numeric: tabular-nums; }
+/* back + actions bar (points table): wraps on a narrow phone instead of pushing the page sideways */
+.row.between:has(> [data-a=back]) { flex-wrap: wrap; row-gap: 8px; }
+.row.between:has(> [data-a=back]) > .row { flex-wrap: wrap; justify-content: flex-end; }
+/* 48px touch targets without making the small buttons look bigger: the tap area extends past the visible edge */
+.iconbtn { width: 48px; height: 48px; }
+:is(.btn.sm, .fchip, .seg button) { position: relative; }
+:is(.btn.sm, .fchip, .seg button)::after { content: ""; position: absolute; inset: -5px; }
+/* settings and list rows: the full label on up to two lines instead of "Name, activity, currency, p…" */
+.li .ttl { white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-height: 1.3; overflow-wrap: normal; }
+.li .ttl .small { white-space: normal; }
+/* the account button sits in the top bar with the other buttons (it floated over the notifications button) */
+.topbar .alg-acc { margin-inline-start: 0; }
+/* score entry on phones: a fixture reads like a scoreboard, one team per line with its score box, so names get the full width */
+@media (max-width: 480px) {
+  .li:has(> input[data-tg]) { display: grid; grid-template-columns: auto minmax(0, 1fr) 56px; grid-auto-flow: dense; column-gap: 10px; row-gap: 6px; align-items: center; }
+  .li:has(> input[data-tg]) > .chip { grid-column: 1; grid-row: 1 / span 2; }
+  .li:has(> input[data-tg]) > .grow { grid-column: 2; text-align: start !important; }
+  .li:has(> input[data-tg]) > .grow:last-child > .row { justify-content: flex-start; }
+  .li:has(> input[data-tg]) > .grow:last-child .ell { text-align: start; }
+  .li:has(> input[data-tg]) > .grow:not(:last-child) { grid-row: 1; }
+  .li:has(> input[data-tg]) > .grow:last-child { grid-row: 2; }
+  .li:has(> input[data-tg]) > input[data-tg$=":a"] { grid-column: 3; grid-row: 1; width: 56px !important; }
+  .li:has(> input[data-tg]) > input[data-tg$=":b"] { grid-column: 3; grid-row: 2; width: 56px !important; }
+  .li:has(> input[data-tg]) > b { display: none; }
+}
+@media (max-width: 360px) { .topbar { gap: 8px; padding-inline: 12px; } }
+.ell.pair, .li > .grow .ell.pair { unicode-bidi: normal; text-align: start !important; display: block; white-space: normal; overflow: visible; -webkit-line-clamp: unset; }
+.ell.pair .p1, .ell.pair .p2 { display: block; }
+.ell.pair .amp { opacity: .6; }
+.li > .grow:last-child .ell.pair { text-align: end !important; }
+@media (max-width: 480px) { .li:has(> input[data-tg]) > .grow:last-child .ell.pair { text-align: start !important; } }
