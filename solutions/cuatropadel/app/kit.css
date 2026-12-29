@@ -91,3 +91,7 @@ td,th{overflow-wrap:normal;word-break:normal}td.n,th.n{white-space:nowrap}
 /* podium lines: medal, name, points on one tidy row each */
 .top3{list-style:none;margin:6px 0 0;padding:0}.top3 li{display:flex;align-items:baseline;gap:10px;padding:6px 0;border-bottom:1px solid var(--line)}.top3 li:last-child{border-bottom:0}
 .top3 .nm{flex:1;min-width:0}.top3 b{font-variant-numeric:tabular-nums;white-space:nowrap}
+/* buttons side by side in a row keep their words on one line; the row wraps instead */
+.row>.btn{white-space:nowrap}
+/* arrows point the reading way: in Arabic "next" points left */
+.arr{display:inline-block}[dir=rtl] .arr{transform:scaleX(-1)}

@@ -8,32 +8,40 @@
 <link rel="icon" href="icon.svg">
 <link rel="preload" href="/fonts/readex-pro-latin-7074eeb9.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/readex-pro-arabic-b5815b71.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="kit.css?v=3">
+<link rel="stylesheet" href="kit.css?v=4">
 <style>
 .teams{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
 .team{border:2px solid var(--c);border-radius:14px;padding:10px}.team h3{margin:0 0 6px;font-size:15px;color:var(--c)}
 .team ul{margin:0;padding:0;list-style:none}.team li{padding:4px 0;font-size:14px}
-.pitch{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;text-align:center;gap:8px}
+.pitch{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;text-align:center;gap:8px}
 .pitch .nm{font-weight:600;font-size:18px}.clock{font-size:52px;font-weight:600;font-variant-numeric:tabular-nums;text-align:center;margin:8px 0}
-.gbtn{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:8px}.gbtn button{min-height:44px;font-size:13px;padding:0 10px}
+.gbtn{display:flex;flex-direction:column;gap:6px;margin-top:8px}.gbtn button{width:100%;min-height:48px;font-size:14px;line-height:1.25;padding:6px 12px;white-space:normal;text-align:center;border-radius:12px}
 .queue{font-size:14px}.k{font-size:12px}
 .board{color:#fff;border:0;background:repeating-linear-gradient(90deg,#1c8a4a 0 44px,#1f9a52 44px 88px);position:relative;overflow:hidden}
 .board:before{content:"";position:absolute;left:50%;top:-40px;bottom:-40px;width:2px;background:#ffffff55}
 .board:after{content:"";position:absolute;left:50%;top:50%;width:120px;height:120px;border:2px solid #ffffff44;border-radius:50%;transform:translate(-50%,-50%)}
-.board>*{position:relative;z-index:1}.board .big{font-size:56px;text-shadow:0 4px 18px #0006}
+.board>*{position:relative;z-index:1}.board .big{font-size:clamp(40px,14vw,56px);white-space:nowrap;text-shadow:0 4px 18px #0006}
 .board .nm{background:#0006;border-radius:12px;padding:6px 8px;font-size:16px}
 .board .clock{background:#0b0f14cc;display:inline-block;padding:2px 18px;border-radius:14px;font-size:44px;margin:10px auto;color:#fff}
 .board .gbtn button{background:#ffffffe6;color:#0b0f14;border:0}.board .queue{color:#ffffffd0}.board .small{color:#fff!important;font-weight:600}
 .podium{display:grid;grid-template-columns:1fr 1.15fr 1fr;align-items:end;gap:8px;text-align:center;margin:6px 0 12px}
-.podium div{border-radius:16px 16px 8px 8px;padding:10px 6px;background:color-mix(in srgb,var(--acc) 16%,var(--card));font-weight:600}
+.podium>div{min-width:0;border-radius:16px 16px 8px 8px;padding:10px 6px;background:color-mix(in srgb,var(--acc) 16%,var(--card));font-weight:600;font-size:14px;line-height:1.25}
+.podium .pn{font-size:13px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;margin:4px 0}.podium b{display:block;font-size:22px;font-variant-numeric:tabular-nums}
 .podium .g1{padding-top:22px;background:linear-gradient(180deg,#ffd166,#f4a300);color:#2b1700}.podium span{display:block;font-size:26px}
+.pick label{margin:0;display:inline-flex;gap:8px;align-items:center;min-height:48px;padding:4px 14px;border:1px solid var(--line);border-radius:999px;color:var(--ink);line-height:1.3}
+.pick input,.ck{width:20px!important;height:20px;min-height:0!important;flex:none;margin:0;accent-color:var(--acc)}
+.res{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}.res b{white-space:nowrap;font-variant-numeric:tabular-nums;padding:2px 10px;border-radius:10px;background:var(--bg)}.res>span:last-child{text-align:end}.res b{display:inline-flex;gap:6px}.res .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-inline:0 8px;box-shadow:0 0 0 1px #0003}.res>span:last-child .dot{margin-inline:8px 0}
+.sq{display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line);padding:6px 0}.sq .nm{flex:1;min-width:0}.sq .r{flex:none;min-width:32px;text-align:center;font-variant-numeric:tabular-nums}.sq .btn{flex:none;width:48px;padding:0}
+.kpi span{display:block;line-height:1.25}
+/* light mode: team colours darkened so "White" or "Orange" stay readable on a white card (4.5:1 or more) */
+@media (prefers-color-scheme:light){:root:not([data-theme=dark]) .team{border-color:color-mix(in srgb,var(--c) 70%,#000)}:root:not([data-theme=dark]) .team h3{color:color-mix(in srgb,var(--c) 42%,#000)}}
 </style>
 </head>
 <body>
 <header class="top"><div class="logo">⚽</div><h1>Kickabout</h1><span id="proChip"></span><span id="lang"></span></header>
 <main id="view"></main>
 <nav class="tabs" id="tabs"></nav>
-<script src="kit.js"></script>
+<script src="kit.js?v=4"></script>
 <script src="config.js"></script>
 <script>
 const {t, esc, $} = KIT;
@@ -103,7 +111,7 @@ function balance(ids, k) {
 
 function render() {
   $('#lang').innerHTML = KIT.langSelect();
-  $('#proChip').innerHTML = KIT.isPro() ? `<span class="chip pro">★ ${t('Pro')}</span>` : '';
+  $('#proChip').innerHTML = KIT.isPro() ? `<span class="chip pro">★<span class="pl"> ${t('Pro')}</span></span>` : '';
   $('#tabs').innerHTML = [['tonight', '⚽', 'Tonight'], ['squad', '👥', 'Squad'], ['boot', '👟', 'Golden Boot']]
     .map(([id, ic, l]) => `<button class="${tab === id ? 'on' : ''}" onclick="go('${id}')"><b>${ic}</b>${t(l)}</button>`).join('');
   $('#view').innerHTML = tab === 'squad' ? squadView() : tab === 'boot' ? bootView() : S.night ? nightView() : prepView();
@@ -115,10 +123,10 @@ function squadView() {
   return `<section class="card"><h2>${t('Add player')}</h2><p class="small mute">${t('Add your regulars once, then tick who is here.')}</p>
   <form onsubmit="addP(event)"><div class="grid2"><div><label for="pn">${t('Name')}</label><input id="pn" required></div>
   <div><label for="pr">${t('Rating 1–10')}</label><input id="pr" type="number" min="1" max="10" value="6"></div></div>
-  <label style="display:flex;gap:8px;align-items:center;min-height:48px"><input type="checkbox" id="pk" style="width:auto;min-height:0"> 🧤 ${t('Keeper')}</label>
+  <label style="display:flex;gap:8px;align-items:center;min-height:48px"><input type="checkbox" id="pk" class="ck"> 🧤 ${t('Keeper')}</label>
   <button class="btn p w">${t('Add player')}</button></form></section>
-  <section class="card">${S.squad.map(p => `<div class="row" style="border-bottom:1px solid var(--line);padding:6px 0"><span><bdi>${esc(p.name)}</bdi> ${p.gk ? '🧤' : ''}</span>
-    <span class="mute" style="flex:0 0 40px">${p.r}</span><button class="btn" style="flex:0" aria-label="${t('Delete')}" onclick="delP('${p.id}')">✕</button></div>`).join('') || `<div class="empty">—</div>`}</section>`;
+  <section class="card">${S.squad.map(p => `<div class="sq"><span class="nm"><bdi>${esc(p.name)}</bdi> ${p.gk ? '🧤' : ''}</span>
+    <span class="mute r">${p.r}</span><button class="btn" aria-label="${t('Delete')}" onclick="delP('${p.id}')">✕</button></div>`).join('') || `<div class="empty">—</div>`}</section>`;
 }
 window.addP = e => { e.preventDefault(); S.squad.push({ id: KIT.uid(), name: $('#pn').value.trim(), r: Math.max(1, Math.min(10, +$('#pr').value || 5)), gk: $('#pk').checked, here: true }); save(); render(); $('#pn').focus(); };
 window.delP = id => { S.squad = S.squad.filter(p => p.id !== id); save(); render(); };
@@ -127,8 +135,8 @@ function prepView() {
   const here = S.squad.filter(p => p.here);
   return `<section class="hero"><div class="art">⚽</div><h2>${t('Fair teams. No arguments.')}</h2><p>${t('Tick who is here, make teams, kick off.')}</p>
     <div class="kpi"><div><b>${here.length}</b><span>${t('Here tonight')}</span></div><div><b>${here.filter(p => p.gk).length}</b><span>🧤 ${t('Keeper')}</span></div><div><b>${Math.max(2, Math.min(4, Math.floor(here.length / 5)))}</b><span>${t('Teams')}</span></div></div></section>
-  <section class="card"><h2>${t('Here tonight')}</h2><div class="pick" style="display:flex;flex-wrap:wrap;gap:8px">
-  ${S.squad.map(p => `<label style="margin:0;display:inline-flex;gap:6px;align-items:center;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:999px;color:var(--ink)"><input type="checkbox" style="width:auto;min-height:0" ${p.here ? 'checked' : ''} onchange="here('${p.id}',this.checked)"> <bdi>${esc(p.name)}</bdi>${p.gk ? ' 🧤' : ''}</label>`).join('') || `<span class="mute">${t('Add your regulars once, then tick who is here.')}</span>`}</div>
+  <section class="card"><h2>${t('Here tonight')}</h2><div class="pick">
+  ${S.squad.map(p => `<label><input type="checkbox" ${p.here ? 'checked' : ''} onchange="here('${p.id}',this.checked)"> <bdi>${esc(p.name)}</bdi>${p.gk ? ' 🧤' : ''}</label>`).join('') || `<span class="mute">${t('Add your regulars once, then tick who is here.')}</span>`}</div>
   <div class="grid2"><div><label for="nt">${t('Teams')}</label><select id="nt"><option>2</option><option>3 ★</option><option>4 ★</option></select></div>
   <div><label for="mins">${t('Minutes per game')}</label><select id="mins">${[5, 7, 8, 10, 12, 15].map(n => `<option ${n === 8 ? 'selected' : ''}>${n}</option>`).join('')}</select></div></div>
   <div class="grid2"><div><label for="cost">${t('Pitch cost')}</label><input id="cost" inputmode="decimal" placeholder="60"></div><div><label for="cur">€ $ £</label><select id="cur"><option>EUR</option><option>USD</option><option>GBP</option><option>QAR</option><option>AED</option><option>SAR</option></select></div></div>
@@ -157,11 +165,11 @@ function nightView() {
   <div style="text-align:center"><div class="clock" id="clock" dir="ltr">${mm}:${ss}</div></div>
   <div class="row"><button class="btn p" onclick="tick()">${g.run ? '⏸ ' + t('Pause') : '▶ ' + t('Start')}</button><button class="btn" onclick="endGame()">${t('End game')}</button></div>
   <div class="grid2" style="margin-top:10px">${[A, B].map((T, side) => `<div><div class="small" style="color:${T.c};text-align:center">${t('Goal')}</div><div class="gbtn">${T.ids.map(id => `<button class="btn" onclick="goal(${side},'${id}')"><bdi>${esc(P(id).name)}</bdi></button>`).join('')}</div></div>`).join('')}</div>
-  ${n.queue.length ? `<p class="queue mute">${t('Next up')}: ${n.queue.map(i => `<b style="color:${n.teams[i].c}">${t(n.teams[i].name)}</b>`).join(' → ')} · ${t('Winner stays on')}</p>` : ''}</section>
+  ${n.queue.length ? `<p class="queue mute">${t('Next up')}: ${n.queue.map(i => `<b style="color:${n.teams[i].c}">${t(n.teams[i].name)}</b>`).join(' <span class="arr" aria-hidden="true">→</span> ')} · ${t('Winner stays on')}</p>` : ''}</section>
   <section class="card"><h2>${t('Teams')}</h2><div class="teams">${n.teams.map(T => `<div class="team" style="--c:${T.c}"><h3>${t(T.name)} <span class="mute k">${t('Strength')} ${tsum(T)}</span></h3><ul>${T.ids.map(id => `<li><bdi>${esc(P(id).name)}</bdi>${P(id).gk ? ' 🧤' : ''}</li>`).join('')}</ul></div>`).join('')}</div>
   ${n.games.length ? '' : `<button class="btn w" style="margin-top:10px" onclick="reshuffle()">🔀 ${t('Reshuffle')}</button>`}</section>
-  <section class="card"><h2>${t('Night results')}</h2>${n.games.length ? n.games.map(x => `<div>${t(n.teams[x.a].name)} ${x.ga} – ${x.gb} ${t(n.teams[x.b].name)}</div>`).join('') : `<p class="mute">${t('No games yet.')}</p>`}
-  ${share ? `<p>${t('Each pays')}: <b>${KIT.money(share, n.cur)}</b></p>` : ''}<p class="small">🎽 ${t('Bibs')}: ${t('Takes the bibs home')} → <bdi>${esc(P(n.bibs).name)}</bdi></p>
+  <section class="card"><h2>${t('Night results')}</h2>${n.games.length ? n.games.map(x => `<div class="res"><span><i class="dot" style="background:${n.teams[x.a].c}"></i>${t(n.teams[x.a].name)}</span><b><span>${x.ga}</span>–<span>${x.gb}</span></b><span>${t(n.teams[x.b].name)}<i class="dot" style="background:${n.teams[x.b].c}"></i></span></div>`).join('') : `<p class="mute">${t('No games yet.')}</p>`}
+  ${share ? `<p>${t('Each pays')}: <b>${KIT.money(share, n.cur)}</b></p>` : ''}<p class="small">🎽 ${t('Bibs')}: ${t('Takes the bibs home')} <span class="arr" aria-hidden="true">→</span> <bdi>${esc(P(n.bibs).name)}</bdi></p>
   <div class="row"><button class="btn" onclick="shareNight()">💬 ${t('Share on WhatsApp')}</button><button class="btn" onclick="finish()">${t('Finish the night')}</button></div></section>`;
 }
 window.reshuffle = () => { const n = S.night, ids = n.teams.flatMap(x => x.ids); const sh = ids.sort(() => Math.random() - .5); n.teams = balance(sh, n.teams.length); save(); render(); };
@@ -198,7 +206,7 @@ function bootView() {
   const last = S.nights[0] || S.night;
   const lastRows = last ? Object.entries(nightGoals(last)).sort((a, b) => b[1] - a[1]) : [];
   const pod = rows.slice(0, 3);
-  const podium = KIT.isPro() && pod.length === 3 ? `<div class="podium">${[1, 0, 2].map(i => `<div class="${i ? '' : 'g1'}"><span>${['🥇', '🥈', '🥉'][i]}</span><bdi>${esc(P(pod[i].id).name)}</bdi><br>${pod[i].g}</div>`).join('')}</div>` : '';
+  const podium = KIT.isPro() && pod.length === 3 ? `<div class="podium">${[1, 0, 2].map(i => `<div class="${i ? '' : 'g1'}"><span>${['🥇', '🥈', '🥉'][i]}</span><span class="pn" title="${esc(P(pod[i].id).name)}"><bdi>${esc(P(pod[i].id).name)}</bdi></span><b>${pod[i].g}</b></div>`).join('')}</div>` : '';
   return `<section class="card"><h2>👟 ${t('Tonight')}</h2>${lastRows.length ? `<table><tbody>${lastRows.map(([id, c]) => `<tr><td><bdi>${esc(P(id).name)}</bdi></td><td class="n">${c}</td></tr>`).join('')}</tbody></table>` : `<p class="mute">${t('No games yet.')}</p>`}</section>
   <section class="card"><h2>${t('Golden Boot')} ★</h2>${podium}${KIT.isPro() ? (rows.length ? `<table><thead><tr><th>#</th><th>${t('Name')}</th><th class="n">${t('Played')}</th><th class="n">${t('Goals')}</th></tr></thead><tbody>${rows.map((r, i) => `<tr><td>${i + 1}</td><td><bdi>${esc(P(r.id).name)}</bdi></td><td class="n">${r.p}</td><td class="n"><b>${r.g}</b></td></tr>`).join('')}</tbody></table>` : `<p class="mute">${t('No games yet.')}</p>`)
     : `<p class="mute">${t('The season Golden Boot is a Pro feature.')}</p><button class="btn p w" onclick="KIT.needPro('', render)">★ ${t('Unlock Pro')}</button>`}</section>`;

@@ -202,7 +202,7 @@ function playView(s) {
     <div class="vs"><div class="pr"><span class="p1"><bdi>${esc(P(x.a[0]).name)}</bdi></span><span class="p2"><span class="amp">&amp;</span> <bdi>${esc(P(x.a[1]).name)}</bdi></span></div><input inputmode="numeric" aria-label="score" value="${x.sa ?? ''}" oninput="score(${ri},${mi},'a',this.value)" id="s${mi}a"></div>
     <div class="vs"><div class="pr"><span class="p1"><bdi>${esc(P(x.b[0]).name)}</bdi></span><span class="p2"><span class="amp">&amp;</span> <bdi>${esc(P(x.b[1]).name)}</bdi></span></div><input inputmode="numeric" aria-label="score" value="${x.sb ?? ''}" oninput="score(${ri},${mi},'b',this.value)" id="s${mi}b"></div></div>`).join('')}
   ${r.bye.length ? `<p class="small mute">${t('Sitting out')}: ${r.bye.map(id => `<bdi>${esc(P(id).name)}</bdi>`).join(', ')}</p>` : ''}
-  <button class="btn p w" onclick="advance()">${t('Next round')} →</button></section>
+  <button class="btn p w" onclick="advance()">${t('Next round')} <span class="arr" aria-hidden="true">→</span></button></section>
   <section class="card"><div class="row"><h2 style="margin:0">${t('Leaderboard')}</h2><button class="btn" style="flex:0" onclick="tv()">📺 ${t('TV leaderboard')}</button></div>${board(s)}</section>
   <div class="row"><button class="btn" onclick="shareRes()">💬 ${t('Share results')}</button><button class="btn" onclick="endSession()">${t('End session')}</button></div>`;
 }

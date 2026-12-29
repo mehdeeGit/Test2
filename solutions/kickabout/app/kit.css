@@ -72,3 +72,26 @@ header.top h1{font-weight:600;letter-spacing:-.01em}
 .hero .art{position:absolute;inset-inline-end:-30px;top:-30px;font-size:130px;opacity:.16;transform:rotate(-12deg);pointer-events:none}
 .kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:4px}.kpi div{background:#ffffff1f;border-radius:14px;padding:10px;text-align:center}.kpi b{display:block;font-size:22px}.kpi span{font-size:11px;opacity:.85}
 @keyframes pop{from{transform:scale(.96);opacity:.4}to{transform:none;opacity:1}}.pop{animation:pop .25s ease-out}
+
+/* ---- v3 premium pass: real content on small phones (320-412px), EN/FR/AR ---- */
+/* header: the language switch and the Pro badge keep their size; a long title shortens instead of squeezing them */
+header.top{gap:8px}header.top .logo{flex:none}
+header.top h1{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#proChip,#lang{flex:none;display:inline-flex}
+header.top select{min-height:48px;min-width:60px;padding:0 6px}
+header.top .chip{white-space:nowrap;min-height:32px}
+@media (max-width:400px){header.top:has(.chip.pro) .logo{display:none}header.top .chip .pl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}
+/* a card title row (title + small action) keeps air under it, and the action never wraps into two lines */
+.card>.row:first-child{margin-bottom:12px;row-gap:8px}.card>.row:first-child>h2{min-width:0;flex:1 1 auto}
+.card>.row:first-child>.btn,.card>.row:first-child>.chip{flex:0 0 auto;white-space:nowrap}
+/* tap targets: chips you tick are 48px tall */
+.pick label{min-height:48px}
+/* names in tables wrap between words, never inside one; numbers never wrap */
+td,th{overflow-wrap:normal;word-break:normal}td.n,th.n{white-space:nowrap}
+/* podium lines: medal, name, points on one tidy row each */
+.top3{list-style:none;margin:6px 0 0;padding:0}.top3 li{display:flex;align-items:baseline;gap:10px;padding:6px 0;border-bottom:1px solid var(--line)}.top3 li:last-child{border-bottom:0}
+.top3 .nm{flex:1;min-width:0}.top3 b{font-variant-numeric:tabular-nums;white-space:nowrap}
+/* buttons side by side in a row keep their words on one line; the row wraps instead */
+.row>.btn{white-space:nowrap}
+/* arrows point the reading way: in Arabic "next" points left */
+.arr{display:inline-block}[dir=rtl] .arr{transform:scaleX(-1)}
