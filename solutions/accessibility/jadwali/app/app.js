@@ -21,7 +21,7 @@
       morning: 'Morning', afterschool: 'After school', bedtime: 'Bedtime', mySched: 'My schedule',
       empty: 'No steps yet. Tap Edit, then Add a step.', choose: 'Choose a picture', close: 'Close', change: 'Change',
       myCards: 'My photos and cards', routines: 'Daily routines', feelings: 'How I feel', needs: 'I need',
-      sayIt: 'Say “{x}”', ftHint: 'Tap a picture to hear it. Tick First when it is finished.',
+      ftHint: 'Tap a picture to hear it. Tick First when it is finished.',
       todayHint: 'Tap a picture to hear it. Tick each step when it is finished.',
       start: 'Start', pause: 'Pause', resume: 'Continue', min: '{n} min', minutes: 'Minutes', timeLeft: 'Time left', timeUp: 'Time is up',
       afterTimer: 'After the timer', none: 'Nothing', timerHint: 'The coloured part gets smaller as time passes.', plus1: '+1 min', minus1: '−1 min',
@@ -54,7 +54,7 @@
       morning: 'الصباح', afterschool: 'بعد المدرسة', bedtime: 'وقت النوم', mySched: 'جدولي',
       empty: 'لا توجد خطوات بعد. اضغط «تعديل» ثم «إضافة خطوة».', choose: 'اختر صورة', close: 'إغلاق', change: 'تغيير',
       myCards: 'صوري وبطاقاتي', routines: 'الروتين اليومي', feelings: 'كيف أشعر', needs: 'أحتاج',
-      sayIt: 'قل «{x}»', ftHint: 'اضغط على الصورة لتسمعها. ضع علامة على «أولًا» عند الانتهاء منه.',
+      ftHint: 'اضغط على الصورة لتسمعها. ضع علامة على «أولًا» عند الانتهاء منه.',
       todayHint: 'اضغط على الصورة لتسمعها. ضع علامة على كل خطوة عند الانتهاء منها.',
       start: 'ابدأ', pause: 'إيقاف مؤقت', resume: 'متابعة', min: '{n} د', minutes: 'الدقائق', timeLeft: 'الوقت المتبقي', timeUp: 'انتهى الوقت',
       afterTimer: 'بعد المؤقّت', none: 'لا شيء', timerHint: 'يصغر الجزء الملوّن مع مرور الوقت.', plus1: '+1 د', minus1: '−1 د',
@@ -87,7 +87,7 @@
       morning: 'Le matin', afterschool: "Après l'école", bedtime: 'Le coucher', mySched: 'Mon planning',
       empty: 'Pas encore d’étapes. Touchez Modifier, puis Ajouter une étape.', choose: 'Choisir une image', close: 'Fermer', change: 'Changer',
       myCards: 'Mes photos et cartes', routines: 'La journée', feelings: 'Ce que je ressens', needs: "J'ai besoin",
-      sayIt: 'Dire « {x} »', ftHint: "Touchez une image pour l'entendre. Cochez D'abord quand c'est fini.",
+      ftHint: "Touchez une image pour l'entendre. Cochez D'abord quand c'est fini.",
       todayHint: "Touchez une image pour l'entendre. Cochez chaque étape quand elle est finie.",
       start: 'Démarrer', pause: 'Pause', resume: 'Reprendre', min: '{n} min', minutes: 'Minutes', timeLeft: 'Temps restant', timeUp: "C'est l'heure",
       afterTimer: 'Après le minuteur', none: 'Rien', timerHint: 'La partie colorée diminue avec le temps.', plus1: '+1 min', minus1: '−1 min',
@@ -275,7 +275,7 @@
   function viewFromHash() { for (var k in HASH) if (location.hash === HASH[k]) return k; return 'today'; }
   function sayBtn(c, inner, cls) {
     if (!S.speech) return '<div class="say ' + (cls || '') + '">' + inner + '</div>';
-    return '<button type="button" class="say ' + (cls || '') + '" data-act="say" data-text="' + esc(c.say) + '" aria-label="' + esc(t('sayIt', { x: c.say })) + '">' + inner + '</button>';
+    return '<button type="button" class="say ' + (cls || '') + '" data-act="say" data-text="' + esc(c.say) + '">' + inner + '</button>';
   }
 
   function vToday() {
