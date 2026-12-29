@@ -95,3 +95,4 @@ td,th{overflow-wrap:normal;word-break:normal}td.n,th.n{white-space:nowrap}
 .row>.btn{white-space:nowrap}
 /* arrows point the reading way: in Arabic "next" points left */
 .arr{display:inline-block}[dir=rtl] .arr{transform:scaleX(-1)}
+@media (max-width:360px){header.top h1{font-size:16px}}
