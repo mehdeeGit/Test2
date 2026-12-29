@@ -137,7 +137,7 @@
   const holderOf = (d) => d.holder || t('Me');
   const dcard = (d) => { const k = KINDS[d.kind] || KINDS.other; const st = Aw.status(d);
     return '<a class="dcard ' + esc(own(KINDS, d.kind) ? d.kind : 'other') + '" href="#/doc/' + esc(d.id) + '">' + '<span class="sr">' + esc(holderOf(d) + ', ' + (st.n == null ? t('No expiry date') : st.n < 0 ? t('Expired {0} ago', span(st.n)) : t('{0} left', span(st.n)))) + '</span>' +
-      '<span class="k">' + ic(k.i) + esc(d.label || Aw.kindName(d.kind)) + '</span><span class="chipi"></span>' +
+      '<span class="k">' + ic(k.i) + '<span class="kt">' + esc(d.label || Aw.kindName(d.kind)) + '</span></span><span class="chipi"></span>' +
       '<span class="exp">' + ring(d) + '<small>' + esc(st.n == null ? '—' : st.n < 0 ? t('expired') : span(st.n)) + '</small></span>' +
       '<span class="who">' + esc([d.given, d.surname].filter(Boolean).join(' ') || holderOf(d)) + '</span>' +
       '<span class="num">' + esc(d.number ? maskNum(d.number) : d.expiry ? Aw.fdate(d.expiry) : '') + '</span>' +
