@@ -51,8 +51,9 @@
   NB.len = (s, e) => { const a = NB.mins(s), b = NB.mins(e); return b > a ? b - a : b + 1440 - a; }; // an end before the start is the next day
   NB.seg = (s, e) => s + '–' + e;
   NB.hrsNum = (min) => Math.round((min / 60) * 10) / 10;
-  NB.hrs = (min) => { const n = NB.hrsNum(min); if (B.lang !== 'ar') return t('{0} h', n); if (!Number.isInteger(n)) return n + ' ساعة'; return n === 1 ? 'ساعة واحدة' : n === 2 ? 'ساعتان' : n >= 3 && n <= 10 ? n + ' ساعات' : n + ' ساعة'; };
-  NB.hShort = (min) => t('{0} h', NB.hrsNum(min)); // compact, for the grid
+  const nb = (s) => String(s).replace(/(\d) (?=\S+$)/, '$1\u00a0'); // '50 h' / '50 ساعة' never parts at the end of a line
+  NB.hrs = (min) => { const n = NB.hrsNum(min); if (B.lang !== 'ar') return nb(t('{0} h', n)); if (!Number.isInteger(n)) return nb(n + ' ساعة'); return n === 1 ? 'ساعة واحدة' : n === 2 ? 'ساعتان' : nb(n >= 3 && n <= 10 ? n + ' ساعات' : n + ' ساعة'); };
+  NB.hShort = (min) => nb(t('{0} h', NB.hrsNum(min))); // compact, for the grid
   // per person and day: 'off' or a list of { s, e, l }
   NB.grid = (wk) => { const g = wk.staff.map(() => Array.from({ length: 7 }, () => null));
     for (const x of wk.sh) { const row = g[x[0]]; if (!row) continue; if (x[2] === 'off') row[x[1]] = 'off'; else { if (!Array.isArray(row[x[1]])) row[x[1]] = []; row[x[1]].push({ s: x[2], e: x[3], l: x[4] || '' }); } }
