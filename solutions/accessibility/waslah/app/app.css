@@ -145,3 +145,7 @@ details.card[open]>summary{margin-bottom:10px}
   a{color:#000}
   .sev{border:1px solid currentColor}
 }
+
+/* v3 phone polish: a long label (for example "Images (with alt text)") no longer squeezes its value into a column one
+   word wide; labels take at most 40% of the row and wrap. */
+.meta,.facts dl{grid-template-columns:fit-content(40%) minmax(0,1fr)}
