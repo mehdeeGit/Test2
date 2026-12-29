@@ -20,6 +20,28 @@
     });
     return loadGeo.p;
   }
+  // Leaflet (46 KB) is only needed once the map opens, so it is no longer part of the first load; the service worker keeps it
+  // for offline use. Its stylesheet goes before app.css, which restyles it.
+  const LF_CSS = 'leaflet/leaflet.css?v=2', LF_JS = 'leaflet/leaflet.js?v=2';
+  function loadLeaflet() {
+    if (self.L) return Promise.resolve();
+    if (loadLeaflet.p) return loadLeaflet.p;
+    const css = new Promise((res) => {
+      let l = document.querySelector('link[data-leaflet]');
+      if (l) return res();
+      l = document.createElement('link'); l.rel = 'stylesheet'; l.href = LF_CSS; l.setAttribute('data-leaflet', '');
+      l.onload = l.onerror = () => res();
+      document.head.insertBefore(l, document.querySelector('link[rel=stylesheet][href^="app.css"]'));
+    });
+    const js = new Promise((res, rej) => {
+      const s = document.createElement('script'); s.src = LF_JS; s.async = true;
+      s.onload = () => (self.L ? res() : rej(new Error('leaflet')));
+      s.onerror = () => { loadLeaflet.p = null; s.remove(); rej(new Error('leaflet')); };
+      document.head.appendChild(s);
+    });
+    loadLeaflet.p = Promise.all([css, js]);
+    return loadLeaflet.p;
+  }
   // delta-encoded rings in thousandths of a degree -> [[lat, lon], ...]
   const dec = (r) => { const o = []; let a = 0, b = 0; for (let i = 0; i < r.length; i += 2) { a += r[i]; b += r[i + 1]; o.push([a / 1000, b / 1000]); } return o; };
   const reduce = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -37,9 +59,10 @@
   // o: { el, DZ, sel, mine, open, tiles, t, wName, capName, label(n) -> aria label, onPick(n, how), onEscape(), onFull(), panel() -> element or null, counts }
   async function mount(o) {
     destroy();
-    if (!self.L || !o.el) return null;
+    if (!o.el) return null;
     const token = {}; mount.token = token;
-    await loadGeo();
+    await Promise.all([loadLeaflet(), loadGeo()]);
+    if (!self.L) return null;
     if (mount.token !== token || !o.el.isConnected) return null;
     const G = self.TANBIH_GEO, DZ = o.DZ, rtl = document.documentElement.dir === 'rtl';
     const rm = reduce();
@@ -259,5 +282,5 @@
   const shade = (i, k) => (k <= 1 ? 4 : Math.round(1 + (i * 4) / (k - 1)));
   function bin(v, steps) { if (!v) return 0; let i = steps.findIndex((st) => v <= st[1]); if (i < 0) i = steps.length - 1; return shade(i, steps.length); }
 
-  self.TMAP = { mount, destroy, loadGeo, breaks, bin, shade, _inPoly: inPoly };
+  self.TMAP = { mount, destroy, loadGeo, loadLeaflet, breaks, bin, shade, _inPoly: inPoly };
 })();
