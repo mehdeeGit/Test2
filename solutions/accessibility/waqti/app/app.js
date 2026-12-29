@@ -159,7 +159,7 @@
   function ymdDate(s) { var p = s.split('-'); return new Date(+p[0], +p[1] - 1, +p[2], 12); }
   function weekOrder(l) { return l === 'fr' ? [1, 2, 3, 4, 5, 6, 0] : [0, 1, 2, 3, 4, 5, 6]; }
   function dayName(i, l) { return fWeek(new Date(2026, 11, 13 + i, 12), l); } // 13 December 2026 was a Sunday
-  function placeName(l) { if (S.place.c === 'custom') return S.place.n || (digits(S.place.lat.toFixed(2), l) + ', ' + digits(S.place.lng.toFixed(2), l)); var p = PLACE[S.place.c]; return p[l === 'ar' ? 5 : l === 'fr' ? 6 : 4]; }
+  function placeName(l) { if (S.place.c === 'custom') return S.place.n ? '\u2068' + S.place.n + '\u2069' : (digits(S.place.lat.toFixed(2), l) + ', ' + digits(S.place.lng.toFixed(2), l)); var p = PLACE[S.place.c]; return p[l === 'ar' ? 5 : l === 'fr' ? 6 : 4]; }
   function coords() { if (S.place.c === 'custom') return [S.place.lat, S.place.lng]; var p = PLACE[S.place.c]; return [p[1], p[2]]; }
 
   // ---------------- the day, anchored to the prayers ----------------
@@ -301,7 +301,7 @@
   var main = document.getElementById('main');
   function clockHtml(M) {
     var l = S.lang, hl = S.help, h = '';
-    if (S.name) { var g = tt('hello', l)[M.now.getHours() < 12 ? 'm' : 'e']; h += '<p class="greet">' + esc(g.replace('{n}', S.name)) + '</p>'; }
+    if (S.name) { var g = tt('hello', l)[M.now.getHours() < 12 ? 'm' : 'e']; h += '<p class="greet">' + esc(g.replace('{n}', '\u2068' + S.name + '\u2069')) + '</p>'; }
     h += '<div class="now"><h1 class="wd">' + esc(fWeek(M.now, l)) + '</h1><p class="part">' + esc(tt('parts', l)[M.part]) + '</p>';
     h += '<p class="date"><span class="dt">' + esc(fDate(M.now, l)) + '</span><span class="sep" aria-hidden="true"> · </span><br class="brk"><span class="dt">' + esc(fHijri(M.now, l)) + '</span></p>';
     if (hl) h += '<p class="help" lang="' + hl + '" dir="' + dirOf(hl) + '">' + esc(fWeek(M.now, hl) + ' · ' + tt('parts', hl)[M.part]) + '</p>';
