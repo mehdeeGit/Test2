@@ -66,6 +66,9 @@ html[dir=rtl] #main .li .ell:not([dir]){unicode-bidi:plaintext;text-align:right}
 html[dir=rtl] input.in:not([dir]),html[dir=rtl] textarea.in:not([dir]){unicode-bidi:plaintext}
 .nav button>span{overflow-wrap:normal;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media (max-width:379px){.nav button{font-size:10.5px}}
+
+/* touch targets: 48 px at least */
+.btn{min-width:48px}.swatch{width:48px!important;height:48px!important;border-radius:14px!important}#main .li>button.grow{min-height:48px!important;display:flex!important;flex-direction:column!important;justify-content:center!important}
 </style>
 </head>
 <body>
