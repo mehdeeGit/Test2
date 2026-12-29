@@ -554,3 +554,7 @@ footer.app a{color:var(--ink2)}
 @media (max-width:520px){.month .wd .wl{display:none}.month .wd .wn{display:inline;font-size:13px}}
 @media (max-width:599px){.top .brand{min-width:48px;justify-content:center;padding-inline-end:0}}
 .btn{min-width:48px}
+/* phones: offline, the chip leaves the crowded button row and hangs as a small tab under the header (word kept visible),
+   so the account button stays on screen; header icon buttons never shrink under 48 px */
+.top .ibtn{flex-shrink:0}
+@media (max-width:759px){body.offline .top .offline-pill{position:absolute;top:100%;left:50%;transform:translateX(-50%);min-height:28px;padding:2px 12px;font-size:13px;border-top:0;border-radius:0 0 12px 12px;box-shadow:0 4px 10px rgba(0,0,0,.08);pointer-events:none;white-space:nowrap}body.offline #main{margin-top:26px}}
