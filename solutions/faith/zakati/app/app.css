@@ -117,7 +117,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .li .t{flex:1 1 9em;min-width:9em}.li .t b{display:block;font-weight:600;overflow-wrap:anywhere}.li .t small{display:block;color:var(--ink2);font-size:13.5px}
 .li .v{text-align:end;font-weight:600;min-width:0;max-width:100%;overflow-wrap:anywhere;margin-inline-start:auto}
 .li .v small{display:block;font-weight:500;color:var(--ink2);font-size:13px}
-.li button.ed{flex:1;min-width:0;display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;min-height:48px;border:0;background:transparent;text-align:start;padding:0;cursor:pointer;border-radius:10px}
+.li .ed{flex:1;min-width:0;display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;min-height:48px;border:0;background:transparent;text-align:start;padding:0;border-radius:10px}.li button.ed{cursor:pointer}
 .ico{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--bg3);font-size:20px}
 .why.q1{width:48px;padding:0;font-size:18px}
 .why{min-height:48px;min-width:48px;border:1px solid var(--line);background:var(--bg2);border-radius:999px;color:var(--pri);font-weight:600;font-size:14px;cursor:pointer;padding:0 14px}
@@ -208,7 +208,10 @@ body.hide .money{filter:blur(9px);user-select:none}
 #main:focus:not(:focus-visible),main[tabindex="-1"]:focus{outline:none}
 
 /* v2: big amounts never push the page sideways (they wrap under the label) */
-.li .v .money,.tot .money,.legend .money{overflow-wrap:anywhere}
+.legend .money{overflow-wrap:anywhere}
+/* amounts never break inside a number: the row wraps and the amount moves under the name instead */
+.li .v{flex:0 0 auto;overflow-wrap:normal}.li .v .money,.tot .money{white-space:nowrap;overflow-wrap:normal}
+.tot{overflow-wrap:normal;align-items:center}.tot>span:last-child{margin-inline-start:auto;white-space:nowrap}
 /* v2 artwork: original inline SVG, coloured by the theme; decorative only */
 .pat{position:absolute;inset:0;width:100%;height:100%;color:var(--gold-bar);opacity:.16;z-index:-1;pointer-events:none}
 .hero .pat{opacity:.13}

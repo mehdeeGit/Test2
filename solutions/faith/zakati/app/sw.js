@@ -1,8 +1,8 @@
 /* Zakati service worker: after the first visit the app works offline (network first for the page, cache for files). It caches only the
    app's own files: code, words, rules. The price route (/api/) is never cached here; the app keeps the last prices itself. */
-const CACHE = 'zakati-4';
+const CACHE = 'zakati-5';
 const LANGS = ['ar', 'fr', 'es', 'id', 'ms', 'zh-Hans', 'de', 'nb', 'da', 'pl'];
-const SHELL = ['./', 'app.css?v=4', '../engine.js?v=3', 'words/en.js?v=3', 'app.js?v=3', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', '../icon.svg',
+const SHELL = ['./', 'app.css?v=5', '../engine.js?v=3', 'words/en.js?v=3', 'app.js?v=4', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', '../icon.svg',
   '../rules/wealth.json?v=3', '../rules/livestock.json?v=3', '../rules/harvest.json?v=3', '../rules/sources.json?v=3', '../rules/evidence.json?v=3'].concat(LANGS.map((l) => 'words/' + l + '.js?v=3'));
 // the two Readex Pro files (served for the whole site from /fonts/, named by their content): kept for offline use; a font that
 // cannot be fetched never stops the install, the app then draws in the phone's own font

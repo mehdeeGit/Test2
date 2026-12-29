@@ -59,7 +59,6 @@
   const t = (k, ...a) => fmt((W[L] && W[L][k] != null ? W[L][k] : W.en && W.en[k] != null ? W.en[k] : k), a);
   const loc = () => (L === 'ar' ? 'ar-u-nu-latn' : L === 'zh-Hans' ? 'zh-Hans-CN' : L);
   const pct = (lbl) => { const x = parseFloat(String(lbl)); if (!isFinite(x)) return String(lbl); try { return new Intl.NumberFormat(loc(), { style: 'percent', maximumFractionDigits: 3 }).format(x / 100); } catch (e) { return String(lbl); } }; // '7.5%' from the rules, shown the local way
-  const hloc = () => (L === 'ar' ? 'ar-u-ca-islamic-umalqura-nu-latn' : loc() + '-u-ca-islamic-umalqura'); // one -u- extension only
   function loadLang(l) { return new Promise((res) => { if (W[l] || l === 'en') return res(); const s = document.createElement('script'); s.src = 'words/' + l + '.js?v=' + V; s.onload = () => res(); s.onerror = () => res(); document.head.appendChild(s); }); }
   const pickLang = () => { const want = (navigator.languages || [navigator.language || 'en']).map((x) => String(x)); for (const w of want) { const lw = w.toLowerCase(); if (lw.startsWith('zh')) return 'zh-Hans'; if (lw.startsWith('no') || lw.startsWith('nn') || lw.startsWith('nb')) return 'nb'; const b = lw.slice(0, 2); if (LCODES.includes(b)) return b; } return 'en'; };
 
@@ -73,8 +72,11 @@
   const kg = (g) => num(g / 1000, 3) + ' ' + t('kgU');
   const curName = (c) => { try { return new Intl.DisplayNames([loc()], { type: 'currency' }).of(c); } catch (e) { return c; } };
   const gDate = (iso) => new Date(iso + 'T12:00:00Z').toLocaleDateString(loc(), { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
-  function hDate(iso) { const h = ZK.hijri(iso, S.set.adj); const ref = ZK.gregorian(h.y, h.m, h.d, 0) || iso; try { return new Intl.DateTimeFormat(hloc(), { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(ref + 'T12:00:00Z')); } catch (e) { return h.d + '/' + h.m + '/' + h.y; } }
-  function hMonth(m) { const iso = ZK.gregorian(1448, m, 10, 0); try { return new Intl.DateTimeFormat(hloc(), { month: 'long', timeZone: 'UTC' }).format(new Date(iso + 'T12:00:00Z')); } catch (e) { return String(m); } }
+  // Hijri month names from our own table: some Android Chrome builds ignore the islamic-umalqura calendar and printed "July 20, 1448 BC"
+  const HM_AR = ['محرم', 'صفر', 'ربيع الأول', 'ربيع الآخر', 'جمادى الأولى', 'جمادى الآخرة', 'رجب', 'شعبان', 'رمضان', 'شوال', 'ذو القعدة', 'ذو الحجة'];
+  const HM_LA = ['Muharram', 'Safar', 'Rabiʻ al-Awwal', 'Rabiʻ al-Akhir', 'Jumada al-Ula', 'Jumada al-Akhirah', 'Rajab', 'Shaʻban', 'Ramadan', 'Shawwal', 'Dhu al-Qaʻdah', 'Dhu al-Hijjah'];
+  function hMonth(m) { return (L === 'ar' ? HM_AR : HM_LA)[(+m - 1 + 12) % 12] || String(m); }
+  function hDate(iso) { const h = ZK.hijri(iso, S.set.adj); if (!h) return ''; return L === 'ar' ? h.d + ' ' + hMonth(h.m) + ' ' + h.y + ' هـ' : h.d + ' ' + hMonth(h.m) + ' ' + h.y + ' AH'; }
 
   /* ---------- rules and prices ---------- */
   let R = null;
@@ -276,9 +278,9 @@
     const rows = c.items.map((it) => { const l = byId[it.id] || {}; const key = l.key || it.type;
       const lab = '<span class="ico" aria-hidden="true">' + (ICON[it.type] || '•') + '</span><span class="t"><b>' + esc(itemTitle(it)) + '</b><small>' + esc(itemSub(it)) + (l.note === 'jewel_exempt' ? ' · ' + esc(t('jewelExempt')) : '') + '</small></span>';
       const val = '<span class="v">' + (l.zakatable == null ? '<span class="err">' + esc(t('noRate')) + '</span>' : M(l.zakatable)) + (l.value != null && l.zakatable != null && l.value !== l.zakatable ? '<small>' + esc(t('ofValue', money(l.value))) + '</small>' : '') + '</span>';
-      return '<li class="li">' + (edit && it.type !== 'livestock_trade' ? '<button class="ed" type="button" data-edit="' + esc(it.id) + '" aria-label="' + esc(t('edit') + ': ' + itemTitle(it)) + '">' + lab + val + '</button>' : lab + val) + '<button class="why q1" type="button" data-why="' + esc(l.note === 'jewel_exempt' || l.note === 'jewel_counted' ? 'jewel' : key) + '" aria-label="' + esc(t('why') + ' ' + itemTitle(it)) + '" title="' + esc(t('why')) + '">?</button></li>'; }).join('');
+      return '<li class="li">' + (edit && it.type !== 'livestock_trade' ? '<button class="ed" type="button" data-edit="' + esc(it.id) + '" aria-label="' + esc(t('edit') + ': ' + itemTitle(it)) + '">' + lab + val + '</button>' : '<div class="ed">' + lab + val + '</div>') + '<button class="why q1" type="button" data-why="' + esc(l.note === 'jewel_exempt' || l.note === 'jewel_counted' ? 'jewel' : key) + '" aria-label="' + esc(t('why') + ' ' + itemTitle(it)) + '" title="' + esc(t('why')) + '">?</button></li>'; }).join('');
     const drows = S.debts.map((d) => { const v = ZK.convert(P(), BigInt(d.amount), d.cur, S.set.cur); const lab = '<span class="ico" aria-hidden="true">➖</span><span class="t"><b>' + esc(d.name || t('debt')) + '</b><small>' + esc(w.debtMode === 'deduct' ? t('deducted') : t('notDeducted')) + '</small></span><span class="v">' + (v == null ? '<span class="err">' + esc(t('noRate')) + '</span>' : '−' + M(v)) + '</span>';
-      return '<li class="li">' + (edit ? '<button class="ed" type="button" data-editdebt="' + esc(d.id) + '" aria-label="' + esc(t('edit') + ': ' + (d.name || t('debt'))) + '">' + lab + '</button>' : lab) + '<button class="why q1" type="button" data-why="debts" aria-label="' + esc(t('why') + ' ' + (d.name || t('debt'))) + '" title="' + esc(t('why')) + '">?</button></li>'; }).join('');
+      return '<li class="li">' + (edit ? '<button class="ed" type="button" data-editdebt="' + esc(d.id) + '" aria-label="' + esc(t('edit') + ': ' + (d.name || t('debt'))) + '">' + lab + '</button>' : '<div class="ed">' + lab + '</div>') + '<button class="why q1" type="button" data-why="debts" aria-label="' + esc(t('why') + ' ' + (d.name || t('debt'))) + '" title="' + esc(t('why')) + '">?</button></li>'; }).join('');
     if (!rows && !drows) return '<p class="muted">' + esc(t('emptyWealth')) + '</p>';
     return '<ul class="list">' + rows + drows + '</ul><div class="tot"><span>' + esc(t('netWealth')) + '</span><span>' + M(w.net) + '</span></div><div class="tot" style="border-top:0;padding-top:6px;color:var(--gold)"><span>' + esc(t('zakatDue')) + ' (' + esc(pct(w.rate)) + ') <button class="why" type="button" data-why="rate" style="padding:0 12px">' + esc(t('why')) + '</button></span><span>' + M(w.due) + '</span></div>';
   }
