@@ -90,7 +90,7 @@
   function showFor(k) {
     const h = S[k].el, o = S[other(k)], live = $('.in', o.el).value.trim();
     const txt = live || o.last, el = $('.saidt', h);
-    el.classList.toggle('empty', !txt); el.textContent = txt || T[S[k].lang].empty;
+    el.classList.toggle('empty', !txt); el.textContent = txt || T[S[k].lang].empty; el.scrollTop = live ? el.scrollHeight : 0; // while they type, the newest words stay in view
     $('.typing', h).hidden = !live || live === o.last;
     $('.sp', h).disabled = !txt;
   }
