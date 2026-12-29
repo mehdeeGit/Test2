@@ -65,6 +65,7 @@
   /* ---------- formatting ---------- */
   const nfC = {}, nfP = {};
   function money(minor, cur) { if (minor === null || minor === undefined) return '—'; cur = cur || S.set.cur; const d = ZK.dec(cur), k = loc() + cur; try { const f = nfC[k] || (nfC[k] = new Intl.NumberFormat(loc(), { style: 'currency', currency: cur, minimumFractionDigits: d, maximumFractionDigits: d })); return f.format(ZK.minorStr(BigInt(minor), cur)); } catch (e) { return ZK.minorStr(BigInt(minor), cur) + ' ' + cur; } }
+  const amtLen = (s) => (String(s).length > 17 ? ' xlong' : String(s).length > 13 ? ' long' : ''); // the big amount gets smaller as it gets longer, never broken inside the number
   const M = (minor, cur) => '<span class="money num">' + esc(money(minor, cur)) + '</span>';
   function plain(decStr, maxD) { if (decStr === '' || decStr == null) return ''; const k = loc() + maxD; const f = nfP[k] || (nfP[k] = new Intl.NumberFormat(loc(), { useGrouping: false, maximumFractionDigits: maxD })); try { return f.format(decStr); } catch (e) { return decStr; } }
   const num = (n, maxD) => new Intl.NumberFormat(loc(), { maximumFractionDigits: maxD == null ? 2 : maxD }).format(n);
@@ -76,7 +77,7 @@
   const HM_AR = ['محرم', 'صفر', 'ربيع الأول', 'ربيع الآخر', 'جمادى الأولى', 'جمادى الآخرة', 'رجب', 'شعبان', 'رمضان', 'شوال', 'ذو القعدة', 'ذو الحجة'];
   const HM_LA = ['Muharram', 'Safar', 'Rabiʻ al-Awwal', 'Rabiʻ al-Akhir', 'Jumada al-Ula', 'Jumada al-Akhirah', 'Rajab', 'Shaʻban', 'Ramadan', 'Shawwal', 'Dhu al-Qaʻdah', 'Dhu al-Hijjah'];
   function hMonth(m) { return (L === 'ar' ? HM_AR : HM_LA)[(+m - 1 + 12) % 12] || String(m); }
-  function hDate(iso) { const h = ZK.hijri(iso, S.set.adj); if (!h) return ''; return L === 'ar' ? h.d + ' ' + hMonth(h.m) + ' ' + h.y + ' هـ' : h.d + ' ' + hMonth(h.m) + ' ' + h.y + ' AH'; }
+  function hDate(iso) { const h = ZK.hijri(iso, S.set.adj); if (!h) return ''; return L === 'ar' ? h.d + ' ' + hMonth(h.m) + ' ' + h.y + '\u00a0هـ' : h.d + ' ' + hMonth(h.m) + ' ' + h.y + '\u00a0AH'; } // the year and its era never part
 
   /* ---------- rules and prices ---------- */
   let R = null;
@@ -254,7 +255,7 @@
     const w = c.w; const n = w.nisab;
     let pct = 0, mark = 50; if (n.ok && n.minor > 0n) { const max = (w.net > n.minor * 2n ? w.net : n.minor * 2n); pct = Number((w.net * 1000n) / (max || 1n)) / 10; mark = Number((n.minor * 1000n) / (max || 1n)) / 10; }
     const status = !S.set.nisab ? '' : !n.ok ? '<span class="st off">' + esc(t('needPrice')) + '</span>' : w.above ? '<span class="st on">✓ ' + esc(t('aboveNisab')) + '</span>' : '<span class="st off">' + esc(t('belowNisab')) + '</span>';
-    return '<section class="hero" aria-labelledby="hz">' + pattern('hp') + '<span class="kick" id="hz">' + esc(t('zakatOnWealth')) + '</span><p class="amt" aria-live="polite">' + M(w.due) + '</p>' + status +
+    return '<section class="hero" aria-labelledby="hz">' + pattern('hp') + '<span class="kick" id="hz">' + esc(t('zakatOnWealth')) + '</span><p class="amt' + amtLen(money(w.due)) + '" aria-live="polite">' + M(w.due) + '</p>' + status +
       '<div class="bar" role="img" aria-label="' + esc(n.ok ? t('barLabel', money(w.net), money(n.minor)) : t('needPrice')) + '"><i style="width:' + Math.min(100, pct) + '%"></i>' + (n.ok ? '<s style="inset-inline-start:calc(' + mark + '% - 1px)"></s>' : '') + '</div>' +
       '<div class="legend"><span>' + esc(t('netWealth')) + ': ' + M(w.net) + '</span><span><b>' + esc(t('nisabShort', t(S.set.nisab === 'gold' ? 'gold' : 'silver'), num(+(n.grams || 0), 2))) + '</b>: ' + (n.ok ? M(n.minor) : '—') + ' <button class="why" type="button" data-why="nisab" style="padding:0 12px;margin-inline-start:4px">' + esc(t('why')) + '</button></span></div>' +
       '<p class="disc">' + esc(t('disclaimer')) + '</p></section>';
@@ -268,7 +269,7 @@
   }
   function itemTitle(it) { if (it.type === 'livestock_trade') return t('ty_livestock_trade') + ' · ' + t('k_' + it.kind); return it.name || t('ty_' + (it.type === 'owed' ? 'owed' : it.type)); }
   function itemSub(it) {
-    if (it.type === 'gold' || it.type === 'silver') return num(it.mg / 1000, 3) + ' g · ' + it.karat + 'k' + (it.worn ? ' · ' + t('worn') : '');
+    if (it.type === 'gold' || it.type === 'silver') return '\u2068' + num(it.mg / 1000, 3) + ' g\u2069 · \u2068' + it.karat + 'k\u2069' + (it.worn ? ' · ' + t('worn') : ''); // isolated, so '187,500 g · 21k' keeps its order in Arabic
     if (it.type === 'shares') return it.mode === 'trade' ? t('sharesTrade') : t('sharesLongPct', num(+(it.pct || ZK.sharesDefault(R, S.set.school || 'texts')), 2));
     if (it.type === 'owed') return t(it.owed === 'doubtful' ? 'owedDoubtful' : 'owedStrong');
     return it.cur !== S.set.cur ? money(it.amount, it.cur) : '';
