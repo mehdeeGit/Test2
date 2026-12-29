@@ -228,3 +228,16 @@ dialog::backdrop{background:rgba(10,12,14,.55)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 :root.still *,:root.still *::before,:root.still *::after{animation:none!important;transition:none!important}
 @media (forced-colors:active){.chip[aria-pressed=true],.lang button[aria-pressed=true],.thumb[aria-current=true]{outline:3px solid CanvasText}}
+
+/* v3 phone polish: a long story title no longer squeezes into a thin column in the reader (it takes its own line,
+   two lines at most), and the page preview in the editor stacks the picture above the sentence on phones, like the
+   reader does, instead of a word or two per line. */
+@media (max-width:560px){
+  .rbar{flex-wrap:wrap;row-gap:6px}
+  .rbar .pno{margin-inline-start:auto}
+  .rbar h1{order:3;flex:1 0 100%;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;line-height:1.35}
+  .prev{flex-direction:column;text-align:center}
+  .prev .pic.big{width:min(48vw,180px)}
+}
+.ptext{flex:1;min-width:0;overflow-wrap:anywhere}
+.foot a{line-height:24px;min-width:48px}
