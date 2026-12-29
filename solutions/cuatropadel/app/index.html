@@ -8,24 +8,25 @@
 <link rel="icon" href="icon.svg">
 <link rel="preload" href="/fonts/readex-pro-latin-7074eeb9.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/readex-pro-arabic-b5815b71.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="kit.css?v=3">
+<link rel="stylesheet" href="kit.css?v=4">
 <style>:root{--acc:#00c2ff;--acc-ink:#00131a}
 .court{position:relative;border-radius:18px;padding:10px 12px;margin:0 0 12px;color:#fff;background:linear-gradient(180deg,#1e6fd9,#1559b8);border:3px solid #cfe3ff55;box-shadow:inset 0 0 0 2px #ffffff30,0 14px 30px -18px #1559b8;overflow:hidden}
-.court:before{content:"";position:absolute;inset-inline:0;top:50%;height:3px;background:repeating-linear-gradient(90deg,#fff 0 6px,#ffffff70 6px 10px);transform:translateY(-1px)}
-.court:after{content:"";position:absolute;left:50%;top:12%;bottom:12%;width:2px;background:#ffffff40}
+.court .vs+.vs{padding-top:12px}.court .vs+.vs:before{content:"";position:absolute;inset-inline:-12px;top:-6px;height:3px;background:repeating-linear-gradient(90deg,#fff 0 6px,#ffffff70 6px 10px)}
 .court .cn{position:relative;z-index:1;font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;opacity:.8}
-.court .vs{position:relative;z-index:1;display:grid;grid-template-columns:1fr 78px;gap:8px;align-items:center;margin:10px 0;font-weight:600}
-.court input{text-align:center;font-size:24px;font-weight:600;padding:4px;background:#fff;color:#0b2a55;border:0;box-shadow:0 6px 14px -8px #000}
+.court .vs{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) 78px;gap:12px;align-items:center;margin:10px 0;font-weight:600;line-height:1.3}
+.court .pr{min-width:0}.court .p1,.court .p2{display:block}.court .p2{margin-top:2px}.court .amp{opacity:.7;font-weight:500}
+.court input{min-height:56px;text-align:center;font-size:24px;font-weight:600;padding:4px;background:#fff;color:#0b2a55;border:0;box-shadow:0 6px 14px -8px #000}
 .lvl{font-variant-numeric:tabular-nums;font-weight:600;color:var(--acc)}
-.pick{display:flex;flex-wrap:wrap;gap:8px}.pick label{margin:0;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:999px;color:var(--ink);font-size:14px}
-.pick input{width:auto;min-height:0}
+.pick{display:flex;flex-wrap:wrap;gap:8px}.pick label{margin:0;display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:4px 14px;border:1px solid var(--line);border-radius:999px;color:var(--ink);font-size:14px;line-height:1.3}
+.pick .lvl{margin-inline-start:auto}
+.pick input{width:20px;height:20px;min-height:0;flex:none;margin:0;accent-color:var(--acc)}
 </style>
 </head>
 <body>
 <header class="top"><div class="logo">🎾</div><h1>CuatroPadel</h1><span id="proChip"></span><span id="lang"></span></header>
 <main id="view"></main>
 <nav class="tabs" id="tabs"></nav>
-<script src="kit.js"></script>
+<script src="kit.js?v=4"></script>
 <script src="config.js"></script>
 <script>
 const {t, esc, $} = KIT;
@@ -132,7 +133,7 @@ function applyElo(s) {
 // ---- views ----
 function render() {
   $('#lang').innerHTML = KIT.langSelect();
-  $('#proChip').innerHTML = KIT.isPro() ? `<span class="chip pro">★ ${t('Pro')}</span>` : '';
+  $('#proChip').innerHTML = KIT.isPro() ? `<span class="chip pro">★<span class="pl"> ${t('Pro')}</span></span>` : '';
   $('#tabs').innerHTML = [['play', '🎾', 'Play'], ['players', '👥', 'Players'], ['history', '🗓', 'History']]
     .map(([id, ic, l]) => `<button class="${tab === id ? 'on' : ''}" onclick="go('${id}')" aria-label="${t(l)}"><b>${ic}</b>${t(l)}</button>`).join('');
   $('#view').innerHTML = tab === 'play' ? (cur() ? playView(cur()) : setupView()) : tab === 'players' ? playersView() : historyView();
@@ -198,10 +199,10 @@ function playView(s) {
   const r = s.rounds[s.rounds.length - 1], ri = s.rounds.length - 1;
   return `<section class="card"><div class="row"><h2 style="margin:0">${t('Round {0}', s.rounds.length)} · ${s.format === 'mexicano' ? 'Mexicano' : 'Americano'}</h2><span class="chip" style="flex:0">${s.ppg}</span></div>
   ${r.matches.map((x, mi) => `<div class="court"><div class="cn">${t('Court {0}', x.court)}</div>
-    <div class="vs"><div><bdi>${esc(P(x.a[0]).name)}</bdi> & <bdi>${esc(P(x.a[1]).name)}</bdi></div><input inputmode="numeric" aria-label="score" value="${x.sa ?? ''}" oninput="score(${ri},${mi},'a',this.value)" id="s${mi}a"></div>
-    <div class="vs"><div><bdi>${esc(P(x.b[0]).name)}</bdi> & <bdi>${esc(P(x.b[1]).name)}</bdi></div><input inputmode="numeric" aria-label="score" value="${x.sb ?? ''}" oninput="score(${ri},${mi},'b',this.value)" id="s${mi}b"></div></div>`).join('')}
+    <div class="vs"><div class="pr"><span class="p1"><bdi>${esc(P(x.a[0]).name)}</bdi></span><span class="p2"><span class="amp">&amp;</span> <bdi>${esc(P(x.a[1]).name)}</bdi></span></div><input inputmode="numeric" aria-label="score" value="${x.sa ?? ''}" oninput="score(${ri},${mi},'a',this.value)" id="s${mi}a"></div>
+    <div class="vs"><div class="pr"><span class="p1"><bdi>${esc(P(x.b[0]).name)}</bdi></span><span class="p2"><span class="amp">&amp;</span> <bdi>${esc(P(x.b[1]).name)}</bdi></span></div><input inputmode="numeric" aria-label="score" value="${x.sb ?? ''}" oninput="score(${ri},${mi},'b',this.value)" id="s${mi}b"></div></div>`).join('')}
   ${r.bye.length ? `<p class="small mute">${t('Sitting out')}: ${r.bye.map(id => `<bdi>${esc(P(id).name)}</bdi>`).join(', ')}</p>` : ''}
-  <button class="btn p w" onclick="advance()">${t('Next round')} →</button></section>
+  <button class="btn p w" onclick="advance()">${t('Next round')} <span class="arr" aria-hidden="true">→</span></button></section>
   <section class="card"><div class="row"><h2 style="margin:0">${t('Leaderboard')}</h2><button class="btn" style="flex:0" onclick="tv()">📺 ${t('TV leaderboard')}</button></div>${board(s)}</section>
   <div class="row"><button class="btn" onclick="shareRes()">💬 ${t('Share results')}</button><button class="btn" onclick="endSession()">${t('End session')}</button></div>`;
 }
@@ -242,9 +243,9 @@ function playersView() {
 function historyView() {
   const done = S.sessions.filter(s => s.done);
   if (!done.length) return `<div class="empty">${t('No sessions yet.')}</div>`;
-  return done.map(s => { const st = standings(s); return `<section class="card"><h2>${new Date(s.date).toLocaleDateString(KIT.lang, { weekday: 'short', day: 'numeric', month: 'short' })} · ${s.format === 'mexicano' ? 'Mexicano' : 'Americano'}</h2>
+  return done.map(s => { const st = standings(s); return `<section class="card"><h2>${new Date(s.date).toLocaleDateString(KIT.loc(), { weekday: 'short', day: 'numeric', month: 'short' })} · ${s.format === 'mexicano' ? 'Mexicano' : 'Americano'}</h2>
     <p class="small mute">${t('Rounds played')}: ${s.rounds.length} · ${t('Players')}: ${s.players.length}</p>
-    <p>${st.slice(0, 3).map((r, i) => `${['🥇','🥈','🥉'][i]} <bdi>${esc(P(r.id).name)}</bdi> ${r.pts}`).join(' &nbsp; ')}</p></section>`; }).join('');
+    <ol class="top3">${st.slice(0, 3).map((r, i) => `<li><span aria-hidden="true">${['🥇','🥈','🥉'][i]}</span><span class="nm"><bdi>${esc(P(r.id).name)}</bdi></span><b>${r.pts}</b></li>`).join('')}</ol></section>`; }).join('');
 }
 render();
 </script>

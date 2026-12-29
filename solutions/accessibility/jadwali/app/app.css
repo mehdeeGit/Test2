@@ -209,3 +209,27 @@ dialog::backdrop{background:rgba(10,12,14,.55)}
 :root.still *,:root.still *::before,:root.still *::after{animation:none!important;transition:none!important}
 :root.still .sparkle{display:none}
 @media (forced-colors:active){.tick[aria-pressed=true],.chip[aria-pressed=true],.lang button[aria-pressed=true]{outline:3px solid CanvasText}}
+
+/* v5 phone polish: words never break letter by letter. Long words hyphenate where the language allows, the step
+   picture shrinks on narrow phones so the word keeps its room, edit rows put their buttons under the word, and photo
+   cards stay inside their column. */
+.lbl{hyphens:auto;-webkit-hyphens:auto}
+@media (max-width:420px){
+  .step{gap:10px;padding:10px}
+  .step .say{gap:10px;min-height:80px}
+  .step .pic{width:72px}
+  .tick{width:56px;height:56px}.tick svg{width:30px;height:30px}
+  .step .lbl{font-size:1.2rem}
+}
+@media (max-width:340px){.step .pic{width:60px}}
+.edit-step{display:grid;grid-template-columns:56px minmax(0,1fr) repeat(3,48px);align-items:center;gap:8px 10px}
+@media (max-width:560px){
+  .edit-step{grid-template-columns:56px minmax(0,1fr) repeat(3,48px)}
+  .edit-step .pic{grid-row:1 / span 2;align-self:start}
+  .edit-step .lbl{grid-column:2 / -1;align-self:center}
+  .edit-step .iconbtn{grid-row:2}
+  .edit-step .iconbtn:nth-of-type(1){grid-column:3}.edit-step .iconbtn:nth-of-type(2){grid-column:4}.edit-step .iconbtn:nth-of-type(3){grid-column:5}
+}
+.mylib figure{min-width:0;grid-template-rows:auto 1fr auto;align-content:start}
+.mylib figcaption{max-width:100%;min-width:0;overflow-wrap:anywhere;hyphens:auto;-webkit-hyphens:auto;align-self:center}
+.mylib figure .btn{align-self:end;min-width:48px}

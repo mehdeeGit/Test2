@@ -371,6 +371,7 @@ pts|نقاط|pts|pts
   RAW.trim().split('\n').forEach((line) => { const [en, ar, fr, es] = line.split('|'); DICT[en] = { ar, fr, es }; });
   OS.LANGS = [['en', 'English'], ['ar', 'العربية'], ['fr', 'Français'], ['es', 'Español']];
   OS.lang = OS.lsGet ? OS.lsGet('omnisports.lang', null) || (navigator.language || 'en').slice(0, 2) : 'en';
+  try { const q = new URLSearchParams(location.search).get('lang'); if (['en', 'ar', 'fr', 'es'].includes(q)) { OS.lang = q; if (OS.lsSet) OS.lsSet('omnisports.lang', q); } } catch (e) {} // a page link with ?lang=ar opens the app (and its sign-in screen) in that language
   if (!['en', 'ar', 'fr', 'es'].includes(OS.lang)) OS.lang = 'en';
   OS.t = (s) => {
     if (OS.lang === 'en' || s == null) return s;

@@ -14,13 +14,15 @@
   const dict = {};
   K.addWords = rows => rows.trim().split('\n').forEach(r => { const p = r.split('|'); if (p.length === 4) dict[p[0].trim()] = p.map(x => x.trim()); });
   K.lang = K.get('auress.lang', (navigator.language || 'en').slice(0, 2));
+  try { const q = new URLSearchParams(location.search).get('lang'); if (LANGS.includes(q)) K.lang = q; } catch {} // a link with ?lang=ar opens in Arabic
   if (!LANGS.includes(K.lang)) K.lang = 'en';
+  K.loc = () => K.lang === 'ar' ? 'ar-u-nu-latn' : K.lang; // dates and amounts: western digits in Arabic, the same on every phone
   K.t = (s, ...a) => { const row = dict[s]; let out = row ? (row[LANGS.indexOf(K.lang)] || s) : s; a.forEach((v, i) => out = out.replace('{' + i + '}', v)); return out; };
   K.applyLang = () => { document.documentElement.lang = K.lang; document.documentElement.dir = K.lang === 'ar' ? 'rtl' : 'ltr'; };
   K.setLang = l => { K.lang = l; K.set('auress.lang', l); K.applyLang(); K.onLang && K.onLang(); };
   K.langSelect = () => `<select aria-label="Language" onchange="KIT.setLang(this.value)">${[['en','EN'],['fr','FR'],['es','ES'],['ar','عربي']].map(([v,l]) => `<option value="${v}" ${v===K.lang?'selected':''}>${l}</option>`).join('')}</select>`;
   // ---- money: integer cents only ----
-  K.money = (cents, cur) => { try { return new Intl.NumberFormat(K.lang === 'ar' ? 'ar' : K.lang, { style: 'currency', currency: cur }).format(cents / 100); } catch { return (cents / 100).toFixed(2) + ' ' + cur; } };
+  K.money = (cents, cur) => { try { return new Intl.NumberFormat(K.loc(), { style: 'currency', currency: cur }).format(cents / 100); } catch { return (cents / 100).toFixed(2) + ' ' + cur; } };
   // ---- UI bits ----
   K.toast = msg => { const d = document.createElement('div'); d.className = 'toast'; d.setAttribute('role','status'); d.textContent = msg; document.body.appendChild(d); setTimeout(() => d.remove(), 2600); };
   K.sheet = html => { K.close(); const bg = document.createElement('div'); bg.className = 'sheet-bg'; bg.id = 'sheet'; bg.innerHTML = `<div class="sheet" role="dialog" aria-modal="true">${html}</div>`; bg.addEventListener('click', e => { if (e.target === bg) K.close(); }); document.body.appendChild(bg); };

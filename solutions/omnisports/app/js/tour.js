@@ -231,7 +231,7 @@
   const dot = (c) => '<i style="width:10px;height:10px;border-radius:3px;background:' + c + ';display:inline-block;flex:none"></i>';
   OS.tourName = (x, v) => {
     if (v == null) return '<span class="muted">TBD</span>';
-    if (isPair(v)) return '<span class="ell">' + v.map((i) => esc(x.teams[i].n)).join(' & ') + '</span>';
+    if (isPair(v)) return '<span class="ell pair"><span class="p1"><bdi>' + esc(x.teams[v[0]].n) + '</bdi></span><span class="p2"><span class="amp">&amp;</span> <bdi>' + esc(x.teams[v[1]].n) + '</bdi></span></span>';
     return '<span class="row" style="gap:6px;display:inline-flex;min-width:0">' + dot(x.teams[v].c) + '<span class="ell">' + esc(x.teams[v].n) + '</span></span>';
   };
   function gameRow(x, gm, admin) {

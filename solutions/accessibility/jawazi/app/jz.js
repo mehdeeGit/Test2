@@ -195,7 +195,7 @@
     if (p.diag) h += '<section class="pps"><h2>' + emo('🩺') + esc(w(lang, 'diag')) + '</h2>' + free(p.diag, p) + '</section>';
     if (p.contacts.length) h += '<section class="pps"><h2>' + emo('📞') + esc(w(lang, 'contacts')) + '</h2><ul class="ppc">' + p.contacts.map(function (x) {
       var tel = x.p.replace(/\s/g, '');
-      return '<li><span><b dir="auto">' + esc(x.n || REL[x.r][lang]) + '</b>' + (x.n ? ' <span class="rel">(' + esc(REL[x.r][lang]) + ')</span>' : '') + (x.p ? '<br><span dir="ltr" class="tel">' + esc(x.p) + '</span>' : '') + '</span>' + (/^\+?\d{3,}$/.test(tel) ? '<a class="btn pri" href="tel:' + tel + '">' + esc(w(lang, 'call', { n: x.n || REL[x.r][lang] })) + '</a>' : '') + '</li>';
+      return '<li><span><b dir="auto">' + esc(x.n || REL[x.r][lang]) + '</b>' + (x.n ? ' <span class="rel">(' + esc(REL[x.r][lang]) + ')</span>' : '') + (x.p ? '<br><span dir="ltr" class="tel">' + esc(x.p) + '</span>' : '') + '</span>' + (/^\+?\d{3,}$/.test(tel) ? '<a class="btn pri" href="tel:' + tel + '">' + esc(w(lang, 'call', { n: '\u2068' + (x.n || REL[x.r][lang]) + '\u2069' })) + '</a>' : '') + '</li>';
     }).join('') + '</ul></section>';
     var any = SEC.some(function (s) { return p.tx[s.k]; }) || p.notes || p.diag;
     h += '<footer class="ppf">' + (any && p.w !== lang ? '<p>' + esc(w(lang, 'typed', { l: W[lang].lname[p.w] })) + '</p>' : '') + (p.upd || p.chk ? '<p>' + esc(w(lang, 'checked', { u: day(p.upd, lang) || '—', e: day(p.chk, lang) || '—' })) + '</p>' : '') + '<p>' + esc(w(lang, 'foot')) + '</p></footer>';

@@ -90,3 +90,18 @@ legend{font-size:13px;font-weight:600;color:var(--mute);margin:0 0 6px;padding:0
 .btn{min-width:48px}
 @media (max-width:420px){.tabs button{padding:0 10px;font-size:14px}}
 .plink{display:inline-flex;align-items:center;min-height:48px}
+/* v3 polish (real gatherings on small phones) */
+/* money totals: one row each on a phone, label at the start and the amount at the end, so "QAR 1,380.50" is never cut or pushes the page sideways */
+.counts.money b{white-space:nowrap}
+@media (max-width:560px){.counts.money{grid-template-columns:minmax(0,1fr);gap:6px}.counts.money div{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}.counts.money b{font-size:19px;order:2}.counts.money span{font-size:14px}}
+/* the four tabs: two by two on a phone instead of a row whose last tab is cut off */
+@media (max-width:420px){.tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));overflow:visible}.tabs button{padding:0 8px}}
+/* a guest's note is set as a quote (a bar at its start), the same way in Arabic and Latin text, instead of quote marks that land on the wrong side of Arabic */
+.ans .msg{border-inline-start:3px solid var(--line);padding-inline-start:8px;margin-top:4px}
+/* the gathering's name: smaller on a phone so a long Arabic name is not one word a line beside the emoji and the edit button */
+.ehead h1{font-size:clamp(20px,5.8vw,26px);line-height:1.3;overflow-wrap:break-word}
+/* "Invited, no answer yet" and its button share the line when they fit; a name keeps room and the Remind button goes under it on a narrow phone */
+.sec{flex-wrap:wrap;row-gap:8px}
+.ans>.grow{min-width:0}.ans:has(>[data-remind]){flex-wrap:wrap}.ans>.nm.grow{flex:1 1 9em;min-width:0}
+/* list items and notes typed in the other script line up with the rest of the list, not with the far edge */
+[dir=rtl] .item .grow>[dir=auto],[dir=rtl] .ans .msg{text-align:right}[dir=ltr] .item .grow>[dir=auto],[dir=ltr] .ans .msg{text-align:left}

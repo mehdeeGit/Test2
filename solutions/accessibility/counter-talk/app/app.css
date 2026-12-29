@@ -90,3 +90,8 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 @media (forced-colors:active){.b.p,.tb[aria-pressed=true]{border:2px solid ButtonText}}
 @media (max-width:359px){.brand span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+
+/* v3 phone polish: at the largest text sizes the big words also fit the height of short or wide screens, so a whole
+   line shows instead of half a line. */
+.saidt{font-size:calc(clamp(1.5rem,min(5.4vw,4.4dvh),2.6rem)*var(--fs))}
+@media (max-height:700px){.saidt{font-size:calc(clamp(1.3rem,min(5vw,4dvh),2.2rem)*var(--fs))}}

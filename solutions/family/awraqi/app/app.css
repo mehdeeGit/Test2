@@ -340,3 +340,16 @@ textarea.in{min-height:96px;resize:vertical}
 
 /* inline links that act as buttons get a full 48px row (house rule) */
 .tap{display:inline-flex;align-items:center;min-height:48px;padding:0 2px}
+/* v5 polish (real papers on small phones) */
+/* the paper's name stays on one line beside the ring and never covers the card chip */
+.dcard{container-type:inline-size}
+.dcard .k{max-width:calc(100% - 80px)}.dcard .k .ic{flex:none}.dcard .kt{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* a narrow card: the number or date and the "renew soon" chip share the bottom line without overlapping */
+@container (max-width:360px){.dcard .num{font-size:.8rem;letter-spacing:.03em;max-width:calc(100% - 172px)}.dcard .stat .chip{font-size:.7rem;padding:2px 8px}}
+/* details: on a phone the label sits above its value, so names and numbers have the full width and never break inside a word */
+.dl dd{overflow-wrap:break-word}
+@media (max-width:520px){.dl{grid-template-columns:minmax(0,1fr);gap:2px}.dl dd{margin-bottom:10px}.dl dd:last-child{margin-bottom:0}}
+/* a two-line tab label ("Mes papiers") is centred under its icon like the others */
+@media (max-width:899px){.nav a{text-align:center;line-height:1.15}}
+/* a Latin name or label on an Arabic card is cut at its own end ("SAMPLE NAME…", not "…EXAMPLE-NAME"), and stays on the start side */
+.dcard .kt,.dcard .who{unicode-bidi:plaintext}[dir=rtl] .dcard .kt,[dir=rtl] .dcard .who{text-align:right}[dir=ltr] .dcard .kt,[dir=ltr] .dcard .who{text-align:left}

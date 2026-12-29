@@ -138,3 +138,5 @@ table.rg .fri{background:var(--fri);border-radius:12px}
   #printqr code{font-size:12px;word-break:break-all}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}.btn:active{transform:none}}
+/* team page: a split shift ("09:00–13:00 + 17:00–22:00") no longer runs over a long name; it goes under the name when the row is too narrow */
+.srow{flex-wrap:wrap;row-gap:2px}.srow .n{flex:1 1 8.5em}.srow>span:last-child:not(.n){margin-inline-start:auto;text-align:end}

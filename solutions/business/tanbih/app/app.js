@@ -297,7 +297,8 @@
       const y = +ym.slice(0, 4), mo = +ym.slice(5, 7); const first = TB.ymd(y, mo, 1); const start = TB.addDays(first, -TB.dow(first));
       const wd = []; for (let k = 0; k < 7; k++) wd.push(new Date(TB.ms(TB.addDays(start, k))).toLocaleDateString(lang === 'ar' ? 'ar-DZ' : lang === 'fr' ? 'fr-DZ' : 'en-GB', { weekday: 'short', timeZone: 'UTC' }));
       const sel = S.calDay && S.calDay.slice(0, 7) === ym ? S.calDay : null;
-      let cells = wd.map((w) => '<div class="wd" aria-hidden="true">' + esc(w) + '</div>').join('');
+      const wdn = []; for (let k = 0; k < 7; k++) { let n = wd[k]; if (lang === 'ar') { try { n = new Date(TB.ms(TB.addDays(start, k))).toLocaleDateString('ar-DZ', { weekday: 'narrow', timeZone: 'UTC' }); } catch (e) { /* old browser: keep the short name */ } } wdn.push(n); }
+      let cells = wd.map((w, k) => '<div class="wd" aria-hidden="true">' + (wdn[k] !== w ? '<span class="wl">' + esc(w) + '</span><span class="wn">' + esc(wdn[k]) + '</span>' : esc(w)) + '</div>').join('');
       const mine = S.mine;
       for (let k = 0; k < 42; k++) {
         const d = TB.addDays(start, k); const inM = d.slice(0, 7) === ym; if (k >= 35 && !inM) break;

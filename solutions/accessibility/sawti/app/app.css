@@ -204,3 +204,8 @@ dialog::backdrop{background:rgba(10,12,14,.55)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.cell:active{transform:none}}
 :root.still *,:root.still *::before,:root.still *::after{animation:none!important;transition:none!important}
 :root.still .cell:active{transform:none}
+
+/* v5: a word in the other script keeps its own direction. An English word on the Arabic board (or an Arabic word on
+   the English board) was cut at the wrong end ("…ysiothe", "…جدتي في"); now it starts at its beginning and is cut at
+   its end. */
+.cell .w,.chipw>span:last-child,.tab>span:last-child{unicode-bidi:plaintext}

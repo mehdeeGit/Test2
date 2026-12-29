@@ -24,6 +24,19 @@
 .swatch.on{box-shadow:0 0 0 3px var(--ink)}
 .cover-pv{height:110px;border-radius:14px;background:var(--acc) center/cover;margin-bottom:10px}
 .st3{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:10px}.st3 .stat{padding:12px}.st3 .stat b{font-size:clamp(16px,4.6vw,26px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* phones with real data: long names and big amounts stay whole and in order */
+.brand b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:15px}.brand small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}html[dir=rtl] #bname{text-align:right}
+@media (max-width:419px){.top{gap:8px}#topR{display:flex;align-items:center;gap:6px;flex:none}#topR .lang{width:7.1em;font-size:13px;padding-inline:6px}#topR .btn.sm{padding:0 12px}.brand{gap:8px}.brand .mk{width:32px;height:32px}.brand b{font-size:14px}}
+@media (max-width:339px){.brand .mk{display:none}}
+.st3 .stat{container-type:inline-size}.st3 .stat b{font-size:clamp(14px,10cqi,26px)}
+@media (max-width:560px){.st3{grid-template-columns:repeat(2,minmax(0,1fr))!important}.st3 .stat:nth-child(2){grid-column:1/-1;order:-1}.st3 .stat:nth-child(2) b{font-size:24px;overflow:visible}}
+#main .li .ell:not([dir]){unicode-bidi:plaintext;text-align:left}html[dir=rtl] #main .li .ell:not([dir]){text-align:right}
+html[dir=rtl] input.in:not([dir]),html[dir=rtl] textarea.in:not([dir]){unicode-bidi:plaintext}
+.nav button>span{overflow-wrap:normal;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:379px){.nav button{font-size:10.5px}}
+.chip{white-space:nowrap}.ord .ln>:last-child{white-space:nowrap}
+#main .btn,#sheet .btn{white-space:normal;text-align:center;line-height:1.25;padding-block:8px}
+@media (max-width:420px){.big-link~.grid.g2>.btn{padding-inline:10px}.big-link~.grid.g2>.btn.wa,.big-link~.grid.g2>.btn:nth-child(4){grid-column:1/-1}.big-link~.grid.g2>.btn.wa{order:-1}}
 .ord{margin-top:12px}
 .ord .ln{display:flex;justify-content:space-between;gap:10px;font-size:14px;padding:3px 0}
 .ord.new{border-color:color-mix(in srgb,var(--warn) 55%,var(--line));box-shadow:0 0 0 3px color-mix(in srgb,var(--warn) 14%,transparent)}
@@ -34,11 +47,14 @@
 .tables{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
 .tables .card{text-align:center;padding:12px}
 @media print{.tables{grid-template-columns:repeat(3,1fr)}.tables .card{break-inside:avoid;box-shadow:none}}
+
+/* touch targets: 48 px at least */
+.btn{min-width:48px}.swatch{width:48px!important;height:48px!important;border-radius:14px!important}#main .li>button.grow{min-height:48px!important;display:flex!important;flex-direction:column!important;justify-content:center!important}
 </style>
 </head>
 <body>
 <div class="shell" id="shell">
-  <header class="top"><a class="brand" href="/solutions/business/souq-link/"><span class="mk" id="mk">🛍️</span><span class="grow"><b id="bname">Souq Link</b><small id="bsub">Orders on WhatsApp</small></span></a><span id="topR"></span></header>
+  <header class="top"><a class="brand" href="/solutions/business/souq-link/"><span class="mk" id="mk">🛍️</span><span class="grow"><b id="bname" dir="auto">Souq Link</b><small id="bsub">Orders on WhatsApp</small></span></a><span id="topR"></span></header>
   <nav class="nav" id="nav" hidden></nav>
   <main class="main" id="main"><div class="ob"><div class="sk" style="height:30px;width:50%"></div><div class="sk" style="height:120px;margin-top:20px"></div><div class="sk" style="height:120px;margin-top:14px"></div></div></main>
 </div>

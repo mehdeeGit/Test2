@@ -150,7 +150,7 @@
   const STATUS = { new: ['warn', 'New'], confirmed: ['ok', 'Confirmed'], declined: ['bad', 'Declined'], done: ['', 'Done'], noshow: ['bad', 'No-show'], cancelled: ['', 'Cancelled'] };
   const chip = (r) => { const s = STATUS[r.status] || ['', r.status]; return '<span class="chip ' + s[0] + '">' + esc(t(s[1])) + '</span>'; };
   const when = (r) => '<div class="when">' + esc(B.fmtTime(r.at, p.tz)) + '<small>' + esc(z(r.at).iso === todayIso() ? t('Today') : B.fmtDate(r.at, { weekday: 'short', day: 'numeric', month: 'short' }, p.tz)) + '</small></div>';
-  const row = (r) => '<button class="li req" data-act="open" data-id="' + r.id + '">' + when(r) + '<div class="grow"><div class="t ell"><bdi>' + esc(r.name) + '</bdi></div><div class="s ell">' + esc(t(r.svcName)) + (p.staff.length > 1 ? ' · ' + esc(r.staffName) : '') + ' · ' + esc(M.dur(r.min)) + '</div></div>' + chip(r) + '</button>';
+  const row = (r) => '<button class="li req" data-act="open" data-id="' + r.id + '">' + when(r) + '<div class="grow"><div class="t ell" dir="auto">' + esc(r.name) + '</div><div class="s ell">' + esc(t(r.svcName)) + (p.staff.length > 1 ? ' · ' + esc(r.staffName) : '') + ' · ' + esc(M.dur(r.min)) + '</div></div>' + chip(r) + '</button>';
   const bookings = () => items.filter((r) => r.type === 'booking');
   const link = () => M.bookingUrl(acct.slug);
   const isPro = () => plan === 'pro';
@@ -392,7 +392,7 @@
     let h = '<div class="sec" style="margin-top:0"><h2>' + esc(t('Families')) + ' · ' + clients.length + '</h2><button class="btn sm" data-act="cFam" data-id="">' + B.icon('plus') + esc(t('Add a family')) + '</button></div>';
     if (!clients.length) return h + '<div class="card empty"><div class="e">👪</div><h3>' + esc(t('No families yet')) + '</h3><p class="small">' + esc(t('Add a family, then book their weekly sessions.')) + '</p></div>';
     return h + '<div class="card" style="padding:0;overflow:hidden">' + clients.map((c) => { const nx = sessions().filter((r) => r.client === c.id && live(r) && r.at > now).sort((a, b) => a.at - b.at)[0];
-      return '<button class="li" data-act="cFam" data-id="' + c.id + '"><div class="ic" aria-hidden="true">' + esc((c.child || '?').slice(0, 1).toUpperCase()) + '</div><div class="grow"><div class="t ell"><bdi>' + esc(c.child) + '</bdi></div><div class="s ell"><bdi>' + esc(c.guardian) + '</bdi> · <span dir="ltr">' + esc(B.prettyPhone(c.phone)) + '</span></div></div><span class="small mute">' + (nx ? esc(t('Next: {0}', B.fmtDate(nx.at, null, p.tz))) : esc(t('No sessions booked'))) + '</span></button>'; }).join('') + '</div>' +
+      return '<button class="li" data-act="cFam" data-id="' + c.id + '"><div class="ic" aria-hidden="true">' + esc((c.child || '?').slice(0, 1).toUpperCase()) + '</div><div class="grow"><div class="t ell" dir="auto">' + esc(c.child) + '</div><div class="s ell"><bdi>' + esc(c.guardian) + '</bdi> · <span dir="ltr">' + esc(B.prettyPhone(c.phone)) + '</span></div></div><span class="small mute">' + (nx ? esc(t('Next: {0}', B.fmtDate(nx.at, null, p.tz))) : esc(t('No sessions booked'))) + '</span></button>'; }).join('') + '</div>' +
       '<p class="small mute" style="margin-top:12px">' + esc(t('A family is deleted with all its sessions 180 days after its last session. You can delete one sooner at any time.')) + ' ' + esc(t('If Mawid Care is switched off, all its families, sessions and notes are deleted after 90 days.')) + '</p>';
   }
   function cAttendance() {

@@ -32,7 +32,7 @@ window.OS = window.OS || {};
   };
   OS.toCents = (str) => Math.round(parseFloat(String(str).replace(',', '.')) * 100) || 0;
 
-  OS.locale = () => ({ en: 'en-GB', ar: 'ar', fr: 'fr-FR', es: 'es-ES' }[OS.lang || 'en']);
+  OS.locale = () => ({ en: 'en-GB', ar: 'ar-u-nu-latn', fr: 'fr-FR', es: 'es-ES' }[OS.lang || 'en']); // western digits in Arabic on every phone (Android Chrome otherwise mixes ٠-٩ with the app's 0-9)
   OS.fmtDate = (ms, opt) => new Date(ms).toLocaleDateString(OS.locale(), opt || { weekday: 'short', day: 'numeric', month: 'short' });
   OS.fmtTime = (ms) => new Date(ms).toLocaleTimeString(OS.locale(), { hour: '2-digit', minute: '2-digit' });
   OS.fmtWhen = (ms) => OS.fmtDate(ms) + ' · ' + OS.fmtTime(ms);
@@ -684,6 +684,7 @@ pts|نقاط|pts|pts
   RAW.trim().split('\n').forEach((line) => { const [en, ar, fr, es] = line.split('|'); DICT[en] = { ar, fr, es }; });
   OS.LANGS = [['en', 'English'], ['ar', 'العربية'], ['fr', 'Français'], ['es', 'Español']];
   OS.lang = OS.lsGet ? OS.lsGet('omnisports.lang', null) || (navigator.language || 'en').slice(0, 2) : 'en';
+  try { const q = new URLSearchParams(location.search).get('lang'); if (['en', 'ar', 'fr', 'es'].includes(q)) { OS.lang = q; if (OS.lsSet) OS.lsSet('omnisports.lang', q); } } catch (e) {} // a page link with ?lang=ar opens the app (and its sign-in screen) in that language
   if (!['en', 'ar', 'fr', 'es'].includes(OS.lang)) OS.lang = 'en';
   OS.t = (s) => {
     if (OS.lang === 'en' || s == null) return s;
@@ -3147,7 +3148,7 @@ pts|نقاط|pts|pts
   const dot = (c) => '<i style="width:10px;height:10px;border-radius:3px;background:' + c + ';display:inline-block;flex:none"></i>';
   OS.tourName = (x, v) => {
     if (v == null) return '<span class="muted">TBD</span>';
-    if (isPair(v)) return '<span class="ell">' + v.map((i) => esc(x.teams[i].n)).join(' & ') + '</span>';
+    if (isPair(v)) return '<span class="ell pair"><span class="p1"><bdi>' + esc(x.teams[v[0]].n) + '</bdi></span><span class="p2"><span class="amp">&amp;</span> <bdi>' + esc(x.teams[v[1]].n) + '</bdi></span></span>';
     return '<span class="row" style="gap:6px;display:inline-flex;min-width:0">' + dot(x.teams[v].c) + '<span class="ell">' + esc(x.teams[v].n) + '</span></span>';
   };
   function gameRow(x, gm, admin) {
