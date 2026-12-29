@@ -47,17 +47,35 @@ table.att{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
 .consent{align-items:flex-start;padding:10px 12px;border-radius:14px;background:var(--bg2);margin-top:6px}.consent input{margin-top:2px}
 .li .ic{font-weight:600}
 @media (max-width:380px){.attb .btn{padding:0 10px}}
+/* phones with real data: long names, notes and prices stay whole and in order */
+.brand b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:15px}.brand small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}html[dir=rtl] #bname{text-align:right}
+@media (max-width:419px){.top{gap:8px}#topR{display:flex;align-items:center;gap:6px;flex:none}#topR .lang{width:6.6em;font-size:13px;padding-inline:6px}#topR .btn.sm{padding:0 12px}.brand{gap:8px}.brand .mk{width:32px;height:32px}.brand b{font-size:14px}}
+@media (max-width:339px){.brand .mk{display:none}}
+.t[dir=auto]{text-align:left}html[dir=rtl] .t[dir=auto]{text-align:right}
+html[dir=rtl] #main .li .ell:not([dir]){unicode-bidi:plaintext;text-align:right}
+.chip,.when{white-space:nowrap}
+#main .li{flex-wrap:wrap;row-gap:6px}
+#main .li>.grow{flex:999 1 7.5em}
+#main .li>.grow+*{margin-inline-start:auto}
+#main .li .grow>.s:not(.ell){display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+#main .b>bdi+span[dir=ltr]{display:table;font-weight:500}
+#main .btn,#sheet .btn{white-space:normal;text-align:center;line-height:1.25;padding-block:8px}
+.btns>.btn.wa{flex:1.6}
+#calDays .pill{display:inline-flex;align-items:center;justify-content:center;gap:1px;border-radius:18px;padding:6px 10px}#calDays .pill small{font-size:11.5px;font-weight:600;opacity:.8}
+html[dir=rtl] input.in:not([dir]),html[dir=rtl] textarea.in:not([dir]){unicode-bidi:plaintext}
+.nav button>span{overflow-wrap:normal;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:379px){.nav button{font-size:10.5px}}
 </style>
 </head>
 <body>
 <div class="shell" id="shell">
-  <header class="top"><a class="brand" href="/solutions/business/mawid/"><span class="mk" id="mk">🗓️</span><span class="grow"><b id="bname">Mawid</b><small id="bsub">Appointments on WhatsApp</small></span></a><span id="topR"></span></header>
+  <header class="top"><a class="brand" href="/solutions/business/mawid/"><span class="mk" id="mk">🗓️</span><span class="grow"><b id="bname" dir="auto">Mawid</b><small id="bsub">Appointments on WhatsApp</small></span></a><span id="topR"></span></header>
   <nav class="nav" id="nav" hidden></nav>
   <main class="main" id="main"><div class="ob"><div class="sk" style="height:30px;width:50%"></div><div class="sk" style="height:120px;margin-top:20px"></div><div class="sk" style="height:120px;margin-top:14px"></div></div></main>
 </div>
 <script src="/solutions/business/shared/biz.js?v=8"></script>
 <script src="/solutions/business/shared/qr.js?v=1"></script>
 <script src="/solutions/business/mawid/core.js?v=2"></script>
-<script src="/solutions/business/mawid/app/app.js?v=6"></script>
+<script src="/solutions/business/mawid/app/app.js?v=7"></script>
 </body>
 </html>

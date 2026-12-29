@@ -24,13 +24,14 @@
 .docs-filter .in{max-width:260px}
 /* phones with real data: long names and big amounts stay whole and in order */
 .brand b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:15px}html[dir=rtl] #bname{text-align:right}
-@media (max-width:379px){.brand b{display:block;white-space:nowrap;text-overflow:ellipsis}}
+@media (max-width:419px){.top{gap:8px}#topR{display:flex;align-items:center;gap:6px;flex:none}#topR .lang{width:6.6em;font-size:13px;padding-inline:6px}#topR .btn.sm{padding:0 12px}.brand{gap:8px}.brand .mk{width:32px;height:32px}.brand b{font-size:14px}}
+@media (max-width:339px){.brand .mk{display:none}}
 .t[dir=auto]{text-align:left}html[dir=rtl] .t[dir=auto]{text-align:right}
 .no{unicode-bidi:isolate;white-space:nowrap}.nw{white-space:nowrap}
 .num,.chip{white-space:nowrap}
 #main .btn{white-space:normal;text-align:center;line-height:1.25;padding-block:8px}
 #main .li{flex-wrap:wrap;row-gap:6px}
-#main .li>.grow{flex:999 1 8.5em}
+#main .li>.grow{flex:999 1 7.5em}
 #main .li>.grow+*{margin-inline-start:auto}
 .doc-row>div:last-child{text-align:end}
 html[dir=rtl] input.in:not([dir]),html[dir=rtl] textarea.in:not([dir]){unicode-bidi:plaintext}
@@ -40,7 +41,6 @@ html[dir=rtl] input.in:not([dir]),html[dir=rtl] textarea.in:not([dir]){unicode-b
   .stats .stat{padding:12px 16px}
   .stats .stat b{font-size:21px;overflow:visible}
   #main h1{font-size:25px}
-  #topR .lang{max-width:7.2em}
 }
 @media (max-width:560px){
   .acts{display:grid!important;align-items:stretch!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
