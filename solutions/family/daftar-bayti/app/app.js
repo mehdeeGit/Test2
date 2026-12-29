@@ -43,6 +43,7 @@
   const KINDS = { car: '🚗', home: '🏠', other: '📦' };
   const COLOURS = ['#9A3412', '#1D4ED8', '#047857', '#7C3AED', '#BE185D', '#0E7490', '#4D7C0F', '#52525B'];
   const COUNTRIES = ['QA', 'SA', 'AE', 'KW', 'BH', 'OM'];
+  const CNAME = { QA: 'Qatar', SA: 'Saudi Arabia', AE: 'United Arab Emirates', KW: 'Kuwait', BH: 'Bahrain', OM: 'Oman' }; // English names (the English app showed 'country_QA')
 
   /* ---------- dates (calendar days, no time zone surprises: everything is a plain YYYY-MM-DD) ---------- */
   const today = () => { const d = new Date(); return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); };
@@ -224,7 +225,7 @@
       '<form id="bf"><label class="f"><span>' + esc(t('Passphrase (optional, to lock the file)')) + '</span><input class="in" type="password" name="p" autocomplete="new-password" minlength="6"></label><button class="btn p block">' + B.icon('down') + esc(t('Save a backup file')) + '</button></form>' +
       '<label class="btn block" style="margin-top:10px">' + B.icon('file') + esc(t('Open a backup file')) + '<input type="file" id="restore" accept="application/json,.json" class="vh"></label></div>' +
       '<div class="card"><h2>' + esc(t('Language and country')) + '</h2><label class="f" style="margin-top:12px"><span>' + esc(t('Language')) + '</span><select class="in" id="lang">' + [['en', 'English'], ['ar', 'العربية'], ['fr', 'Français']].map(([v, l]) => '<option value="' + v + '" lang="' + v + '"' + (v === B.lang ? ' selected' : '') + '>' + l + '</option>').join('') + '</select></label>' +
-      '<label class="f"><span>' + esc(t('Country')) + '</span><select class="in" id="country">' + COUNTRIES.map((c) => '<option value="' + c + '"' + (c === S.settings.country ? ' selected' : '') + '>' + esc(t('country_' + c)) + '</option>').join('') + '</select></label>' +
+      '<label class="f"><span>' + esc(t('Country')) + '</span><select class="in" id="country">' + COUNTRIES.map((c) => '<option value="' + c + '"' + (c === S.settings.country ? ' selected' : '') + '>' + esc(t(CNAME[c])) + '</option>').join('') + '</select></label>' +
       (S.settings.country !== 'QA' ? '<p class="small mute">' + esc(t('The season pack works across the Gulf. The car and document guidance is written for Qatar for now.')) + '</p>' : '') + '</div>' +
       '<div class="card"><h2>🔒 ' + esc(t('Privacy')) + '</h2><p class="small" style="margin:6px 0 0">' + esc(t('Daftar Bayti keeps your notebook in this browser only. Nothing is sent to Auress Labs or anyone else, there is no tracking, and your AuressLabs account never receives your notebook. We do not process your personal data.')) + '</p>' +
       '<div class="rule"><b>' + esc(t('Guidance, not official rules')) + '</b><p class="small">' + esc(t('The tips and checklists come from public guides. Rules, fees and grace periods change: always check with the official source, such as the Metrash app or the Ministry of Interior. Daftar Bayti is not linked to any government body.')) + '</p><p class="small mute">' + esc(t('Last reviewed: {0}', fmt(REVIEWED))) + '</p></div>' +
@@ -465,12 +466,12 @@ Open a backup file|افتح ملف نسخة احتياطية|Ouvrir une sauvegar
 Language and country|اللغة والدولة|Langue et pays
 Language|اللغة|Langue
 Country|الدولة|Pays
-country_QA|قطر|Qatar
-country_SA|السعودية|Arabie saoudite
-country_AE|الإمارات|Émirats arabes unis
-country_KW|الكويت|Koweït
-country_BH|البحرين|Bahreïn
-country_OM|عُمان|Oman
+Qatar|قطر|Qatar
+Saudi Arabia|السعودية|Arabie saoudite
+United Arab Emirates|الإمارات|Émirats arabes unis
+Kuwait|الكويت|Koweït
+Bahrain|البحرين|Bahreïn
+Oman|عُمان|Oman
 The season pack works across the Gulf. The car and document guidance is written for Qatar for now.|باقة المواسم تناسب كل دول الخليج. أما إرشادات السيارة والوثائق فمكتوبة لقطر حالياً.|Le pack saisons vaut pour tout le Golfe. Les conseils voiture et papiers sont écrits pour le Qatar pour l'instant.
 Privacy|الخصوصية|Confidentialité
 Daftar Bayti keeps your notebook in this browser only. Nothing is sent to Auress Labs or anyone else, there is no tracking, and your AuressLabs account never receives your notebook. We do not process your personal data.|يحفظ دفتر بيتي دفترك في هذا المتصفح فقط. لا يُرسل شيء إلى Auress Labs ولا إلى غيرها، ولا يوجد حساب ولا تتبّع. نحن لا نعالج بياناتك الشخصية.|Daftar Bayti garde votre carnet dans ce navigateur uniquement. Rien n'est envoyé à Auress Labs ni à personne, sans suivi, et votre compte AuressLabs ne reçoit jamais votre carnet. Nous ne traitons pas vos données personnelles.

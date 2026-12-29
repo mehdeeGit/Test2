@@ -48,8 +48,12 @@ legend{font-size:13px;font-weight:600;color:var(--mute);margin:0 0 6px;padding:0
 .foot a{display:inline-flex;align-items:center;min-height:48px;padding:0 6px}
 details.done-list summary{min-height:48px;display:flex;align-items:center;cursor:pointer;font-weight:600}
 .notice{margin-top:14px}
-.grid2{display:grid;gap:14px}
+.grid2{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
 @media (min-width:900px){.grid2{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}.grid2>.card+.card{margin-top:0}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}.btn:active{transform:none}}
 @media print{.nav,.top,.btns,.skip{display:none!important}.main{padding:0}}
 .picks{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}.picks .btn{justify-content:flex-start;white-space:normal;text-align:start;line-height:1.25;padding:8px 14px}
+/* v4 polish: a card heading and its button share the line when they fit, and the button goes under the heading when they don't (French at 320 px) */
+.card>.row.between{flex-wrap:wrap;row-gap:8px}.card>.row.between>h2{min-width:0}
+/* a name in the other script lines up with the line under it, not with the far edge of the row */
+[dir=ltr] .li .t[dir=auto]{text-align:left}[dir=rtl] .li .t[dir=auto]{text-align:right}
