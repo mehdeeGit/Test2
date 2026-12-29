@@ -377,7 +377,7 @@
 
   // ---------------- family screens ----------------
   function langButtons() {
-    return ['ar', 'en', 'fr'].map(function (l) { return '<button type="button" data-a="clang" data-v="' + l + '" lang="' + l + '" aria-pressed="' + (S.clang === l) + '">' + (l === 'ar' ? 'ع' : l.toUpperCase()) + '<span class="sr"> ' + T[l].langName[l] + '</span></button>'; }).join('');
+    return ['ar', 'en', 'fr'].map(function (l) { return '<button type="button" data-a="clang" data-v="' + l + '" data-k="cl-' + l + '" lang="' + l + '" aria-pressed="' + (S.clang === l) + '">' + (l === 'ar' ? 'ع' : l.toUpperCase()) + '<span class="sr"> ' + T[l].langName[l] + '</span></button>'; }).join('');
   }
   function shell(title, body) {
     return '<div class="fam-top"><h1>' + esc(title) + '</h1><div class="lang" role="group" aria-label="Language · اللغة · Langue">' + langButtons() + '</div></div>' + body;

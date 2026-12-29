@@ -136,7 +136,19 @@ textarea.in{min-height:96px;resize:vertical}
 a:focus-visible,button:focus-visible,summary:focus-visible,select:focus-visible,[tabindex]:focus-visible,.sw input:focus-visible{outline:3px solid var(--acc-t);outline-offset:2px}
 .vh{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 
-/* phone bottom bar: every tab keeps a 48px target even with six tabs on a 320px screen; long labels are cut, not the target */
-@media (max-width:899px){.nav button{min-width:48px;padding-inline:2px}.nav button>span{max-width:100%;text-align:center;line-height:1.1;overflow-wrap:anywhere}}
+/* phone bottom bar: every tab keeps a 48px target even with six tabs on a 320px screen; a label is never split mid-word
+   ("Request / s"): it wraps only between words, on up to two lines, and a word too long for the tab ends in "…" (v10) */
+@media (max-width:899px){.nav button{min-width:48px;padding-inline:2px}.nav button>span{max-width:100%;text-align:center;line-height:1.15;overflow-wrap:normal;word-break:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;text-overflow:ellipsis}}
+@media (max-width:379px){:where(.nav:has(>button:nth-child(4))) button{font-size:12px}:where(.nav:has(>button:nth-child(5))) button{font-size:10.5px}}
 /* the sticky header stays readable over a coloured card or shadow scrolled under it (4.5:1 for its small subtitle) */
 .top{background:color-mix(in srgb,var(--bg) 95%,transparent)}
+/* phones with real data (v10, moved here from the per-app fixes of Mawid, Fatoora and Souq Link) */
+/* header: a long business name takes up to two lines, then "…", never one word a line; the subtitle the same; the
+   controls beside it (language, help, account) keep their size. Short names look as before. */
+.brand>.grow{min-width:0}
+.brand b,.brand small{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:break-word}
+.brand b{line-height:1.28} /* room for Arabic marks above and below, which a cut-off box would clip */
+.top>.brand~*{flex:none}
+/* big amounts ("QAR 4,944,000.50") are sized to their card and shown whole, never cut to "QAR 4,944,…" */
+.stat{min-width:0;container-type:inline-size}
+.stat b{font-size:clamp(14px,12cqi,26px);white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:normal}

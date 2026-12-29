@@ -233,3 +233,5 @@ dialog::backdrop{background:rgba(10,12,14,.55)}
 .mylib figure{min-width:0;grid-template-rows:auto 1fr auto;align-content:start}
 .mylib figcaption{max-width:100%;min-width:0;overflow-wrap:anywhere;hyphens:auto;-webkit-hyphens:auto;align-self:center}
 .mylib figure .btn{align-self:end;min-width:48px}
+/* keyboard focus on a file picker hidden inside a button-like label shows on the label (WCAG 2.4.7) */
+label:has(>input.sr:focus-visible){outline:3px solid var(--focus);outline-offset:3px}

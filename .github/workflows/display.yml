@@ -1,0 +1,68 @@
+# Display check for the apps (tools/check-display.mjs) and the cache-bust check (tools/check-cachebust.mjs).
+# Runs on pull requests and on pushes to main that touch the apps or the files they share. Free: Actions minutes are
+# unlimited on this public repo. No secrets, no network calls from the pages (every request to another site is blocked),
+# a local static server only. Uses the Chrome already installed on GitHub's Ubuntu runners, so nothing big is downloaded.
+name: Display check
+on:
+  pull_request:
+    paths:
+      - 'solutions/**'
+      - 'fonts/**'
+      - 'tools/check-display.mjs'
+      - 'tools/check-cachebust.mjs'
+      - '.github/workflows/display.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'solutions/**'
+      - 'fonts/**'
+      - 'tools/check-display.mjs'
+      - 'tools/check-cachebust.mjs'
+      - '.github/workflows/display.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: display-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  cachebust:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Changed files have new ?v= numbers and service worker cache names
+        env:
+          BEFORE: ${{ github.event.before }}
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          base="${PR_BASE:-$BEFORE}"
+          if [ -z "$base" ] || ! git cat-file -e "$base^{commit}" 2>/dev/null; then base="HEAD~1"; fi
+          node tools/check-cachebust.mjs "$base"
+  display:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install the Playwright driver (no browser download)
+        run: npm install --no-save --no-package-lock --no-audit --no-fund playwright-core@1.63.0
+      - name: The check still finds problems (self-test)
+        run: CHROME_PATH="$(command -v google-chrome || command -v chromium)" node tools/check-display.mjs --selftest
+      - name: Every app at 320 and 360 px in English, Arabic and French
+        run: CHROME_PATH="$(command -v google-chrome || command -v chromium)" node tools/check-display.mjs --shots display-shots
+      - name: Screenshots of failing screens
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: display-shots
+          path: display-shots
+          if-no-files-found: ignore
+          retention-days: 7

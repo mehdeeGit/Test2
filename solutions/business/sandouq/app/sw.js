@@ -1,6 +1,6 @@
 /* Sandouq service worker: the app opens without a connection after the first visit (the same pattern as Sawti and Jadwali).
    It only caches the app's own files. Log-in calls to the account server are never cached, and no sales figures pass through here. */
-const CACHE = 'sandouq-17';
+const CACHE = 'sandouq-18';
 const SHELL = ['./', 'app.css?v=5', 'app.js?v=11', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', '../icon.svg', '/solutions/business/shared/gate.css?v=5', '/solutions/business/shared/gate.js?v=5'];
 // the two Readex Pro files (served for the whole site from /fonts/, named by their content): kept for offline use; a font that
 // cannot be fetched never stops the install, the app then draws in the phone's own font

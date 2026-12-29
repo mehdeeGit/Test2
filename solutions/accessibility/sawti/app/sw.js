@@ -1,8 +1,8 @@
 /* Sawti service worker: the whole app works offline after the first visit (the same pattern as Jadwali).
    Versioned files (?v=) and icons come from the phone's copy first; the page opens from the copy at once and
    refreshes in the background. Nothing the family records or types is ever sent anywhere: this only caches the app's own files. */
-const CACHE = 'sawti-13';
-const SHELL = ['./', 'boot.js?v=1', 'app.css?v=5', 'pics.js?v=1', 'words.js?v=1', 'app.js?v=6', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', '../icon.svg', '/solutions/business/shared/gate.css?v=5', '/solutions/business/shared/gate.js?v=5'];
+const CACHE = 'sawti-14';
+const SHELL = ['./', 'boot.js?v=1', 'app.css?v=6', 'pics.js?v=1', 'words.js?v=1', 'app.js?v=6', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', '../icon.svg', '/solutions/business/shared/gate.css?v=5', '/solutions/business/shared/gate.js?v=5'];
 // the two Readex Pro files (served for the whole site from /fonts/, named by their content): kept for offline use; a font that
 // cannot be fetched never stops the install, the app then draws in the phone's own font
 const FONTS = ['/fonts/readex-pro-latin-7074eeb9.woff2', '/fonts/readex-pro-arabic-b5815b71.woff2'];

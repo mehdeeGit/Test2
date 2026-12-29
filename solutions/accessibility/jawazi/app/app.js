@@ -254,7 +254,7 @@
     h += '<div class="row end2"><button type="button" class="btn" data-act="qr" data-id="' + p.id + '">' + I.qr + esc(t('qrPrint')) + '</button><a class="btn" href="#edit/' + p.id + '">' + I.edit + esc(t('edit')) + '</a></div>';
     return h;
   }
-  function seg(name, opts, cur) { return '<div class="seg" role="group" aria-label="' + esc(t(name)) + '">' + opts.map(function (o) { return '<button type="button" class="chip" data-act="set" data-n="' + name + '" data-v="' + o[0] + '" aria-pressed="' + (String(cur) === String(o[0])) + '">' + esc(o[1]) + '</button>'; }).join('') + '</div>'; }
+  function seg(name, opts, cur) { return '<div class="seg" role="group" aria-label="' + esc(t(name)) + '">' + opts.map(function (o) { return '<button type="button" class="chip" data-act="set" data-n="' + name + '" data-v="' + o[0] + '" data-k="set-' + name + '-' + o[0] + '" aria-pressed="' + (String(cur) === String(o[0])) + '">' + esc(o[1]) + '</button>'; }).join('') + '</div>'; }
   function vSettings() {
     return '<div class="hd"><h1 id="h" tabindex="-1">' + esc(t('settings')) + '</h1></div><div class="set">'
       + '<section class="card"><h2>' + esc(t('langL')) + '</h2>' + seg('langL', [['ar', 'العربية'], ['en', 'English'], ['fr', 'Français']], S.lang) + '</section>'
@@ -456,7 +456,7 @@
 
   // ---------------- start ----------------
   document.getElementById('langs').innerHTML = [['ar', 'ع', 'العربية'], ['en', 'EN', 'English'], ['fr', 'FR', 'Français']].map(function (l) {
-    return '<button type="button" data-act="lang" data-v="' + l[0] + '" lang="' + l[0] + '" aria-label="' + l[2] + '" aria-pressed="false">' + l[1] + '</button>';
+    return '<button type="button" data-act="lang" data-v="' + l[0] + '" lang="' + l[0] + '" aria-pressed="false">' + l[1] + '<span class="sr"> ' + l[2] + '</span></button>';
   }).join('');
   window.addEventListener('hashchange', go);
   matchMedia('(prefers-color-scheme: dark)').addEventListener && matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function () { apply(); });

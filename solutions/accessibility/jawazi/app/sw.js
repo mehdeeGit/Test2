@@ -1,9 +1,9 @@
 /* Jawazi service worker: the app and the reader page (v/) work offline after the first visit.
    It only keeps the app's own files. Passports never pass through here: they live in this browser's storage,
    and a QR link carries the passport after the #, which is never part of a request. */
-const CACHE = 'jawazi-10';
+const CACHE = 'jawazi-11';
 const QR = '/solutions/business/shared/qr.js?v=2';
-const SHELL = ['./', 'v/', 'boot.js?v=1', 'app.css?v=3', 'lz.js?v=1', 'jz.js?v=3', 'app.js?v=3', 'v/view.js?v=2', QR, 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', '../icon.svg', '/solutions/business/shared/gate.css?v=5', '/solutions/business/shared/gate.js?v=5'];
+const SHELL = ['./', 'v/', 'boot.js?v=1', 'app.css?v=3', 'lz.js?v=1', 'jz.js?v=3', 'app.js?v=4', 'v/view.js?v=2', QR, 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', '../icon.svg', '/solutions/business/shared/gate.css?v=5', '/solutions/business/shared/gate.js?v=5'];
 // the two Readex Pro files (served for the whole site from /fonts/, named by their content): kept for offline use; a font that
 // cannot be fetched never stops the install, the app then draws in the phone's own font
 const FONTS = ['/fonts/readex-pro-latin-7074eeb9.woff2', '/fonts/readex-pro-arabic-b5815b71.woff2'];

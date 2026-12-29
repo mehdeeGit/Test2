@@ -6,7 +6,7 @@
   'use strict';
   const LANGS = ['en', 'ar', 'fr'];
   const T = {
-    en: { title: 'Counter Talk', you: 'You', other: 'Other person', says: 'The other person says', typing: 'typing…', empty: 'Their words appear here, big.', type: 'Type here', show: 'Show', repeat: 'Repeat', clear: 'Clear', speak: 'Read aloud', phrases: 'Quick phrases', face: 'Face to face', size: 'Text size', sizeN: 'Text size {n} of 4', newc: 'New conversation', cleared: 'Cleared. Nothing was saved.', help: 'How it works', close: 'Close', lang: 'Language: English. Change', nothing: 'Nothing to repeat yet.',
+    en: { title: 'Counter Talk', you: 'You', other: 'Other person', says: 'The other person says', typing: 'typing…', empty: 'Their words appear here, big.', type: 'Type here', show: 'Show', repeat: 'Repeat', clear: 'Clear', speak: 'Read aloud', phrases: 'Quick phrases', face: 'Face to face', size: 'Text size', sizeN: 'Text size {n} of 4', newc: 'New conversation', cleared: 'Cleared. Nothing was saved.', help: 'How it works', close: 'Close', lang: 'Language: English, EN. Change', nothing: 'Nothing to repeat yet.',
       h1: 'Put the phone or tablet on the counter between you. Turn on Face to face and the top half turns to face the other person.',
       h2: 'Each person types in their own half. The words appear big on the other half while they type.',
       h3: 'Tap Show, or a quick phrase, to keep a message on screen. Repeat shows your last message again.',
@@ -26,7 +26,7 @@
       tts: 'القراءة بصوت تستخدم صوت جهازك إن وُجد، وهي اختيارية.',
       off: 'بعد الزيارة الأولى يعمل أيضًا دون إنترنت.',
       P: ['مرحبًا!', 'نعم', 'لا', 'شكرًا', 'لحظة من فضلك.', 'الرجاء الانتظار هنا.', 'هل يمكنك كتابتها مرة أخرى؟', 'لا أسمع جيدًا، لنكتب.', 'كم السعر؟', 'عندي حجز.', 'سيكون جاهزًا خلال دقائق.', 'هل يمكنني الدفع بالبطاقة؟'] },
-    fr: { title: 'Counter Talk', you: 'Vous', other: 'L’autre personne', says: 'L’autre personne dit', typing: 'écrit…', empty: 'Ses mots s’affichent ici, en grand.', type: 'Écrivez ici', show: 'Afficher', repeat: 'Répéter', clear: 'Effacer', speak: 'Lire à voix haute', phrases: 'Phrases rapides', face: 'Face à face', size: 'Taille du texte', sizeN: 'Taille du texte {n} sur 4', newc: 'Nouvelle conversation', cleared: 'Effacé. Rien n’a été enregistré.', help: 'Mode d’emploi', close: 'Fermer', lang: 'Langue : français. Changer', nothing: 'Rien à répéter pour l’instant.',
+    fr: { title: 'Counter Talk', you: 'Vous', other: 'L’autre personne', says: 'L’autre personne dit', typing: 'écrit…', empty: 'Ses mots s’affichent ici, en grand.', type: 'Écrivez ici', show: 'Afficher', repeat: 'Répéter', clear: 'Effacer', speak: 'Lire à voix haute', phrases: 'Phrases rapides', face: 'Face à face', size: 'Taille du texte', sizeN: 'Taille du texte {n} sur 4', newc: 'Nouvelle conversation', cleared: 'Effacé. Rien n’a été enregistré.', help: 'Mode d’emploi', close: 'Fermer', lang: 'Langue : français, FR. Changer', nothing: 'Rien à répéter pour l’instant.',
       h1: 'Posez le téléphone ou la tablette sur le comptoir entre vous. Activez Face à face : la moitié du haut se tourne vers l’autre personne.',
       h2: 'Chacun écrit dans sa moitié. Les mots s’affichent en grand de l’autre côté pendant la saisie.',
       h3: 'Touchez Afficher, ou une phrase rapide, pour garder le message à l’écran. Répéter réaffiche votre dernier message.',

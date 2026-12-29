@@ -825,7 +825,7 @@
 
   // ---------------- start ----------------
   document.getElementById('langs').innerHTML = [['ar', 'ع', 'العربية'], ['en', 'EN', 'English'], ['fr', 'FR', 'Français']].map(function (l) {
-    return '<button type="button" data-act="lang" data-v="' + l[0] + '" lang="' + l[0] + '" aria-label="' + l[2] + '" aria-pressed="false">' + l[1] + '</button>';
+    return '<button type="button" data-act="lang" data-v="' + l[0] + '" lang="' + l[0] + '" aria-pressed="false">' + l[1] + '<span class="sr"> ' + l[2] + '</span></button>';
   }).join('');
   window.addEventListener('hashchange', go);
   matchMedia('(prefers-color-scheme: dark)').addEventListener && matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function () { apply(); });

@@ -27,6 +27,9 @@
     signout: ['Signed out', '', 'sec'], signout_all: ['Signed out all devices', 'warn', 'sec'], pin_change: ['PIN changed', 'warn', 'sec'], pin_change_fail: ['PIN change refused: wrong current PIN', 'bad', 'sec'],
     setup: ['Sign-in set up from the admin device', 'warn', 'sec'], setup_refused: ['Set-up refused: no admin key', 'bad', 'sec'], reset: ['PIN reset from the admin device', 'warn', 'sec'], reset_refused: ['Reset refused: no admin key', 'bad', 'sec'],
     block_refused: ['Research refresh refused: no import key', 'bad', 'sec'],
+    passkey_added: ['Passkey added', 'warn', 'sec'], passkey_removed: ['Passkey removed', 'warn', 'sec'], passkey_fallback: ['Passkey setting changed', 'warn', 'sec'],
+    passkey_recovery: ['Recovery code used', 'warn', 'sec'], passkey_recovery_fail: ['Wrong recovery code', 'bad', 'sec'], passkey_counter: ['Passkey refused: counter went back (possible copy)', 'bad', 'sec'],
+    passkey_fail: ['Passkey sign-in refused', 'bad', 'sec'], passkey_add_fail: ['Passkey not added: wrong PIN', 'bad', 'sec'], passkey_pin_fail: ['Passkey change refused: wrong PIN', 'bad', 'sec'], passkey_paused: ['Passkey tries paused', 'bad', 'sec'],
     create: ['Created', 'ok', 'data'], update: ['Changed', '', 'data'], delete: ['Deleted', 'bad', 'data'], import: ['Imported', '', 'data'],
   };
   const COLL = { leads: 'Lead', ledger: 'Payment', log: 'Journal entry', ideas: 'Idea', content: 'Playbook', a11y: 'Accessibility app' };
@@ -62,6 +65,7 @@
     let j = {}; try { j = await r.json(); } catch (e) { /* empty body */ }
     if (!r.ok) { const e = new Error(j.error || 'error'); e.code = j.error || 'error'; e.status = r.status; e.data = j; if (r.status === 401 && j.error === 'signin' && signedIn) signedOut('Your session ended. Sign in again.');
       if (r.status === 401 && j.error === 'al_signin') { const was = signedIn; signedIn = false; D = null; AUD = null; clearTimeout(expTimer); acctView(was ? 'Your AuressLabs session ended. Sign in again.' : ''); }
+      if (r.status === 401 && j.error === 'passkey') { signedIn = false; D = null; AUD = null; clearTimeout(expTimer); closeDlg(); passkeyView(); }
       if (r.status === 403 && j.error === 'not_owner') { signedIn = false; D = null; AUD = null; clearTimeout(expTimer); notOwnerView(); }
       throw e; }
     return j;
@@ -77,12 +81,22 @@
     let st; try { st = await call('GET', 'status'); } catch (e) { if (e.code === 'al_signin' || e.code === 'not_owner') return; if (e.code === 'busy') return authShell('<h1>Too many checks</h1><p class="mute">Wait a few minutes, then reload the page.</p><button class="btn p block" data-act="reload">Try again</button>'); return authShell('<h1>Can’t reach the server</h1><p class="mute">Check your connection, then reload the page.</p><button class="btn p block" data-act="reload">Try again</button>'); }
     if (!st.setup) return adminKey() ? setupView() : notSetView();
     if (!st.signedIn) return signInView();
+    if (st.passkey) return passkeyView();
     await enter();
   }
   async function enter() {
-    try { D = await call('GET', 'data'); } catch (e) { if (e.code === 'al_signin' || e.code === 'not_owner') return; if (e.status === 401) return signInView(); return authShell('<h1>Something went wrong</h1><p class="mute">Reload the page to try again.</p><button class="btn p block" data-act="reload">Reload</button>'); }
+    try { D = await call('GET', 'data'); } catch (e) { if (e.code === 'al_signin' || e.code === 'not_owner' || e.code === 'passkey') return; if (e.status === 401) return signInView(); return authShell('<h1>Something went wrong</h1><p class="mute">Reload the page to try again.</p><button class="btn p block" data-act="reload">Reload</button>'); }
     signedIn = true; shell(); route();
     clearTimeout(expTimer); const left = D.me.exp - Date.now(); if (left > 0 && left < 2 ** 31) expTimer = setTimeout(() => signedOut('Your 12-hour session ended. Sign in again.'), left + 1000);
+  }
+  // Passkeys are set up (on Auress HQ): the PIN alone no longer opens Business admin. Sign in with the passkey on
+  // /company/hq/ (same session), then come back. The PIN plus the recovery code also works there.
+  function passkeyView() {
+    authShell(`<h1>Use your passkey</h1><p class="mute">You added a passkey, so Business admin needs it too. Open Auress HQ, tap <b>Use passkey</b> and confirm with your fingerprint, face or device PIN, then come back here.</p>
+      <a class="btn p block" href="/company/hq/">Open Auress HQ</a>
+      <button class="btn block sec" data-act="reload" type="button">I signed in, reload</button>
+      <p class="small mute">Lost your passkey? On Auress HQ, choose “Lost your passkey?” and use your PIN with your recovery code.</p>
+      <button class="btn block sec" data-act="logout" type="button">Sign out</button>`);
   }
   function signedOut(msg) { signedIn = false; D = null; AUD = null; clearTimeout(expTimer); signInView(msg); }
 

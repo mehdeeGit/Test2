@@ -241,3 +241,5 @@ dialog::backdrop{background:rgba(10,12,14,.55)}
 }
 .ptext{flex:1;min-width:0;overflow-wrap:anywhere}
 .foot a{line-height:24px;min-width:48px}
+/* keyboard focus on a file picker hidden inside a button-like label shows on the label (WCAG 2.4.7) */
+label:has(>input.sr:focus-visible){outline:3px solid var(--focus);outline-offset:3px}
