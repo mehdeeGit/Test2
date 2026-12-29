@@ -24,7 +24,7 @@
 .docs-filter .in{max-width:260px}
 /* phones with real data: long names and big amounts stay whole and in order */
 .brand b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:15px}html[dir=rtl] #bname{text-align:right}
-@media (max-width:419px){.top{gap:8px}#topR{display:flex;align-items:center;gap:6px;flex:none}#topR .lang{width:6.6em;font-size:13px;padding-inline:6px}#topR .btn.sm{padding:0 12px}.brand{gap:8px}.brand .mk{width:32px;height:32px}.brand b{font-size:14px}}
+@media (max-width:419px){.top{gap:8px}#topR{display:flex;align-items:center;gap:6px;flex:none}#topR .lang{width:7.1em;font-size:13px;padding-inline:6px}#topR .btn.sm{padding:0 12px}.brand{gap:8px}.brand .mk{width:32px;height:32px}.brand b{font-size:14px}}
 @media (max-width:339px){.brand .mk{display:none}}
 .t[dir=auto]{text-align:left}html[dir=rtl] .t[dir=auto]{text-align:right}
 .no{unicode-bidi:isolate;white-space:nowrap}.nw{white-space:nowrap}
@@ -47,6 +47,8 @@ html[dir=rtl] input.in:not([dir]),html[dir=rtl] textarea.in:not([dir]){unicode-b
   .acts .btn{width:100%;justify-content:center}
   .acts .btn.p,.acts .btn.wa,.acts .btn:last-child:nth-child(odd){grid-column:1/-1}
 }
+.nav button>span{overflow-wrap:normal;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:379px){.nav button{font-size:10.5px}}
 /* the A4 paper (always light, printed as is) */
 #paper .kv b,#paper .kv>span:last-child{white-space:nowrap}
 .paperwrap{overflow:hidden;padding:4px 0 20px}
