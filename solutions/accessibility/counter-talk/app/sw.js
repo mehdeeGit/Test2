@@ -1,8 +1,8 @@
 /* Counter Talk service worker: the whole app works offline after the first visit (the same pattern as Jadwali).
    Versioned files (?v=) and icons come from the phone's copy first; the page opens from the copy at once and
    refreshes in the background. Nothing anyone types is ever stored or sent: this only caches the app's own files. */
-const CACHE = 'ct-3';
-const SHELL = ['./', 'app.css?v=3', 'app.js?v=2', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', '../icon.svg'];
+const CACHE = 'ct-4';
+const SHELL = ['./', 'app.css?v=3', 'app.js?v=3', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', '../icon.svg'];
 // the two Readex Pro files (served for the whole site from /fonts/, named by their content): kept for offline use; a font that
 // cannot be fetched never stops the install, the app then draws in the phone's own font
 const FONTS = ['/fonts/readex-pro-latin-7074eeb9.woff2', '/fonts/readex-pro-arabic-b5815b71.woff2'];
