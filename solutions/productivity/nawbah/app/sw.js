@@ -1,6 +1,6 @@
 /* Nawbah service worker: the manager app opens at once after the first visit (the same pattern as Daftar Bayti and Sandouq).
    It caches only the app's own files and the shared kit, never an /api/ answer and never the team page. */
-const CACHE = 'nawbah-11';
+const CACHE = 'nawbah-12';
 const SHELL = ['./', '../nawbah.css?v=3', '../core.js?v=5', 'app.js?v=2', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', '../icon.svg', '/solutions/business/shared/biz.css?v=12', '/solutions/business/shared/biz.js?v=8', '/solutions/business/shared/qr.js?v=2', '/solutions/business/shared/gate.css?v=5', '/solutions/business/shared/gate.js?v=5'];
 // the two Readex Pro files (served for the whole site from /fonts/, named by their content): kept for offline use; a font that
 // cannot be fetched never stops the install, the app then draws in the phone's own font

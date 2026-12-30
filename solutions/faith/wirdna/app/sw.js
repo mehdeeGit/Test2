@@ -1,6 +1,6 @@
 /* Wirdna service worker: the organiser app opens at once, and offline, after the first visit (the same pattern as Nawbah and
    Daftar Bayti). It caches only the app's own files and the shared kit. Wirdna has no API, so nothing else is ever fetched. */
-const CACHE = 'wirdna-7';
+const CACHE = 'wirdna-8';
 const SHELL = ['./', '../wirdna.css?v=3', '../data/parts.js?v=1', '../core.js?v=3', '../words.js?v=1', 'app.js?v=2', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', '../icon.svg', '/solutions/business/shared/biz.css?v=12', '/solutions/business/shared/biz.js?v=8', '/solutions/business/shared/qr.js?v=2'];
 // the two Readex Pro files (served for the whole site from /fonts/, named by their content): kept for offline use; a font that
 // cannot be fetched never stops the install, the app then draws in the phone's own font
