@@ -20,7 +20,7 @@ const C = {
     desc: 'Himma (همّة) helps students in Algeria revise for the BEM and the Bac: find past papers on their official sources, plan your revision, get reminders and join your teacher\'s class. Free, with a free AuressLabs account.',
     skip: 'Skip to content', xEdu: 'Education', crumbT: 'Himma',
     kick: 'Education · Algeria', h1: 'Revise with <em>Himma</em>', l1: 'Find past BEM and Bac papers in seconds, plan your revision day by day, and work with your teacher\'s class. In Arabic, French and English.',
-    open: 'Open Himma', browse: 'Browse papers without an account', free: 'Free. Sign in with your free AuressLabs account to start.',
+    open: 'Open Himma', browse: 'Browse papers without an account', cal9: 'School holidays 2026-2027', ex9: 'Exam calendar 2027', free: 'Free. Sign in with your free AuressLabs account to start.',
     whatH: 'What Himma does',
     c1h: 'Find past papers fast', c1p: 'Search by subject, topic or year, in Arabic, French, English or Darija. Each paper opens on its official source.',
     c2h: 'A plan for your exam date', c2p: 'Pick your exam and the days you can study. Himma suggests a pace and you can add it to your calendar.',
@@ -50,7 +50,7 @@ const C = {
     desc: 'همّة يساعد التلاميذ في الجزائر على التحضير لشهادة التعليم المتوسط والبكالوريا: ابحث عن مواضيع السنوات الماضية في مصادرها الرسمية، ونظّم مراجعتك، واحصل على تذكيرات، وانضم إلى قسم أستاذك. مجاني، بحساب AuressLabs مجاني.',
     skip: 'انتقل إلى المحتوى', xEdu: 'التعليم', crumbT: 'همّة',
     kick: 'التعليم · الجزائر', h1: 'راجع مع <em>همّة</em>', l1: 'اعثر على مواضيع شهادة التعليم المتوسط والبكالوريا في ثوانٍ، ونظّم مراجعتك يومًا بيوم، واعمل مع قسم أستاذك. بالعربية والفرنسية والإنجليزية.',
-    open: 'افتح همّة', browse: 'تصفّح المواضيع بدون حساب', free: 'مجاني. سجّل الدخول بحساب AuressLabs المجاني لتبدأ.',
+    open: 'افتح همّة', browse: 'تصفّح المواضيع بدون حساب', cal9: 'العطل المدرسية 2026-2027', ex9: 'رزنامة الامتحانات 2027', free: 'مجاني. سجّل الدخول بحساب AuressLabs المجاني لتبدأ.',
     whatH: 'ماذا يفعل همّة',
     c1h: 'اعثر على المواضيع بسرعة', c1p: 'ابحث حسب المادة أو المحور أو السنة، بالعربية أو الفرنسية أو الإنجليزية أو الدارجة. كل موضوع يُفتح في مصدره الرسمي.',
     c2h: 'خطة حتى يوم امتحانك', c2p: 'اختر امتحانك والأيام التي تستطيع فيها المراجعة. يقترح همّة وتيرة، ويمكنك إضافتها إلى تقويمك.',
@@ -80,7 +80,7 @@ const C = {
     desc: 'Himma (همّة) aide les élèves en Algérie à réviser le BEM et le Bac : trouvez les sujets des années passées sur leurs sources officielles, planifiez vos révisions, recevez des rappels et rejoignez la classe de votre professeur. Gratuit, avec un compte AuressLabs gratuit.',
     skip: 'Aller au contenu', xEdu: 'Éducation', crumbT: 'Himma',
     kick: 'Éducation · Algérie', h1: 'Révisez avec <em>Himma</em>', l1: 'Trouvez les sujets du BEM et du Bac en quelques secondes, planifiez vos révisions jour après jour et travaillez avec la classe de votre professeur. En arabe, en français et en anglais.',
-    open: 'Ouvrir Himma', browse: 'Voir les sujets sans compte', free: 'Gratuit. Connectez-vous avec votre compte AuressLabs gratuit pour commencer.',
+    open: 'Ouvrir Himma', browse: 'Voir les sujets sans compte', cal9: 'Vacances scolaires 2026-2027', ex9: 'Calendrier des examens 2027', free: 'Gratuit. Connectez-vous avec votre compte AuressLabs gratuit pour commencer.',
     whatH: 'Ce que fait Himma',
     c1h: 'Trouver les sujets vite', c1p: 'Cherchez par matière, chapitre ou année, en arabe, en français, en anglais ou en darija. Chaque sujet s’ouvre sur sa source officielle.',
     c2h: 'Un plan jusqu’à l’examen', c2p: 'Choisissez votre examen et vos jours de révision. Himma propose un rythme, que vous pouvez ajouter à votre agenda.',
@@ -129,6 +129,9 @@ const P = { // 24px line icons, drawn for this page
 };
 const ic = (n, c = 'i') => `<svg class="${c}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${P[n]}</svg>`;
 const s = (k, tag = 'span', attrs = '') => `<${tag}${attrs ? ' ' + attrs : ''} data-t="${k}">${esc(t[k])}</${tag}>`;
+// the Sources and disclaimer page in the app, linked under the privacy notice (each language opens its own page)
+const SRC = { en: ['?lang=en', 'Where Himma’s papers come from: sources and disclaimer'], ar: ['', 'من أين تأتي مواضيع همّة: المصادر وإخلاء المسؤولية'], fr: ['?lang=fr', 'D’où viennent les sujets de Himma : sources et avertissement'] };
+for (const L of ['en', 'ar', 'fr']) C[L].srcL = `<a class="more" href="/solutions/education/himma/sources/${SRC[L][0]}">${esc(SRC[L][1])}${ic('arrow', 'flip')}</a>`;
 const h = (k, tag, attrs = '') => `<${tag}${attrs ? ' ' + attrs : ''} data-t="${k}" data-h>${t[k]}</${tag}>`;
 const card = (n, k) => `<div class="c"><div class="ic2" aria-hidden="true">${ic(n)}</div><h3 data-t="${k}h">${esc(t[k + 'h'])}</h3><p data-t="${k}p">${esc(t[k + 'p'])}</p></div>`;
 const jsonld = { '@context': 'https://schema.org', '@graph': [
@@ -174,6 +177,7 @@ h1{font-size:clamp(34px,5.2vw,60px)}h2{font-size:clamp(26px,3.4vw,38px)}h1 em,h2
 @media(max-width:900px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.pair,.andr{grid-template-columns:1fr}}
 @media(max-width:620px){.andr>div{padding:22px}section{padding:44px 0}.hero{padding:32px 0 20px}.cards{grid-template-columns:1fr}.cta{padding:36px 24px;border-radius:24px}.c{padding:20px}.honest{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important;animation:none!important}}
+.cal9l{margin:12px 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:0 6px}.cal9l a{display:inline-flex;align-items:center;min-height:48px}
 </style>
 <script type="application/ld+json">${js(jsonld)}</script>
 </head><body><a class="skip" href="#main" data-t="skip">Skip to content</a>
@@ -182,6 +186,7 @@ ${HEADER}<main id="main" tabindex="-1">
 <div class="langs" role="group" aria-label="Language · اللغة · Langue"><a href="?lang=ar" data-l="ar" lang="ar" hreflang="ar">العربية</a><a href="?lang=en" data-l="en" lang="en" hreflang="en" aria-current="true">English</a><a href="?lang=fr" data-l="fr" lang="fr" hreflang="fr">Français</a></div>
 ${s('kick', 'span', 'class="k"')}${h('h1', 'h1')}${s('l1', 'p', 'class="l1"')}
 <div class="cr"><a class="btn bp" href="${APP}" data-t="open" data-app>${esc(t.open)}</a><a class="btn" href="${APP}dz/" data-t="browse">${esc(t.browse)}</a></div>
+<p class="cal9l"><a href="${APP}dz/calendar/" data-t="cal9">${esc(t.cal9)}</a> · <a href="${APP}dz/exams/" data-t="ex9">${esc(t.ex9)}</a></p>
 ${s('free', 'p', 'style="margin-top:14px;font-size:14px;color:var(--ink2)"')}
 <a class="jump" href="#android">${ic('phone')}${s('andJump')}</a></div></section>
 
@@ -205,7 +210,7 @@ ${s('andS4', 'p', 'style="margin:16px 0 0"')}
 
 <section style="padding-top:0"><div class="w faq">${s('faqH', 'h2')}
 ${[1, 2, 3, 4].map((i) => `<details><summary data-t="fq${i}">${esc(t['fq' + i])}</summary><p data-t="fa${i}">${esc(t['fa' + i])}</p></details>`).join('\n')}
-<p><a class="more" href="/privacy/himma/"><span data-t="privL">${esc(t.privL)}</span>${ic('arrow', 'flip')}</a></p></div></section>
+<p><a class="more" href="/privacy/himma/"><span data-t="privL">${esc(t.privL)}</span>${ic('arrow', 'flip')}</a></p>${h('srcL', 'p')}</div></section>
 
 <section style="padding-top:0"><div class="w"><div class="cta"><div>${s('ctaH', 'h2', 'style="margin:0"')}${s('ctaP', 'p', 'style="margin:8px 0 0"')}</div><a class="btn" href="${APP}" data-t="open" data-app>${esc(t.open)}</a></div></div></section>
 </main>${FOOTER}
