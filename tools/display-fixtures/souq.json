@@ -1,0 +1,173 @@
+{
+ "kind": "souq",
+ "name": "Karak Corner (Demo)",
+ "tagline": "A fictional café to try Souq Link. Nothing you order here is saved or sent.",
+ "type": "cafe",
+ "city": "Doha (demo)",
+ "address": "",
+ "phone": "",
+ "currency": "QAR",
+ "lang": "en",
+ "color": "#B45309",
+ "logo": "",
+ "cover": "",
+ "tz": "Asia/Qatar",
+ "instagram": "",
+ "maps": "",
+ "ct": {
+  "badge": false,
+  "phrases": []
+ },
+ "mode": "food",
+ "cats": [
+  "Drinks",
+  "Snacks",
+  "Sweets"
+ ],
+ "note": "This is a demo page by Auress Labs. The business, menu and prices are made up.",
+ "badge": false,
+ "pickup": true,
+ "delivery": true,
+ "dineIn": false,
+ "payLink": "",
+ "prep": 15,
+ "closed": false,
+ "fee": 1000,
+ "min": 2000,
+ "areas": "",
+ "items": [
+  {
+   "id": "karak",
+   "name": "Karak tea",
+   "desc": "Spiced milk tea.",
+   "price": 300,
+   "was": 0,
+   "cat": "Drinks",
+   "img": "",
+   "out": false,
+   "tag": "Popular",
+   "opts": [
+    {
+     "name": "Size",
+     "multi": false,
+     "req": true,
+     "ch": [
+      {
+       "n": "Regular",
+       "d": 0
+      },
+      {
+       "n": "Large",
+       "d": 200
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "saffron",
+   "name": "Saffron karak",
+   "desc": "With a pinch of saffron.",
+   "price": 500,
+   "was": 0,
+   "cat": "Drinks",
+   "img": "",
+   "out": false,
+   "tag": "",
+   "opts": []
+  },
+  {
+   "id": "lemon",
+   "name": "Lemon mint",
+   "desc": "Fresh, blended with ice.",
+   "price": 1200,
+   "was": 0,
+   "cat": "Drinks",
+   "img": "",
+   "out": false,
+   "tag": "",
+   "opts": []
+  },
+  {
+   "id": "chips",
+   "name": "Chips oman paratha",
+   "desc": "Paratha with cheese and crisps.",
+   "price": 800,
+   "was": 0,
+   "cat": "Snacks",
+   "img": "",
+   "out": false,
+   "tag": "",
+   "opts": [
+    {
+     "name": "Extras",
+     "multi": true,
+     "req": false,
+     "ch": [
+      {
+       "n": "Extra cheese",
+       "d": 200
+      },
+      {
+       "n": "Egg",
+       "d": 300
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "falafel",
+   "name": "Falafel wrap",
+   "desc": "Tahini, pickles, tomato.",
+   "price": 1000,
+   "was": 0,
+   "cat": "Snacks",
+   "img": "",
+   "out": false,
+   "tag": "",
+   "opts": []
+  },
+  {
+   "id": "luqaimat",
+   "name": "Luqaimat",
+   "desc": "Six pieces with date syrup.",
+   "price": 1500,
+   "was": 0,
+   "cat": "Sweets",
+   "img": "",
+   "out": false,
+   "tag": "",
+   "opts": []
+  },
+  {
+   "id": "kunafa",
+   "name": "Kunafa cup",
+   "desc": "Cream kunafa.",
+   "price": 1800,
+   "was": 2200,
+   "cat": "Sweets",
+   "img": "",
+   "out": false,
+   "tag": "",
+   "opts": []
+  },
+  {
+   "id": "cake",
+   "name": "Date cake slice",
+   "desc": "Sold out in this demo, to show how it looks.",
+   "price": 1400,
+   "was": 0,
+   "cat": "Sweets",
+   "img": "",
+   "out": true,
+   "tag": "",
+   "opts": []
+  }
+ ],
+ "slug": "ci-demo",
+ "created": 1797206400000,
+ "updated": 1797206400000,
+ "demo": true,
+ "plan": "pro"
+}

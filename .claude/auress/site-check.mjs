@@ -9,9 +9,33 @@ const bad = (m) => problems.push(m), note = (m) => notes.push(m);
 const seen = new Map(), queue = [['/', 'start']], assets = new Map();
 const norm = (href, base) => { try { const u = new URL(href, ORIGIN + base); if (u.host !== 'auresslabs.com' && u.host !== 'www.auresslabs.com') return null; return u.pathname + u.search; } catch { return null; } };
 async function get(p) { const t = Date.now(); try { const r = await fetch(ORIGIN + p, { redirect: 'follow', headers: { 'user-agent': 'auresslabs-site-check' } }); const ct = r.headers.get('content-type') || ''; const body = ct.includes('html') ? await r.text() : (await r.arrayBuffer(), ''); return { s: r.status, ct, body, ms: Date.now() - t, url: r.url }; } catch (e) { return { s: 0, err: e.message, ms: Date.now() - t }; } }
+// 0. robots.txt: the crawl never opens a Disallow path (the home page carries a hidden /_t/ honeypot link: following it gets
+// this check rate-limited). The group for our agent is used, else the * group; the longest matching rule wins (Allow on a
+// tie), with * and $ as in RFC 9309.
+const UA = 'auresslabs-site-check';
+function parseRobots(txt) {
+  const groups = []; let g = null, lastUA = false;
+  for (const raw of txt.split(/\r?\n/)) {
+    const line = raw.replace(/#.*/, '').trim(); const m = line.match(/^([A-Za-z-]+)\s*:\s*(.*)$/); if (!m) continue;
+    const k = m[1].toLowerCase(), v = m[2].trim();
+    if (k === 'user-agent') { if (!lastUA) groups.push(g = { agents: [], rules: [] }); g.agents.push(v.toLowerCase()); lastUA = true; continue; }
+    lastUA = false; if (!g || (k !== 'allow' && k !== 'disallow') || !v) continue;
+    const re = new RegExp('^' + v.replace(/[.+?^{}()|[\]\\]/g, '\\$&').replace(/\*/g, '.*').replace(/\\\$$|\$$/, '$'));
+    g.rules.push({ allow: k === 'allow', len: v.length, re, v });
+  }
+  const mine = groups.find((x) => x.agents.some((a) => a !== '*' && UA.startsWith(a))) || groups.find((x) => x.agents.includes('*'));
+  return mine ? mine.rules : [];
+}
+let rules = [];
+try { const r = await fetch(ORIGIN + '/robots.txt', { headers: { 'user-agent': UA } }); if (r.ok) rules = parseRobots(await r.text()); else note(`robots.txt → ${r.status}; crawling without it`); }
+catch (e) { note('robots.txt not read: ' + e.message); }
+const disallowed = (p) => { let best = null; for (const r of rules) if (r.re.test(p) && (!best || r.len > best.len || (r.len === best.len && r.allow))) best = r; return !!best && !best.allow; };
+const skipped = new Set();
+note(`robots.txt: ${rules.filter((r) => !r.allow).length} Disallow rules for ${UA} (${rules.filter((r) => !r.allow).map((r) => r.v).join(' ')})`);
 // 1. crawl pages and their assets
 while (queue.length && seen.size < MAX) {
   const [p, from] = queue.shift(); if (seen.has(p)) continue;
+  if (disallowed(p)) { skipped.add(p); continue; }
   const r = await get(p); seen.set(p, r.s);
   if (r.s !== 200) { bad(`Page ${p} → ${r.s || r.err} (linked from ${from})`); continue; }
   if (r.ms > 3000) bad(`Slow page ${p}: ${r.ms} ms`);
@@ -21,8 +45,9 @@ while (queue.length && seen.size < MAX) {
   for (const m of r.body.matchAll(/<a\b[^>]*href="([^"#]+)/gi)) { if (m[1].includes("'+")) continue; const q = norm(m[1], base); if (q && !seen.has(q) && !/\.(apk|zip|pdf)$/i.test(q)) queue.push([q, p]); }
   for (const m of r.body.matchAll(/<(?:script|img|link)\b[^>]*(?:src|href)="([^"#]+)/gi)) { if (m[1].includes("'+")) continue; const q = norm(m[1], base); if (q && /\.(js|css|png|jpe?g|webp|svg|ico|json|webmanifest)(\?|$)/i.test(q) && !assets.has(q)) assets.set(q, p); }
 }
-for (const [a, from] of assets) { const r = await get(a); if (r.s !== 200) bad(`Asset ${a} → ${r.s || r.err} (used on ${from})`); }
+for (const [a, from] of assets) { if (disallowed(a)) { skipped.add(a); continue; } const r = await get(a); if (r.s !== 200) bad(`Asset ${a} → ${r.s || r.err} (used on ${from})`); }
 note(`Crawled ${seen.size} pages and ${assets.size} assets${queue.length ? ` (stopped at ${MAX}; ${queue.length} links left)` : ''}`);
+if (skipped.size) note(`Skipped ${skipped.size} links that robots.txt disallows: ${[...skipped].slice(0, 5).join(', ')}${skipped.size > 5 ? ', …' : ''}`);
 // 2. API and app health
 for (const [p, code, want] of [['/api/biz/p/zz-health-check', 404, '"error"'], ['/solutions/omnisports/version.json', 200, 'version']]) { const r = await fetch(ORIGIN + p).catch(e => ({ status: 0, text: async () => e.message })); const t = await r.text(); if (r.status !== code || !t.includes(want)) bad(`API ${p} → ${r.status} ${t.slice(0, 80)}`); }
 // 3. TLS certificate

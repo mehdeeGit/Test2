@@ -545,7 +545,10 @@ footer.app a{color:var(--ink2)}
 
 /* phones: the header fits at 320 px, and the three counters read as rows instead of squeezed columns */
 @media (max-width:400px){.top{gap:4px;padding-inline:8px}.brand{padding-inline-end:0;min-width:48px;justify-content:center}.brand svg{width:30px;height:30px}}
-@media (max-width:379px){.top .brand{display:none}}
+/* under 380 px the logo (48 px) fits beside the language buttons, the theme button and either the profile button or the
+   account button, but not beside all of them (they need 358 px with every target at 48 px): it hides only then. A browser
+   without :has() keeps the old rule (logo hidden), so nothing can push the header sideways. */
+@media (max-width:379px){.top .brand{display:none}.top:not(:has(.prof)) .brand,.top:not(:has(.alg-acc)) .brand{display:flex}}
 @media (max-width:480px){.tiles{grid-template-columns:1fr;gap:8px}.tile{display:flex;align-items:center;gap:14px;padding:10px 16px}.tile b{font-size:26px;min-width:1.6em;text-align:center}.tile span{margin-top:0;font-size:14px}}
 .cal-btns{grid-template-columns:repeat(2,minmax(0,1fr))}.cal-btns .btn{padding-block:6px}
 @media (max-width:359px){.cal-btns{grid-template-columns:1fr}.nav a{font-size:11px}}

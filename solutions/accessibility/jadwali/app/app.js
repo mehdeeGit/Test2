@@ -273,9 +273,10 @@
   var VIEWS = ['today', 'ft', 'timer', 'feel', 'adults'];
   var HASH = { today: '#my-day', ft: '#first-then', timer: '#timer', feel: '#feelings', adults: '#grown-ups' };
   function viewFromHash() { for (var k in HASH) if (location.hash === HASH[k]) return k; return 'today'; }
-  function sayBtn(c, inner, cls) {
+  // k: the button's data-k, so focus can find it again after a redraw
+  function sayBtn(c, inner, cls, k) {
     if (!S.speech) return '<div class="say ' + (cls || '') + '">' + inner + '</div>';
-    return '<button type="button" class="say ' + (cls || '') + '" data-act="say" data-text="' + esc(c.say) + '">' + inner + '</button>';
+    return '<button type="button" class="say ' + (cls || '') + '" data-act="say" data-text="' + esc(c.say) + '"' + (k ? ' data-k="' + esc(k) + '"' : '') + '>' + inner + '</button>';
   }
 
   function vToday() {
@@ -307,7 +308,7 @@
     h += '<ol class="sched" aria-label="' + esc(sName(s)) + '">' + it.map(function (x, i) {
       var c = card(x.c), cls = x.d ? ' done' : (i === nowI ? ' now' : '');
       var meta = '<span class="n">' + esc(t('step', { n: i + 1, t: n })) + (i === nowI ? ' · ' + esc(t('now')) : '') + '</span>';
-      return '<li class="step' + cls + '"' + (i === nowI ? ' aria-current="step"' : '') + '>' + sayBtn(c, c.pic + '<span>' + meta + '<span class="lbl">' + esc(c.label) + '</span></span>') +
+      return '<li class="step' + cls + '"' + (i === nowI ? ' aria-current="step"' : '') + '>' + sayBtn(c, c.pic + '<span>' + meta + '<span class="lbl">' + esc(c.label) + '</span></span>', '', 'p-' + x.id) +
         '<button type="button" class="tick" data-act="tick" data-id="' + esc(x.id) + '" data-k="t-' + esc(x.id) + '" aria-pressed="' + x.d + '" aria-label="' + esc(t('done') + ': ' + c.label) + '">' + I.check + '</button>' + I.star + '</li>';
     }).join('') + '</ol>';
     var all = it.every(function (x) { return x.d; });
@@ -319,10 +320,10 @@
   function vFt() {
     var f = S.ft, a = card(f.a), b = card(f.b), h = '';
     h += '<div class="hd"><h1 id="h" tabindex="-1">' + esc(t('ft')) + '</h1></div><p class="hint">' + esc(t('ftHint')) + '</p>';
-    h += '<div class="ft"><section class="panel' + (f.d ? ' done' : ' on') + '" aria-labelledby="ftA"><h2 id="ftA">' + esc(t('first')) + '</h2>' + sayBtn(a, a.pic + '<span class="lbl">' + esc(a.label) + '</span>') +
+    h += '<div class="ft"><section class="panel' + (f.d ? ' done' : ' on') + '" aria-labelledby="ftA"><h2 id="ftA">' + esc(t('first')) + '</h2>' + sayBtn(a, a.pic + '<span class="lbl">' + esc(a.label) + '</span>', '', 'pA') +
       '<div class="row" style="justify-content:center"><button type="button" class="btn' + (f.d ? ' pri' : '') + '" data-act="ftDone" data-k="ftDone" aria-pressed="' + f.d + '">' + I.check + esc(t('done')) + '</button><button type="button" class="btn ghost" data-act="ftPick" data-w="a" data-k="ftA">' + esc(t('change')) + '<span class="sr">: ' + esc(t('first')) + '</span></button></div>' + I.star + '</section>';
     h += '<div class="arrow">' + I.arrow + '</div>';
-    h += '<section class="panel' + (f.d ? ' on' : '') + '" aria-labelledby="ftB"><h2 id="ftB">' + esc(t('then')) + '</h2>' + sayBtn(b, b.pic + '<span class="lbl">' + esc(b.label) + '</span>') +
+    h += '<section class="panel' + (f.d ? ' on' : '') + '" aria-labelledby="ftB"><h2 id="ftB">' + esc(t('then')) + '</h2>' + sayBtn(b, b.pic + '<span class="lbl">' + esc(b.label) + '</span>', '', 'pB') +
       '<div class="row" style="justify-content:center"><button type="button" class="btn ghost" data-act="ftPick" data-w="b" data-k="ftB">' + esc(t('change')) + '<span class="sr">: ' + esc(t('then')) + '</span></button></div></section></div>';
     if (f.d) h += '<div class="row" style="margin-top:14px;justify-content:center"><button type="button" class="btn" data-act="ftReset" data-k="ftReset">' + I.again + esc(t('again')) + '</button></div>';
     return h;
@@ -470,11 +471,11 @@
   var dlg = document.getElementById('pick'), pickBack = null;
   function openPicker(cb, withNone) {
     ui.pickCb = cb; pickBack = document.activeElement;
-    var sec = function (title, ids) { return ids.length ? '<p class="sec">' + esc(title) + '</p><div class="pgrid">' + ids.map(function (r) { var c = card(r); return '<button type="button" data-pick="' + esc(r) + '">' + c.pic + '<span>' + esc(c.label) + '</span></button>'; }).join('') + '</div>' : ''; };
+    var sec = function (title, ids) { return ids.length ? '<p class="sec">' + esc(title) + '</p><div class="pgrid">' + ids.map(function (r) { var c = card(r); return '<button type="button" data-pick="' + esc(r) + '" data-k="pk-' + esc(r) + '">' + c.pic + '<span>' + esc(c.label) + '</span></button>'; }).join('') + '</div>' : ''; };
     var keys = function (g) { return Object.keys(P).filter(function (k) { return P[k].g === g; }); };
     document.getElementById('pickT').textContent = t('choose');
     document.getElementById('pickX').setAttribute('aria-label', t('close'));
-    document.getElementById('pickB').innerHTML = (withNone ? '<div class="row" style="margin-bottom:6px"><button type="button" class="btn" data-pick="">' + esc(t('none')) + '</button></div>' : '') +
+    document.getElementById('pickB').innerHTML = (withNone ? '<div class="row" style="margin-bottom:6px"><button type="button" class="btn" data-pick="" data-k="pk-none">' + esc(t('none')) + '</button></div>' : '') +
       sec(t('myCards'), S.cards.map(function (c) { return 'u:' + c.id; })) + sec(t('routines'), keys('r')) + sec(t('needs'), keys('n')) + sec(t('feelings'), keys('f'));
     hydrate(dlg);
     if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');

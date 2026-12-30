@@ -1,0 +1,150 @@
+{
+ "kind": "mawid",
+ "name": "Rose Garden Salon (Demo)",
+ "tagline": "A fictional salon to try Mawid. Nothing you book here is saved or sent.",
+ "type": "salon",
+ "city": "Doha (demo)",
+ "address": "",
+ "phone": "",
+ "currency": "QAR",
+ "lang": "en",
+ "color": "#9D174D",
+ "logo": "",
+ "cover": "",
+ "tz": "Asia/Qatar",
+ "instagram": "",
+ "maps": "",
+ "ct": {
+  "badge": false,
+  "phrases": []
+ },
+ "hours": {
+  "0": [
+   [
+    "10:00",
+    "20:00"
+   ]
+  ],
+  "1": [
+   [
+    "10:00",
+    "20:00"
+   ]
+  ],
+  "2": [
+   [
+    "10:00",
+    "20:00"
+   ]
+  ],
+  "3": [
+   [
+    "10:00",
+    "20:00"
+   ]
+  ],
+  "4": [
+   [
+    "10:00",
+    "21:00"
+   ]
+  ],
+  "5": [
+   [
+    "14:00",
+    "21:00"
+   ]
+  ],
+  "6": [
+   [
+    "10:00",
+    "20:00"
+   ]
+  ]
+ },
+ "step": 30,
+ "lead": 60,
+ "horizon": 14,
+ "deposit": "",
+ "note": "This is a demo page by Auress Labs. The business, staff and prices are made up.",
+ "services": [
+  {
+   "id": "cut",
+   "name": "Haircut and blow-dry",
+   "desc": "Wash, cut and styling.",
+   "min": 60,
+   "price": 15000,
+   "from": false,
+   "cat": "Hair"
+  },
+  {
+   "id": "blow",
+   "name": "Blow-dry",
+   "desc": "Wash and styling.",
+   "min": 30,
+   "price": 8000,
+   "from": false,
+   "cat": "Hair"
+  },
+  {
+   "id": "colour",
+   "name": "Root colour",
+   "desc": "One colour, roots only.",
+   "min": 90,
+   "price": 25000,
+   "from": true,
+   "cat": "Hair"
+  },
+  {
+   "id": "mani",
+   "name": "Manicure",
+   "desc": "Shape, cuticles and polish.",
+   "min": 45,
+   "price": 9000,
+   "from": false,
+   "cat": "Nails"
+  },
+  {
+   "id": "pedi",
+   "name": "Pedicure",
+   "desc": "Soak, shape and polish.",
+   "min": 60,
+   "price": 12000,
+   "from": false,
+   "cat": "Nails"
+  },
+  {
+   "id": "henna",
+   "name": "Henna, both hands",
+   "desc": "Traditional design.",
+   "min": 60,
+   "price": 10000,
+   "from": true,
+   "cat": "Henna"
+  }
+ ],
+ "staff": [
+  {
+   "id": "noor",
+   "name": "Noor (demo)",
+   "off": [
+    5
+   ]
+  },
+  {
+   "id": "lina",
+   "name": "Lina (demo)",
+   "off": [
+    2
+   ]
+  }
+ ],
+ "rooms": [],
+ "slug": "ci-demo",
+ "created": 1797206400000,
+ "updated": 1797206400000,
+ "demo": true,
+ "plan": "pro",
+ "busy": [],
+ "full": false
+}

@@ -1,7 +1,7 @@
 /* Lammah service worker: the host app opens at once after the first visit (the same pattern as Daftar Bayti and Sandouq).
    It caches only the app's own files and the shared kit, never an /api/ answer and never the guest page. */
 const CACHE = 'lammah-12';
-const SHELL = ['./', '../lammah.css?v=3', '../core.js?v=4', 'app.js?v=3', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', '../icon.svg', '/solutions/business/shared/biz.css?v=11', '/solutions/business/shared/biz.js?v=8', '/solutions/business/shared/qr.js?v=2', '/solutions/business/shared/gate.css?v=5', '/solutions/business/shared/gate.js?v=5'];
+const SHELL = ['./', '../lammah.css?v=3', '../core.js?v=4', 'app.js?v=3', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', '../icon.svg', '/solutions/business/shared/biz.css?v=12', '/solutions/business/shared/biz.js?v=8', '/solutions/business/shared/qr.js?v=2', '/solutions/business/shared/gate.css?v=5', '/solutions/business/shared/gate.js?v=5'];
 // the two Readex Pro files (served for the whole site from /fonts/, named by their content): kept for offline use; a font that
 // cannot be fetched never stops the install, the app then draws in the phone's own font
 const FONTS = ['/fonts/readex-pro-latin-7074eeb9.woff2', '/fonts/readex-pro-arabic-b5815b71.woff2'];

@@ -9,7 +9,7 @@
 <link rel="icon" href="/solutions/business/souq-link/icon.svg" type="image/svg+xml">
 <link rel="preload" href="/fonts/readex-pro-latin-7074eeb9.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/readex-pro-arabic-b5815b71.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/solutions/business/shared/biz.css?v=11">
+<link rel="stylesheet" href="/solutions/business/shared/biz.css?v=12">
 <style>
 :root{--acc:#0F766E}
 body{background:var(--bg)}
@@ -55,9 +55,10 @@ body{background:var(--bg)}
 .opt{display:flex;align-items:center;gap:12px;min-height:50px;padding:6px 0;border-top:1px solid var(--line);cursor:pointer}
 .opt:first-of-type{border-top:0}.opt input{width:22px;height:22px;accent-color:var(--acc);flex:none}
 .qty{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
-.qty button{width:44px;height:44px;border:0;background:none;color:inherit;font:600 20px inherit;font-family:inherit;cursor:pointer}
+.qty button{width:48px;height:48px;border:0;background:none;color:inherit;font:600 20px inherit;font-family:inherit;cursor:pointer}
 .qty b{min-width:30px;text-align:center;font-variant-numeric:tabular-nums}
-.qty.sm button{width:36px;height:36px;font-size:17px}
+.qty.sm button{width:48px;height:48px;font-size:17px} /* 48px taps, also in the cart */
+#addGo{white-space:normal;line-height:1.25;padding-block:8px;text-align:center} /* a big total wraps between words, never cut */
 .bigim{margin:-6px -6px 14px;border-radius:18px;overflow:hidden;aspect-ratio:4/3;background:var(--bg2)}
 .bigim img{width:100%;height:100%;object-fit:cover}
 .done{text-align:center;padding:40px 10px}.done .big{width:84px;height:84px;border-radius:50%;background:color-mix(in srgb,var(--ok) 15%,transparent);color:var(--ok-t);display:grid;place-items:center;margin:0 auto 14px;font-size:42px}

@@ -8,6 +8,10 @@
 // Business apps (pages on shared/biz.css) also get a stress pass on the same screen: a long business name, the amount
 // "QAR 4,944,000.50" in every stat card, and a six-tab nav. It fails when the name takes more than 2 lines, a header control
 // leaves the screen or drops under 48 px, an amount is cut, or a nav label is broken mid-word, cut or under 48 px.
+// The public pages a business shares (/b/ Mawid booking, /s/ Souq Link shop) are checked too, on a made-up business served
+// from tools/display-fixtures/ (the live demo businesses' data), then stressed: a long business name, tagline and address,
+// long service and item names, the price "QAR 4,944,000.50", a staff member with a long name, and the WhatsApp, Instagram
+// and map links shown. It fails on sideways scroll, a word broken mid-word, a button under 48 px or a price that is cut.
 // Every request to another site is blocked, so the check never depends on the network and never sends anything anywhere.
 // Known exemptions are listed in ALLOW below, each scoped to one app and with the reason; a full run fails on an exemption
 // that no longer matches anything, so the list cannot grow stale.
@@ -15,7 +19,7 @@
 // add --all-shots to also keep every stress screen), --verbose.
 // Playwright comes from npm (npm i --no-save playwright-core). CHROME_PATH=/usr/bin/google-chrome uses an installed Chrome.
 import { createServer } from 'node:http';
-import { createReadStream, existsSync, readdirSync, statSync, mkdirSync } from 'node:fs';
+import { createReadStream, existsSync, readdirSync, statSync, mkdirSync, readFileSync } from 'node:fs';
 import { join, extname, resolve, sep } from 'node:path';
 import { createRequire } from 'node:module';
 
@@ -57,6 +61,29 @@ const FIXTURE = '<!doctype html><html lang="en"><meta name="viewport" content="w
   + '<button style="width:30px;height:30px">x</button><a class="btn" href="#" style="display:inline-block;width:30px;height:30px">y</a><script>setTimeout(function(){ null.boom(); })</script></body></html>';
 if (SELFTEST) apps = ['/__selftest/app/'];
 
+// ---- the public business pages: [path prefix, page file, fixture] (served at /b/<slug> and /s/<slug>, data from /api/biz/p/<slug>)
+const PUB = [['/b/', 'solutions/business/mawid/b/index.html', 'mawid', 'b'], ['/s/', 'solutions/business/souq-link/s/index.html', 'souq', 's']];
+const FIX = Object.fromEntries(PUB.map(([, , k]) => [k, JSON.parse(readFileSync(join(ROOT, 'tools/display-fixtures', k + '.json'), 'utf8'))]));
+const BIG = 494400050; // fils: QAR 4,944,000.50
+const PUBSTRESS = {
+  en: { name: 'Al Mansoori Premium Car Detailing and Ceramic Coating Centre', tag: 'Hand washing, interior deep cleaning, paint protection film and ceramic coating for every kind of car', svc: 'Full interior and exterior detailing with ceramic coating protection', who: 'Abdulrahman Al-Kuwari', city: 'Al Wakrah, Barwa Village, Building 12' },
+  ar: { name: 'مركز المنصوري المتميز لتلميع السيارات والطلاء الخزفي', tag: 'غسيل يدوي وتنظيف داخلي عميق وأفلام حماية الطلاء والطلاء الخزفي لكل أنواع السيارات', svc: 'تلميع داخلي وخارجي كامل مع حماية الطلاء الخزفي', who: 'عبدالرحمن الكواري', city: 'الوكرة، قرية بروة، مبنى 12' },
+  fr: { name: 'Centre Premium de Lavage Automobile et Revêtement Céramique', tag: 'Lavage à la main, nettoyage intérieur en profondeur, film de protection et revêtement céramique pour toutes les voitures', svc: 'Nettoyage intérieur et extérieur complet avec protection céramique', who: 'Abdulrahman Al-Kuwari', city: 'Al Wakrah, Barwa Village, Bâtiment 12' },
+};
+// slugs: ci-b and ci-s (the demo businesses), ci-b-stress-en … ci-s-stress-fr (the stressed ones, one per language)
+function fixture(slug) {
+  const m = /^ci-([bs])(?:-stress-(en|ar|fr))?$/.exec(slug); if (!m) return null;
+  const kind = m[1] === 'b' ? 'mawid' : 'souq', base = structuredClone(FIX[kind]); base.slug = slug;
+  if (!m[2]) return base;
+  const w = PUBSTRESS[m[2]];
+  Object.assign(base, { name: w.name, tagline: w.tag, city: w.city, address: w.city, lang: m[2], demo: false, phone: '97400000000', instagram: 'auresslabs', maps: 'https://maps.example/x' });
+  if (kind === 'mawid') { base.services = base.services.map((x, i) => ({ ...x, name: i ? x.name : w.svc, price: i ? x.price : BIG, desc: i ? x.desc : w.tag })); base.staff = [{ ...base.staff[0], name: w.who }, ...base.staff.slice(1)]; }
+  else { base.items = base.items.map((x, i) => ({ ...x, name: i ? x.name : w.svc, price: i ? x.price : BIG, desc: i ? x.desc : w.tag })); base.cats = base.cats.map((c, i) => (i ? c : c + ' · ' + w.svc.split(' ').slice(0, 3).join(' '))); base.items[0].cat = base.cats[0]; }
+  return base;
+}
+const pubOf = (p) => PUB.find(([pre]) => p.startsWith(pre) && /^\/[bs]\/[a-z0-9-]+\/?$/.test(p));
+if (!SELFTEST) apps.push(...PUB.filter(([pre, f]) => !ONLY || f.includes(ONLY) || pre.includes(ONLY)).map(([pre, , , k]) => pre + 'ci-' + k));
+
 // ---- static server for this folder
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json',
   '.webmanifest': 'application/manifest+json', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp',
@@ -64,6 +91,10 @@ const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '
 const server = createServer((req, res) => {
   let p = decodeURIComponent(new URL(req.url, 'http://x').pathname);
   if (p === '/__selftest/app/') { res.writeHead(200, { 'content-type': 'text/html' }); res.end(FIXTURE); return; }
+  const api = /^\/api\/biz\/p\/([a-z0-9-]+)$/.exec(p);
+  if (api) { const d = fixture(api[1]); res.writeHead(d ? 200 : 404, { 'content-type': 'application/json', 'cache-control': 'no-store' }); res.end(JSON.stringify(d || { error: 'slug' })); return; }
+  if (p.startsWith('/api/')) { res.writeHead(404, { 'content-type': 'application/json' }).end('{"error":"not_found"}'); return; }
+  const pubPage = pubOf(p); if (pubPage) { res.writeHead(200, { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' }); createReadStream(join(ROOT, pubPage[1])).pipe(res); return; }
   let f = resolve(ROOT, '.' + p);
   if (!f.startsWith(ROOT)) { res.writeHead(403).end(); return; }
   if (existsSync(f) && statSync(f).isDirectory()) f = join(f, 'index.html');
@@ -160,6 +191,16 @@ function stress({ name, tabs, amount }) {
   })));
 }
 
+// the public pages' stress check: what inspect() does, plus every price shown whole
+function pubStress({ amount }) {
+  const out = [];
+  for (const el of document.querySelectorAll('body *')) {
+    if (el.children.length || !el.textContent.includes(amount.replace('QAR ', ''))) continue;
+    for (let x = el; x && x !== document.body; x = x.parentElement) { if (x.scrollWidth > x.clientWidth + 1 && /(hidden|clip|ellipsis)/.test(getComputedStyle(x).overflowX + getComputedStyle(x).textOverflow)) { out.push('price cut in ' + x.tagName.toLowerCase() + '.' + x.className); break; } }
+  }
+  return out;
+}
+
 const launch = { headless: true, args: ['--no-sandbox'] };
 if (process.env.CHROME_PATH) launch.executablePath = process.env.CHROME_PATH;
 const browser = await pw.chromium.launch(launch);
@@ -184,7 +225,7 @@ async function check(app, lang, width) {
   page.on('pageerror', (e) => errors.push(String(e.message).split('\n')[0].slice(0, 160)));
   try { await page.goto(BASE + app + '?lang=' + lang, { waitUntil: 'load', timeout: 20000 }); await page.waitForTimeout(600); }
   catch (e) { errors.push('load: ' + e.message.split('\n')[0].slice(0, 120)); }
-  const name = app.replace(/^\/solutions\//, '').replace(/\/app\/$/, ''), file = `${name.replace(/\//g, '-')}-${lang}-${width}`;
+  const name = pubOf(app) ? 'public ' + app.slice(0, 3) : app.replace(/^\/solutions\//, '').replace(/\/app\/$/, ''), file = `${name.replace(/\//g, '-')}-${lang}-${width}`;
   let r;
   try { r = await page.evaluate(inspect, { tapAllow: allowed(app, 'tap'), wordAllow: allowed(app, 'word') }); }
   catch (e) { errors.push('inspect: ' + e.message.split('\n')[0]); r = { sw: 0, vw: width, over: [], broken: [], small: [], used: [], lang: '' }; }
@@ -199,7 +240,25 @@ async function check(app, lang, width) {
     if (r.small.length) problems.push('button under 48px: ' + r.small.slice(0, 6).join('; ') + (r.small.length > 6 ? ` (+${r.small.length - 6} more)` : ''));
     if (problems.length) await shot(page, file + '.png');
     let st = null;
-    try { st = await page.evaluate(stress, { name: STRESS.name[lang], tabs: STRESS.tabs[lang], amount: STRESS.amount }); } catch (e) { st = ['stress: ' + e.message.split('\n')[0]]; }
+    if (pubOf(app)) {
+      // the same page for a business with long names and a big price, in the same language
+      const errs2 = [];
+      page.removeAllListeners('pageerror'); page.on('pageerror', (e) => errs2.push(String(e.message).split('\n')[0].slice(0, 160)));
+      try {
+        await page.goto(BASE + app + '-stress-' + lang + '?lang=' + lang, { waitUntil: 'load', timeout: 20000 }); await page.waitForTimeout(600);
+        // open the first service or item, so the choices under it (staff, days, times, options) are drawn too
+        await page.evaluate(() => { const b = document.querySelector('[data-svc], [data-item], [data-add], .svc button, .item button'); if (b) b.click(); }).catch(() => {});
+        await page.waitForTimeout(300);
+        const r2 = await page.evaluate(inspect, { tapAllow: allowed(app, 'tap'), wordAllow: allowed(app, 'word') });
+        st = [...(await page.evaluate(pubStress, { amount: STRESS.amount }))];
+        if (r2.sw > r2.vw) st.push(`sideways scroll ${r2.sw}>${r2.vw}` + (r2.over.length ? ' (' + r2.over.join('; ') + ')' : ''));
+        if (r2.broken.length) st.push('word broken mid-word: ' + r2.broken.join('; '));
+        if (r2.small.length) st.push('button under 48px: ' + r2.small.slice(0, 6).join('; '));
+        if (!(await page.evaluate((n) => document.body.innerText.includes(n), PUBSTRESS[lang].name))) st.push('the stressed business did not load');
+        for (const i of new Set(r2.used)) hits[i]++;
+      } catch (e) { st = ['stress: ' + e.message.split('\n')[0]]; }
+      for (const e of new Set(errs2)) st.push('JS error: ' + e);
+    } else try { st = await page.evaluate(stress, { name: STRESS.name[lang], tabs: STRESS.tabs[lang], amount: STRESS.amount }); } catch (e) { st = ['stress: ' + e.message.split('\n')[0]]; }
     if (st) { stressed++; if (ALLSHOTS && !st.length) await shot(page, file + '-stress.png'); if (st.length) { problems.push('stress: ' + st.slice(0, 6).join('; ') + (st.length > 6 ? ` (+${st.length - 6} more)` : '')); await shot(page, file + '-stress.png'); } }
   }
   await ctx.close().catch(() => {});

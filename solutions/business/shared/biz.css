@@ -154,3 +154,20 @@ a:focus-visible,button:focus-visible,summary:focus-visible,select:focus-visible,
 .stat b{font-size:clamp(14px,12cqi,26px);white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:normal}
 /* six tabs or more on a phone: whole words in a scrollable tab bar instead of cut labels (the page itself never scrolls sideways) */
 @media (max-width:419px){.nav:has(>button:nth-child(6)){overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none}.nav:has(>button:nth-child(6))::-webkit-scrollbar{display:none}.nav:has(>button:nth-child(6))>button{flex:1 0 auto;min-width:64px;padding-inline:8px}.nav:has(>button:nth-child(6))>button>span{max-width:none;display:block;white-space:nowrap;overflow:visible}}
+/* the scrollable six-tab bar shows that it scrolls: a soft fade at an edge where more tabs wait (v12). The fades are sticky
+   strips inside the bar, painted in the bar's own colour, so its background and border stay whole and taps pass through.
+   Where the browser follows the scroll (scroll-driven animations), each fade shows only while there is more that way;
+   elsewhere only the end fade shows. A bar that fits (no scrolling) shows none. Direction-aware: in Arabic the bar scrolls from the right. */
+@media (max-width:419px){
+  .nav:has(>button:nth-child(6))::before,.nav:has(>button:nth-child(6))::after{content:"";position:sticky;z-index:1;flex:0 0 22px;align-self:stretch;pointer-events:none}
+  .nav:has(>button:nth-child(6))::before{inset-inline-start:0;margin-inline-end:-22px;background:linear-gradient(to right,var(--card),color-mix(in srgb,var(--card) 0%,transparent));opacity:0}
+  .nav:has(>button:nth-child(6))::after{inset-inline-end:0;margin-inline-start:-22px;background:linear-gradient(to left,var(--card),color-mix(in srgb,var(--card) 0%,transparent))}
+  [dir=rtl] .nav:has(>button:nth-child(6))::before{background:linear-gradient(to left,var(--card),color-mix(in srgb,var(--card) 0%,transparent))}
+  [dir=rtl] .nav:has(>button:nth-child(6))::after{background:linear-gradient(to right,var(--card),color-mix(in srgb,var(--card) 0%,transparent))}
+  @supports (animation-timeline:scroll()){
+    .nav:has(>button:nth-child(6))::before{animation:biz-fade-in linear both;animation-timeline:scroll(nearest inline)}
+    .nav:has(>button:nth-child(6))::after{opacity:0;animation:biz-fade-out linear both;animation-timeline:scroll(nearest inline)} /* a bar that fits has no timeline: no fade */
+  }
+}
+@keyframes biz-fade-in{0%{opacity:0}8%,100%{opacity:1}}
+@keyframes biz-fade-out{0%,92%{opacity:1}100%{opacity:0}}
