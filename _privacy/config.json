@@ -25,7 +25,5 @@
   "himma_updated": "2026-12-28",
   "awraqi_updated": "2026-12-22",
   "site_updated": "2026-12-28",
-  "reply_days": 30,
-  "_ld_note": "ld_date_override: the dateModified the live pages carry in their structured data, where it is older than the visible date (the visible date was moved by hand on 28 Dec). Kept so the build matches the live pages byte for byte; delete an entry to make dateModified follow the visible date.",
-  "ld_date_override": { "site_updated": "2026-12-23", "himma_updated": "2026-12-27" }
+  "reply_days": 30
 }

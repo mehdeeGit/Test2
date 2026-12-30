@@ -131,7 +131,7 @@ No results|لا نتائج|Aucun résultat
         o.ch.map((c, ci) => '<label class="opt"><input type="' + (o.multi ? 'checkbox' : 'radio') + '" name="o' + oi + '" value="' + ci + '"' + (picks[oi].includes(ci) ? ' checked' : '') + '><span class="grow">' + esc(t(c.n)) + '</span>' + (c.d ? '<span class="mute small">' + (c.d > 0 ? '+' : '−') + esc(m(Math.abs(c.d))) + '</span>' : '') + '</label>').join('') + '</div>').join('') +
       '<label class="f" style="margin-top:14px"><span>' + esc(t('Anything to add? (optional)')) + '</span><input class="in" id="iNote" maxlength="120"></label>' +
       '<div class="row" style="margin-top:6px;gap:12px"><div class="qty"><button data-q="-1" aria-label="-">−</button><b id="qn">1</b><button data-q="1" aria-label="+">+</button></div><button class="btn p grow" id="addGo"></button></div>');
-    const upd = () => { $('#qn', s).textContent = qty; $('#addGo', s).textContent = t('Add to cart') + ' · ' + m(S.unit(it, picks) * qty); };
+    const upd = () => { $('#qn', s).textContent = qty; $('#addGo', s).textContent = t('Add to cart') + '\u00a0· ' + m(S.unit(it, picks) * qty); };
     $$('input[name^=o]', s).forEach((inp) => { inp.onchange = () => { const oi = +inp.name.slice(1); const o = it.opts[oi]; picks[oi] = $$('input[name=o' + oi + ']', s).filter((x) => x.checked).map((x) => +x.value).slice(0, o.multi ? 12 : 1); upd(); }; });
     $$('[data-q]', s).forEach((b) => { b.onclick = () => { qty = Math.max(1, Math.min(99, qty + +b.dataset.q)); upd(); }; });
     $('#addGo', s).onclick = () => {
